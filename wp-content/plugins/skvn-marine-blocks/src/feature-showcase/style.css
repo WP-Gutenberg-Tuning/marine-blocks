@@ -1,3 +1,19 @@
+/*
+ * Plugin-owned alignfull reset (plan 092 / DP-12). GeneratePress inline
+ * body:not(.no-sidebar) .entry-content .alignfull is (0,3,1):
+ * margin-left:-40px; width:calc(100% + 80px). .alignwide is (0,2,1).
+ * Theme canvas adapter is not in the plugin zip. Four classes (0,4,0).
+ * Do not use 100vw / -50vw / overflow-x:hidden. Do not subtract header.
+ */
+.entry-content .wp-block-skvn-marine-feature-showcase.skvn-feature-showcase.alignfull,
+.entry-content .wp-block-skvn-marine-feature-showcase.skvn-feature-showcase.alignwide {
+	box-sizing: border-box;
+	margin-left: 0;
+	margin-right: 0;
+	max-width: none;
+	width: 100%;
+}
+
 .skvn-feature-showcase {
 	--skvn-feature-border: rgba(148, 163, 184, 0.22);
 	--skvn-feature-copy: #d9e5f2;

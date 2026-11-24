@@ -94,36 +94,33 @@ Severity: **HIGH** = sai khi chỉ cài plugin hoặc width `alignfull`/`alignwi
 
 ## Work packages (1.3.25)
 
-Mỗi gói ≤ ~5 file. SemVer: **1.3.25 PATCH**. Current đã là 1.3.25 (2026-11-23). Start code và bump metadata cần lệnh human riêng.
+Mỗi gói ≤ ~5 file. SemVer: **1.3.25 PATCH**. Current đã là 1.3.25 (2026-11-23). Start code cần lệnh human riêng.
+
+Plan thực thi WP1–WP5: [092](092_VER_1_3_25_WP1_WP5_EXECUTION_PLAN.md) (2026-11-24, chưa code). Các đoạn dưới đây là chỉ mục. Selector, fallback token, danh sách attribute và đường enqueue lấy ở 092, không lấy ở đoạn ngắn này.
 
 ### WP1 — Alignfull/wide plugin reset (P0 width)
 
-- Files: `src/slider/style.css`, `modules/slider-render/slider-render.php`, `src/collection/style.css`, `src/feature-showcase/style.css` (+ category `src/product-category-grid/style.css` nếu còn chỗ).
-- Làm: copy pattern comment+selector Step Slider (không sửa Step). Slider: thôi hard-code `alignfull` nếu `align` saved là wide — **migrate/deprecated** nếu markup đổi (A5.10).
-- Acceptance: plugin-only (theme SKVN off / không class canvas): Slider/Collection-full/Showcase-full không `margin-left:-40px` GP. Đo `getComputedStyle`.
+Chi tiết: 092 §4. Bốn file CSS (Slider, Collection, Feature Showcase, Category Grid). Không sửa `slider-render.php` trong gói này (giữ `alignfull` cứng, A5.10).
 
 ### WP2 — Chrome Accordion + Card Grid vào plugin
 
-- Files: `src/accordion/style.css` (mới), `src/card-grid/style.css` (mới) hoặc `assets/css/`, `src/index.ts` import, `block.json` `style` nếu tách handle, **không** xóa theme rules trong cùng PR trừ khi human chọn (tránh regress SKVN).
-- Tension: duplicate theme+plugin cho tới khi human chốt owner.
+Chi tiết: 092 §5. `assets/css/accordion.css` + `assets/css/card-chrome.css` + đăng ký handle riêng. Không import vào `src/index.ts`. Không xóa theme.
 
 ### WP3 — A5.11 SelectControl + optional attrs
 
-- Files: `src/accordion/edit.tsx`, `src/slider/edit.tsx`, `src/card-grid/edit.tsx`, `src/collection/controls.tsx` (bổ sung chỗ còn thiếu), optional `src/shared/select-value.ts`.
-- Không đổi tên attribute. `contentWidth` default chỉ khi human chấp nhận A5.10.
+Chi tiết: 092 §6. Helper `selectControlValue`. Không thêm default JSON cho `contentWidth`.
 
 ### WP4 — Enqueue + runtime component names
 
-- Files: `post-heading-numbers.php`; `src/pdp-related/panel.tsx`; `src/product-design/panel.tsx`.
-- Human: một lệnh Console trên WP 7.1 `wp.components.PluginDocumentSettingPanel`.
+Chi tiết: 092 §7. Frontend heading-number bỏ `wp_head`. Hai panel đã dùng resolver `src/shared/plugin-document-setting-panel.tsx` — không viết lại; còn Console trên WP đích.
 
 ### WP5 — Hygiene phát hành (có thể defer marketplace)
 
-- `skvn-marine-blocks.php` header `Tested up to`; `readme.txt` tối thiểu; PCA-14 comment `!important`; PCA-16 RTL không bắt buộc cùng mốc.
+Chi tiết: 092 §8. `Tested up to` chỉ điền sau khi human xác nhận version WordPress. PCA-16 RTL không bắt buộc cùng mốc.
 
 ### WP6 — Hover marker cascade + luật AP-16 (2026-11-23)
 
-Human gán cùng 1.3.25. Spec: [089](089_VER_1_3_25_HOVER_MARKER_PRESET_CASCADE_REPAIR_PLAN.md). Rà lại trước khi code: `docs/workflows/prompts/agent-handoff-1.3.25-wp6-hover-marker-reaudit.md`. Chưa code.
+Human gán cùng 1.3.25. Spec: [089](089_VER_1_3_25_HOVER_MARKER_PRESET_CASCADE_REPAIR_PLAN.md). Thực thi: [090](090_VER_1_3_25_WP6_HOVER_MARKER_CASCADE_EXECUTION_PLAN.md). Source 2026-11-23 commit `08085b2`. Chưa build, chưa runtime PASS. Không code lại trong 092.
 
 - Việc: hướng A trong plan 089 (selector marker editor + frontend, `!important` chỉ trên `color` / `background` của rule marker). Sửa câu sai ở contract Quy tắc 2 (iframe có theme `style.css`; `(0,2,1)` không đủ). Ghi năm luật AP-16 vào contract đó khi code. Không digest cả pitfall sang `CONVENTION.md` trong lượt gán scope.
 - Files: `src/core-controls/button-hover/style.css`, `modules/core-control/features/button-hover.php`, `docs/standards/gutenberg-block-extension-css-contract.md`, bullet DP-18, inventory HMGP-009/010/011.

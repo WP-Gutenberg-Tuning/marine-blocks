@@ -338,6 +338,26 @@ function skvn_marine_blocks_register_blocks() {
 		);
 	}
 
+	$accordion_style = __DIR__ . '/assets/css/accordion.css';
+	if ( file_exists( $accordion_style ) ) {
+		wp_register_style(
+			'skvn-marine-accordion',
+			plugins_url( 'assets/css/accordion.css', __FILE__ ),
+			array(),
+			filemtime( $accordion_style )
+		);
+	}
+
+	$card_chrome_style = __DIR__ . '/assets/css/card-chrome.css';
+	if ( file_exists( $card_chrome_style ) ) {
+		wp_register_style(
+			'skvn-marine-card-chrome',
+			plugins_url( 'assets/css/card-chrome.css', __FILE__ ),
+			array(),
+			filemtime( $card_chrome_style )
+		);
+	}
+
 	$blocks = array(
 		'responsive-spacer',
 		'slider',
@@ -486,6 +506,21 @@ function skvn_marine_blocks_register_blocks() {
 				wp_style_is( 'skvn-marine-blocks-motion', 'registered' )
 			) {
 				$args['style_handles'] = array( 'skvn-marine-blocks-motion' );
+
+				if ( 'accordion' === $block && wp_style_is( 'skvn-marine-accordion', 'registered' ) ) {
+					$args['style_handles'][]           = 'skvn-marine-accordion';
+					$args['editor_style_handles']      = array( 'skvn-marine-accordion' );
+				}
+
+				if ( 'card' === $block && wp_style_is( 'skvn-marine-card-chrome', 'registered' ) ) {
+					$args['style_handles'][]      = 'skvn-marine-card-chrome';
+					$args['editor_style_handles'] = array( 'skvn-marine-card-chrome' );
+				}
+			}
+
+			if ( 'card-grid' === $block && wp_style_is( 'skvn-marine-card-chrome', 'registered' ) ) {
+				$args['style_handles']        = array( 'skvn-marine-card-chrome' );
+				$args['editor_style_handles'] = array( 'skvn-marine-card-chrome' );
 			}
 
 			register_block_type( $block_path, $args );

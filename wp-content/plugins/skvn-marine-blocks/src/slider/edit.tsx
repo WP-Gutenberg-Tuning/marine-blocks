@@ -21,6 +21,41 @@ import {
 	SLIDER_AUTOPLAY_TIME,
 	SLIDER_TRANSITION_TIME,
 } from './time';
+import { selectControlValue } from '../shared/select-value';
+
+const SLIDER_TRANSITION_OPTIONS = [
+	{ label: __('Directional wipe', 'skvn-marine-blocks'), value: 'directional-wipe' },
+	{ label: __('Fade', 'skvn-marine-blocks'), value: 'fade' },
+	{ label: __('Zoom out', 'skvn-marine-blocks'), value: 'zoom-out' },
+] as const;
+
+const SLIDER_CONTENT_MOTION_OPTIONS = [
+	{ label: __('Off', 'skvn-marine-blocks'), value: 'off' },
+	{ label: __('Stagger', 'skvn-marine-blocks'), value: 'stagger' },
+	{ label: __('Fade', 'skvn-marine-blocks'), value: 'fade' },
+] as const;
+
+const SLIDER_HEIGHT_PRESET_OPTIONS = [
+	{ label: __('Default', 'skvn-marine-blocks'), value: 'default' },
+	{ label: __('Content height', 'skvn-marine-blocks'), value: 'content' },
+	{ label: __('Medium', 'skvn-marine-blocks'), value: 'medium' },
+	{ label: __('Tall', 'skvn-marine-blocks'), value: 'tall' },
+	{
+		label: __('Viewport below header', 'skvn-marine-blocks'),
+		value: 'viewport-below-header',
+	},
+] as const;
+
+const SLIDER_PARALLAX_DEPTH_OPTIONS = [
+	{ label: __('Both (translate + scale)', 'skvn-marine-blocks'), value: 'both' },
+	{ label: __('Translate only', 'skvn-marine-blocks'), value: 'translate' },
+	{ label: __('Scale only', 'skvn-marine-blocks'), value: 'scale' },
+] as const;
+
+const SLIDER_PARALLAX_DIRECTION_OPTIONS = [
+	{ label: __('Horizontal', 'skvn-marine-blocks'), value: 'horizontal' },
+	{ label: __('Vertical', 'skvn-marine-blocks'), value: 'vertical' },
+] as const;
 
 export type SliderAttributes = {
 	autoplay: boolean;
@@ -134,7 +169,11 @@ export function Edit({ attributes, clientId, setAttributes }: SliderEditProps) {
 									})
 								}
 								options={ arrowStyleOptions( attributes.arrowPosition ) }
-								value={attributes.arrowStyle}
+								value={selectControlValue(
+									attributes.arrowStyle,
+									arrowStyleOptions( attributes.arrowPosition ),
+									'circle'
+								)}
 							/>
 							<SelectControl
 								help={
@@ -153,7 +192,11 @@ export function Edit({ attributes, clientId, setAttributes }: SliderEditProps) {
 									})
 								}
 								options={ arrowPositionOptions( attributes.arrowStyle ) }
-								value={attributes.arrowPosition}
+								value={selectControlValue(
+									attributes.arrowPosition,
+									arrowPositionOptions( attributes.arrowStyle ),
+									'side-center'
+								)}
 							/>
 						</>
 					)}
@@ -180,7 +223,11 @@ export function Edit({ attributes, clientId, setAttributes }: SliderEditProps) {
 									})
 								}
 								options={ paginationStyleOptions() }
-								value={attributes.paginationStyle}
+								value={selectControlValue(
+									attributes.paginationStyle,
+									paginationStyleOptions(),
+									'dots'
+								)}
 							/>
 							<SelectControl
 								label={__('Pagination position', 'skvn-marine-blocks')}
@@ -191,7 +238,11 @@ export function Edit({ attributes, clientId, setAttributes }: SliderEditProps) {
 									})
 								}
 								options={ paginationPositionOptions() }
-								value={attributes.paginationPosition}
+								value={selectControlValue(
+									attributes.paginationPosition,
+									paginationPositionOptions(),
+									'bottom-center'
+								)}
 							/>
 						</>
 					)}
@@ -223,15 +274,12 @@ export function Edit({ attributes, clientId, setAttributes }: SliderEditProps) {
 											transitionStyle as SliderAttributes['transitionStyle'],
 									})
 								}
-								options={[
-									{
-										label: __('Directional wipe', 'skvn-marine-blocks'),
-										value: 'directional-wipe',
-									},
-									{ label: __('Fade', 'skvn-marine-blocks'), value: 'fade' },
-									{ label: __('Zoom out', 'skvn-marine-blocks'), value: 'zoom-out' },
-								]}
-								value={effectiveTransitionStyle}
+								options={[...SLIDER_TRANSITION_OPTIONS]}
+								value={selectControlValue(
+									effectiveTransitionStyle,
+									SLIDER_TRANSITION_OPTIONS,
+									''
+								)}
 							/>
 							<GovernedTimeControl
 								config={ SLIDER_TRANSITION_TIME }
@@ -262,12 +310,12 @@ export function Edit({ attributes, clientId, setAttributes }: SliderEditProps) {
 											contentMotion as SliderAttributes['contentMotion'],
 									})
 								}
-								options={[
-									{ label: __('Off', 'skvn-marine-blocks'), value: 'off' },
-									{ label: __('Stagger', 'skvn-marine-blocks'), value: 'stagger' },
-									{ label: __('Fade', 'skvn-marine-blocks'), value: 'fade' },
-								]}
-								value={attributes.contentMotion || 'off'}
+								options={[...SLIDER_CONTENT_MOTION_OPTIONS]}
+								value={selectControlValue(
+									attributes.contentMotion,
+									SLIDER_CONTENT_MOTION_OPTIONS,
+									'off'
+								)}
 							/>
 						</>
 					)}
@@ -293,17 +341,12 @@ export function Edit({ attributes, clientId, setAttributes }: SliderEditProps) {
 									heightPreset as SliderAttributes['heightPreset'],
 							})
 						}
-						options={[
-							{ label: __('Default', 'skvn-marine-blocks'), value: 'default' },
-							{ label: __('Content height', 'skvn-marine-blocks'), value: 'content' },
-							{ label: __('Medium', 'skvn-marine-blocks'), value: 'medium' },
-							{ label: __('Tall', 'skvn-marine-blocks'), value: 'tall' },
-							{
-								label: __('Viewport below header', 'skvn-marine-blocks'),
-								value: 'viewport-below-header',
-							},
-						]}
-						value={attributes.heightPreset}
+						options={[...SLIDER_HEIGHT_PRESET_OPTIONS]}
+						value={selectControlValue(
+							attributes.heightPreset,
+							SLIDER_HEIGHT_PRESET_OPTIONS,
+							'default'
+						)}
 					/>
 					{!hasGovernedSlidesPerView && (
 						<RangeControl
@@ -406,12 +449,12 @@ export function Edit({ attributes, clientId, setAttributes }: SliderEditProps) {
 											parallaxDepth as SliderAttributes['parallaxDepth'],
 									})
 								}
-								options={[
-									{ label: __('Both (translate + scale)', 'skvn-marine-blocks'), value: 'both' },
-									{ label: __('Translate only', 'skvn-marine-blocks'), value: 'translate' },
-									{ label: __('Scale only', 'skvn-marine-blocks'), value: 'scale' },
-								]}
-								value={attributes.parallaxDepth}
+								options={[...SLIDER_PARALLAX_DEPTH_OPTIONS]}
+								value={selectControlValue(
+									attributes.parallaxDepth,
+									SLIDER_PARALLAX_DEPTH_OPTIONS,
+									'both'
+								)}
 							/>
 							{ attributes.parallaxDepth !== 'scale' && (
 								<>
@@ -423,11 +466,12 @@ export function Edit({ attributes, clientId, setAttributes }: SliderEditProps) {
 													parallaxDirection as SliderAttributes['parallaxDirection'],
 											})
 										}
-										options={[
-											{ label: __('Horizontal', 'skvn-marine-blocks'), value: 'horizontal' },
-											{ label: __('Vertical', 'skvn-marine-blocks'), value: 'vertical' },
-										]}
-										value={attributes.parallaxDirection}
+										options={[...SLIDER_PARALLAX_DIRECTION_OPTIONS]}
+										value={selectControlValue(
+											attributes.parallaxDirection,
+											SLIDER_PARALLAX_DIRECTION_OPTIONS,
+											'horizontal'
+										)}
 									/>
 									<RangeControl
 										label={__('Translate', 'skvn-marine-blocks')}

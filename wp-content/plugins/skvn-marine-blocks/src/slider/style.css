@@ -1,5 +1,21 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
 
+/*
+ * Plugin-owned alignfull reset (plan 092 / DP-12). GeneratePress inline
+ * body:not(.no-sidebar) .entry-content .alignfull is (0,3,1):
+ * margin-left:-40px; width:calc(100% + 80px). .alignwide is (0,2,1).
+ * Theme canvas adapter is not in the plugin zip. Four classes (0,4,0).
+ * Do not use 100vw / -50vw / overflow-x:hidden. Do not subtract header.
+ */
+.entry-content .wp-block-skvn-marine-slider.skvn-slider.alignfull,
+.entry-content .wp-block-skvn-marine-slider.skvn-slider.alignwide {
+	box-sizing: border-box;
+	margin-left: 0;
+	margin-right: 0;
+	max-width: none;
+	width: 100%;
+}
+
 .skvn-slider {
 	--skvn-slider-arrow-size: 2.75rem;
 	--skvn-slider-arrow-glyph-size: 1rem;

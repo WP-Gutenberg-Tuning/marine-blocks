@@ -1,6 +1,7 @@
 import { InnerBlocks, InspectorControls, useBlockProps } from '@wordpress/block-editor';
 import { PanelBody, RangeControl, SelectControl, ToggleControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
+import { selectControlValue } from '../shared/select-value';
 
 type CardGridAttributes = {
 	columns: number;
@@ -100,13 +101,13 @@ export function Edit({ attributes, setAttributes }: CardGridEditProps) {
 						label={__('Gap', 'skvn-marine-blocks')}
 						onChange={(gap) => setAttributes({ gap })}
 						options={GAP_OPTIONS}
-						value={attributes.gap}
+						value={selectControlValue(attributes.gap, GAP_OPTIONS, 'md')}
 					/>
 					<SelectControl
 						label={__('Inset', 'skvn-marine-blocks')}
 						onChange={(inset) => setAttributes({ inset })}
 						options={INSET_OPTIONS}
-						value={attributes.inset}
+						value={selectControlValue(attributes.inset, INSET_OPTIONS, 'md')}
 					/>
 					<ToggleControl
 						checked={attributes.equalHeights}
@@ -119,13 +120,13 @@ export function Edit({ attributes, setAttributes }: CardGridEditProps) {
 						label={__('Card style', 'skvn-marine-blocks')}
 						onChange={(cardStyle) => setAttributes({ cardStyle })}
 						options={CARD_STYLE_OPTIONS}
-						value={attributes.cardStyle}
+						value={selectControlValue(attributes.cardStyle, CARD_STYLE_OPTIONS, 'default')}
 					/>
 					<SelectControl
 						label={__('Content alignment', 'skvn-marine-blocks')}
 						onChange={(contentAlign) => setAttributes({ contentAlign })}
 						options={ALIGN_OPTIONS}
-						value={attributes.contentAlign}
+						value={selectControlValue(attributes.contentAlign, ALIGN_OPTIONS, 'left')}
 					/>
 				</PanelBody>
 			</InspectorControls>

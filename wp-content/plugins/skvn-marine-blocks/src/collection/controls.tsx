@@ -1,4 +1,5 @@
 import { useEditorPreviewFrame } from '../shared/editor-preview-frame';
+import { selectControlValue } from '../shared/select-value';
 import { canUseDesignSidebar, DesignFallback, DesignShortcut } from '../design-sidebar/navigation';
 import {
 	InspectorControls,
@@ -212,7 +213,7 @@ export function CollectionEdit( {
 							} )
 						}
 						options={ ORDER_MODE_OPTIONS }
-						value={ attributes.orderMode || 'newest' }
+						value={ selectControlValue( attributes.orderMode, ORDER_MODE_OPTIONS, 'newest' ) }
 					/>
 					<FormTokenField
 						label={
@@ -256,7 +257,7 @@ export function CollectionEdit( {
 							} )
 						}
 						options={ RELATION_OPTIONS }
-						value={ attributes.relation || 'OR' }
+						value={ selectControlValue( attributes.relation, RELATION_OPTIONS, 'OR' ) }
 					/>
 					<RangeControl
 						label={ __( 'Items to show', 'skvn-marine-blocks' ) }
@@ -280,7 +281,11 @@ export function CollectionEdit( {
 							setAttributes( { imageRatio: imageRatio as ImageRatio } )
 						}
 						options={ IMAGE_RATIO_OPTIONS }
-						value={ attributes.imageRatio || ( contentType === 'product' ? '1:1' : '16:9' ) }
+						value={ selectControlValue(
+							attributes.imageRatio,
+							IMAGE_RATIO_OPTIONS,
+							contentType === 'product' ? '1:1' : '16:9'
+						) }
 					/> }
 					{ contentType === 'product' && attributes.showImage !== false && (
 						<>
@@ -290,7 +295,11 @@ export function CollectionEdit( {
 									setAttributes( { mediaLayout: mediaLayout as MediaLayout } )
 								}
 								options={ [ { label: __( 'Legacy (saved ratio)', 'skvn-marine-blocks' ), value: '' }, ...MEDIA_LAYOUT_OPTIONS ] }
-								value={ attributes.mediaLayout || '' }
+								value={ selectControlValue(
+									attributes.mediaLayout,
+									[ { label: __( 'Legacy (saved ratio)', 'skvn-marine-blocks' ), value: '' }, ...MEDIA_LAYOUT_OPTIONS ],
+									''
+								) }
 							/>
 						</>
 					) }
@@ -300,7 +309,7 @@ export function CollectionEdit( {
 							setAttributes( { cardStyle: cardStyle as CardStyle } )
 						}
 						options={ CARD_STYLE_OPTIONS }
-						value={ attributes.cardStyle || 'default' }
+						value={ selectControlValue( attributes.cardStyle, CARD_STYLE_OPTIONS, 'default' ) }
 					/>
 					<ToggleControl
 						checked={ attributes.equalHeight !== false }
@@ -315,7 +324,7 @@ export function CollectionEdit( {
 							} )
 						}
 						options={ BADGE_BEHAVIOR_OPTIONS }
-						value={ attributes.badgeBehavior || 'display' }
+						value={ selectControlValue( attributes.badgeBehavior, BADGE_BEHAVIOR_OPTIONS, 'display' ) }
 					/>
 					{ contentType === 'post' ? (
 						<PostCardControls
@@ -341,7 +350,7 @@ export function CollectionEdit( {
 									} )
 								}
 								options={ POST_ACTION_OPTIONS }
-								value={ attributes.postActionMode || 'read' }
+								value={ selectControlValue( attributes.postActionMode, POST_ACTION_OPTIONS, 'read' ) }
 							/>
 							{ attributes.postActionMode === 'custom' && (
 								<TextControl
@@ -364,7 +373,7 @@ export function CollectionEdit( {
 									} )
 								}
 								options={ PRODUCT_ACTION_OPTIONS }
-								value={ attributes.productActionMode || 'quote' }
+								value={ selectControlValue( attributes.productActionMode, PRODUCT_ACTION_OPTIONS, 'quote' ) }
 							/>
 							{ attributes.productActionMode === 'custom' && (
 								<TextControl
@@ -394,7 +403,7 @@ export function CollectionEdit( {
 							} )
 						}
 						options={ LAYOUT_OPTIONS }
-						value={ attributes.layout || 'grid' }
+						value={ selectControlValue( attributes.layout, LAYOUT_OPTIONS, 'grid' ) }
 					/>
 					<SelectControl
 						label={ __( 'Responsive preset', 'skvn-marine-blocks' ) }
@@ -405,7 +414,7 @@ export function CollectionEdit( {
 							} )
 						}
 						options={ RESPONSIVE_PRESET_OPTIONS }
-						value={ attributes.responsivePreset || '3-2-1' }
+						value={ selectControlValue( attributes.responsivePreset, RESPONSIVE_PRESET_OPTIONS, '3-2-1' ) }
 					/>
 					<SelectControl
 						help={ __(
@@ -420,7 +429,7 @@ export function CollectionEdit( {
 							} )
 						}
 						options={ CONTENT_WIDTH_OPTIONS }
-						value={ attributes.contentWidth || 'normal' }
+						value={ selectControlValue( attributes.contentWidth, CONTENT_WIDTH_OPTIONS, 'normal' ) }
 					/>
 					{ attributes.layout === 'carousel' && (
 						<>
@@ -1177,10 +1186,11 @@ return <>
 													} )
 												}
 												options={ MEDIA_SHADOW_UNIT_OPTIONS }
-												value={
-													attributes.mediaShadowUnit ??
+												value={ selectControlValue(
+													attributes.mediaShadowUnit ?? undefined,
+													MEDIA_SHADOW_UNIT_OPTIONS,
 													MEDIA_SHADOW_UNIT_DEFAULT
-												}
+												) }
 											/>
 											<RangeControl
 												label={ __(
@@ -1247,10 +1257,11 @@ return <>
 											} )
 										}
 										options={ MEDIA_PADDING_UNIT_OPTIONS }
-										value={
-											attributes.mediaPaddingUnit ??
+										value={ selectControlValue(
+											attributes.mediaPaddingUnit ?? undefined,
+											MEDIA_PADDING_UNIT_OPTIONS,
 											MEDIA_PADDING_UNIT_DEFAULT
-										}
+										) }
 									/>
 								</>
 							) }
@@ -1266,7 +1277,7 @@ return <>
 								} )
 							}
 							options={ FONT_FAMILY_OPTIONS }
-							value={ attributes.titleFontFamily || '' }
+							value={ selectControlValue( attributes.titleFontFamily, FONT_FAMILY_OPTIONS, '' ) }
 						/>
 						<SelectControl
 							label={ __( 'Title size', 'skvn-marine-blocks' ) }
@@ -1279,7 +1290,7 @@ return <>
 								} )
 							}
 							options={ TITLE_SIZE_OPTIONS }
-							value={ attributes.titleFontSize || '' }
+							value={ selectControlValue( attributes.titleFontSize, TITLE_SIZE_OPTIONS, '' ) }
 						/>
 						<SelectControl
 							label={ __( 'Title color', 'skvn-marine-blocks' ) }
@@ -1287,7 +1298,7 @@ return <>
 								setAttributes( { titleColor: titleColor as ColorSlug } )
 							}
 							options={ COLOR_PALETTE_OPTIONS }
-							value={ attributes.titleColor || '' }
+							value={ selectControlValue( attributes.titleColor, COLOR_PALETTE_OPTIONS, '' ) }
 						/>
 						</> }
 { group === 'details' && <>{/* Details role */}
@@ -1299,7 +1310,7 @@ return <>
 								} )
 							}
 							options={ FONT_FAMILY_OPTIONS }
-							value={ attributes.detailsFontFamily || '' }
+							value={ selectControlValue( attributes.detailsFontFamily, FONT_FAMILY_OPTIONS, '' ) }
 						/>
 						<SelectControl
 							label={ __( 'Details size', 'skvn-marine-blocks' ) }
@@ -1312,7 +1323,7 @@ return <>
 								} )
 							}
 							options={ DETAILS_SIZE_OPTIONS }
-							value={ attributes.detailsFontSize || '' }
+							value={ selectControlValue( attributes.detailsFontSize, DETAILS_SIZE_OPTIONS, '' ) }
 						/>
 						<SelectControl
 							label={ __( 'Details color', 'skvn-marine-blocks' ) }
@@ -1322,7 +1333,7 @@ return <>
 								} )
 							}
 							options={ COLOR_PALETTE_OPTIONS }
-							value={ attributes.detailsColor || '' }
+							value={ selectControlValue( attributes.detailsColor, COLOR_PALETTE_OPTIONS, '' ) }
 						/>
 						<ProductChipDesign attributes={ attributes } setAttributes={ setAttributes } contentType={ contentType } /></> }
 { group === 'action' && <>{/* Action role */}
@@ -1334,7 +1345,7 @@ return <>
 								} )
 							}
 							options={ FONT_FAMILY_OPTIONS }
-							value={ attributes.actionFontFamily || '' }
+							value={ selectControlValue( attributes.actionFontFamily, FONT_FAMILY_OPTIONS, '' ) }
 						/>
 						<SelectControl
 							label={ __( 'Button size', 'skvn-marine-blocks' ) }
@@ -1347,7 +1358,7 @@ return <>
 								} )
 							}
 							options={ TITLE_SIZE_OPTIONS }
-							value={ attributes.actionFontSize || '' }
+							value={ selectControlValue( attributes.actionFontSize, TITLE_SIZE_OPTIONS, '' ) }
 						/>
 						{ contentType === 'product' && (
 <SelectControl
@@ -1359,7 +1370,7 @@ return <>
 								} )
 							}
 							options={ COLOR_PALETTE_OPTIONS }
-							value={ attributes.actionBackgroundColor || '' }
+							value={ selectControlValue( attributes.actionBackgroundColor, COLOR_PALETTE_OPTIONS, '' ) }
 						/>
 ) }
 						<SelectControl
@@ -1370,7 +1381,7 @@ return <>
 								} )
 							}
 							options={ COLOR_PALETTE_OPTIONS }
-							value={ attributes.actionTextColor || '' }
+							value={ selectControlValue( attributes.actionTextColor, COLOR_PALETTE_OPTIONS, '' ) }
 						/>
 						{ contentType === 'product' && (
 <SelectControl
@@ -1382,7 +1393,7 @@ return <>
 								} )
 							}
 							options={ COLOR_PALETTE_OPTIONS }
-							value={ attributes.actionHoverBackgroundColor || '' }
+							value={ selectControlValue( attributes.actionHoverBackgroundColor, COLOR_PALETTE_OPTIONS, '' ) }
 						/>
 ) }
 						<SelectControl
@@ -1393,7 +1404,7 @@ return <>
 								} )
 							}
 							options={ COLOR_PALETTE_OPTIONS }
-							value={ attributes.actionHoverTextColor || '' }
+							value={ selectControlValue( attributes.actionHoverTextColor, COLOR_PALETTE_OPTIONS, '' ) }
 						/>
 				</> }
 </>;
@@ -1414,7 +1425,11 @@ return <>			{ attributes.showSpecChips !== false && (
 							setAttributes( { chipStyle: chipStyle as ChipStyle } )
 						}
 						options={ CHIP_STYLE_OPTIONS as unknown as { label: string; value: string }[] }
-						value={ attributes.chipStyle || 'tag' }
+						value={ selectControlValue(
+							attributes.chipStyle,
+							CHIP_STYLE_OPTIONS as unknown as { label: string; value: string }[],
+							'tag'
+						) }
 					/>
 					<SelectControl
 						label={ __( 'Chip color scheme', 'skvn-marine-blocks' ) }
@@ -1422,7 +1437,7 @@ return <>			{ attributes.showSpecChips !== false && (
 							setAttributes( { chipColorScheme } )
 						}
 						options={ chipColorOptions }
-						value={ attributes.chipColorScheme || '' }
+						value={ selectControlValue( attributes.chipColorScheme, chipColorOptions, '' ) }
 					/>
 				</>
 			) }</>;

@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-add_action( 'wp_head', 'skvn_marine_blocks_heading_number_frontend', 20 );
+add_action( 'wp_enqueue_scripts', 'skvn_marine_blocks_heading_number_frontend', 20 );
 add_action( 'enqueue_block_editor_assets', 'skvn_marine_blocks_heading_number_editor' );
 
 /**
@@ -91,8 +91,9 @@ function skvn_marine_blocks_heading_number_frontend(): void {
 		skvn_marine_blocks_get_heading_number()
 	);
 
-	// CSS is built from whitelisted literals only — safe to print.
-	echo "\n<style id=\"skvn-heading-number\">" . $css . "</style>\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	wp_register_style( 'skvn-heading-number', false, array(), null );
+	wp_enqueue_style( 'skvn-heading-number' );
+	wp_add_inline_style( 'skvn-heading-number', $css );
 }
 
 /**

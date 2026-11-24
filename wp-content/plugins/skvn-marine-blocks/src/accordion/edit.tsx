@@ -1,6 +1,7 @@
 import { InnerBlocks, InspectorControls, RichText, useBlockProps } from '@wordpress/block-editor';
 import { PanelBody, SelectControl, TextControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
+import { selectControlValue } from '../shared/select-value';
 
 type AccordionAttributes = {
 	heading: string;
@@ -64,7 +65,7 @@ export function Edit({ attributes, setAttributes }: AccordionEditProps) {
 				<PanelBody title={__('Style', 'skvn-marine-blocks')}>
 					<SelectControl
 						label={__('Tone', 'skvn-marine-blocks')}
-						value={attributes.tone}
+						value={selectControlValue(attributes.tone, TONE_OPTIONS, 'default')}
 						options={TONE_OPTIONS}
 						onChange={(tone) => setAttributes({ tone })}
 					/>
@@ -72,13 +73,13 @@ export function Edit({ attributes, setAttributes }: AccordionEditProps) {
 				<PanelBody title={__('Layout', 'skvn-marine-blocks')}>
 					<SelectControl
 						label={__('Spacing', 'skvn-marine-blocks')}
-						value={attributes.spacing}
+						value={selectControlValue(attributes.spacing, SPACING_OPTIONS, 'md')}
 						options={SPACING_OPTIONS}
 						onChange={(spacing) => setAttributes({ spacing })}
 					/>
 					<SelectControl
 						label={__('Width', 'skvn-marine-blocks')}
-						value={attributes.width}
+						value={selectControlValue(attributes.width, WIDTH_OPTIONS, 'content')}
 						options={WIDTH_OPTIONS}
 						onChange={(width) => setAttributes({ width })}
 					/>
