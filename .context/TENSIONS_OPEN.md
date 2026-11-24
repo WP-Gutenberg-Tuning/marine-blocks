@@ -125,3 +125,17 @@ Default:    Giữ dual-layer. Không xóa theme canvas adapter. Không dời can
 Status:     OPEN
 Resolved:
 Decision:   OPEN
+
+## [2026-11-24 22:16] | slider
+Tension:    Animation lúc slider bắt đầu (slide đang xem khi tải / sau Swiper init) đang bị khóa: hero không entrance mặc định, và “Slider first-slide entrance” vẫn deferred. Human muốn phát triển việc này sau, chưa chọn hình.
+Context:    2026-11-24. Human: lập plan, chỉ là tension, đưa vào 1.4.x để sắp lịch sau. Current 1.3.25 không nhận scope. Text motion 075 chạy khi đổi slide; plan 075 ghi slide lúc tải hiện sẵn, không entrance.
+Proposal:   Giữ hướng A (slide đầu hiện ngay) đến khi human xếp slot 1.4.x và chọn B fade khung, C chạy lại text motion một lần, hoặc D preset On start. Mặc định Off nếu làm. Không copy phác `.skvn-slide { opacity: 0 }` trong decision. Khi chọn khác A, sửa `docs/decisions/block-animation-strategy.md` trong cùng đợt.
+Constraint: `docs/decisions/block-animation-strategy.md`: “Slider block does not use an outer entrance animation wrapper”; “Hero sections do not get entrance animation by default”; deferred list gồm “Slider first-slide entrance”. Plugin animation phải tự chạy, reduced-motion, và nội dung còn đọc được khi không JS (`PLUGIN_SKVN_MARINE_BLOCKS.md` Portable Plugin Animation Boundary). Editor không giấu nội dung bằng opacity 0.
+Severity:   low
+Tags:       slider, planning, milestone
+Milestone:  V1 / 1.4.x
+Evidence:   Decision mục Slider Entrance Animation + mục 1.2.0 Implementation Placement (deferred). Plan 075 §8.1: “Slide đang xem lúc tải hiện sẵn, không entrance.” Grep `src/slider/`: không có `skvn-slide--entered`. Plan [093](.context/planning/093_FUTURE_CANDIDATE_1_4_X_SLIDER_START_ANIMATION_PLANNING.md). Kho MILESTONES §1.4.x Slider start animation.
+Default:    Không code. Không gán 1.4.4. Không chen 1.4.0. Slide đầu giữ hiện ngay. Sắp thứ tự khi human xếp queue 1.4.x; chưa chọn B/C/D thì DỪNG.
+Status:     OPEN
+Resolved:
+Decision:   OPEN
