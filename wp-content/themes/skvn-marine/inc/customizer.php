@@ -234,21 +234,68 @@ function skvn_marine_scoped_heading_selector( string $scope, string $context ): 
 }
 
 /**
+ * Comma-separated heading tags outside the active font scope (unscoped).
+ *
+ * @param string $scope One of 'h1', 'h1-h3', 'all'.
+ * @return string CSS tag list, or empty when scope is 'all'.
+ */
+function skvn_marine_out_of_scope_heading_selector( string $scope ): string {
+	switch ( $scope ) {
+		case 'h1':
+			return 'h2,h3,h4,h5,h6';
+		case 'h1-h3':
+			return 'h4,h5,h6';
+		default:
+			return '';
+	}
+}
+
+/**
+ * Prefix out-of-scope heading tags with the typography scope root.
+ *
+ * @param string $scope   One of 'h1', 'h1-h3', 'all'.
+ * @param string $context 'frontend' or 'editor'.
+ * @return string CSS selector, or empty when scope is 'all'.
+ */
+function skvn_marine_scoped_out_of_scope_heading_selector( string $scope, string $context ): string {
+	$tags = skvn_marine_out_of_scope_heading_selector( $scope );
+	if ( '' === $tags ) {
+		return '';
+	}
+
+	$root     = skvn_marine_typography_scope_selector( $context );
+	$headings = explode( ',', $tags );
+	$scoped   = array();
+
+	foreach ( $headings as $heading ) {
+		$scoped[] = $root . ' ' . trim( $heading );
+	}
+
+	return implode( ',', $scoped );
+}
+
+/**
  * Build inline CSS for font preset tokens and scoped heading font-family.
  *
  * @param string $context 'frontend' or 'editor'.
  * @return string
  */
 function skvn_marine_build_font_preset_css( string $context ): string {
-	$key     = skvn_marine_get_font_preset();
-	$presets = skvn_marine_font_presets();
-	$preset  = $presets[ $key ];
-	$scope   = skvn_marine_typography_scope_selector( $context );
+	$key           = skvn_marine_get_font_preset();
+	$presets       = skvn_marine_font_presets();
+	$preset        = $presets[ $key ];
+	$scope_root    = skvn_marine_typography_scope_selector( $context );
+	$heading_scope = skvn_marine_get_heading_scope();
 
 	// Values come from our own controlled preset array — no user input.
-	$css  = $scope . '{--skvn-font-heading:' . $preset['heading'] . ';--skvn-font-body:' . $preset['body'] . ';}';
-	$css .= skvn_marine_scoped_heading_selector( skvn_marine_get_heading_scope(), $context );
+	$css  = $scope_root . '{--skvn-font-heading:' . $preset['heading'] . ';--skvn-font-body:' . $preset['body'] . ';}';
+	$css .= skvn_marine_scoped_heading_selector( $heading_scope, $context );
 	$css .= '{font-family:var(--skvn-font-heading);}';
+
+	$out_of_scope = skvn_marine_scoped_out_of_scope_heading_selector( $heading_scope, $context );
+	if ( '' !== $out_of_scope ) {
+		$css .= $out_of_scope . '{font-family:var(--skvn-font-body);}';
+	}
 
 	return $css;
 }

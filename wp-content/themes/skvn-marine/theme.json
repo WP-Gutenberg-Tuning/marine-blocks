@@ -155,7 +155,6 @@
     "elements": {
       "heading": {
         "typography": {
-          "fontFamily": "var(--wp--preset--font-family--skvn-heading)",
           "fontWeight": "700"
         }
       },

@@ -109,7 +109,6 @@ body:not(.wp-admin) .wp-block-heading,
 .editor-styles-wrapper h5,
 .editor-styles-wrapper h6,
 .editor-styles-wrapper .wp-block-heading {
-	font-family: var(--skvn-font-heading);
 	letter-spacing: 0;
 	color: var(--skvn-heading-color);
 }

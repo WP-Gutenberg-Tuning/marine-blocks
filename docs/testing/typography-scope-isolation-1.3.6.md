@@ -95,6 +95,60 @@
 
 ---
 
+## Test HS — Heading font scope (Customizer / Theme Design)
+
+**Planning:** `.context/planning/091_HEADING_FONT_SCOPE_H1_H3_REPAIR_PLAN.md`  
+**Default under test:** `skvn_font_heading_scope` = `h1-h3`, preset **Instrument Serif**
+
+### HS-01 — H4 uses body font when scope is H1–H3
+
+**Steps:**
+
+1. Confirm scope **H1 – H3** (Customizer or Theme Design → Publish).
+2. Open a public page with H1 and H4 (or insert Heading blocks level 1 and 4 in editor, view page).
+3. DevTools → Computed `font-family` on H1 vs H4.
+
+**Expected:**
+
+- H1 (in scope): heading preset (e.g. Instrument Serif).
+- H4 (out of scope): body stack (`system-ui` / preset body), not serif heading.
+
+**Evidence:** Screenshot + Computed panel for both elements.
+
+### HS-02 — Editor canvas matches frontend
+
+**Steps:** Same content in block editor canvas vs published page.
+
+**Expected:** H3 heading font; H4 body font in `.editor-styles-wrapper`.
+
+**Evidence:** Crop canvas only (not admin chrome).
+
+### HS-03 — Scope “H1 only”
+
+**Steps:** Set scope **H1 only**, publish, check H2 on frontend/canvas.
+
+**Expected:** H2 uses body font.
+
+### HS-04 — Scope “H1 – H6”
+
+**Steps:** Set scope **H1 – H6**, publish, check H4.
+
+**Expected:** H4 uses heading font.
+
+### HS-05 — Theme Design save
+
+**Steps:** Change scope via plugin Theme Design, save, hard-reload editor.
+
+**Expected:** Same as Customizer (`theme_mod` `skvn_font_heading_scope`).
+
+### HS-06 — Regression admin chrome
+
+**Steps:** Re-run Test 1 after scope changes.
+
+**Expected:** wp-admin UI font unchanged.
+
+---
+
 ## Test 5 — Customizer font preset switch
 
 **URL:** `/wp-admin/customize.php` → Typography (SKVN Marine)
