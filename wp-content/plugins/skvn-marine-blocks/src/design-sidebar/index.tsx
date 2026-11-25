@@ -27,8 +27,10 @@ function DesignSidebar() {
 	// Kept on the always-mounted shell so closing the panel cannot discard Theme Design drafts.
 	const theme = useThemeDesign( isOpen && ui.tab === 'plugin' );
 	const iconUrl = window.skvnMarineDesign?.iconUrl;
-	// Custom sidebar icon uses useSelect; only pass it while this sidebar is open (vipafood Options ⋮ #130).
-	const icon = isOpen && typeof iconUrl === 'string' && iconUrl ? MarineBlocksSidebarIcon : 'admin-customizer';
+	// Branded icon on the sidebar tab whenever bootstrap has iconUrl (plan 080). Do not gate on
+	// isOpen — closed tab showed admin-customizer (pencil/customize) and looked like a regression.
+	// PostDesignSidebarPanels / useThemeDesign stay lazy when closed (DP-20); icon only uses useSelect for .is-open.
+	const icon = typeof iconUrl === 'string' && iconUrl ? MarineBlocksSidebarIcon : 'admin-customizer';
 	return (
 		<PluginSidebar
 			name="design"

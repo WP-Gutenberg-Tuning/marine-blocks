@@ -9,6 +9,10 @@ import {
 	resolveCustomFillBackground,
 	type SlideFillAttributes,
 } from '../slide/fill';
+import {
+	stepSlideOverlayClassName,
+	stepSlideOverlayStyle,
+} from './overlay-preset';
 
 type StepSlideAttributes = SlideFillAttributes & {
 	backgroundImageId: number;
@@ -84,10 +88,10 @@ export function save( { attributes }: StepSlideSaveProps ) {
 				{ overlayOpacity > 0 && (
 					<span
 						aria-hidden="true"
-						className="skvn-step-slide__overlay"
-						style={ {
-							opacity: overlayOpacity / 100,
-						} }
+						className={ stepSlideOverlayClassName(
+							attributes.overlayPreset
+						) }
+						style={ stepSlideOverlayStyle( overlayOpacity ) }
 					/>
 				) }
 			</div>

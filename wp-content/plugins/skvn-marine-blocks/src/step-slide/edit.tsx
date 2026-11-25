@@ -35,6 +35,10 @@ import {
 	resolveCustomFillBackground,
 	type SlideFillAttributes,
 } from '../slide/fill';
+import {
+	stepSlideOverlayClassName,
+	stepSlideOverlayStyle,
+} from './overlay-preset';
 import { resolveStepFillPresetFill, stepFillPresetFillsFor } from './fill-preset';
 import { useStepFillPresets } from '../design-sidebar/step-fill-presets';
 import { StepSliderEditorFocusContext } from '../step-slider/editor-focus';
@@ -509,10 +513,10 @@ export function Edit( { attributes, clientId, context, setAttributes }: StepSlid
 					{ overlayOpacity > 0 && (
 						<span
 							aria-hidden="true"
-							className="skvn-step-slide__overlay"
-							style={ {
-								opacity: overlayOpacity / 100,
-							} }
+							className={ stepSlideOverlayClassName(
+								attributes.overlayPreset
+							) }
+							style={ stepSlideOverlayStyle( overlayOpacity ) }
 						/>
 					) }
 				</div>

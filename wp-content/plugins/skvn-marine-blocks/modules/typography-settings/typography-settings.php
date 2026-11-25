@@ -211,11 +211,13 @@ function skvn_marine_blocks_design_bootstrap() {
 		return;
 	}
 
-	$sidebar_style = dirname( __DIR__, 2 ) . '/assets/css/design-sidebar.css';
+	$plugin_dir    = defined( 'SKVN_MARINE_BLOCKS_PLUGIN_DIR' ) ? SKVN_MARINE_BLOCKS_PLUGIN_DIR : dirname( __DIR__, 2 );
+	$plugin_file   = defined( 'SKVN_MARINE_BLOCKS_PLUGIN_FILE' ) ? SKVN_MARINE_BLOCKS_PLUGIN_FILE : $plugin_dir . '/skvn-marine-blocks.php';
+	$sidebar_style = $plugin_dir . '/assets/css/design-sidebar.css';
 	if ( file_exists( $sidebar_style ) ) {
 		wp_enqueue_style(
 			'skvn-marine-blocks-design-sidebar',
-			plugins_url( 'assets/css/design-sidebar.css', dirname( __DIR__, 2 ) . '/skvn-marine-blocks.php' ),
+			plugins_url( 'assets/css/design-sidebar.css', $plugin_file ),
 			array( 'wp-components' ),
 			filemtime( $sidebar_style )
 		);
@@ -231,17 +233,17 @@ function skvn_marine_blocks_design_bootstrap() {
 		'postEditor'           => (bool) ( $screen && 'post' === $screen->base && $screen->is_block_editor() ),
 	);
 
-	$sidebar_icon = dirname( __DIR__, 2 ) . '/assets/icons/marine-blocks.svg';
+	$sidebar_icon = $plugin_dir . '/assets/icons/marine-blocks.svg';
 	if ( file_exists( $sidebar_icon ) ) {
-		$payload['iconUrl'] = plugins_url( 'assets/icons/marine-blocks.svg', dirname( __DIR__, 2 ) . '/skvn-marine-blocks.php' );
+		$payload['iconUrl'] = plugins_url( 'assets/icons/marine-blocks.svg', $plugin_file );
 	}
-	$sidebar_icon_hover = dirname( __DIR__, 2 ) . '/assets/icons/marine-blocks-hover.svg';
+	$sidebar_icon_hover = $plugin_dir . '/assets/icons/marine-blocks-hover.svg';
 	if ( file_exists( $sidebar_icon_hover ) ) {
-		$payload['iconHoverUrl'] = plugins_url( 'assets/icons/marine-blocks-hover.svg', dirname( __DIR__, 2 ) . '/skvn-marine-blocks.php' );
+		$payload['iconHoverUrl'] = plugins_url( 'assets/icons/marine-blocks-hover.svg', $plugin_file );
 	}
-	$sidebar_icon_selected = dirname( __DIR__, 2 ) . '/assets/icons/marine-blocks-selected.svg';
+	$sidebar_icon_selected = $plugin_dir . '/assets/icons/marine-blocks-selected.svg';
 	if ( file_exists( $sidebar_icon_selected ) ) {
-		$payload['iconSelectedUrl'] = plugins_url( 'assets/icons/marine-blocks-selected.svg', dirname( __DIR__, 2 ) . '/skvn-marine-blocks.php' );
+		$payload['iconSelectedUrl'] = plugins_url( 'assets/icons/marine-blocks-selected.svg', $plugin_file );
 	}
 	$json    = wp_json_encode( $payload, JSON_HEX_TAG | JSON_UNESCAPED_SLASHES );
 	if ( ! is_string( $json ) ) {

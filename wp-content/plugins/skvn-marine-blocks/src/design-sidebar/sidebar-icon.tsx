@@ -13,8 +13,23 @@
  * When both apply, selected wins (.is-open scopes hover out in CSS).
  * Variants overlay the base img absolutely, so a missing hover/selected file
  * degrades to base without leaving gaps.
+ *
+ * State visuals live in assets/css/design-sidebar.css — never inline display/position on imgs
+ * (inline display would beat CSS display:none and collapse to a single visible stage).
  */
+import type { CSSProperties } from 'react';
 import { useSelect } from '@wordpress/data';
+
+/** Fallback 24×24 box when design-sidebar.css is missing from deploy (imgs are position:absolute in CSS). */
+const WRAPPER_STYLE: CSSProperties = {
+	position: 'relative',
+	display: 'inline-flex',
+	alignItems: 'center',
+	justifyContent: 'center',
+	width: 24,
+	height: 24,
+	flexShrink: 0,
+};
 
 export function MarineBlocksSidebarIcon() {
 	const iconUrl = window.skvnMarineDesign?.iconUrl;
@@ -33,7 +48,10 @@ export function MarineBlocksSidebarIcon() {
 	);
 	if ( typeof iconUrl !== 'string' || ! iconUrl ) return null;
 	return (
-		<span className={ 'skvn-marine-sidebar-icon' + ( isOpen && selectedUrl ? ' is-open' : '' ) }>
+		<span
+			className={ 'skvn-marine-sidebar-icon' + ( isOpen && selectedUrl ? ' is-open' : '' ) }
+			style={ WRAPPER_STYLE }
+		>
 			<img className="skvn-marine-sidebar-icon__img skvn-marine-sidebar-icon__img--base" src={ iconUrl } alt="" width={ 24 } height={ 24 } />
 			{ hoverUrl ? <img className="skvn-marine-sidebar-icon__img skvn-marine-sidebar-icon__img--hover" src={ hoverUrl } alt="" width={ 24 } height={ 24 } /> : null }
 			{ selectedUrl ? <img className="skvn-marine-sidebar-icon__img skvn-marine-sidebar-icon__img--selected" src={ selectedUrl } alt="" width={ 24 } height={ 24 } /> : null }

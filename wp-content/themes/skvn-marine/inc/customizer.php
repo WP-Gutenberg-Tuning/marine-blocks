@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 // ---------------------------------------------------------------------------
 
 /**
- * Return the five governed font presets.
+ * Return the governed font presets.
  *
  * @return array<string, array{heading: string, body: string, gfonts: string|null, label: string}>
  */
@@ -29,6 +29,12 @@ function skvn_marine_font_presets(): array {
 			'heading' => "'Instrument Serif', Georgia, serif",
 			'body'    => 'system-ui, sans-serif',
 			'gfonts'  => 'https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap',
+		),
+		'instrument-be-vietnam' => array(
+			'label'   => 'Instrument Serif + Be Vietnam Pro',
+			'heading' => "'Instrument Serif', Georgia, serif",
+			'body'    => "'Be Vietnam Pro', system-ui, sans-serif",
+			'gfonts'  => 'https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap',
 		),
 		'lora-inter' => array(
 			'label'   => 'Lora + Inter',
@@ -275,6 +281,51 @@ function skvn_marine_scoped_out_of_scope_heading_selector( string $scope, string
 }
 
 /**
+ * In-scope hero slider headings — higher specificity than legacy plugin Inter rule.
+ *
+ * @param string $scope   One of 'h1', 'h1-h3', 'all'.
+ * @param string $context 'frontend' or 'editor'.
+ * @return string CSS selector.
+ */
+function skvn_marine_scoped_slider_hero_heading_selector( string $scope, string $context ): string {
+	$root     = skvn_marine_typography_scope_selector( $context );
+	$headings = explode( ',', skvn_marine_heading_selector( $scope ) );
+	$scoped   = array();
+
+	foreach ( $headings as $heading ) {
+		$tag      = trim( $heading );
+		$scoped[] = $root . ' .skvn-slider--hero ' . $tag . '.wp-block-heading';
+	}
+
+	return implode( ',', $scoped );
+}
+
+/**
+ * Out-of-scope hero slider headings — mirrors tag scope for blocks inside Hero preset.
+ *
+ * @param string $scope   One of 'h1', 'h1-h3', 'all'.
+ * @param string $context 'frontend' or 'editor'.
+ * @return string CSS selector, or empty when scope is 'all'.
+ */
+function skvn_marine_scoped_slider_hero_out_of_scope_heading_selector( string $scope, string $context ): string {
+	$tags = skvn_marine_out_of_scope_heading_selector( $scope );
+	if ( '' === $tags ) {
+		return '';
+	}
+
+	$root     = skvn_marine_typography_scope_selector( $context );
+	$headings = explode( ',', $tags );
+	$scoped   = array();
+
+	foreach ( $headings as $heading ) {
+		$tag      = trim( $heading );
+		$scoped[] = $root . ' .skvn-slider--hero ' . $tag . '.wp-block-heading';
+	}
+
+	return implode( ',', $scoped );
+}
+
+/**
  * Build inline CSS for font preset tokens and scoped heading font-family.
  *
  * @param string $context 'frontend' or 'editor'.
@@ -295,6 +346,18 @@ function skvn_marine_build_font_preset_css( string $context ): string {
 	$out_of_scope = skvn_marine_scoped_out_of_scope_heading_selector( $heading_scope, $context );
 	if ( '' !== $out_of_scope ) {
 		$css .= $out_of_scope . '{font-family:var(--skvn-font-body);}';
+	}
+
+	// Plan 094 RC-A: plugin `.skvn-slider--hero :where(h1..h6).wp-block-heading` is (0,2,1);
+	// plain `body h1` is (0,1,2). Theme wins inside hero until production drops legacy Inter.
+	$hero_in_scope = skvn_marine_scoped_slider_hero_heading_selector( $heading_scope, $context );
+	if ( '' !== $hero_in_scope ) {
+		$css .= $hero_in_scope . '{font-family:var(--skvn-font-heading);}';
+	}
+
+	$hero_out_of_scope = skvn_marine_scoped_slider_hero_out_of_scope_heading_selector( $heading_scope, $context );
+	if ( '' !== $hero_out_of_scope ) {
+		$css .= $hero_out_of_scope . '{font-family:var(--skvn-font-body);}';
 	}
 
 	return $css;

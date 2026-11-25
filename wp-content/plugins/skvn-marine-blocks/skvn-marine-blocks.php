@@ -13,6 +13,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+if ( ! defined( 'SKVN_MARINE_BLOCKS_PLUGIN_FILE' ) ) {
+	define( 'SKVN_MARINE_BLOCKS_PLUGIN_FILE', __FILE__ );
+}
+
+if ( ! defined( 'SKVN_MARINE_BLOCKS_PLUGIN_DIR' ) ) {
+	define( 'SKVN_MARINE_BLOCKS_PLUGIN_DIR', __DIR__ );
+}
+
 require_once __DIR__ . '/modules/footer-settings/footer-settings.php';
 require_once __DIR__ . '/modules/header-settings/header-settings.php';
 require_once __DIR__ . '/modules/collection-render/collection-render.php';

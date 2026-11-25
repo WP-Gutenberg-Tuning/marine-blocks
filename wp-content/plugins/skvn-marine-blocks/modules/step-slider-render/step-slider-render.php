@@ -480,9 +480,21 @@ function skvn_marine_blocks_render_step_slide( $attributes, $content, $block ) {
 	}
 
 	if ( $overlay_opacity > 0 ) {
+		$overlay_preset = skvn_marine_blocks_normalize_step_overlay_preset(
+			$attributes['overlayPreset'] ?? ''
+		);
+		$overlay_class  = 'skvn-step-slide__overlay is-overlay-' . $overlay_preset;
+		$overlay_style    = '';
+		if ( 100 !== $overlay_opacity ) {
+			$overlay_style = sprintf(
+				' style="opacity:%s"',
+				esc_attr( number_format( $overlay_opacity / 100, 2, '.', '' ) )
+			);
+		}
 		$output .= sprintf(
-			'<span aria-hidden="true" class="skvn-step-slide__overlay" style="opacity:%s"></span>',
-			esc_attr( number_format( $overlay_opacity / 100, 2, '.', '' ) )
+			'<span aria-hidden="true" class="%1$s"%2$s></span>',
+			esc_attr( $overlay_class ),
+			$overlay_style
 		);
 	}
 
