@@ -117,6 +117,7 @@ Cấm:
 - Crop ảnh khi cột trang đổi bề rộng. Nền ảnh là việc CASE-011, chưa mở trong plan này. Setting chữ không được dùng để “sửa” crop.
 - Per-slide text column.
 - Đuổi theo `container_width` tùy chỉnh của từng site.
+- Palette hoặc hình tròn màu trong footer editor. Ý tưởng để kho 1.4.x: plan [097](097_FUTURE_CANDIDATE_1_4_X_STEP_SLIDER_FOOTER_PALETTE_PLANNING.md). Không làm trong plan này.
 
 ## 8. CSS đã viết rồi bỏ — không phải bản làm
 
