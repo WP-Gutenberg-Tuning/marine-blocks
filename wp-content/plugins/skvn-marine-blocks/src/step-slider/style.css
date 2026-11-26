@@ -221,6 +221,26 @@
 	margin-left: auto;
 }
 
+/* Contained: the column box is the block wide size, centered in the slide.
+ * 46rem stays the line length inside that box. A 46rem max-width on this
+ * element would shrink the box and move its left edge off the wide column.
+ * Full screen has no is-text-contained class, so the rules above stay. */
+.skvn-step-slider.is-text-contained .skvn-step-slide__content {
+	width: min(100%, var(--wp--style--global--wide-size, 1200px));
+	max-width: min(100%, var(--wp--style--global--wide-size, 1200px));
+	margin-inline: auto;
+}
+
+.skvn-step-slider.is-text-contained .skvn-step-slide__content.is-position-left,
+.skvn-step-slider.is-text-contained .skvn-step-slide__content.is-position-center,
+.skvn-step-slider.is-text-contained .skvn-step-slide__content.is-position-right {
+	margin-inline: auto;
+}
+
+.skvn-step-slider.is-text-contained .skvn-step-slide__content > * {
+	max-width: min(46rem, 100%);
+}
+
 .skvn-step-slide__content--surface {
 	background: rgba(10, 20, 33, 0.72);
 	backdrop-filter: blur(6px);

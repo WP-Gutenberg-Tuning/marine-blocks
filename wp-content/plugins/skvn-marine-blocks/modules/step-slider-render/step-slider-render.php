@@ -152,6 +152,19 @@ function skvn_marine_blocks_normalize_step_height_mode( $value ) {
 }
 
 /**
+ * Normalize the parent text-column setting.
+ *
+ * Only the exact string "contained" is accepted. Missing, empty, and any
+ * other value stay full screen and must not add a class.
+ *
+ * @param mixed $value Raw attribute.
+ * @return string fullscreen|contained
+ */
+function skvn_marine_blocks_normalize_step_text_column( $value ) {
+	return ( is_string( $value ) && 'contained' === $value ) ? 'contained' : 'fullscreen';
+}
+
+/**
  * Normalize bottom step-tab height in pixels.
  *
  * Artifact min-height is 54px. Bounds keep two-line labels usable.
@@ -529,6 +542,7 @@ function skvn_marine_blocks_render_step_slider( $attributes, $content, $block ) 
 	$dwell_preset = in_array( $dwell_preset, array( '5', '8', '10' ), true ) ? $dwell_preset : '8';
 
 	$height_mode     = skvn_marine_blocks_normalize_step_height_mode( $attributes['heightMode'] ?? '' );
+	$text_column     = skvn_marine_blocks_normalize_step_text_column( $attributes['textColumn'] ?? '' );
 	$tab_height      = skvn_marine_blocks_normalize_step_tab_height( $attributes['tabHeight'] ?? null );
 	$progress_color  = skvn_marine_blocks_step_slider_progress_color_css( $attributes['progressColor'] ?? '' );
 	$text_animation  = skvn_marine_blocks_normalize_step_text_animation( $attributes['textAnimation'] ?? '' );
@@ -557,6 +571,9 @@ function skvn_marine_blocks_render_step_slider( $attributes, $content, $block ) 
 		$class_name .= ' skvn-step-slider--height-content';
 	} elseif ( 'tall' === $height_mode ) {
 		$class_name .= ' skvn-step-slider--height-tall';
+	}
+	if ( 'contained' === $text_column ) {
+		$class_name .= ' is-text-contained';
 	}
 
 	$wrapper_style  = '--skvn-step-slider-progress-color:' . $progress_color . ';';

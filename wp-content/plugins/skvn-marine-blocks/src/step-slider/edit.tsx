@@ -29,6 +29,7 @@ import {
 } from '../step-slide/fill-preset';
 import { useEditorPreviewFrame } from '../shared/editor-preview-frame';
 import { StepSliderEditorFocusContext } from './editor-focus';
+import { stepSliderTextColumnClass } from './save';
 
 import './editor.css';
 
@@ -67,6 +68,17 @@ const HEIGHT_MODE_OPTIONS = [
 	{
 		value: 'content',
 		label: __( 'Content (height follows content)', 'skvn-marine-blocks' ),
+	},
+];
+
+const TEXT_COLUMN_OPTIONS = [
+	{
+		value: 'fullscreen',
+		label: __( 'Full screen', 'skvn-marine-blocks' ),
+	},
+	{
+		value: 'contained',
+		label: __( 'Contained', 'skvn-marine-blocks' ),
 	},
 ];
 
@@ -253,6 +265,7 @@ type StepSliderAttributes = {
 	loop: boolean;
 	heightMode: string;
 	tabHeight: number;
+	textColumn?: string;
 	progressColor: string;
 	textAnimation?: string;
 	fillPreset?: string;
@@ -384,6 +397,7 @@ export const Edit = memo( function StepSliderEdit( {
 		loop,
 		heightMode,
 		tabHeight,
+		textColumn,
 		progressColor,
 		textAnimation,
 		fillPreset,
@@ -532,6 +546,7 @@ export const Edit = memo( function StepSliderEdit( {
 
 	const blockCount = snapshot.steps.length;
 	const heightClass = stepSliderHeightModeClass( heightMode );
+	const textColumnClass = stepSliderTextColumnClass( textColumn );
 	const editorAlignClass = editorAlignmentClass( attributes.align );
 	const frameRef = useEditorPreviewFrame();
 	const storedClassName = attributes.className ?? '';
@@ -549,7 +564,9 @@ export const Edit = memo( function StepSliderEdit( {
 
 	const blockProps = useBlockProps( {
 		ref: frameRef,
-		className: `skvn-step-slider skvn-step-slider--editor skvn-editor-preview-frame ${ heightClass }`,
+		className: `skvn-step-slider skvn-step-slider--editor skvn-editor-preview-frame ${ heightClass }${
+			textColumnClass ? ` ${ textColumnClass }` : ''
+		}`,
 		'data-fill-preset': activePresetSlug,
 		'data-text-animation': textAnimationValue,
 		style: {
@@ -677,6 +694,27 @@ export const Edit = memo( function StepSliderEdit( {
 						}
 						step={ 1 }
 						value={ clampTabHeight( tabHeight ) }
+					/>
+					<SelectControl
+						help={ __(
+							'Places the heading, text, and button in the page column. The image still covers the whole slide.',
+							'skvn-marine-blocks'
+						) }
+						label={ __( 'Text column', 'skvn-marine-blocks' ) }
+						onChange={ ( value: string ) =>
+							setAttributes( {
+								textColumn:
+									value === 'contained'
+										? 'contained'
+										: 'fullscreen',
+							} )
+						}
+						options={ TEXT_COLUMN_OPTIONS }
+						value={
+							textColumn === 'contained'
+								? 'contained'
+								: 'fullscreen'
+						}
 					/>
 				</PanelBody>
 				<PanelBody title={ __( 'Motion', 'skvn-marine-blocks' ) }>

@@ -57,6 +57,14 @@
       "type": "number",
       "default": 54
     },
+    "textColumn": {
+      "type": "string",
+      "enum": [
+        "fullscreen",
+        "contained"
+      ],
+      "default": "fullscreen"
+    },
     "progressColor": {
       "type": "string",
       "default": "#7ec8e3"
