@@ -139,3 +139,45 @@ Default:    Không code. Không gán 1.4.4. Không chen 1.4.0. Slide đầu gi�
 Status:     OPEN
 Resolved:
 Decision:   OPEN
+
+## [2026-11-26 15:03] | blocks, planning
+Tension:    Hover Colors của `core/button` đang đổ nền hover lên cả link (fade 0,15s, `background !important`). Human muốn nền dâng từ dưới lên. Hai cách không cùng sở hữu `:hover` background. Chưa được code trong 1.3.25 và chưa có số patch 1.4.
+Context:    2026-11-26. Human chốt hình theo template Slider Revolution From Soil to Harvest (shape clip `orig: b`, 0% → 100%, 600ms, power3.inOut) và lệnh gắn milestone 1.4.x; `x` chốt khi sang 1.4.
+Proposal:   Khi có slot: `::before` mang `--skvn-btn-hover-bg`, clip từ mép dưới. Link giữ nền nghỉ. Không attribute mới, không control mới. Không chen 1.4.0 → 1.4.3 → Inserter. Sửa decision `core-control-core-button-hover.md` trong đợt code.
+Constraint: Một owner hover (DP-18 / AP-16). Cascade marker 089/090 phải thắng trước khi đổi rule nền. Plugin CSS đi cùng zip. `prefers-reduced-motion` thì hiện đủ màu, không nhịp dâng. Không `opacity: 0` trên chữ.
+Severity:   low
+Tags:       blocks, planning, milestone
+Milestone:  V1 / 1.4.x
+Evidence:   `button-hover.php` rule `background: var(--skvn-btn-hover-bg) !important` và `transition` 0,15s. Template: layer `SR7_2196_1-7433-17`, scene_1 clip `c: 100%` / 600ms / power3.inOut. Plan [096](.context/planning/096_FUTURE_CANDIDATE_1_4_X_CORE_BUTTON_HOVER_FILL_PLANNING.md). Kho MILESTONES §1.4.x Core Button hover fill.
+Default:    Không code. Giữ fade nền hiện tại. Không gán 1.4.4. Start chỉ sau khi human chốt `x` và ra lệnh.
+Status:     OPEN
+Resolved:
+Decision:   OPEN
+
+## [2026-11-25 08:46] | theme, editor-governance, planning
+Tension:    Căn giữa nội dung page vẫn phụ thuộc meta GeneratePress **Content Container**; preset SKVN (Landing Canvas + Full width canvas) không đủ — editor/frontend trông lệch trái cho đến khi human đổi GP Layout. Xung đột mục tiêu Marine Blocks / SKVN surface **độc lập GP** (chỉ cài plugin + theme không GP meta).
+Context:    Human test 1.3.25 / page settings. Workaround: Page sidebar → Layout (GP) → Content Container. Quan sát với SKVN Landing Canvas, Full width canvas ON, Content Container = Full Width.
+Proposal:   Defer implementation. Khi scope GP-exit / độc lập: theme (hoặc plugin page module) phải own wrapper căn giữa + canvas mà không bắt editor chỉnh GP meta; map preset → container geometry một nguồn; không sửa `themes/generatepress/`. Liên quan canvas 1.3.25 WP1 nhưng axis khác (centering vs alignfull bleed).
+Constraint: AGENTS: không edit GeneratePress parent. GLOBAL A9 / MB-06: plugin đúng không cần theme SKVN; page header/footer canvas thuộc theme. GP meta là dependency ngoài SKVN khi chỉ đổi container để fix layout.
+Severity:   low
+Tags:       theme, editor-governance, planning, blocks
+Milestone:  V1 / 1.4.0
+Evidence:   Human 2026-11-25: content lệch trái; đổi Content Container thì vào giữa. Screenshot: Page Preset SKVN Landing Canvas, Hide page title ON, Full width canvas ON, GP Content Container Full Width. Ideation gốc `docs/ideations/page-content-container-centering.md` (promoted).
+Default:    Giữ workaround GP cho site GP-backed V1. Không code trong 1.3.25 WP1–WP4. Khi lên kế hoạch GP-exit / Marine Blocks độc lập: mở execution plan page canvas trước implement.
+Status:     OPEN
+Resolved:
+Decision:   OPEN
+
+## [2026-11-25 09:48] | slider, blocks, planning
+Tension:    Hero slide `backgroundFillMode: transparent` **kể cả khi có ảnh nền** → class `skvn-slide--fill-transparent` đè gradient hero → first paint chỉ còn nền trang (trắng) + text; ảnh decode sau. Step Slide đã đúng (transparent chỉ khi không ảnh); classic Slider hero lệch → footgun UX + không khớp contract đa slider. Human chọn **interim loading**, **defer product fix 1.4.x** — không sửa 1.3.25.
+Context:    Điều tra vipafood `/home/` (H1 CONFIRMED 2026-11-25). Human: loading che trước; sau làm trong 1.4.x; ưu tiên **3α + 4D**, không 3β làm platform.
+Proposal:   **V1 tạm:** cấu hình loading/preloader scope đúng URL (lưu ý `/home/` onsite không có `skvn-preloader` trong HTML điều tra). **1.4.x:** (1) **3α** — helper chung TS/PHP: `fill-transparent` chỉ khi `!has_image`; align hero với step-slide; editor preview khớp. (2) **4D** — bỏ `@import` Inter đầu `src/slider/style.css`, enqueue/convention bundle. (3) Tuỳ chọn **2B** LCP `fetchpriority` sau 3α. **Rejected platform:** 3β `:has([complete])`; chỉ overlay (1B/C). Chi tiết: `docs/ideations/hero-slider-transparent-fill-1.4.x.md`. Khi planning 1.4.x: đọc tension + ideation + `docs/testing/hero-slider-white-background-investigation.md` trước execution plan.
+Constraint: Current 1.3.25 scope WP1–WP4 không nhận fix H1. AGENTS §Slider: shared fill attributes; product English UI. Loading không thay root cause — nếu `skvn:slider-ready` trước ảnh decode vẫn có thể flash sau khi tắt loading (debt interim). Inter 1.3.1 tension OPEN (slider-only vs 1.6.0 typography) — 4D phải đối chiếu khi implement.
+Severity:   low
+Tags:       slider, blocks, planning, milestone
+Milestone:  V1 / 1.4.x
+Evidence:   `docs/testing/hero-slider-white-background-investigation.md` (H1 CONFIRMED). Live HTML: `skvn-slide--fill-transparent` + `skvn-slide--has-background` + overlay `opacity:0.00`. Repo: hero PHP gắn transparent không kiểm `has_image` (`modules/slider-render/slider-render.php`); step PHP `elseif` chỉ transparent khi không ảnh (`modules/step-slider-render/step-slider-render.php`); rule CSS `src/slider/style.css` hero vs fill-transparent. Human 2026-11-25: defer 1.4.x, interim loading.
+Default:    Không code hero fill trong 1.3.25. Interim: human bật loading + verify scope. 1.4.x planning start: lập plan từ ideation; chưa chốt 3α breaking (transparent+ảnh có gradient dưới ảnh) vs 3γ thì conservative = 3α + 4D.
+Status:     OPEN
+Resolved:
+Decision:   OPEN

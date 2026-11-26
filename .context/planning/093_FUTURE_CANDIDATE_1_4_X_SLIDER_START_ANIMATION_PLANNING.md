@@ -4,6 +4,14 @@
 **Recorded:** 2026-11-24. Human: lập plan animation cho slider lúc bắt đầu; chỉ là tension; đưa vào 1.4.x để sắp lịch sau.  
 **Current giữ:** V1 / 1.3.25. Không thuộc acceptance 1.3.25, 1.3.24, hay 1.3.21 đã đóng.
 
+### Cập nhật bổ sung — 2026-11-26
+
+Current 1.3.25 và chỗ trong kho 1.4.x vẫn đúng. Hai việc slider khác cũng đang treo sang 1.4.x. Chúng không thuộc acceptance SSA-01–05.
+
+- **Hero fill trắng:** tension OPEN 2026-11-25. `backgroundFillMode: transparent` vẫn gắn khi slide có ảnh, nên lớp gradient hero bị đè trước khi ảnh decode. Hướng đã ghi: 3α (transparent chỉ khi không có ảnh) và 4D (bỏ `@import` Inter trong `src/slider/style.css`). Ideation `docs/ideations/hero-slider-transparent-fill-1.4.x.md`. Interim là loading, không phải animation lúc bắt đầu. Không dùng fade của plan này để che flash đó.
+- **4D / Inter** còn chạm tension OPEN 2026-06-12 (Inter chỉ trong Slider, typography site thuộc 1.6.0) và plan 094 (font heading Hero). Gỡ `@import` phải đối chiếu hai chỗ đó. Không gộp vào entrance.
+- Chưa có file plan riêng cho hero fill. Không lấy số 1.4.4. Không chen hàng 1.4.0 → 1.4.3 → Inserter.
+
 ---
 
 ## 1. Vấn đề

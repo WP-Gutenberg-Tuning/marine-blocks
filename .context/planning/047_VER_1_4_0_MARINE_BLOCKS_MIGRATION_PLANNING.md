@@ -5,6 +5,18 @@ Date: 2026-11-04 (Asia/Bangkok)
 Target: V1 / 1.4.0; SemVer đã xác nhận, chưa start
 Current: V1 / 1.3.18 — giữ nguyên
 
+### Cập nhật bổ sung — 2026-11-26
+
+Các câu “Current: V1 / 1.3.18” và “Không chuyển current 1.3.18” ở header là snapshot ngày chốt version. **Superseded.** Giữ nguyên để thấy mốc cũ.
+
+- **Current bây giờ:** V1 / 1.3.25 — Plugin convention gap, PLANNED. 1.4.0 vẫn chưa start, không bump, không đổi tên source. Bằng chứng: `.context/MILESTONES.md` mục Current và §1.3.25; plan [092](092_VER_1_3_25_WP1_WP5_EXECUTION_PLAN.md) ghi source WP1–WP4 xong trong commit `b88f271` (chưa runtime PASS). WP6 hover marker source `08085b2`, chưa runtime PASS. Có source không phải PASS.
+- **Baseline “8 block”** ở mục Evidence superseded về số lượng. `src/*/block.json` hiện có 12: slider, slide, step-slider, step-slide, accordion, card-grid, card, feature-showcase, product-collection, post-collection, product-category-grid, responsive-spacer. Inventory P0 đếm lại lúc start, gồm variation và inner block.
+- **P3 / MB-06** đã có hợp đồng, không còn là ý “độc lập” chưa ghi. Hợp đồng 2026-11-19: GLOBAL A13 và `docs/decisions/canvas-alignment-and-generatepress-exit.md` (amendment). Theme own canvas SKVN. Plugin own hộp block (`width:100%`, `margin:0`, không phụ thuộc `body.skvn-full-width-canvas`, không `100vw`). 1.3.25 WP1 đã đưa reset vào Slider, Collection, Feature Showcase, Category Grid. WP2 đưa chrome Accordion và Card Grid vào CSS plugin. Step Slider có reset riêng từ trước và nằm ngoài lượt WP1. Migration đổi tên phải mang theo các rule này. Neutralize của block plugin đi cùng zip plugin. Không global replace `skvn`.
+- **PDP related:** câu “Không code trong 1.3.22” và “plan 077 chưa start” superseded. 1.3.22 là DONE_WITH_CARRY_OVER (human 2026-11-16). Plan [077](077_VER_1_3_22_PDP_RELATED_GLOBAL_PROMOTE_AND_ADMIN_PLAN.md) đã có source `2f11904`. Tension OPEN 2026-11-15 (adapter Woo nằm theme) vẫn là việc khi start 1.4.0. Chưa chọn B hay C thì dừng. Không gộp vào rename.
+- **Không hút vào acceptance 1.4.0:** Setup UI vẫn 1.4.1, kèm de-dup header-settings (`TENSIONS_ACTIVE.md`, scheduling 2026-11-04). Layout/Quote validation vẫn 1.4.2. Map vẫn 1.4.3. Post Page và boundary template vẫn stockpile plan [078](078_FUTURE_CANDIDATE_THEME_BLOCK_TEMPLATE_SURFACE_BOUNDARY_PLANNING.md), SemVer TBD. Settings UX [091](091_FUTURE_CANDIDATE_1_4_X_MARINE_SETTINGS_UX_REORGANIZATION_PLANNING.md), slider start [093](093_FUTURE_CANDIDATE_1_4_X_SLIDER_START_ANIMATION_PLANNING.md), island [066](066_FUTURE_CANDIDATE_GROUP_ISLAND_BLOCK.md): chưa có số. Hero `fill-transparent` khi có ảnh, và việc bỏ `@import` Inter: tension OPEN 2026-11-25, chưa có file plan, không phải entrance animation.
+- **Căn giữa page / GP Content Container** (tension OPEN 2026-11-25, milestone ghi 1.4.0) không nằm trong MB-01–09. Workaround GP giữ cho site đang dùng GeneratePress. Muốn bỏ phụ thuộc meta GP thì lập execution plan riêng trước khi code. Không sửa `themes/generatepress/`.
+- **Public launch** vẫn sau 1.5.x, gate riêng. `docs/decisions/gu-supercharger-launch-post-1.5x.md` amendment 2026-11-04: identity đích là Marine Blocks. Tên GU trong decision đó là lịch sử.
+
 ## Quyết định và giới hạn
 
 Human chốt **Marine Blocks**, slug `marine-blocks` (thay tên số ít `marine-block`). Định vị: bộ block chuyên dụng và patterns giúp dựng, chỉnh sửa, bàn giao website nhanh; không theo đuổi supercharge toàn bộ FSE. Plugin có styling/runtime riêng, không phụ thuộc WindPress/theme SKVN. Website dùng WindPress enhance core blocks/patterns. Custom block dành cho dữ liệu, tương tác hoặc UX biên tập chuyên dụng; không tự mở lại quyết định Collection query ownership.

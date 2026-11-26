@@ -64,7 +64,7 @@ Current2026-11-07 (superseded 2026-11-12): **V1 /1.3.20 — Product Category Gri
 
 Active planning (root — load when task liên quan):
 
-Island foundation2026-11-12: human tạm không dùng Group ⇒ stopgap WindPress **dormant** (T2 không theo đuổi); yêu cầu gom kết luận thành nền cho block group island. [`066_FUTURE_CANDIDATE_GROUP_ISLAND_BLOCK.md`](planning/066_FUTURE_CANDIDATE_GROUP_ISLAND_BLOCK.md) chốt: ba thất bại riêng của Group (F1 clamp760, F2 nền=box, F3 GP+80); root cause F3 = GP dynamic `.alignwide` math; mô hình measure M1/M2/M3; kiến trúc A1/A2/B/C + khuyến nghị staged (T1 → A2 variation → B nếu cần control); hợp đồng width/CSS/editor/migration; acceptance GI-B/E/T; gates G-01..G-08. **Foundation only** — island defer1.4.x, chưa SemVer, chưa start, không source delta, current1.3.20 giữ.
+Island foundation2026-11-12: human tạm không dùng Group ⇒ stopgap WindPress **dormant** (T2 không theo đuổi); yêu cầu gom kết luận thành nền cho block group island. [`066_FUTURE_CANDIDATE_GROUP_ISLAND_BLOCK.md`](planning/066_FUTURE_CANDIDATE_GROUP_ISLAND_BLOCK.md) chốt: ba thất bại riêng của Group (F1 clamp760, F2 nền=box, F3 GP+80); root cause F3 = GP dynamic `.alignwide` math; mô hình measure M1/M2/M3; kiến trúc A1/A2/B/C + khuyến nghị staged (T1 → A2 variation → B nếu cần control); hợp đồng width/CSS/editor/migration; acceptance GI-B/E/T; gates G-01..G-08. **Foundation only** — island defer1.4.x, chưa SemVer, chưa start, không source delta. Câu “current1.3.20” trong đoạn này là lịch sử ngày ghi. Current là 1.3.25. Bổ sung 2026-11-26 trong file 066: T1 chỉ-ở-theme không đủ cho hộp block plugin (A13 / DP-12).
 
 Slider Concept01 source2026-11-09: P1 human “Đã test, đúng UX” cho flow đã báo; P2/P3 frame/rail/native stage/footer/Inspector states có source. P1 flag/harness/bootstrap retire, UI mặc định sau human build;19selection/Add tests và syntax10files PASS. Presentation suite human10/10 PASS (64.42s, SSR/WP mocks); native technical/paired screenshots/geometry/perf pending.063§13/runbook§0 supersede P1 checkpoint bên dưới; current1.3.20 giữ, không bump/build/lint/commit/deploy.
 
@@ -108,7 +108,7 @@ Content Actions repair2026-11-05: human đã cho thực hiện057§19–24; R1�
 
 - `.context/planning/057_FUTURE_CANDIDATE_BLOCK_CONTENT_COPY_PASTE.md` — human2026-11-05 duyệt gói§11–14 và start coding+commit `feature patch:` trong current1.3.19 như scope addition, không bump; approval§17. Product/Post Collections + Slider/Slide; menu ⋮ từng block, exact type/shape, query/content/empty policies, giữ style, native projection clipboard, async revalidation/Undo. P0 API/version evidence và source/runtime acceptance chưa làm; không hỏi lại approval. Right-click058 Deferred sau2.0. Handoff `docs/workflows/prompts/block-content-actions-agent-handoff.md`, runbook `docs/testing/block-content-actions.md`.
 
-- `.context/planning/056_FUTURE_CANDIDATE_BLOCK_INSERTER_ORGANIZATION.md` — human2026-11-05 report Inserter rối/dễ bấm nhầm, yêu cầu SVG đúng nghĩa + grouping/name/entry audit. Xếp 1.4.x sau các scope1.4.0–1.4.3 đã có; SemVer cụ thể TBD/chưa start, không sửa current. Riêng với Design Sidebar visual controls054.
+- `.context/planning/056_FUTURE_CANDIDATE_BLOCK_INSERTER_ORGANIZATION.md` — human2026-11-05 report Inserter rối/dễ bấm nhầm, yêu cầu SVG đúng nghĩa + grouping/name/entry audit. Xếp 1.4.x sau 1.4.0–1.4.3; SemVer TBD, chưa start. Riêng với Design Sidebar visual controls054. Câu “current 1.3.19” trong file là lịch sử; current là 1.3.25. Inventory lúc mở task phải gồm step-slider/step-slide.
 
 - `.context/planning/055_VER_1_3_19_RESPONSIVE_SPACER_PLAN.md` — human2026-11-05 duyệt implementation+commit trong current1.3.19. Responsive Spacer static có source: mint frame, centered indicator padding=min(H,200)/2, frontend H không cap; breakpoint768/1024, default30, inherit/reset/zero. 13 Node tests PASS (5 Spacer +8 frame mô phỏng), chưa human build/lint/onsite; runbook `docs/testing/responsive-spacer-1.3.19.md`.
 
@@ -128,20 +128,25 @@ Execution053 update 2026-11-05: human đã cho triển khai + agent commit. Coll
 - `.context/planning/045_VER_1_3_18_CAROUSEL_EDITOR_UX_TECHNICAL_EXECUTION_PLAN.md` — §9–13 planning chi tiết 2026-10-20: 7 hệ thống preview/query/Inspector/colors/typography/media/technical, gói P0–P6 và evidence. Current 1.3.18 đã mở ngày 19/10; implementation Editor UX chưa bắt đầu. Không sửa skeleton đợt này; giữ carry-in chưa nghiệm thu. Các dòng lịch sử 040/039 bên dưới không thay current trong MILESTONES.md.
 - `.context/planning/040_VER_1_3_17_CAROUSEL_UI_UX_TECHNICAL_PLANNING.md` — planning tích lũy; §11 split human 2026-10-14: 1.3.17 Block UI & Visual QA IN PROGRESS; 1.3.18 Editor UX & Technical PLANNED chưa start. §10 rationale, §11 mapping acceptance/setting inventory; chưa thiết kế UX/technical, chưa PASS.
 
-- `.context/planning/039_ROADMAP_C_B2B_TOOLKIT_CAROUSEL_FIRST_PLANNING.md` — Roadmap C milestone stack; M1 → 1.3.17 Block UI & Visual QA IN PROGRESS + 1.3.18 Editor UX & Technical PLANNED (split 2026-10-14). 1.3.10 deferred sang M5; mapping mở vẫn cần review từng mục.
+- `.context/planning/039_ROADMAP_C_B2B_TOOLKIT_CAROUSEL_FIRST_PLANNING.md` — Roadmap C milestone stack. Câu current 1.3.17/1.3.18/1.3.20 trong file là lịch sử. Con trỏ hiện hành là MILESTONES: 1.3.25. Mapping 1.4.0→1.4.3→Inserter giữ; kho chưa số nằm ở bổ sung 2026-11-26 đầu file.
 
-- `.context/planning/003_VERSION_1_1_0_LAYOUT_BLOCKS_PLANNING.md` — layout blocks validation pending 1.4.2.
+- `.context/planning/047_VER_1_4_0_MARINE_BLOCKS_MIGRATION_PLANNING.md` — 1.4.0 Marine Blocks migration. PLANNED, chưa start. Source of truth identity. Bổ sung 2026-11-26: current 1.3.25, 12 block.json, A13/DP-12, 077 đã có source, các kho 1.4.x không hút vào MB-*.
+- `.context/planning/078_FUTURE_CANDIDATE_THEME_BLOCK_TEMPLATE_SURFACE_BOUNDARY_PLANNING.md` — stockpile 1.4.x cho Post Page (cũ 1.3.23) và boundary template/block. Chưa gán SemVer, chưa start. Gate SURFACE-01/02.
+- `.context/planning/091_FUTURE_CANDIDATE_1_4_X_MARINE_SETTINGS_UX_REORGANIZATION_PLANNING.md` — settings UX 1.4.x, FUTURE_CANDIDATE, SemVer TBD. Có thể giao một phần với 1.4.1. Khác file `091_HEADING_FONT_SCOPE_H1_H3_REPAIR_PLAN.md` (typography, không phải milestone này).
+- `.context/planning/093_FUTURE_CANDIDATE_1_4_X_SLIDER_START_ANIMATION_PLANNING.md` — slider start animation, kho 1.4.x, chưa số, chưa chen hàng 1.4.0–1.4.3. Hero fill transparent là tension riêng 2026-11-25, chưa có file plan.
+- 1.4.1 Setup UI không có file plan đánh số: nguồn là MILESTONES §1.4.1 (PENDING), có thể giao với plan 091. 1.4.2 không có file riêng ngoài plan 003 cộng MILESTONES §1.4.2.
+- `.context/planning/003_VERSION_1_1_0_LAYOUT_BLOCKS_PLANNING.md` — layout blocks; validation card-grid/card và quote evaluation là 1.4.2, PENDING. Chrome plugin theo A13, không dồn vào theme.
+- `.context/planning/027_VERSION_1_5_0_WOO_CATALOG_PLUGIN_PLANNING.md` — woo-catalog brainstorm (1.5.0, chưa start). Consumer là product-collection và post-collection, không phải `skvn-marine/collection`.
+- `.context/planning/037_VER_1_5_3_TOC_BLOCK_AND_SHORTCODE_PLANNING.md` — native TOC + hội tụ đánh số (1.5.3 PLANNED). Đánh số hiện vẫn CSS counter; WP4 chỉ đổi enqueue.
+- `.context/planning/008_FUTURE_CANDIDATE_GUTENBERG_TURBO_PLANNING.md` — hồ sơ tên Gutenberg Supercharger / Remap. Identity đã superseded 2026-11-04 sang Marine Blocks. Launch public vẫn sau 1.5.x, gate riêng. File giữ lịch sử tên cũ.
 
 - `.context/planning/026_VER_1_3_6_BLOCK_EDITOR_UX_AND_SLIDER_PARALLAX_PLANNING.md` — umbrella 1.3.6; Trục A carry-in → 1.3.7.
 - `.context/planning/028_VER_1_3_7_COLLECTION_UI_CARD_STYLES_PLANNING.md` — collection UI + card styles (implemented; visual lock follow-up = 038).
 - `.context/planning/038_VER_1_3_7_COLLECTION_CAROUSEL_VISUAL_LOCK_PLANNING.md` — Product/Post Collection carousel visual lock: Path B Swiper + Path C scroll-snap plan-B. Carousel scope activated as V1 / 1.3.17 on 2026-10-13; use roadmap 039 and POC-03 for current acceptance.
 - `.context/planning/032_VER_1_3_8_SLIDER_PARALLAX_IMPLEMENTATION_PLANNING.md` — Slider Parallax (1.3.8 PENDING).
 - `.context/planning/018_VERSION_1_3_10_FULLSCREEN_STEP_SLIDER_PLANNING.md` — Step Slider (1.3.10 DEFERRED → M5 → **1.3.24 PLANNED**, human gán2026-11-07; chưa start, current giữ1.3.20; giữ filename/acceptance cũ, không completed/PASS).
-- `.context/planning/027_VERSION_1_5_0_WOO_CATALOG_PLUGIN_PLANNING.md` — woo-catalog brainstorm (1.5.0).
-- `.context/planning/037_VER_1_5_3_TOC_BLOCK_AND_SHORTCODE_PLANNING.md` — native TOC + heading convergence (1.5.3 PLANNED).
 - `.context/planning/009_VERSION_1_6_0_SKVN_SURFACE_PRESETS_PLANNING.md` — surface presets (1.6.0).
 - `.context/planning/010_VERSION_1_7_0_FRONT_PAGE_TRANG_CHUYEN_DOI_SO_PLANNING.md` — front page Chuyển đổi số (1.7.0).
-- `.context/planning/008_FUTURE_CANDIDATE_GUTENBERG_TURBO_PLANNING.md` — GU Supercharger product direction (post-1.5.x).
 - `.context/planning/022_FUTURE_CANDIDATE_SLIDER_EXTENSION_API_PLANNING.md` — 2.x Slider Extension API.
 - `docs/decisions/slider-completion-spec-1.3.0.md` — active Slider source of truth. V1 / 1.3.0 completes dynamic rendering, compatibility, accessibility, and geometry; expanded carousel/showcase UX remains a later human-approved milestone.
 - `docs/decisions/slider-navigation-and-pagination-controls.md` — approved V1 / 1.3.1 direction for independent arrow/pagination style and position controls, conditional bottom clustering, Swiper-owned timed pagination, governed `5/7/9/12s` duration, and responsive/accessibility fallbacks after the failed 1.3.0 media, width, pagination, and memory behavior is corrected.
@@ -164,7 +169,7 @@ Current active docs:
 
 - `docs/testing/commit-tracking-2026-11-05.md` — feature-separated backlog commits, source/build parity caveat, test evidence và follow-up Category responsive/Carousel canvas; không release approval.
 
-- `docs/ideations/svg-maps/README.md` — V1 / 1.4.3 Interactive Illustrated Map, human chốt 2026-11-04; PLANNED chưa start, sau 1.4.2 trước 1.5.0. Hai bảng, nội dung trong điểm; sidebar plugin, Apply changes/Save map, lưu nguyên khối. Acceptance MAP-* ở MILESTONES.md; current vẫn 1.3.18.
+- `docs/ideations/svg-maps/README.md` — V1 / 1.4.3 Interactive Illustrated Map, human chốt 2026-11-04; PLANNED chưa start, sau 1.4.2 trước 1.5.0. Không có file plan đánh số trong `.context/planning/`. Hai bảng, nội dung trong điểm; sidebar plugin, Apply changes/Save map, lưu nguyên khối. Acceptance MAP-* ở MILESTONES.md. Câu “current 1.3.18” cũ superseded: current là 1.3.25.
 - `docs/standards/block-ui-editor-ux-technical-review-contract.md` — protocol ba nhóm + Content & States / Acceptance & Evidence, áp dụng theo AGENTS cho block/UI review/planning/implementation.
 
 - `docs/decisions/project-goals-and-roadmap-reset.md` — bản ghi planning tiếp tục: mục tiêu toolkit B2B, ưu tiên Product/Post Carousel, hướng settings cơ bản trong Block và nâng cao ở sidebar riêng. Cập nhật cùng file khi human yêu cầu; M1 → 1.3.17 đã được human kích hoạt 2026-10-13; carousel stability hiện là ưu tiên, 1.3.10 deferred.
@@ -238,6 +243,7 @@ Technical reports (không phải decision scope):
 - Replace hàng loạt chỉ theo inventory plugin/theme/shared. Hàm nội bộ có thể đổi đồng bộ; wrapper chỉ cần cho consumer chưa chuyển. Saved blocks/markup, option/meta keys phải có compatibility hoặc migration riêng; không global replace `skvn` trong repo/DB.
 - Identity GU Supercharger và mục tiêu full-FSE bị thay thế. Migration sớm hơn không tự thay public-launch gate sau 1.5.x, reset version về 0.0.1, hoặc hủy acceptance/milestone cũ.
 - Source of truth: `.context/planning/047_VER_1_4_0_MARINE_BLOCKS_MIGRATION_PLANNING.md`.
+- Bổ sung 2026-11-26: câu “current vẫn 1.3.18” trong mục Marine Blocks này là snapshot ngày chốt. Current là 1.3.25. 1.4.0 vẫn chưa start. Chi tiết ở plan 047.
 
 [manual] Architecture Decisions — Project-Wide
 

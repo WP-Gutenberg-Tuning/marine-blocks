@@ -7,6 +7,16 @@ Human **2026-11-16**: không triển khai **1.3.23 — Post Page Basic Design Co
 
 Không bump metadata, không chuyển current, không code trong lượt mở plan này trừ khi human lệnh riêng.
 
+### Cập nhật bổ sung — 2026-11-26
+
+Câu “không chuyển current” ở trên là luật của phiên 2026-11-16. Current đã được human chuyển sau đó. **Superseded về con trỏ version.** Stockpile và gate SURFACE-* giữ nguyên, chưa start, chưa gán SemVer.
+
+- Current là **V1 / 1.3.25**. 1.3.24 Step Slider DONE 2026-11-23. 1.3.22 DONE_WITH_CARRY_OVER 2026-11-16. Decision `docs/decisions/template-surface-theme-block-boundary.md` vẫn ghi pointer 1.3.24; câu đó là lịch sử ngày ghi decision. MILESTONES là con trỏ hiện hành.
+- Plan 077 đã có source `2f11904`. Câu nào còn đọc 077 như “chưa start” thì lấy status CLOSED ở đầu file 077. Rework adapter Woo (tension OPEN 2026-11-15) vẫn ngoài plan này và ngoài 1.3.25.
+- 1.3.25 WP1 là reset hộp `alignfull` của block plugin (A13). Đó không phải Post Page và không phải căn giữa page. Tension OPEN 2026-11-25 (GP Content Container) là trục canvas/centering, milestone ghi 1.4.0, workaround GP giữ nguyên. Không sửa `themes/generatepress/`. Không mở POST-* từ tension đó.
+- Plan 091 là hub “đổi X ở đâu”. Plan này là owner của template preset. Hai hub không tự gộp. Q2 của 091 và §9 của file này vẫn chờ human.
+- A13 không chuyển render template sang plugin. Theme vẫn render PHP single product/post.
+
 ---
 
 ## 1. Vấn đề

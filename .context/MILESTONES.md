@@ -790,6 +790,8 @@ Status: **PLANNED — Chưa làm**
 
 Human decision **2026-11-04**: chốt **1.4.0** cho migration; Setup UI cũ 1.4.0 → **1.4.1**, Layout/Quote Validation cũ 1.4.1 → **1.4.2**, cả hai PENDING và giữ nguyên acceptance. Chưa start; current 1.3.18 và metadata giữ nguyên. MINOR 1.4.0 dành cho scope chuyển identity/compatibility sản phẩm; không chỉ sửa nhãn PATCH. Migration phải bảo vệ dữ liệu/consumer cũ theo plan 047.
 
+**Bổ sung 2026-11-26:** câu “current 1.3.18” ngay trên là mốc lúc chốt version, superseded. Current là **V1 / 1.3.25**. 1.4.0 vẫn chưa start, không bump. Chi tiết nằm ở plan 047, mục cập nhật cùng ngày.
+
 Plan: `.context/planning/047_VER_1_4_0_MARINE_BLOCKS_MIGRATION_PLANNING.md` — mapping, evidence baseline, P0–P4, MB-01–MB-09.
 
 - Marine Blocks (`marine-blocks`, PHP `marine_blocks_`) thay identity GU Supercharger; theme SKVN Marine giữ nguyên.
@@ -800,7 +802,7 @@ Plan: `.context/planning/047_VER_1_4_0_MARINE_BLOCKS_MIGRATION_PLANNING.md` — 
 - [ ] MB-07/08: packaging/activation và rollback rehearsal PASS.
 - [ ] Start xác nhận trước implementation (SemVer 1.4.0 đã chốt); pilot onsite và human nghiệm thu trước completion.
 - PDP related Woo adapter còn nằm theme (`inc/pdp-related.php`); tension OPEN 2026-11-15 — lập plan chi tiết khi start (B/C), không làm trong 1.3.22. Ideation `docs/ideations/pdp-related-theme-plugin-independence.md`.
-- Menu top-level `SKVN Marine` → label source Marine Blocks khi 1.4.0; không option đổi tên trong plugin (ASE onsite). Related global admin page là plan077 (1.3.22, chưa start) — không gộp vào adapter B/C.
+- Menu top-level `SKVN Marine` → label source Marine Blocks khi 1.4.0; không option đổi tên trong plugin (ASE onsite). Related global admin là plan 077: câu “chưa start” superseded 2026-11-26 (source `2f11904`, human tạm PASS cùng 1.3.22). Rework adapter theme/plugin vẫn tension OPEN, không gộp vào migration cho đến khi chọn B hoặc C.
 
 Migration không đồng nghĩa public launch; gate sau 1.5.x giữ tới quyết định riêng, không tự reset version 0.0.1 hoặc hủy acceptance cũ.
 
@@ -1068,6 +1070,8 @@ Acceptance — tất cả **Chưa làm**:
 Status: **PLANNED — Chưa làm, chưa start**.
 Confirmed: **2026-11-04** — human chốt 1.4.3 sau 1.4.2 và trước 1.5.0; current vẫn V1 / 1.3.18.
 
+**Bổ sung 2026-11-26:** câu “current vẫn 1.3.18” superseded. Current là 1.3.25. 1.4.3 vẫn PLANNED, chưa start. Không có file plan đánh số; nguồn vẫn `docs/ideations/svg-maps/README.md`.
+
 Version rationale: đây là feature mới, thông thường tăng MINOR; **1.4.3 là ngoại lệ đánh số cụ thể do human xác nhận**, không đổi Version Naming Rule. Không đổi scope 1.4.0 Migration, 1.4.1 Setup UI, 1.4.2 Layout/Quote Validation, 1.5.0 Woo Catalog, 1.5.3 TOC hoặc 1.6.0 Surface Presets. Xác nhận version/commit tài liệu không phải lệnh start, bump metadata hoặc release.
 
 Scope: block bản đồ minh họa SVG tham chiếu mapId; marker mở thẻ thông tin, tọa độ % neo tâm icon, responsive/zoom có kiểm chứng; sửa nội dung ngay trong thẻ; cấu hình dữ liệu và Save map tại sidebar riêng của plugin. Hai bảng maps/map_points (tiền tố site; tên vật lý hoàn thiện khi execution plan), nội dung chi tiết nằm trong điểm. Không CPT, không markdown parser, không bảng popup riêng, không đưa dữ liệu vào Woo Catalog. Plugin owns data/editor/runtime; tương thích identity Marine Blocks sau 1.4.0. Không yêu cầu chuyển theme sang FSE.
@@ -1137,11 +1141,27 @@ Human: lập plan animation cho slider lúc bắt đầu; chỉ ghi tension; loa
 
 Nguồn: [093](planning/093_FUTURE_CANDIDATE_1_4_X_SLIDER_START_ANIMATION_PLANNING.md). Tension OPEN trong `TENSIONS_OPEN.md` (2026-11-24, slider).
 
+### 1.4.x — Core Button hover fill (Future Candidate, SemVer TBD)
+
+Status: **STOCKPILE — plan đã chốt hình (2026-11-26); chưa gán SemVer patch, chưa xếp slot, chưa start.**
+
+Human: thêm animation nền hover của `core/button` — màu tô từ dưới lên, cùng kiểu nút “View Our Approach” trên template Slider Revolution From Soil to Harvest. Gắn **1.4.x**. Số patch `x` chốt khi sang 1.4. Không implement trong current 1.3.25. Không chen hàng đã chốt 1.4.0 → 1.4.1 → 1.4.2 → 1.4.3 → Inserter.
+
+| Hạng mục | Ghi chú |
+|---|---|
+| Motion | Clip từ mép dưới lên 100% trong 600ms, ease tương đương power3.inOut. Màu là Hover Colors → Background đã có |
+| Không thêm control | Không attribute mới, không picker animation. Chỉ màu chữ thì không có lớp tô |
+| Phụ thuộc | Cascade marker 089/090 phải là rule nền hover đang thắng trước khi đổi rule đó thành nền nghỉ + `::before` |
+
+Nguồn: [096](planning/096_FUTURE_CANDIDATE_1_4_X_CORE_BUTTON_HOVER_FILL_PLANNING.md). Tension OPEN trong `TENSIONS_OPEN.md` (2026-11-26, blocks).
+
 ### 1.4.x — Block Inserter SVG & Organization (Future Candidate, SemVer TBD)
 
 Status: **PLANNED — chưa start**.
 
 Human decision **2026-11-05**: Inserter hiện rối, icon thiếu phân biệt và grouping chưa phù hợp nên chính người dựng plugin cũng hay bấm nhầm. Ghi scope sửa **sau các mục1.4.x đã có**, hiện là sau1.4.3 Interactive Illustrated Map. Thứ tự: 1.4.0 Migration → 1.4.1 Setup UI → 1.4.2 Layout/Quote Validation → 1.4.3 Map → Inserter SVG & Organization. Chưa tự gán1.4.4 hoặc chuyển current1.3.19; số SemVer/start cần xác nhận trước implementation theo Version Naming Rule.
+
+**Bổ sung 2026-11-26:** câu “current 1.3.19” superseded. Current là 1.3.25. Inserter vẫn chưa start. SemVer vẫn TBD.
 
 Scope: inventory base blocks/variations/inner blocks; SVG phù hợp công dụng, family nhất quán; grouping theo nhiệm vụ, tên/search rõ; audit entry trùng hoặc không nên chèn độc lập. Giữ saved-content compatibility, namespaces/attrs/defaults khi thay presentation; không patch core/private DOM. Không đồng nhất với Design Sidebar visual controls054 hoặc preview frame053/055; các acceptance đó giữ riêng.
 
@@ -1164,6 +1184,8 @@ Status: **BRAINSTORM / PLANNING IN PROGRESS**
 > ⚠️ Planning chưa hoàn tất. Cần session brainstorm riêng về data model trước khi bắt đầu.
 > Milestone này phụ thuộc vào 1.3.7 (Collection UI) đã pass onsite QA.
 > Step Slider foundation from 1.3.10 available for inheritance if needed.
+
+**Bổ sung 2026-11-26:** gate onsite 1.3.7 vẫn là điều kiện đã ghi; 1.3.16 chưa đóng gate đó. Câu “foundation 1.3.10” superseded: Step Slider là 1.3.24, human DONE 2026-11-23, và không tự vào 1.5.0. Không có block `skvn-marine/collection` — xem plan 027.
 
 Planning:
 

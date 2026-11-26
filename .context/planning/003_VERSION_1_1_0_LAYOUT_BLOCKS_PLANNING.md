@@ -14,6 +14,16 @@ This file is the planning source for the `1.1.0 — Layout Blocks` future checkp
 
 This is not current 0.8.0 scope and not V1 launch-required work unless the human explicitly changes milestone priority.
 
+### Supplement — 2026-11-26
+
+The original status treats this file as an unimplemented 1.1.0 build, and Phase 1 / Risks say theme CSS owns every layout-critical `skvn-*` class. **Superseded for scheduling and for plugin chrome.** MILESTONES §1.4.2 acceptance stays pending. This note does not mark validation PASS and does not start 1.4.2.
+
+- **Scheduling:** card-grid/card validation and quote-block evaluation are **1.4.2**. Human 2026-11-04 moved Setup UI to 1.4.1 and this validation from 1.4.1 to 1.4.2. Source: `.context/MILESTONES.md` §1.4.0–§1.4.2 and plan 047.
+- **Source already exists:** `src/card-grid/block.json` and `src/card/block.json` are in the plugin. Phase 1 “block exists” is not greenfield. 1.4.2 still runs the deferred editor/frontend tests in `docs/testing/card-grid-layout-blocks-1.1.0.md`. Source is not runtime PASS.
+- **CSS owner:** GLOBAL A13 and `docs/decisions/canvas-alignment-and-generatepress-exit.md` (2026-11-19). Theme owns the SKVN page canvas and tokens. CSS the block needs for shape and width ships in the plugin zip. 1.3.25 WP2 (plan 092, commit `b88f271`) put Accordion and Card Grid chrome in plugin asset CSS. That chrome stays with the plugin. “Theme CSS implements all layout-critical classes” covers theme token and canvas classes.
+- **Names:** until 1.4.0 starts, namespace stays `skvn-marine`. 1.4.2 sits after 1.4.0 in the queue. If migration has landed, validate `marine-blocks/card-grid` and `marine-blocks/card` and still open saved `skvn-marine/*` content. If it has not, keep current names. Validation does not rename the plugin.
+- **T-2** trusted `source_url` proof stays on the 1.4.2 checklist in MILESTONES (quote URL → CF7 → CFDB7). It is not a new layout block.
+
 Source proposal:
 
 - `.context/proposals/proposal-layout-blocks.md`

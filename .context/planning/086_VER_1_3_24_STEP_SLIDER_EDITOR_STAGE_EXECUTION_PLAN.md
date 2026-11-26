@@ -246,7 +246,7 @@ Nút `Add step` ở chân, bên phải dòng trạng thái. `onClick` gọi `eve
 
 Hết chỗ hoặc không chèn được thì nút không còn trên canvas. Không disable-và-để-đó. Không gọi helper của Hero Slider.
 
-Không thêm UI xóa hay kéo sắp xếp. Hai việc đó vẫn là List View / toolbar Gutenberg của block đang chọn.
+Xóa vẫn là List View / toolbar Gutenberg của block đang chọn. Đổi chỗ không còn chỉ ở menu đó. Human duyệt 2026-11-26, artifact `docs/artifacts/editor-ui/step-slider-step-mover-prototype.html`: trên ô step đang chọn, một cụm hai mũi tên căn giữa. Mũi tên trái gọi `moveBlocksUp`, mũi tên phải gọi `moveBlocksDown`, cùng root là step slider. Bước đầu thì mũi tên trái mờ và không bấm được. Bước cuối thì mũi tên phải mờ và không bấm được. Hover của cụm hiện `Move left` và `Move right`, mỗi bên có mũi tên cùng nét, cách nhau bằng một vạch. Khóa template hoặc editing mode khác `default` thì ẩn cụm, cùng cửa với nút Add. Không thêm kéo thả.
 
 0 bước: ô stage hiện câu `Add a step to start editing.` Nút Add ở chân vẫn là lối thêm duy nhất, trừ khi bị ẩn vì khóa.
 

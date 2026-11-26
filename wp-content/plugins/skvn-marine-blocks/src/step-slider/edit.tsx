@@ -17,7 +17,13 @@ import {
 	ToggleControl,
 } from '@wordpress/components';
 import { useDispatch, useSelect } from '@wordpress/data';
-import { memo, useEffect, useMemo, useRef } from '@wordpress/element';
+import {
+	memo,
+	useEffect,
+	useMemo,
+	useRef,
+	useState,
+} from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
 
 import { useStepFillPresets } from '../design-sidebar/step-fill-presets';
@@ -319,6 +325,7 @@ type StepSnapshot = {
 	selectedStepId: string | null;
 	supported: boolean;
 	canAdd: boolean;
+	canReorder: boolean;
 	orderCount: number;
 };
 
@@ -382,6 +389,89 @@ function resolveActiveStep(
 
 function padStepNumber( index: number ): string {
 	return String( index + 1 ).padStart( 2, '0' );
+}
+
+function StepMoverChevron( { direction }: { direction: 'left' | 'right' } ) {
+	return (
+		<svg
+			aria-hidden="true"
+			height="14"
+			viewBox="0 0 16 16"
+			width="14"
+		>
+			<path
+				d={
+					direction === 'left'
+						? 'M10 3.5 L5.5 8 L10 12.5'
+						: 'M6 3.5 L10.5 8 L6 12.5'
+				}
+				fill="none"
+				stroke="currentColor"
+				strokeLinecap="round"
+				strokeLinejoin="round"
+				strokeWidth="1.6"
+			/>
+		</svg>
+	);
+}
+
+function StepMover( {
+	moveLeftDisabled,
+	moveRightDisabled,
+	onMoveLeft,
+	onMoveRight,
+	onTipChange,
+}: {
+	moveLeftDisabled: boolean;
+	moveRightDisabled: boolean;
+	onMoveLeft: () => void;
+	onMoveRight: () => void;
+	onTipChange: ( mover: HTMLElement | null ) => void;
+} ) {
+	const rootRef = useRef< HTMLDivElement >( null );
+	const showTip = () => {
+		if ( rootRef.current ) {
+			onTipChange( rootRef.current );
+		}
+	};
+	const hideTip = ( next: EventTarget | null ) => {
+		if ( next && rootRef.current?.contains( next as Node ) ) {
+			return;
+		}
+		onTipChange( null );
+	};
+
+	return (
+		<div
+			className="skvn-step-slider-editor__mover"
+			onBlur={ ( event ) => hideTip( event.relatedTarget ) }
+			onClick={ ( event ) => event.stopPropagation() }
+			onFocus={ showTip }
+			onMouseDown={ ( event ) => event.stopPropagation() }
+			onMouseEnter={ showTip }
+			onMouseLeave={ () => onTipChange( null ) }
+			ref={ rootRef }
+		>
+			<button
+				aria-label={ __( 'Move left', 'skvn-marine-blocks' ) }
+				className="skvn-step-slider-editor__mover-btn"
+				disabled={ moveLeftDisabled }
+				onClick={ onMoveLeft }
+				type="button"
+			>
+				<StepMoverChevron direction="left" />
+			</button>
+			<button
+				aria-label={ __( 'Move right', 'skvn-marine-blocks' ) }
+				className="skvn-step-slider-editor__mover-btn"
+				disabled={ moveRightDisabled }
+				onClick={ onMoveRight }
+				type="button"
+			>
+				<StepMoverChevron direction="right" />
+			</button>
+		</div>
+	);
 }
 
 export const Edit = memo( function StepSliderEdit( {
@@ -458,13 +548,15 @@ export const Edit = memo( function StepSliderEdit( {
 					),
 				};
 			} );
-			const canAdd =
-				steps.length < MAX_STEPS &&
-				typeof editor.canInsertBlockType === 'function' &&
+			const canEditOrder =
 				typeof editor.getBlockEditingMode === 'function' &&
 				typeof editor.getTemplateLock === 'function' &&
 				editor.getBlockEditingMode( clientId ) === 'default' &&
-				! editor.getTemplateLock( clientId ) &&
+				! editor.getTemplateLock( clientId );
+			const canAdd =
+				steps.length < MAX_STEPS &&
+				canEditOrder &&
+				typeof editor.canInsertBlockType === 'function' &&
 				editor.canInsertBlockType( STEP_BLOCK, clientId );
 			return {
 				stepIds,
@@ -472,6 +564,7 @@ export const Edit = memo( function StepSliderEdit( {
 				selectedStepId,
 				supported,
 				canAdd,
+				canReorder: canEditOrder,
 				orderCount: order.length,
 			};
 		},
@@ -503,6 +596,8 @@ export const Edit = memo( function StepSliderEdit( {
 			blockClientId: string,
 			nextAttributes: Record< string, unknown >
 		) => void;
+		moveBlocksUp: ( clientIds: string[], rootClientId: string ) => void;
+		moveBlocksDown: ( clientIds: string[], rootClientId: string ) => void;
 	};
 
 	const tabRefs = useRef( new Map< string, HTMLButtonElement >() );
@@ -519,6 +614,23 @@ export const Edit = memo( function StepSliderEdit( {
 		const step = createBlock( STEP_BLOCK );
 		actions.insertBlock( step, snapshot.orderCount, clientId );
 		actions.selectBlock( step.clientId, null );
+	};
+
+	const moveStep = ( stepId: string, direction: -1 | 1 ) => {
+		const index = snapshot.steps.findIndex(
+			( step ) => step.clientId === stepId
+		);
+		if (
+			index < 0 ||
+			( direction < 0 && index === 0 ) ||
+			( direction > 0 && index >= snapshot.steps.length - 1 )
+		) {
+			return;
+		}
+		const move =
+			direction < 0 ? actions.moveBlocksUp : actions.moveBlocksDown;
+		move( [ stepId ], clientId );
+		actions.selectBlock( stepId, null );
 	};
 
 	const moveTabFocus = (
@@ -542,6 +654,26 @@ export const Edit = memo( function StepSliderEdit( {
 		}
 		selectStep( next.clientId );
 		tabRefs.current.get( next.clientId )?.focus();
+	};
+
+	const stepsFrameRef = useRef< HTMLDivElement >( null );
+	const [ moverTip, setMoverTip ] = useState< {
+		left: number;
+		top: number;
+	} | null >( null );
+
+	const placeMoverTip = ( mover: HTMLElement | null ) => {
+		const frame = stepsFrameRef.current;
+		if ( ! mover || ! frame ) {
+			setMoverTip( null );
+			return;
+		}
+		const frameBox = frame.getBoundingClientRect();
+		const box = mover.getBoundingClientRect();
+		setMoverTip( {
+			left: box.left - frameBox.left + box.width / 2,
+			top: box.bottom - frameBox.top + 8,
+		} );
 	};
 
 	const blockCount = snapshot.steps.length;
@@ -871,8 +1003,13 @@ export const Edit = memo( function StepSliderEdit( {
 					/>
 				</div>
 				<div
+					className="skvn-step-slider-editor__steps-frame"
+					ref={ stepsFrameRef }
+				>
+				<div
 					aria-label={ __( 'Steps', 'skvn-marine-blocks' ) }
 					className="skvn-step-slider-editor__steps"
+					onScroll={ () => setMoverTip( null ) }
 					role="tablist"
 				>
 					{ snapshot.steps.map( ( step ) => {
@@ -954,9 +1091,46 @@ export const Edit = memo( function StepSliderEdit( {
 										value={ step.tabLabel }
 									/>
 								</span>
+								{ isActive && snapshot.canReorder && (
+									<StepMover
+										moveLeftDisabled={ step.index === 0 }
+										moveRightDisabled={
+											step.index >=
+											snapshot.steps.length - 1
+										}
+										onMoveLeft={ () =>
+											moveStep( step.clientId, -1 )
+										}
+										onMoveRight={ () =>
+											moveStep( step.clientId, 1 )
+										}
+										onTipChange={ placeMoverTip }
+									/>
+								) }
 							</div>
 						);
 					} ) }
+				</div>
+				{ moverTip && (
+					<div
+						aria-hidden="true"
+						className="skvn-step-slider-editor__mover-tip"
+						style={ {
+							left: moverTip.left,
+							top: moverTip.top,
+						} }
+					>
+						<span className="skvn-step-slider-editor__mover-tip-item">
+							<StepMoverChevron direction="left" />
+							{ __( 'Move left', 'skvn-marine-blocks' ) }
+						</span>
+						<span className="skvn-step-slider-editor__mover-tip-sep" />
+						<span className="skvn-step-slider-editor__mover-tip-item">
+							<StepMoverChevron direction="right" />
+							{ __( 'Move right', 'skvn-marine-blocks' ) }
+						</span>
+					</div>
+				) }
 				</div>
 				<div className="skvn-step-slider-editor__footer">
 					<p className="skvn-step-slider-editor__status">

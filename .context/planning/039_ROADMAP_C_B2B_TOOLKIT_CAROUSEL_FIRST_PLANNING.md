@@ -1,5 +1,7 @@
 # 039 — Roadmap C: B2B Toolkit, Carousel First (stack — M1 → 1.3.17 IN PROGRESS)
 
+**Cập nhật bổ sung — 2026-11-26:** Các câu “current vẫn 1.3.18 / 1.3.20” và “1.3.24 PLANNED, chưa start” bên dưới là snapshot lịch sử. **Superseded.** Current lấy `.context/MILESTONES.md`: **V1 / 1.3.25**, PLANNED. 1.3.24 Step Slider human DONE 2026-11-23. 1.3.23 vẫn stockpile 1.4.x (plan 078). Hàng đã chốt giữ nguyên: 1.4.0 Migration → 1.4.1 Setup UI → 1.4.2 Layout/Quote Validation → 1.4.3 Map → Inserter. Không gán 1.4.4. Kho chưa có số: settings UX plan 091, slider start plan 093, island plan 066, hero fill transparent và bỏ `@import` Inter (tension OPEN 2026-11-25, chưa có file plan). 1.4.0 vẫn chưa start. Chi tiết trong từng plan. Mapping này không kích hoạt M3/M6.
+
 **Slider scope amendment2026-11-09:** M5 → **1.3.21 — Hero Slider Contrast Repair + Slider Editor UI Redesign**. Human thêm editor redesign theo044§10/053 P3/EF-SLIDER/Slider part EF-06; SED-* Chưa làm, mockup/palette chưa chốt, chưa coding/start. Contrast source/hotfix và HERO-* riêng. Các giới hạn “chỉ đụng Hero contrast” bên dưới là repair gốc, nay bổ sung editor có chủ đích; không mở parallax/motion repair. Step Slider giữ1.3.24; current1.3.20 không đổi.
 
 **Status:** Human đã promote/bắt đầu M1 → V1 / 1.3.17 ngày 2026-10-13: Product/Post Carousel Stability & QA. IN PROGRESS; chưa có test PASS hoặc release approval. 5 chỉnh sửa audit PM vẫn hiệu lực.

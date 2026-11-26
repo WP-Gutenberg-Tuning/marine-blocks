@@ -12,6 +12,13 @@ Liên quan: post-heading-numbering-1.3.14 (sẽ chuyển nguồn số sang modul
 
 > Open questions cuối doc **chốt trong brainstorm đầu 1.5.3** trước khi code.
 
+### Cập nhật bổ sung — 2026-11-26
+
+- **Đánh số heading vẫn là CSS `counter()`.** `modules/core-control/features/post-heading-numbers.php` vẫn tính số bằng `counter()`. 1.3.25 WP4 (plan 092, commit `b88f271`) chỉ đổi đường enqueue sang `wp_enqueue_style`. Hội tụ cây heading PHP ở 1.5.3 vẫn là việc chưa làm. Nợ skip-level `1.0.1` chưa được 1.3.25 đóng.
+- **Tên:** trước khi 1.4.0 start, block và hàm giữ `skvn-marine` / `skvn_marine_blocks_`. 1.5.3 đứng sau 1.4.0 trên roadmap. Nếu migration đã xong, service và block dùng tên `marine-blocks` và vẫn đọc nội dung `skvn-marine/*` đã lưu. 1.5.3 không tự đổi tên plugin.
+- **Shortcode:** AGENTS vẫn giới hạn shortcode layout chính ở CF7. Shortcode TOC trong plan này chưa được xác nhận lại. Brainstorm đầu 1.5.3 phải chọn giữ shortcode (ngoại lệ có lệnh human) hoặc chỉ dynamic block. Chưa chọn thì không code shortcode.
+- **Post Page stockpile** (plan 078, cũ 1.3.23) là template surface, không phải block TOC. Không gộp hai scope.
+
 ---
 
 ## Context

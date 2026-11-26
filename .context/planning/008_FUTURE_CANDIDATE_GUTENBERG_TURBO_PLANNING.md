@@ -11,6 +11,14 @@ Status: **FUTURE_CANDIDATE**
 
 This file does not change the current milestone. Current milestone remains managed by `.context/MILESTONES.md`.
 
+### Supplement — 2026-11-26
+
+The names below (Gutenberg Supercharger, Gutenberg Remap, Gutenberg Turbo, a full-FSE umbrella, launch slug `gu-supercharger`, product version `0.0.1`) are the historical candidate. **Superseded as identity on 2026-11-04.** The old text stays in this file.
+
+- Identity target is **Marine Blocks** (`marine-blocks`, namespace `marine-blocks/*`, PHP `marine_blocks_`). Theme stays `skvn-marine`. Migration is **1.4.0**, planned, not started. Source: plan 047 and `docs/decisions/gu-supercharger-launch-post-1.5x.md` (amendment 2026-11-04).
+- Marine Blocks is a specialist block set plus patterns. Public launch stays a separate gate **after 1.5.x**. Migration does not reset the version to 0.0.1 and does not cancel older acceptance.
+- Use this file only as the historical packaging note. Do not rename the current plugin from it.
+
 Candidate target:
 
 ```text

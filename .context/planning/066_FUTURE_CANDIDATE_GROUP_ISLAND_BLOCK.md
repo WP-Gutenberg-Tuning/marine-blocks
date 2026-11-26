@@ -18,6 +18,14 @@
 > `docs/standards/css-layout-safety-contract.md` (Gutenberg Width Contract, Container Nesting,
 > Alignment Ownership, Overflow Rule).
 
+### Cập nhật bổ sung — 2026-11-26
+
+Câu current **1.3.20** trong khối trạng thái là snapshot ngày viết. **Superseded.** Current là V1 / 1.3.25. Island vẫn defer 1.4.x, chưa SemVer, chưa start, không lấy số 1.4.4, không chen hàng 1.4.0 → 1.4.3 → Inserter.
+
+- **T1 ở §5.6** (neutralize `.alignwide` chỉ trong theme, selector `body.skvn-full-width-canvas`) là đề xuất 2026-11-12. Với **hộp block của plugin**, hợp đồng 2026-11-19 thắng: GLOBAL A13 và `docs/decisions/canvas-alignment-and-generatepress-exit.md`. Theme vẫn own canvas SKVN cho mọi `.alignfull`. Plugin own hộp block của mình và không phụ thuộc class canvas. 1.3.25 WP1 (plan 092, commit `b88f271`) đã ship reset cho Slider, Collection, Feature Showcase, Category Grid. Step Slider có reset riêng, ngoài lượt WP1. Island nếu là block plugin phải ship reset của chính nó trong zip, cùng geometry `width:100%` / `margin:0`, không thêm một phép `100vw` thứ hai.
+- **GI-T09** (“visual ở theme, block ở plugin”) không có nghĩa chrome mà block cần để đúng hình nằm chỉ trong `style.css` theme.
+- **Q-01** vẫn mở: làm sau 1.4.0, hoặc đặt tên sẵn cho migration. Chưa chọn thì không tạo block mới.
+
 ---
 
 ## 0. Cách đọc tài liệu này

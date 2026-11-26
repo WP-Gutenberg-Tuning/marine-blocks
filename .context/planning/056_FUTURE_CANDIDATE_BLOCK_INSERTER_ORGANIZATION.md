@@ -1,6 +1,13 @@
 # Block Inserter — SVG icons và grouping
 
 Ngày: **2026-11-05**. Status: **PLANNED — chưa triển khai**.
+
+### Cập nhật bổ sung — 2026-11-26
+
+- Câu “Current giữ V1 / 1.3.19” ở §1 superseded. Current là **V1 / 1.3.25**. Inserter vẫn chưa start, không bump, SemVer vẫn TBD, không lấy số 1.4.4.
+- Hàng thứ tự giữ nguyên: 1.4.0 → 1.4.1 → 1.4.2 → 1.4.3 → Inserter. Kho 078 / 091 / 093 / 066 không chen vào hàng này.
+- Inventory §2 là ảnh 2026-11-05. Lúc mở task phải đếm lại. `block.json` đã có thêm `step-slider` và `step-slide` (1.3.24 DONE 2026-11-23). Category label đổi thành Marine Blocks chỉ khi 1.4.0 đã chạy. Trước đó giữ tên source hiện hành.
+
 Human yêu cầu ghi kế hoạch sau khi trực tiếp dùng Inserter: “tui làm ra mà hay bấm nhầm vì không có svg phù hợp cũng như cái grouping phù hợp”.
 
 ## 1. Lịch và scope đã chốt

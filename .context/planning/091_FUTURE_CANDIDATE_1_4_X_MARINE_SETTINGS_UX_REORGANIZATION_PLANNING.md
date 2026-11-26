@@ -4,6 +4,16 @@
 **Recorded:** 2026-11-24 (human: hay quên cách dùng plugin tự dev; cần dọn cài đặt trước khi làm 1.4.x).  
 **Related milestone pointer:** [1.4.1 — SKVN Theme Init Setup UI](../MILESTONES.md) (setup cards); may merge partly into 1.4.1 or follow as separate 1.4.x item after human picks SemVer.
 
+### Supplement — 2026-11-26
+
+The map in §2 is the record at 2026-11-24. These later facts sit beside it. SemVer is still unassigned. This plan is still discussion only.
+
+- **Page centering** is not only SKVN Page Display. Tension OPEN 2026-11-25: content stays left until GeneratePress **Content Container** is changed. Workaround stays on GP-backed V1 sites. A future GP-exit plan owns that geometry. Do not edit `themes/generatepress/`. Do not treat it as a Setup card until that plan exists.
+- **Header data de-dup** is already scheduled with **1.4.1** Setup UI (`TENSIONS_ACTIVE.md`, scheduling update 2026-11-04). It is not a new settings surface in this file.
+- **Plan 078** owns who may edit template presets (admin hub vs Theme Design). This file owns “where do I change X?”. Do not merge the two hubs without a human answer to Q2 here and §9 there.
+- **WP6 hover marker** (plan 089/090, source `08085b2`) is an editor cascade repair. It does not add a settings page. The Core Button Hover row in §2 still describes the product path.
+- **1.4.0** still owns the public menu name. This UX work still follows that identity decision.
+
 ---
 
 ## 1. Problem statement

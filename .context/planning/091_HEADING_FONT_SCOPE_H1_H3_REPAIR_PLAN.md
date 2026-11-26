@@ -1,7 +1,7 @@
 # Heading Font Scope Repair — H1–H3 vs H4
 
 **Date:** 2026-11-25  
-**Status:** APPROVED — human: save plan then implement  
+**Status:** IMPLEMENTED (theme slice, `4d93e93`) — full E2E: see [094](094_HEADING_FONT_SCOPE_SLIDER_INHERIT_COMPREHENSIVE_REPAIR_PLAN.md)  
 **Decision:** `docs/decisions/typography-scope-and-font-loading.md` §6  
 **Related:** Planning archive `029_VER_1_3_6_TYPOGRAPHY_SCOPE_ISOLATION_PLANNING.md`, test `docs/testing/typography-scope-isolation-1.3.6.md`
 

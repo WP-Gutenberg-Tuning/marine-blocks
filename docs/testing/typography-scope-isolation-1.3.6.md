@@ -97,7 +97,7 @@
 
 ## Test HS — Heading font scope (Customizer / Theme Design)
 
-**Planning:** `.context/planning/091_HEADING_FONT_SCOPE_H1_H3_REPAIR_PLAN.md`  
+**Planning:** `.context/planning/091_HEADING_FONT_SCOPE_H1_H3_REPAIR_PLAN.md` (theme), [094](.context/planning/094_HEADING_FONT_SCOPE_SLIDER_INHERIT_COMPREHENSIVE_REPAIR_PLAN.md) (slider + E2E)  
 **Default under test:** `skvn_font_heading_scope` = `h1-h3`, preset **Instrument Serif**
 
 ### HS-01 — H4 uses body font when scope is H1–H3
@@ -146,6 +146,24 @@
 **Steps:** Re-run Test 1 after scope changes.
 
 **Expected:** wp-admin UI font unchanged.
+
+### SL-FONT-01 — Hero Slider H1 matches theme preset (plan 094)
+
+**Pre:** Plugin build includes slider CSS fix (no hard-coded Inter on hero headings).
+
+**Steps:**
+
+1. Scope **H1 – H3**, preset **Instrument Serif**.
+2. Compare Computed `font-family` on H1 inside `.skvn-slider--hero` vs H1 in main content (e.g. section heading).
+3. Switch preset to **Barlow**, publish, repeat.
+
+**Expected:**
+
+- Hero H1 and core H1 use the same computed stack (theme token / preset).
+- No winning rule from `.skvn-slider--hero` forcing Inter.
+- Barlow: both surfaces show Barlow, not a stuck Inter.
+
+**Evidence:** Two Computed screenshots (hero H1 + core H1) per preset.
 
 ---
 

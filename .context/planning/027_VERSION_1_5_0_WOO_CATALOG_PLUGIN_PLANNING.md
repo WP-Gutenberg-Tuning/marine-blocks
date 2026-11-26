@@ -4,6 +4,17 @@
 > Đọc toàn bộ file này trước khi bắt đầu bất kỳ task nào liên quan đến milestone 1.5.0.
 > Không cần tìm kiếm thêm context ở nơi khác — nếu thiếu, ghi vào phần Open Questions.
 
+### Cập nhật bổ sung — 2026-11-26
+
+Câu “không cần tìm kiếm thêm context” ở trên là luật của bản brainstorm 2026-06. **Superseded.** Khi mở 1.5.0 phải đọc thêm MILESTONES §1.5.0, plan 047 nếu 1.4.0 đã hoặc đang chạy, GLOBAL A13, và decision canvas 2026-11-19. Schema và acceptance trong file này giữ nguyên, chưa PASS, chưa start.
+
+- **Không có block `skvn-marine/collection`.** Consumer hiện tại là `skvn-marine/product-collection` và `skvn-marine/post-collection`. Sau 1.4.0, tên đích là `marine-blocks/*`, kèm compatibility tên cũ. Filter InspectorControls và optional-read phải bám đúng tên đang đăng ký lúc start, không bám tên gộp trong sơ đồ §2.
+- **CSS card** thuộc plugin blocks và đi cùng zip plugin (A13, 2026-11-19). Theme own canvas SKVN. Catalog own màu semantic (cert, tag, origin) qua CSS variables, như bảng CSS ownership đã chốt 2026-06-18.
+- **Single product page** đã có design controls ở 1.3.22 (DONE_WITH_CARRY_OVER). Field MOQ, Lead Time, certification, spec sheet vẫn là scope 1.5.0. Archive card plan 060 và PDP related là consumer thêm khi optional-read; không đổi query owner của Collection.
+- **1.4.3 Interactive Illustrated Map** không đưa dữ liệu map vào Woo Catalog (MILESTONES §1.4.3).
+- **Gate 1.3.7 onsite** trong MILESTONES vẫn là điều kiện đã ghi. Milestone sau chưa đóng gate đó (1.3.16 vẫn PENDING). Step Slider không còn là “foundation 1.3.10 để kế thừa”: 1.3.24 đã DONE 2026-11-23 và không tự vào 1.5.0.
+- Plugin `woo-catalog`, prefix `woo_catalog_`, và luật blocks không `require` file catalog vẫn đúng.
+
 ---
 
 ## 1. Plugin Identity

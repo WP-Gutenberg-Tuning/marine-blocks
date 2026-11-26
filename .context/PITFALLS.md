@@ -27,6 +27,17 @@
 - **Evidence:** `src/step-slider/edit.tsx` `sanitizeProgressHex` + TextControl; `modules/step-slider-render/step-slider-render.php` `sanitize_hex_color`; `.context/planning/083_VER_1_3_24_STEP_SLIDER_SETTINGS_PARITY_PLAN.md` §13; `TENSIONS_ACTIVE.md` 2026-11-18 13:36.
 - **Tránh:** Trước task màu block: grep `PanelColorGradientSettings` | `ColorPalette` | `wp--preset--color` trong repo + đọc `AGENTS.md` SKVN Editor Controls. Decision memo / plan phải nêu **WP pattern**, không chỉ “sanitize hex”. Không kết luận “đủ để code settings” khi còn lệch design system.
 
+### AP-16 — Hotfix editor crash đổi UI chrome đã ship (sidebar icon shift) [2026-11-25]
+
+- **Case:** Sau `22370c2` (DP-20, vipafood React #130), tab **Marine Blocks** đóng hiện dashicon `admin-customizer` (human: “cây bút”); mở sidebar đổi sang logo SVG → **shift** trên rail. Trước `22370c2` (từ `42fecd2` plan 080) tab luôn `MarineBlocksSidebarIcon` khi có `iconUrl`.
+- **Lỗi của agent:** (1) Giả thuyết “custom icon + useSelect góp #130” → gate `icon = isOpen && …` **trên surface user nhìn mặc định** (sidebar đóng). (2) Không chạy acceptance chrome (plan 080 / ISB-*). (3) Gộp workaround hợp lý (lazy panels) với thay đổi **brand** không có human approve. (4) Ghi DP-20 “Fixed” mà không ghi regression UX đối lập.
+- **Cơ chế:** `PluginSidebar` prop `icon` đổi kiểu string Dashicon ↔ React component 24×24 theo `isOpen` — metrics khác → nhảy layout; không phải lỗi CSS hover/selected.
+- **Phân rã đúng:** Giữ lazy `PostDesignSidebarPanels`, shell `useThemeDesign`, product `useEntityProp` guard, wrappers DP-20 — **không** gate branded `icon` bằng `isOpen`. `MarineBlocksSidebarIcon` chỉ `useSelect` tên sidebar cho class `.is-open`; không cần unmount cả component khỏi tab đóng.
+- **Rule (workflow):** Hotfix crash/editor (#130, mount guard) — **không đổi** icon, label, vị trí tab/pin đã nghiệm thu trừ human approve hoặc test chrome trước-sau. Trước sửa: `git show parent:…` + plan acceptance. Map đúng surface (block ⋮ ≠ sidebar tab — bảng DP-20). Crash fix tách commit/section khỏi chrome nếu có thể.
+- **Fixed (source 2026-11-25, chưa onsite PASS):** `src/design-sidebar/index.tsx` — `icon = iconUrl ? MarineBlocksSidebarIcon : 'admin-customizer'` (bỏ `isOpen &&`). Phân tích workflow: `docs/workflows/agent-hotfix-editor-chrome-regression-method.md`.
+- **Evidence:** Commit `22370c2`; parent `c6c1864` `design-sidebar/index.tsx`; plan [080](.context/planning/080_FUTURE_CANDIDATE_MARINE_BLOCKS_SIDEBAR_ICON_STATES_PLANNING.md); DP-20 § Fixed icon **[CORRECTED]**.
+- **Tránh:** Coi “giảm re-render” là đủ mà không verify tab đóng. Deploy DP-20 mà không nhắc human kiểm icon rail. Dùng `admin-customizer` làm icon Marine Blocks khi bootstrap đã có `iconUrl`.
+
 ### AP-13 — Kiểm DOM sau compile rồi bỏ sót CSS cache của first response
 
 - **Case2026-11-09:** header Home đẹp sau tải nhưng co/thiếu lúc đầu trên desktop. Agent trước đó chỉ xem computed DOM sau WindPress compiler:27212ký tự CSS có menu. Raw HTML thực trả cache21218ký tự, thiếu companion và utilities header; VFS `/mhf-header.css` đã mới.
@@ -789,6 +800,7 @@ Marine Blocks chạm **bốn loại “menu/panel” khác nhau**. Nhầm surfac
 - **Cơ chế (suy luận có bisect):** `registerPlugin` **luôn** render `DesignSidebar` → `PluginSidebar` với `icon={ MarineBlocksSidebarIcon }` (custom component + `useSelect` plan 080). Mỗi re-render editor (kể cả `onToggle` dropdown block ⋮) chạy lại nhánh icon/panel; stack vẫn `components.min.js`, **không** chứng minh component JSX cụ thể từ minify — bisect chỉ Marine design.
 - **Không phải (lượt 2):** Product `useEntityProp` sau shell fix; `block-content-actions` (`contentActions: false`); Rank Math; page-display theme khi gỡ design đã OK.
 - **Fixed (source 2026-11-24):** `src/design-sidebar/index.tsx` — (1) **`icon`:** chỉ truyền `MarineBlocksSidebarIcon` khi `getActiveGeneralSidebarName() === 'skvn-marine-design/design'`; khi đóng dùng Dashicon `admin-customizer`. (2) **Mount panel:** children sidebar (`PostDesignSidebarPanels`) chỉ khi `isOpen`; `useThemeDesign` giữ trên shell luôn mount để không discard draft Theme Design. **Onsite:** chờ build/deploy + verify 1–3 (page ⋮; mở/đóng sidebar icon; draft tab Plugin).
+- **[CORRECTED 2026-11-25 — icon, AP-16]:** Mục (1) gây regression chrome (tab đóng = cây bút, mở = shift). **Không** giữ: branded icon phải luôn khi `iconUrl` (plan 080). Giữ mục (2) + wrappers/asset. Chi tiết `docs/workflows/agent-hotfix-editor-chrome-regression-method.md`.
 - **Chẩn đoán nhanh:** Lệnh luôn `wp.plugins.unregisterPlugin( '…' )` — không gọi `unregisterPlugin` trần. Reload editor trước mỗi vòng bisect. Liệt kê plugin: `Object.values( wp.plugins.getPlugins() ).map( ( p ) => p.name )` — không tin `Object.keys` khi runtime trả dạng lạ.
 - **Quy ước:** `PluginSidebar` `icon` custom (component có hook) — cân nhắc chỉ mount khi sidebar active, hoặc Dashicon khi đóng (plan 080 hover/selected CSS vẫn áp khi panel mở).
 
@@ -916,3 +928,66 @@ Promise.all([
 });
 // Chọn block → Options (⋮). Clipboard/content-actions: "not registered" là bình thường khi block_clipboard off.
 ```
+
+### DP-21 — Sửa scope font theme xong hero slider vẫn sans: plugin Hero đè specificity, nửa deploy [2026-11-25]
+
+- **Case:** https://vipafood.com/home/ — Customizer **Instrument Serif**, scope **H1–H3**. H1 core (“Why Choose Us”) serif; **hai H1 trong `.skvn-slider--hero`** sans (Inter / system-ui). Human: “sửa vẫn bị” sau lượt theme (gỡ `font-family` global h1–h6, Customizer out-of-scope `h4→body`). Browser audit: `docs/testing/typography-vipafood-home-font-scope-investigation.md`.
+- **Triệu chứng dễ nhầm:** Tưởng scope Customizer hỏng hoặc commit theme làm hỏng slider; thực tế **một nửa đúng** (H4 onsite PASS sau theme 1.3.25), **một nửa là plugin chưa align** plan 044 (theme own typography tokens; Hero plugin chỉ own **color**).
+- **Cơ chế (cascade):**
+
+| Rule | Selector (live) | Specificity (ước lượng) |
+|------|------------------|---------------------------|
+| Plugin Hero | `.skvn-slider--hero :where(h1,…,h6).wp-block-heading { font-family: Inter,… }` | **(0,2,1)** — `:where()` không tăng |
+| Customizer tag | `body:not(.wp-admin) h1 { font-family: var(--skvn-font-heading) }` | (0,1,2) — **thua** |
+| Theme tĩnh cũ (trước 1.3.25) | `body:not(.wp-admin) h1…h6, .wp-block-heading { font-family: var(--skvn-font-heading) }` | Mọi heading serif → **H4 trông sai scope**; đôi khi chem thua Inter trên hero tùy thứ tự |
+
+Plan 044 §4: không patch `font-family` trong slider contrast repair — Inter trong `src/slider/style.css` + `@import` là **nợ / lệch contract**, không phải product vĩnh viễn (plan [094](.context/planning/094_HEADING_FONT_SCOPE_SLIDER_INHERIT_COMPREHENSIVE_REPAIR_PLAN.md)).
+
+- **H4 serif (lịch sử vs hiện tại):** Trên live **2026-11-25 ~11:57**, H4 duy nhất **sans** — Customizer đã có `h4,h5,h6{font-family:var(--skvn-font-body)}`; không class `has-skvn-heading-font-family`. Nếu human thấy H4 serif **trước** deploy theme sáng cùng ngày → LIKELY rule tĩnh h1–h6 (delta ~41 byte `font-family` trong `style.css`), không phải scope PHP sai.
+- **Deploy gap (hai chiều — đừng zip mù):**
+  - **Theme-only deploy** của fix scope → hero vẫn sans → “fail” dù Customizer + H4 đúng.
+  - **Live plugin có thể mới hơn repo local** (fill-transparent, parallaxAdvanced, …) — zip plugin từ dev **có thể downgrade** prod; gỡ Inter nên là patch trên **base đã sync**, hoặc deploy **theme shim** trước.
+  - Đừng kết luận deploy từ commit hash remote nếu commit chỉ local (audit: SHA không có trên GitHub).
+
+- **Rule:**
+  1. Typography lớp B (`skvn_font_preset` + `skvn_font_heading_scope`) là **owner tag** `body` / `.editor-styles-wrapper` — **không** tự áp được vào rule component plugin có specificity cao hơn `body hN`.
+  2. Task “heading scope” / 091: checklist bắt buộc **SL-FONT-01** — so `font-family` H1 **trong** `.skvn-slider--hero` vs H1 core (`docs/testing/typography-scope-isolation-1.3.6.md`).
+  3. Sửa product đúng: **gỡ `font-family` Inter** khỏi `.skvn-slider` / `.skvn-slider--hero … .wp-block-heading` trong plugin (`plan 094` P1); tùy chọn gỡ `@import` Inter khi không còn reference.
+  4. **Mitigation prod** (khi chưa rebuild plugin an toàn): theme inline `skvn-font-preset` thêm  
+     `body:not(.wp-admin) .skvn-slider--hero h{N}.wp-block-heading` (in/out scope mirror Customizer) — specificity **>** plugin hero rule (`inc/customizer.php`, helper `skvn_marine_scoped_slider_hero_*`).
+  5. Gỡ rule `font-family` global trên mọi `.wp-block-heading` trong theme **chỉ an toàn** khi Customizer enqueue ổn định **và** đã xử lý slider (plugin hoặc shim).
+
+- **Không phải:**
+  - Block H4 lưu `skvn-heading` preset (live: không có class font trên H4).
+  - Chỉ cần đổi scope Customizer sang `all` để “sửa” hero — hero thua Inter, không phải thiếu scope.
+  - Coi tension “slider-only Inter tạm” là lý do giữ Inter vĩnh viễn trên marketing site khi human đã chọn preset serif.
+
+- **Fixed (source 2026-11-25, onsite hero chưa PASS cho đến khi deploy theme shim và/hoặc plugin build):**
+  - Plugin: `src/slider/style.css` — bỏ `@import` Inter, bỏ `font-family` trên `.skvn-slider` và hero headings (giữ size/weight/color inherit 044).
+  - Theme: `skvn_marine_scoped_slider_hero_heading_selector()` + out-of-scope twin trong `skvn_marine_build_font_preset_css()`.
+  - Preset `instrument-be-vietnam` — orthogonal (body Be Vietnam Pro).
+
+- **Verify onsite (copy):** View source có inline `skvn-font-preset` với rule `body .skvn-slider--hero h1.wp-block-heading`; fetch `build/style-view.ts.css` — không còn `font-family: Inter` trên `.skvn-slider--hero` sau plugin deploy; DevTools winning rule trên hero H1 = Instrument stack, khớp “Why Choose Us”.
+
+- **Evidence:** Plan [091](.context/planning/091_HEADING_FONT_SCOPE_H1_H3_REPAIR_PLAN.md), [094](.context/planning/094_HEADING_FONT_SCOPE_SLIDER_INHERIT_COMPREHENSIVE_REPAIR_PLAN.md); `inc/customizer.php`; `wp-content/plugins/skvn-marine-blocks/src/slider/style.css`; `docs/decisions/typography-scope-and-font-loading.md` §6; onsite investigation 2026-11-25.
+
+- **Tránh:** Nghiệm thu theme scope chỉ bằng H1 ngoài slider. Deploy theme fix scope mà không kiểm hero. Push zip plugin từ repo local khi live plugin drift. Dùng `!important` trên tag để “thắng” block typography editor. Quên rebuild plugin sau sửa `src/slider/style.css` (enqueue `build/style-view.ts.css`, không file src).
+
+### DP-22 — `step-slide` validation fail: `save` đổi overlay DOM nhưng post body vẫn `is-overlay-*` [2026-11-25]
+
+- **Case:** Editor onsite (minhhaifishery) — `Block validation failed for skvn-marine/step-slide`. Content từ DB: `<span class="skvn-step-slide__overlay is-overlay-medium"></span>`. `save` hiện tại sinh: `<span class="skvn-step-slide__overlay" style="opacity:1"></span>`. Gutenberg so chuỗi HTML đã lưu với output `save()` — khác class + khác có/không inline `opacity`.
+- **Nguyên nhân gốc:**
+  1. **Hai thế hệ serialize cùng block:** Plan 079 / giai đoạn 1 Step Slider — `overlayPreset` → class `is-overlay-light|medium|strong` trên overlay, không inline opacity khi 100%. Entry `saveOverlayPresetClass` trong `src/step-slide/deprecated.tsx` (commit `42fecd2`, plan 080 sidebar cùng lượt) **vẫn là sự thật của post body đã publish**.
+  2. **Pivot visual 081 không đồng bộ save:** Plan 081 chuyển gradient overlay sang CSS `.skvn-step-slide__overlay` trong `src/step-slider/style.css`, dùng `overlayOpacity` inline; `overlayPreset` không còn paint UI nhưng attribute vẫn trong `block.json`. Agent/dev đổi `src/step-slide/save.tsx` chỉ còn `style={{ opacity }}` **mà không** giữ class `is-overlay-*` → mọi slide lưu trước đó validation fail dù frontend PHP `render_callback` vẫn chạy.
+  3. **`deprecated` ≠ thay `save` hiện tại:** Mảng `deprecated` chỉ giúp **parse** markup cũ; validation so **current** `save` với HTML trong comment. Không tự migrate khi chỉ thêm deprecated row.
+  4. **PHP lệch TS (phụ):** `modules/step-slider-render/step-slider-render.php` cũng chỉ in `style="opacity:…"` — không gây validation (editor so save vs DB) nhưng lệch contract nếu so sánh dynamic render với static save.
+- **Không phải:** Attribute `overlayPreset` “chết” trong DB (vẫn default `medium`). Lỗi InnerBlocks whitespace (`</div> `). Class `is-overlay-medium` không có rule riêng trong CSS mới — gradient nằm ở `.skvn-step-slide__overlay`; class preset là **legacy serialize + tương thích**, không phải ba mức rgba cũ của B.
+- **Rule:**
+  1. Đổi markup `save` của block đã có content → **so byte** với deprecated save hoặc sample post thật trước deploy; hoặc migration + bump `deprecated`, hoặc khôi phục serialize tương thích.
+  2. Step slide overlay contract (sau fix 2026-11-25): class `skvn-step-slide__overlay is-overlay-{light|medium|strong}`; inline `opacity` **chỉ** khi `overlayOpacity !== 100` (khớp DB không có `style` ở 100%). Helper: `src/step-slide/overlay-preset.ts` dùng chung `save.tsx` + `edit.tsx`.
+  3. `render_callback` PHP phải cùng contract với `save` để audit/zip không lệch tưởng tượng.
+- **Fixed (source 2026-11-25, commit `470bc97`, chưa human reopen editor PASS):** `overlay-preset.ts`; `save.tsx` / `edit.tsx` / `step-slider-render.php` align `saveOverlayPresetClass` khi opacity 100%.
+- **Evidence:** Console `blocks.min.js` validation diff (user report 2026-11-25); `src/step-slide/deprecated.tsx` `saveOverlayPresetClass`; plan [079](.context/planning/079_VER_1_3_24_FULLSCREEN_STEP_SLIDER_EXECUTION_PLAN.md) §save, [081](.context/planning/081_VER_1_3_24_STEP_SLIDER_FRONTEND_VISUAL_PLAN.md) overlay; plan [086](.context/planning/086_VER_1_3_24_STEP_SLIDER_EDITOR_STAGE_EXECUTION_PLAN.md) (deprecated giữ class, không đổi save cũ).
+- **Tránh:** Coi plan 081 “bỏ preset paint” = được xóa class trong save. Chỉ sửa `edit.tsx` preview mà không sửa `save.tsx`. Deploy build mới không mở lại page có step-slider trong editor. Thêm `style="opacity:1"` khi DB không có style (default 100). Sửa hàm trong `deprecated.tsx` để “match current save” — comment file cấm; sửa `save` hiện tại hoặc migration riêng.
+- **Regression ledger (debug, 2026-11-25):** Human minhhaifishery page `877` — validation overlay + background editor lệch + autosave 500; “vài commit trước còn OK”. Bisect serialize: `22910f4`/`457adb3` bỏ `is-overlay-*` trên current save, DB phase 1 giữ `is-overlay-medium`. Artifact + checklist: `docs/testing/step-slide-validation-regression-ledger.md`.
+- **Prevention (2026-11-26, source guard, onsite still OPEN):** Pre-merge `tools/tests/step-slide-save-contract.test.mjs` must stay green for overlayPreset medium and overlayOpacity 100 (class `is-overlay-medium`, no `style="opacity:1"`; fixture is the published span / `saveOverlayPresetClass`, not the older gradient save). Post-build, `build/index.ts.js` must contain `is-overlay-` before zip (`quick-verify-1.3.25.mjs`). Release follows ledger `## Deploy vs code fix`. A later save-markup change extends this fixture or adds a new deprecated row. Do not edit a deprecated save to match a broken current save.
