@@ -36,6 +36,14 @@ assert.match(
 	'WP1: alignfull reset margin-left 0 in built slider CSS',
 );
 
+const builtEditor = resolve( plugin, 'build/index.ts.js' );
+assert.ok( existsSync( builtEditor ), 'build/index.ts.js exists — run npm run build in plugin' );
+assert.match(
+	readFileSync( builtEditor, 'utf8' ),
+	/is-overlay-/,
+	'step-slide: built editor bundle contains is-overlay-',
+);
+
 const custom = readFileSync( themeCustomizer, 'utf8' );
 assert.match( custom, /instrument-be-vietnam/, 'font preset instrument-be-vietnam' );
 assert.match( custom, /skvn_marine_scoped_slider_hero_heading_selector/, 'theme hero heading specificity shim' );

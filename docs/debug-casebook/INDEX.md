@@ -14,6 +14,9 @@ Registry chính của các án lệ kỹ thuật trong SKVN Marine.
 | `CASE-006` | Slider / Gutenberg | [Slider Editor Arrow Preview CSS Cascade](slider/006_SLIDER_EDITOR_ARROW_PREVIEW_CSS_CASCADE.md) | `PROVEN · FIXED · REGRESSION_GUARDED` | Editor decorative control phải thắng `.editor-styles-wrapper button` — verify computed trong iframe |
 | `CASE-007` | Core Control | [Button Hover CSS Vars Built Not Emitted](core-control/007_BUTTON_HOVER_CSS_VARS_BUILT_NOT_EMITTED.md) | `PROVEN · FIXED · REGRESSION_GUARDED` | Scoped `var()` cần rule define custom properties trên cùng scope — build array ≠ emit CSS |
 | `CASE-008` | Gutenberg / editor assets | [Editor Frame CSS Extracted Not Enqueued](gutenberg/008_EDITOR_FRAME_CSS_EXTRACTED_NOT_ENQUEUED.md) | `PROVEN · FIXED` (source; onsite pending) | Source/build CSS ≠ stylesheet được nạp; chuyển visual owner phải nối đủ asset graph |
+| `CASE-009` | Hosting / PHP | [REST save 500 undefined iconv](hosting/009_REST_SAVE_500_UNDEFINED_ICONV.md) | `PROVEN` (host chưa bật `iconv`) | 500 trong `polyfill-mbstring` + `iconv()` + `mb_check_encoding(..., 'ASCII')` là thiếu extension PHP, không phải block có tên trong chuỗi bị kiểm |
+| `CASE-010` | Hosting / REST | [REST 403 Cookie check failed](hosting/010_REST_COOKIE_INVALID_NONCE.md) | `PROVEN` | `rest_cookie_invalid_nonce` là nonce `wp_rest` hết hiệu lực, không phải plugin trong URL và không phải cookie trình duyệt hết hạn |
+| `CASE-011` | Slider | [Content Container crop and ready height](slider/011_STEP_SLIDER_CONTENT_CONTAINER_CROP_AND_READY_HEIGHT.md) | `PROVEN` (nền ảnh làm sau) | Nền ảnh phủ kín hộp slide và tự giữ focal. Theme không được đổi crop. `is-ready` là việc chiều cao riêng |
 
 ## Guides
 

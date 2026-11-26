@@ -28,6 +28,9 @@ Lỗi quy trình/validation của Content Actions (review `0a53a2d`, 2026-11-05)
 | PDP related panel bật, frontend không đổi | Native Woo related (placeholder + nút outline); không có `.skvn-related-shared-card` | Theme chưa cập nhật (swap ở theme); option/meta owner off; gate `assets_ready`; path Woo; spread `override` | Pitfall 12, [DP-11](../../.context/PITFALLS.md#dp-11--pdp-related-panel-editor-bật-skvn-cards-frontend-vẫn-woo-native-2026-11-15) |
 | Step Slider tràn ngang sau build plugin | `clientWidth` 1905 / `scrollWidth` 1945; slider `x=-40` width 1985 | GP `.alignfull` −40px; reset chỉ ở theme `style.css`; zip plugin không chứa theme | Pitfall 13, [DP-12](../../.context/PITFALLS.md#dp-12--npm-run-build--zip-plugin--theme-stylecss-gp-alignfull-bleed-còn-khi-reset-chỉ-nằm-theme-2026-11-19) |
 | Nút editor có `icon="plus-alt2"` nhưng không có dấu cộng | Chữ "Add slide" hiện, glyph trống | Dashicon font chỉ ở document admin; canvas iframe không có `dashicons.css` | Pitfall 15, [DP-14](../../.context/PITFALLS.md#dp-14--dashicon-string-không-vẽ-glyph-trong-canvas-iframe-2026-11-20) |
+| REST Update/autosave 500, message có `iconv()` | Critical error khi lưu page có chữ không ASCII (`cá`). Xóa iThemes trong wp-admin không được, plugin vẫn còn | PHP web thiếu extension `iconv`. Gỡ thư mục plugin bằng File Manager nếu cần dừng caller; hết hẳn thì bật `iconv` | [CASE-009](hosting/009_REST_SAVE_500_UNDEFINED_ICONV.md) |
+| Admin “cookie hết hạn”, REST 403 | `rest_cookie_invalid_nonce`, message `Cookie check failed`. Lâu lâu, tab admin mở lâu | Nonce `wp_rest` hết hạn hoặc lệch session. Reload trang admin | [CASE-010](hosting/010_REST_COOKIE_INVALID_NONCE.md) |
+| Step Slider nền ảnh lệch theo Content Container | Default/Contained đổi crop. Ảnh là background, phải phủ kín và giữ focal. Làm sau | Theme đổi bề rộng cột. Nền không được đọc chiều rộng đó | [CASE-011](slider/011_STEP_SLIDER_CONTENT_CONTAINER_CROP_AND_READY_HEIGHT.md) |
 
 ---
 
