@@ -35,7 +35,6 @@ import {
 } from '../step-slide/fill-preset';
 import { useEditorPreviewFrame } from '../shared/editor-preview-frame';
 import { StepSliderEditorFocusContext } from './editor-focus';
-import { stepSliderTextColumnClass } from './save';
 
 import './editor.css';
 
@@ -678,7 +677,6 @@ export const Edit = memo( function StepSliderEdit( {
 
 	const blockCount = snapshot.steps.length;
 	const heightClass = stepSliderHeightModeClass( heightMode );
-	const textColumnClass = stepSliderTextColumnClass( textColumn );
 	const editorAlignClass = editorAlignmentClass( attributes.align );
 	const frameRef = useEditorPreviewFrame();
 	const storedClassName = attributes.className ?? '';
@@ -696,9 +694,7 @@ export const Edit = memo( function StepSliderEdit( {
 
 	const blockProps = useBlockProps( {
 		ref: frameRef,
-		className: `skvn-step-slider skvn-step-slider--editor skvn-editor-preview-frame ${ heightClass }${
-			textColumnClass ? ` ${ textColumnClass }` : ''
-		}`,
+		className: `skvn-step-slider skvn-step-slider--editor skvn-editor-preview-frame ${ heightClass }`,
 		'data-fill-preset': activePresetSlug,
 		'data-text-animation': textAnimationValue,
 		style: {
@@ -779,6 +775,15 @@ export const Edit = memo( function StepSliderEdit( {
 			/* translators: %d: height of each bottom step tab in pixels */
 			__( 'Tab height: %dpx', 'skvn-marine-blocks' ),
 			tabHeightPx
+		)
+	);
+	statusParts.push(
+		sprintf(
+			/* translators: %s: Full screen or Contained */
+			__( 'Text Column: %s', 'skvn-marine-blocks' ),
+			textColumn === 'contained'
+				? __( 'Contained', 'skvn-marine-blocks' )
+				: __( 'Full screen', 'skvn-marine-blocks' )
 		)
 	);
 	const statusText = statusParts.join( ' · ' );
@@ -974,6 +979,9 @@ export const Edit = memo( function StepSliderEdit( {
 						{ countText }
 					</span>
 				</div>
+				<p className="skvn-step-slider-editor__status">
+					{ statusText }
+				</p>
 				{ ! snapshot.supported && (
 					<Notice isDismissible={ false } status="warning">
 						{ __(
@@ -1133,9 +1141,6 @@ export const Edit = memo( function StepSliderEdit( {
 				) }
 				</div>
 				<div className="skvn-step-slider-editor__footer">
-					<p className="skvn-step-slider-editor__status">
-						{ statusText }
-					</p>
 					{ snapshot.canAdd && (
 						<Button
 							className="skvn-step-slider-editor__add"

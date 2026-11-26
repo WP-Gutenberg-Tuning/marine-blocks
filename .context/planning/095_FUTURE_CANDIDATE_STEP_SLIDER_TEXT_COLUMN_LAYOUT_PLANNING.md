@@ -52,7 +52,7 @@ Source 2026-11-26 không dán nguyên khối CSS trên. `max-width: min(46rem, 1
 
 Ảnh, overlay, tab, mũi tên, chiều cao shell không nằm trong selector này.
 
-Editor dùng cùng rule trong `editor.css`, scope `.skvn-step-slider--editor`. Không `max-width: none` trên root slider và không trên mọi `.wp-block` con. A5.12: chiều ngang root vẫn là hộp căn lề. Contained chỉ thu cột chữ bên trong stage.
+Editor canvas không đổi chỗ chữ khi đổi Text Column (human 2026-11-26). Class `is-text-contained` chỉ có trên frontend (`save()` và PHP). Dòng trạng thái dưới hàng tiêu đề ghi `Text Column: Full screen` hoặc `Text Column: Contained`. Nút Add step ở footer.
 
 ## 4. Dữ liệu
 
@@ -107,7 +107,7 @@ Cấm:
 - [ ] Contained: mép trái cột chữ trùng mép một hộp 1200px căn giữa slide. Ảnh trước và sau khi bật setting cùng focal, cùng `getBoundingClientRect()` trên `.skvn-step-slide__image`.
 - [ ] Đổi Content Container GeneratePress (Default / Contained / Full Width) không đổi rect ảnh và không tự đổi `textColumn`.
 - [ ] `textPosition` trái / giữa / phải vẫn căn trong hộp contained.
-- [ ] Editor và frontend cùng công thức. Không dùng `--content-width` của GeneratePress.
+- [ ] Frontend dùng công thức wide. Editor canvas không đổi cột chữ. Không dùng `--content-width` của GeneratePress.
 - [ ] PHP và `save()` cùng điều kiện class.
 
 ## 7. Ngoài scope
@@ -152,6 +152,6 @@ Bỏ vì nó chỉ đè editor, gỡ `max-width` của cả heading và nút, v�
 
 Human lệnh "làm theo plan". Không gán SemVer. Current vẫn 1.3.25. Không bump, không commit, không build. Onsite chưa chạy, chưa PASS.
 
-Class `is-text-contained` chỉ khi attribute đã đọc là `contained`. `save()`, editor `useBlockProps`, và PHP `skvn_marine_blocks_normalize_step_text_column()` cùng điều kiện. Thiếu hoặc sai = full screen, không thêm class.
+Class `is-text-contained` chỉ khi attribute đã đọc là `contained`. `save()` và PHP `skvn_marine_blocks_normalize_step_text_column()` cùng điều kiện. Editor không gắn class này. Thiếu hoặc sai = full screen, không thêm class.
 
 CSS lệch khối ở §3 vì used width: `max-width: 46rem` trên `.skvn-step-slide__content` thắng `width: 1200px`, hộp còn ~46rem và căn giữa, mép trái không trùng cột wide. Source giữ hộp `min(100%, var(--wp--style--global--wide-size, 1200px))` và đặt `max-width: min(46rem, 100%)` lên con trực tiếp để độ dài dòng không thành 1200px. Ba vị trí có `margin-inline: auto` riêng dưới `.is-text-contained`, rule full screen không đổi. Ảnh, focal, overlay, `is-ready` không đụng. Không dán CSS §8.

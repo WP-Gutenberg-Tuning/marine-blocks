@@ -41,7 +41,7 @@
 	align-items: center;
 	flex-wrap: wrap;
 	gap: 10px;
-	margin-bottom: 16px;
+	margin-bottom: 6px;
 }
 
 .skvn-step-slider-editor__mark {
@@ -211,38 +211,6 @@
 	align-items: stretch;
 	margin-left: 0;
 	text-align: left;
-}
-
-/* Same column formula as style.css. left/right clear the focused-stage
- * 6% / 24% insets so this width is the one on screen. The slide root
- * keeps the canvas alignment box. */
-.skvn-step-slider--editor.is-text-contained
-	.skvn-step-slider-editor__stage
-	.skvn-step-slide__content {
-	left: 0;
-	right: 0;
-	width: min(100%, var(--wp--style--global--wide-size, 1200px));
-	max-width: min(100%, var(--wp--style--global--wide-size, 1200px));
-	margin-inline: auto;
-}
-
-.skvn-step-slider--editor.is-text-contained
-	.skvn-step-slider-editor__stage
-	.skvn-step-slide__content.is-position-left,
-.skvn-step-slider--editor.is-text-contained
-	.skvn-step-slider-editor__stage
-	.skvn-step-slide__content.is-position-center,
-.skvn-step-slider--editor.is-text-contained
-	.skvn-step-slider-editor__stage
-	.skvn-step-slide__content.is-position-right {
-	margin-inline: auto;
-}
-
-.skvn-step-slider--editor.is-text-contained
-	.skvn-step-slider-editor__stage
-	.skvn-step-slide__content
-	> * {
-	max-width: min(46rem, 100%);
 }
 
 .skvn-step-slider-editor__stage--focused
@@ -628,13 +596,13 @@
 .skvn-step-slider-editor__footer {
 	display: flex;
 	align-items: center;
-	justify-content: space-between;
+	justify-content: flex-end;
 	gap: 12px;
 	margin-top: 44px;
 }
 
 .skvn-step-slider-editor__status {
-	margin: 0;
+	margin: 0 0 16px;
 	color: #59677a;
 	font-size: 12px;
 }
