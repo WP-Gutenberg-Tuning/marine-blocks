@@ -183,6 +183,56 @@
 		);
 }
 
+/* step-overlay-vars: horizontal stops follow text position.
+   Half the text-side opacity at 44%. Far opacity at 70%.
+   Bottom fade stays 60% at the bottom, clear at 26% of the height.
+   The clear stop is 0.01%, not 0%. The build strips 0% inside color-mix
+   to a bare 0, and that bare 0 drops the whole background.
+   A span without these variables keeps the rule above.
+   Background only: this does not change width, alignment, or overflow. */
+
+.skvn-step-slide__overlay[style*="--skvn-step-overlay-color"] {
+	background:
+		linear-gradient(
+			0deg,
+			color-mix(in srgb, var(--skvn-step-overlay-color, #040c14) 60%, transparent) 0%,
+			color-mix(in srgb, var(--skvn-step-overlay-color, #040c14) 0.01%, transparent) 26%
+		),
+		linear-gradient(
+			var(--skvn-step-overlay-angle, 90deg),
+			color-mix(in srgb, var(--skvn-step-overlay-color, #040c14) calc(var(--skvn-step-overlay-text, 84) * 1%), transparent) 0%,
+			color-mix(in srgb, var(--skvn-step-overlay-color, #040c14) calc(var(--skvn-step-overlay-text, 84) * 0.5 * 1%), transparent) 44%,
+			color-mix(in srgb, var(--skvn-step-overlay-color, #040c14) calc(var(--skvn-step-overlay-far, 0) * 1%), transparent) 70%
+		);
+}
+
+/* step-overlay-direction:left */
+.skvn-step-slide:has( .skvn-step-slide__content.is-position-left ) {
+	--skvn-step-overlay-angle: 90deg;
+}
+
+/* step-overlay-direction:right */
+.skvn-step-slide:has( .skvn-step-slide__content.is-position-right ) {
+	--skvn-step-overlay-angle: 270deg;
+}
+
+/* step-overlay-direction:center — text opacity at the middle, far opacity at both edges.
+   Text column contained does not change this direction. */
+.skvn-step-slide:has( .skvn-step-slide__content.is-position-center ) .skvn-step-slide__overlay[style*="--skvn-step-overlay-color"] {
+	background:
+		linear-gradient(
+			0deg,
+			color-mix(in srgb, var(--skvn-step-overlay-color, #040c14) 60%, transparent) 0%,
+			color-mix(in srgb, var(--skvn-step-overlay-color, #040c14) 0.01%, transparent) 26%
+		),
+		linear-gradient(
+			90deg,
+			color-mix(in srgb, var(--skvn-step-overlay-color, #040c14) calc(var(--skvn-step-overlay-far, 0) * 1%), transparent) 0%,
+			color-mix(in srgb, var(--skvn-step-overlay-color, #040c14) calc(var(--skvn-step-overlay-text, 84) * 1%), transparent) 50%,
+			color-mix(in srgb, var(--skvn-step-overlay-color, #040c14) calc(var(--skvn-step-overlay-far, 0) * 1%), transparent) 100%
+		);
+}
+
 .skvn-step-slide__content {
 	position: relative;
 	z-index: 2;

@@ -386,18 +386,55 @@
 	background: transparent;
 }
 
-/* Editor scrim — one layer, same gradient as the artifact .stage-scrim.
- * The front-end overlay keeps its own two-layer gradient in style.css. */
+/* Editor overlay uses the same formula as style.css (step-overlay-vars).
+   Replaces the old vertical editor scrim on purpose.
+   The clear stop is 0.01%, not 0%. The build strips 0% inside color-mix
+   to a bare 0, and that bare 0 drops the whole background.
+   Background only: position and inset stay as they were. */
 
 .skvn-step-slide--editor .skvn-step-slide__overlay {
 	position: absolute;
 	inset: 0;
 	pointer-events: none;
-	background: linear-gradient(
-		180deg,
-		rgba(4, 12, 20, 0.08) 20%,
-		rgba(4, 12, 20, 0.62) 100%
-	);
+	background:
+		linear-gradient(
+			0deg,
+			color-mix(in srgb, var(--skvn-step-overlay-color, #040c14) 60%, transparent) 0%,
+			color-mix(in srgb, var(--skvn-step-overlay-color, #040c14) 0.01%, transparent) 26%
+		),
+		linear-gradient(
+			var(--skvn-step-overlay-angle, 90deg),
+			color-mix(in srgb, var(--skvn-step-overlay-color, #040c14) calc(var(--skvn-step-overlay-text, 84) * 1%), transparent) 0%,
+			color-mix(in srgb, var(--skvn-step-overlay-color, #040c14) calc(var(--skvn-step-overlay-text, 84) * 0.5 * 1%), transparent) 44%,
+			color-mix(in srgb, var(--skvn-step-overlay-color, #040c14) calc(var(--skvn-step-overlay-far, 0) * 1%), transparent) 70%
+		);
+}
+
+/* step-overlay-direction:left */
+.skvn-step-slide--editor:has( .skvn-step-slide__content.is-position-left ) {
+	--skvn-step-overlay-angle: 90deg;
+}
+
+/* step-overlay-direction:right */
+.skvn-step-slide--editor:has( .skvn-step-slide__content.is-position-right ) {
+	--skvn-step-overlay-angle: 270deg;
+}
+
+/* step-overlay-direction:center — text opacity at the middle, far opacity at both edges.
+   Text column contained does not change this direction. */
+.skvn-step-slide--editor:has( .skvn-step-slide__content.is-position-center ) .skvn-step-slide__overlay {
+	background:
+		linear-gradient(
+			0deg,
+			color-mix(in srgb, var(--skvn-step-overlay-color, #040c14) 60%, transparent) 0%,
+			color-mix(in srgb, var(--skvn-step-overlay-color, #040c14) 0.01%, transparent) 26%
+		),
+		linear-gradient(
+			90deg,
+			color-mix(in srgb, var(--skvn-step-overlay-color, #040c14) calc(var(--skvn-step-overlay-far, 0) * 1%), transparent) 0%,
+			color-mix(in srgb, var(--skvn-step-overlay-color, #040c14) calc(var(--skvn-step-overlay-text, 84) * 1%), transparent) 50%,
+			color-mix(in srgb, var(--skvn-step-overlay-color, #040c14) calc(var(--skvn-step-overlay-far, 0) * 1%), transparent) 100%
+		);
 }
 
 /* Step strip */
