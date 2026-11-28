@@ -133,7 +133,7 @@ Thứ tự kỹ thuật khi hai cách code đều chạy (bảo mật, cơ chế
 
 ### Pitfall
 
-Nội dung pitfall nằm ở `.context/PITFALLS.md`. Casebook được entry trỏ tới thì đọc thêm `docs/debug-casebook/PITFALLS.md`. NEVER chép pitfall vào AGENTS.md. NEVER đọc hết file pitfall mỗi task; đọc đúng entry của triệu chứng đang đụng. Bản có dấu [CORRECTED] thắng bản quy nhầm (mẫu: DP-06, tiêu đề và lưu ý 2026-11-10 trong `.context/PITFALLS.md`).
+Nội dung pitfall nằm ở `.context/PITFALLS.md`. Entry đã digest sang CONVENTION giữ stub tại đó; bản đầy đủ ở `.context/PITFALLS_ARCHIVE.md`. Casebook được entry trỏ tới thì đọc thêm `docs/debug-casebook/PITFALLS.md`. NEVER chép pitfall vào AGENTS.md. NEVER đọc hết file pitfall mỗi task; đọc đúng entry của triệu chứng đang đụng. Bản có dấu [CORRECTED] thắng bản quy nhầm (mẫu: DP-06, tiêu đề và stub 2026-11-10 trong `.context/PITFALLS.md`, narrative archive `PITFALLS_ARCHIVE.md`).
 
 Khi ghi pitfall mới: ghi root cause kèm bằng chứng kiểm chứng (file, số đo, hoặc runtime). Chưa kiểm chứng thì ghi nhãn suy luận, không ghi thành nguyên nhân đã chốt. Đính chính thì giữ dòng cũ có đánh dấu, không ghi đè lặng lẽ. Header `.context/PITFALLS.md` đã cấm xóa entry; chỉ thêm `Fixed:` khi đã có giải pháp kiến trúc lâu dài.
 

@@ -515,7 +515,7 @@ Khi supports không đủ, dùng đúng component dưới đây. Cột "Lưu và
 | Nhu cầu | Pattern chuẩn | Component / cơ chế | Lưu vào |
 |---|---|---|---|
 | Màu nền / màu chữ theo palette theme | Block supports | `supports.color` | Attribute do supports quản (`backgroundColor`, `textColor` = slug) + `style` |
-| Màu cho phần tử con riêng (icon, viền nhấn) | Custom color control | `ColorGradientSettingsDropdown` hoặc `PanelColorSettings` (bản cũ) | Attribute slug riêng, xem A6 |
+| Màu cho phần tử con riêng (icon, viền nhấn) | Custom color control | Lớp bọc plugin resolve `__experimentalPanelColorGradientSettings`, hoặc import trực tiếp tên đó; khi chỉ cần panel màu không gradient thì `PanelColorSettings` — NEVER import `ColorGradientSettingsDropdown` không tiền tố (không có trên WP 7.1.4; đo lại khi nâng WordPress) | Attribute slug riêng, xem A6 |
 | Màu tự do ngoài palette | Chỉ khi spec yêu cầu | `ColorPalette` với `enableAlpha` có chủ đích | Hex trong `style.color.*` hoặc attribute `custom*` |
 | Gradient | Supports trước | `supports.color.gradients` | Slug gradient hoặc `style.color.gradient` |
 | Cỡ chữ, font, line-height | Block supports | `supports.typography` | Slug `fontSize` / `style.typography.*` |
@@ -679,6 +679,7 @@ Mục này rút ra từ self-check trước commit của dự án skvn-marine (g
 **Kiểm chứng component ở runtime — bài học DP-06 đã đính chính:**
 
 - MUST kiểm chứng mọi tên component lấy từ `wp.components` / `@wordpress/components` có thật tồn tại trong bản phân phối đang chạy ở môi trường đích, trước khi quy lỗi cho dữ liệu. Trong dự án nguồn, bản phân phối WordPress 7.1 chỉ có các tên dạng `__experimental*` cho một số component; tên không có tiền tố đó không tồn tại ở runtime.
+- Ví dụ đo trên WordPress 7.1.4 (runtime `block-editor.js`, nguồn plan 100 §6): `ColorGradientSettingsDropdown` và `getColorObjectByColorSlug` không có trong export `wp.blockEditor`; đo lại khi nâng WordPress.
 - Pitfall DP-06 bản đầu quy nhầm root cause là attribute `undefined`. Root cause đúng, đã đính chính ngày 2026-11-10 trong `.context/PITFALLS.md` của dự án: tên component không tồn tại trong runtime `wp.components`. Checklist attribute ở trên giữ nguyên giá trị như hygiene chung, nhưng nó không phải bằng chứng của DP-06 và không được trích dẫn như vậy.
 - Hệ quả bắt buộc: khi Editor gãy, thứ tự chẩn đoán là (1) tên component và API có tồn tại ở runtime đích không, (2) attribute và dữ liệu, (3) logic của block. Đảo thứ tự này là cách DP-06 bị quy nhầm lần đầu.
 
@@ -703,8 +704,8 @@ Ví dụ: block "thẻ cảnh báo" cần màu riêng cho icon, tách khỏi mà
 
 - MUST lưu **slug preset** vào attribute riêng, ví dụ `iconColor` (string), và lưu màu tự do — chỉ khi cho phép — vào `customIconColor`. Hai attribute tách bạch giống cách core tách `backgroundColor` khỏi `style.color.background`. NEVER lưu một attribute lúc là slug, lúc là hex tùy người dùng bấm gì.
 - MUST lấy palette từ theme, không tự định nghĩa palette riêng trong plugin: dùng `useSelect` đọc `core/block-editor` settings hoặc hook `useSettings( 'color.palette' )` theo phiên bản hỗ trợ. Plugin tự khai một bảng màu riêng sẽ xung đột thị giác với theme và vỡ khi người dùng đổi theme.
-- MUST dùng `ColorGradientSettingsDropdown` (pattern hiện hành của core cho control màu trong Inspector, hỗ trợ cả màu đặc và gradient, có sẵn nút xóa về mặc định) gắn trong `<InspectorControls group="color">`, hoặc `PanelColorSettings` ở các dự án đang khóa ở phiên bản cũ. Dùng `ColorPalette` trần chỉ chấp nhận được bên trong một control tự dựng lớn hơn, không dùng một mình làm setting hoàn chỉnh.
-- MUST giải slug thành giá trị hiển thị qua hàm của core ở phía JS (`getColorObjectByColorSlug` từ `@wordpress/block-editor`) và ở phía PHP/CSS qua class preset hoặc biến CSS. NEVER tự tra bảng màu bằng mảng cứng trong code của plugin.
+- MUST dùng `__experimentalPanelColorGradientSettings` (hoặc lớp bọc plugin resolve tên đó trước `PanelColorGradientSettings` không tiền tố) gắn trong `<InspectorControls group="color">` — pattern core cho control màu trong Inspector, hỗ trợ màu đặc và gradient, có đường xóa về mặc định; khi chỉ cần panel màu không gradient thì `PanelColorSettings`. NEVER import `ColorGradientSettingsDropdown` không tiền tố (không có trên WP 7.1.4; đo lại khi nâng WordPress). Dùng `ColorPalette` trần chỉ chấp nhận được bên trong một control tự dựng lớn hơn, không dùng một mình làm setting hoàn chỉnh.
+- MUST giải slug và custom thành giá trị hiển thị qua `getColorObjectByAttributeValues( palette, slugAttribute, customAttribute )` từ `@wordpress/block-editor` ở phía JS (không dùng `getColorObjectByColorSlug` — không có trên WP 7.1.4; đo lại khi nâng WordPress) và ở phía PHP/CSS qua class preset hoặc biến CSS. NEVER tự tra bảng màu bằng mảng cứng trong code của plugin.
 
 Mẫu khai báo attribute trong `block.json`:
 
@@ -724,15 +725,19 @@ import { __ } from '@wordpress/i18n';
 import {
   InspectorControls,
   useSettings,
-  getColorObjectByColorSlug,
-  ColorGradientSettingsDropdown,
+  getColorObjectByAttributeValues,
+  __experimentalPanelColorGradientSettings as PanelColorGradientSettings,
 } from '@wordpress/block-editor';
 
-function Edit( { attributes, setAttributes, clientId } ) {
+function Edit( { attributes, setAttributes } ) {
   const { iconColor, customIconColor } = attributes;
   const [ palette ] = useSettings( 'color.palette' );
-  const colorObject = getColorObjectByColorSlug( palette, iconColor );
-  const value = customIconColor || colorObject?.color;
+  const colorObject = getColorObjectByAttributeValues(
+    palette,
+    iconColor,
+    customIconColor
+  );
+  const value = colorObject?.color;
 
   const onColorChange = ( newValue ) => {
     if ( ! newValue ) {
@@ -751,8 +756,8 @@ function Edit( { attributes, setAttributes, clientId } ) {
   return (
     <>
       <InspectorControls group="color">
-        <ColorGradientSettingsDropdown
-          panelId={ clientId }
+        <PanelColorGradientSettings
+          title={ __( 'Color', 'acme' ) }
           settings={ [ {
             label: __( 'Icon', 'acme' ),
             colorValue: value,
@@ -767,7 +772,7 @@ function Edit( { attributes, setAttributes, clientId } ) {
 }
 ```
 
-Điểm kiểm tra của mẫu trên, Agent phải tự đối chiếu khi viết bản thật: khi người dùng chọn màu thuộc palette thì ghi slug và xóa custom; khi chọn màu tự do thì xóa slug và ghi custom; khi bấm xóa (clear) thì cả hai về `undefined` để block quay về màu kế thừa từ theme. Prop của `ColorGradientSettingsDropdown` thay đổi giữa các đời Gutenberg, nên trước khi dùng Agent phải đối chiếu chữ ký component với phiên bản `@wordpress/block-editor` mà dự án đang target, thay vì chép nguyên mẫu này.
+Điểm kiểm tra của mẫu trên, Agent phải tự đối chiếu khi viết bản thật: khi người dùng chọn màu thuộc palette thì ghi slug và xóa custom; khi chọn màu tự do thì xóa slug và ghi custom; khi bấm xóa (clear) thì cả hai về `undefined` để block quay về màu kế thừa từ theme. Prop của `__experimentalPanelColorGradientSettings` / `PanelColorSettings` thay đổi giữa các đời Gutenberg, nên trước khi dùng Agent phải đối chiếu chữ ký component với export `wp.blockEditor` của WordPress đang chạy, thay vì chép nguyên mẫu này.
 
 ### A6.3. Cách áp màu ra frontend
 
@@ -789,7 +794,7 @@ function Edit( { attributes, setAttributes, clientId } ) {
 Palette không phải hằng số. Cùng một block phải chạy đúng trên các theme có chính sách màu khác nhau, và Agent phải xử lý đủ bốn tình huống sau thay vì chỉ thử trên theme đang phát triển.
 
 - **Theme tắt màu tự do** (`color.custom: false` trong `theme.json`, hoặc tắt qua Global Styles): control màu chỉ còn preset. Code của plugin MUST đọc cờ này từ settings của editor và không tự mở lại đường chọn màu tự do. Attribute `custom*` đã lưu từ trước vẫn phải render đúng, chỉ là không tạo thêm được bằng UI.
-- **Theme tắt gradient hoặc duotone:** ẩn hoặc vô hiệu hóa phần tương ứng trong control. `ColorGradientSettingsDropdown` tự tôn trọng settings khi được truyền đúng ngữ cảnh; tự dựng control thì Agent phải tự kiểm tra cờ `color.gradients` và `color.customGradient`.
+- **Theme tắt gradient hoặc duotone:** ẩn hoặc vô hiệu hóa phần tương ứng trong control. `__experimentalPanelColorGradientSettings` và `PanelColorSettings` (hoặc lớp bọc tương đương) tự tôn trọng settings khi được truyền đúng ngữ cảnh; tự dựng control thì Agent phải tự kiểm tra cờ `color.gradients` và `color.customGradient`.
 - **Theme đổi giá trị của một slug:** slug giữ nguyên, hex thay đổi. Đây là lý do A6 cấm lưu hex thay slug: nội dung lưu slug tự đi theo theme mới, nội dung lưu hex đứng yên và lệch tông với toàn site.
 - **Theme bỏ hẳn một slug:** nội dung cũ trỏ tới preset không còn tồn tại. Render MUST có fallback: class preset không sinh CSS thì phần tử kế thừa màu của ngữ cảnh cha, không được mất chữ hoặc mất nền tới mức không đọc được. Plugin không tự định nghĩa lại slug đã mất bằng hex đoán mò.
 - **Site dùng plugin này cùng một plugin khác cũng can thiệp palette:** thứ tự filter quyết định palette cuối. Plugin không được khẳng định palette trong tài liệu hoặc test của mình ngoài palette mà theme và Global Styles của người dùng thật sự cung cấp lúc chạy.
@@ -1668,7 +1673,7 @@ Chỉ sau khi lớp định nghĩa đã thống nhất, mới tách lớp contro
 ```js
 // shared/controls/element-color-control.js — dùng chung, không thuộc block nào.
 export function AcmeElementColorControl( { label, slugValue, customValue, onChange } ) {
-	// Dựng ColorGradientSettingsDropdown theo A6.2, đọc palette bằng useSettings
+	// Dựng __experimentalPanelColorGradientSettings hoặc lớp bọc PanelColorGradientSettings theo A6.2; đọc palette bằng useSettings
 	// như A6.2 đã quy định, xử lý đủ chọn preset / chọn tự do / xóa về mặc định,
 	// rồi báo ra ngoài qua onChange( { slug, custom } ) — không tự setAttributes.
 }
@@ -1890,7 +1895,7 @@ Một lần tách chỉ hoàn chỉnh khi người sau **tìm thấy** được 
 
 ### D12.1. Ví dụ gốc: setting màu cho phần tử con lặp ở block thứ ba
 
-**Dấu hiệu.** Block thẻ cảnh báo đã có setting màu cho icon theo A6.2 (hai attribute `iconColor`/`customIconColor`, một control `ColorGradientSettingsDropdown`, một validate màu ở PHP). Block trích dẫn thêm setting y hệt cho dấu ngoặc trang trí — lần 2: copy có chủ đích, ghi dấu nối ở cả hai nơi theo D1.1. Nay block thẻ thông tin cần màu cho biểu tượng trạng thái — lần 3, ở tính năng thứ ba.
+**Dấu hiệu.** Block thẻ cảnh báo đã có setting màu cho icon theo A6.2 (hai attribute `iconColor`/`customIconColor`, một control `__experimentalPanelColorGradientSettings` hoặc lớp bọc tương đương, một validate màu ở PHP). Block trích dẫn thêm setting y hệt cho dấu ngoặc trang trí — lần 2: copy có chủ đích, ghi dấu nối ở cả hai nơi theo D1.1. Nay block thẻ thông tin cần màu cho biểu tượng trạng thái — lần 3, ở tính năng thứ ba.
 
 **Quyết định.** Trigger T01 nổ, cộng T03 cho phần validate màu. Kiểm tra D9: hỏi "đổi cách chọn màu ở một block, các block kia có buộc đổi theo không?" — có, vì đây là cùng một trải nghiệm chọn màu và cùng một luật palette của theme (A6.5). Không phải giống nhau tình cờ. Tách.
 
@@ -1933,9 +1938,25 @@ Ba quy tắc khi dùng hồ sơ này:
 
 - **Phạm vi:** các con số và selector của dự án (specificity `(0,3,1)`, selector `body:not(.no-sidebar) .entry-content .alignfull`, tên attribute nhóm P2, content width mặc định 760px của canvas Editor, `max-width: 1180px` của trang artifact, default `align` `full` của step-slider) là số đo của skvn-marine. Dự án khác lấy nguyên tắc — plugin tự đứng được, phân biệt trạng thái deploy trước khi kết luận code sai, kiểm tra từng attribute độc lập, kiểm chứng component trong runtime — và tự đo lại con số theo repo của mình.
 - **Xung đột phải ghi rõ:** reset ở A9.3 là ngoại lệ hẹp của luật specificity ở A3, và A9.3 đã ghi phạm vi của ngoại lệ đó. Không mục nào của hồ sơ này lặng lẽ ghi đè luật chung.
-- **Trích dẫn pitfall đã sửa:** khi nhắc DP-06, chỉ trích root cause đã đính chính tại A5.11 và mục DP-06 [CORRECTED] trong `.context/PITFALLS.md` của dự án. Bản quy nhầm ban đầu chỉ được nhắc như một lỗi chẩn đoán cần tránh, không bao giờ như nguyên nhân.
+- **Trích dẫn pitfall đã sửa:** khi nhắc DP-06, chỉ trích root cause đã đính chính tại A5.11 và stub DP-06 [CORRECTED] trong `.context/PITFALLS.md`; bản case study đầy đủ (kèm khối SUPERSEDED) nằm `.context/PITFALLS_ARCHIVE.md`. Bản quy nhầm ban đầu chỉ được nhắc như một lỗi chẩn đoán cần tránh, không bao giờ như nguyên nhân.
+- **Pitfall digest sang convention:** luật đọc tại mục CONVENTION tương ứng; stub giữ mã DP tại `PITFALLS.md`; narrative đầy đủ chuyển `PITFALLS_ARCHIVE.md` khi đã archive (DP-06, DP-12).
 
-Đối chiếu trong dự án nguồn: GLOBAL A13, `docs/standards/css-layout-safety-contract.md`, pitfall DP-12 và DP-06 [CORRECTED].
+Đối chiếu trong dự án nguồn: GLOBAL A13, `docs/standards/css-layout-safety-contract.md`, stub pitfall DP-12 và DP-06 [CORRECTED], archive `PITFALLS_ARCHIVE.md`.
+
+### Hồ sơ cập nhật tên API màu block editor (2026-11-27)
+
+Nguồn: `.context/planning/100_FUTURE_CANDIDATE_WP_FSE_COLOR_PATTERN_AND_OVERLAY_REPAIR_PLANNING.md` §6; runtime đo trên WordPress 7.1.4 (`wp-includes/js/dist/block-editor.js`). Đo lại khi nâng WordPress.
+
+| Mục convention đã chỉnh | Ghi hồ sơ |
+|---|---|
+| A5.5 — dòng bảng màu phần tử con | 2026-11-27 · plan 100 §6 · WP 7.1.4 |
+| A5.11 — ví dụ `ColorGradientSettingsDropdown` / `getColorObjectByColorSlug` absent | 2026-11-27 · plan 100 §6 · WP 7.1.4 |
+| A6.2 — MUST control và helper JS | 2026-11-27 · plan 100 §6 · WP 7.1.4 |
+| A6.2 — mẫu JSX `edit` | 2026-11-27 · plan 100 §6 · WP 7.1.4 |
+| A6.2 — đoạn kiểm tra sau mẫu | 2026-11-27 · plan 100 §6 · WP 7.1.4 |
+| A6.5 — theme tắt gradient | 2026-11-27 · plan 100 §6 · WP 7.1.4 |
+| D3.2 — comment mẫu `AcmeElementColorControl` | 2026-11-27 · plan 100 §6 · WP 7.1.4 |
+| D12.1 — dấu hiệu control màu icon | 2026-11-27 · plan 100 §6 · WP 7.1.4 |
 
 Hồ sơ này lớn lên bằng một đường duy nhất: một lần digest PITFALL theo 0.5 mà kết quả là "chưa có luật" hoặc "có một phần" thì cộng một dòng vào bảng trên — mã pitfall, mục giữ luật có hiệu lực, gate hoặc recipe tương ứng — trong cùng lần sửa đã ghi luật vào mục chuyên môn. Kết quả "đã có luật" không cộng dòng mới, trừ khi pitfall đó là bằng chứng độc lập mà hồ sơ chưa từng ghi. Bài học của dự án khác không ghi vào bảng của skvn-marine; dự án đó mở phần hồ sơ riêng của nó theo cùng định dạng khi bài học đầu tiên của nó được duyệt.
 
