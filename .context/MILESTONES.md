@@ -1155,6 +1155,20 @@ Human: thêm animation nền hover của `core/button` — màu tô từ dưới
 
 Nguồn: [096](planning/096_FUTURE_CANDIDATE_1_4_X_CORE_BUTTON_HOVER_FILL_PLANNING.md). Tension OPEN trong `TENSIONS_OPEN.md` (2026-11-26, blocks).
 
+### Future Candidate — Image upload SEO (SemVer TBD)
+
+Status: **STOCKPILE — source đã viết (2026-11-27); acceptance vẫn Chưa làm / chờ kiểm chứng; chưa runtime PASS. Chưa gán SemVer, chưa xếp slot. Current giữ 1.3.25, không bump.**
+
+Human: dời tự điền Alt từ theme sang plugin; trang SEO có bật/tắt và prefix cho title lẫn Alt lúc upload. Chọn phương án A. Không thuộc acceptance 1.3.25. Không chen hàng đã chốt 1.4.0 → 1.4.1 → 1.4.2 → 1.4.3 → Inserter.
+
+| Hạng mục | Ghi chú |
+|---|---|
+| Mặc định | Công tắc bật, prefix trống. Thiếu option vẫn vậy, không cần Save. Ảnh cũ không viết lại |
+| Prefix | Một dấu cách do plugin chèn. Alt trống lấy title; Alt đã có trong file thì thêm prefix một lần |
+| Owner | Plugin `modules/seo-settings/seo-settings.php`, option `skvn_image_upload_seo`. Theme `inc/media.php` đã xóa. Chưa runtime PASS |
+
+Nguồn: [104](planning/104_FUTURE_CANDIDATE_IMAGE_UPLOAD_SEO_PLANNING.md).
+
 ### 1.4.x — Block Inserter SVG & Organization (Future Candidate, SemVer TBD)
 
 Status: **PLANNED — chưa start**.

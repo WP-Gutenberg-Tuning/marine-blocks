@@ -29,7 +29,7 @@
 | Theme setup | `inc/setup.php` | Theme | register_nav_menus, add_theme_support |
 | Theme enqueue | `inc/enqueue.php` | Theme | wp_enqueue + filemtime versioning |
 | Block styles | `inc/block-styles.php` | Theme | register_block_style() |
-| Media helpers | `inc/media.php` | Theme | ALT auto-fill từ attachment title |
+| Media helpers | `modules/seo-settings/seo-settings.php` | Plugin | Plugin owns image-upload title/alt (option `skvn_image_upload_seo`). Theme file `inc/media.php` is gone |
 | WooCommerce overrides | `inc/woocommerce.php` | Theme | Visual override, KHÔNG logic |
 | WindPress config | `inc/windpress.php` | Theme | WindPress integration hooks |
 | Animation runtime | `assets/js/animations.js` | Theme | Shared — KHÔNG tách per-block |
@@ -298,8 +298,7 @@ Reveal animations KHÔNG được set `opacity: 0` trong editor nếu không có
 Editor phải match frontend ~80%. Animations có thể chạy trong editor nhưng KHÔNG làm editing painful.
 
 **A7. Image ALT automation**
-Auto-fill từ attachment title khi ALT empty. KHÔNG overwrite manual ALT. KHÔNG auto-generate caption ở V1.
-File: `inc/media.php`, prefix: `skvn_marine_auto_set_image_alt_from_title()`.
+Plugin `modules/seo-settings/seo-settings.php` owns title/alt on new image uploads (option `skvn_image_upload_seo`). Theme `inc/media.php` đã xóa; không dựng lại `skvn_marine_auto_set_image_alt_from_title()`. Không auto-generate caption ở V1.
 
 **A8. Dependency policy**
 Mỗi dependency mới PHẢI document: purpose, alternative, bundle impact, load scope, removal plan.

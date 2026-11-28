@@ -569,11 +569,11 @@ if (!prefersReduced) { /* run animation */ }
 
 ## 6. Module-Specific Rules
 
-### Theme: `inc/media.php`
+### Image upload SEO — plugin
 
-- `skvn_marine_auto_set_image_alt_from_title()` — chỉ fill khi ALT empty
-- KHÔNG overwrite ALT đã có
-- KHÔNG auto-generate caption trong V1
+- Owner: `modules/seo-settings/seo-settings.php`, option `skvn_image_upload_seo`. Title và alt lúc upload ảnh mới.
+- Theme `inc/media.php` đã xóa. Không dựng lại `skvn_marine_auto_set_image_alt_from_title()`.
+- Không auto-generate caption trong V1.
 
 ### Theme: `inc/enqueue.php`
 

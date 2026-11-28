@@ -23,6 +23,7 @@ if ( ! defined( 'SKVN_MARINE_BLOCKS_PLUGIN_DIR' ) ) {
 
 require_once __DIR__ . '/modules/footer-settings/footer-settings.php';
 require_once __DIR__ . '/modules/header-settings/header-settings.php';
+require_once __DIR__ . '/modules/seo-settings/seo-settings.php';
 require_once __DIR__ . '/modules/collection-render/collection-render.php';
 require_once __DIR__ . '/modules/category-grid/category-grid.php';
 require_once __DIR__ . '/modules/slider-render/slider-render.php';
