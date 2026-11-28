@@ -1,11 +1,13 @@
 import {
 	BlockControls,
+	getColorObjectByAttributeValues,
 	InnerBlocks,
 	InspectorControls,
 	MediaUpload,
 	MediaUploadCheck,
 	store as blockEditorStore,
 	useBlockProps,
+	useSettings,
 } from '@wordpress/block-editor';
 import { PanelColorGradientSettings } from '../shared/panel-color-gradient-settings';
 import {
@@ -36,8 +38,11 @@ import {
 	type SlideFillAttributes,
 } from '../slide/fill';
 import {
-	stepSlideOverlayClassName,
-	stepSlideOverlayStyle,
+	collectOverlayPalette,
+	normalizeOverlayColorSlug,
+	overlayColorAttributesFromPicker,
+	resolveStepSlideOverlay,
+	STEP_SLIDE_OVERLAY_COLOR_DEFAULT,
 } from './overlay-preset';
 import { resolveStepFillPresetFill, stepFillPresetFillsFor } from './fill-preset';
 import { useStepFillPresets } from '../design-sidebar/step-fill-presets';
@@ -78,6 +83,10 @@ type StepSlideAttributes = SlideFillAttributes & {
 	backgroundImageFocalPoint?: FocalPoint;
 	overlayPreset: string;
 	overlayOpacity: number;
+	overlayColor?: string;
+	customOverlayColor?: string;
+	overlayTextOpacity?: number;
+	overlayFarOpacity?: number;
 	textSurface: boolean;
 	tabLabel: string;
 	textPosition: string;
@@ -154,10 +163,91 @@ export function Edit( { attributes, clientId, context, setAttributes }: StepSlid
 	const focalPoint = normalizeFocalPoint(
 		attributes.backgroundImageFocalPoint
 	);
-	const overlayOpacity =
-		typeof attributes.overlayOpacity === 'number'
-			? Math.min( 100, Math.max( 0, attributes.overlayOpacity ) )
-			: 100;
+	const [ paletteSetting, themePalette, defaultPalette, userPalette ] =
+		useSettings(
+			'color.palette',
+			'color.palette.theme',
+			'color.palette.default',
+			'color.palette.custom'
+		);
+	const overlayPalette = useMemo(
+		() =>
+			collectOverlayPalette(
+				themePalette,
+				defaultPalette,
+				userPalette,
+				paletteSetting
+			),
+		[ themePalette, defaultPalette, userPalette, paletteSetting ]
+	);
+	const customSource = ( attributes.customOverlayColor || '' ).trim();
+	const customHex = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(
+		customSource
+	)
+		? customSource.toLowerCase()
+		: undefined;
+	const legacySource = ( attributes.overlayColor || '' ).trim();
+	const legacyHex =
+		! customHex &&
+		/^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test( legacySource )
+			? legacySource.toLowerCase()
+			: undefined;
+	const overlaySlug =
+		customHex || legacyHex
+			? undefined
+			: normalizeOverlayColorSlug( attributes.overlayColor );
+	const slugColor = overlaySlug
+		? getColorObjectByAttributeValues(
+				overlayPalette,
+				overlaySlug,
+				undefined
+		  )
+		: undefined;
+	const overlaySwatch =
+		customHex ||
+		legacyHex ||
+		( typeof slugColor?.color === 'string' && slugColor.color.trim()
+			? slugColor.color
+			: STEP_SLIDE_OVERLAY_COLOR_DEFAULT );
+	const resolvedOverlay = resolveStepSlideOverlay( {
+		customOverlayColor: attributes.customOverlayColor,
+		overlayColor: attributes.overlayColor,
+		overlayFarOpacity: attributes.overlayFarOpacity,
+		overlayOpacity: attributes.overlayOpacity,
+		overlayTextOpacity: attributes.overlayTextOpacity,
+	} );
+	const commitTextSide = ( value: number | undefined ) => {
+		const text =
+			typeof value === 'number' &&
+			Number.isFinite( value ) &&
+			value >= 0 &&
+			value <= 100
+				? value
+				: 84;
+		const patch: Partial< StepSlideAttributes > = {
+			overlayTextOpacity: text,
+		};
+		if ( attributes.overlayFarOpacity === undefined ) {
+			patch.overlayFarOpacity = resolvedOverlay.far;
+		}
+		setAttributes( patch );
+	};
+	const commitFarSide = ( value: number | undefined ) => {
+		const far =
+			typeof value === 'number' &&
+			Number.isFinite( value ) &&
+			value >= 0 &&
+			value <= 100
+				? value
+				: 0;
+		const patch: Partial< StepSlideAttributes > = {
+			overlayFarOpacity: far,
+		};
+		if ( attributes.overlayTextOpacity === undefined ) {
+			patch.overlayTextOpacity = resolvedOverlay.text;
+		}
+		setAttributes( patch );
+	};
 
 	const stepIndex = useSelect(
 		( select ) => {
@@ -306,6 +396,28 @@ export function Edit( { attributes, clientId, context, setAttributes }: StepSlid
 					) }
 				</ToolbarGroup>
 			</BlockControls>
+			<InspectorControls group="color">
+				<PanelColorGradientSettings
+					disableCustomGradients={ true }
+					gradients={ [] }
+					settings={ [
+						{
+							clearable: true,
+							colorValue: overlaySwatch,
+							label: __( 'Overlay color', 'skvn-marine-blocks' ),
+							onColorChange: ( value: string | undefined ) => {
+								setAttributes(
+									overlayColorAttributesFromPicker(
+										value,
+										overlayPalette
+									)
+								);
+							},
+						},
+					] }
+					title={ __( 'Overlay color', 'skvn-marine-blocks' ) }
+				/>
+			</InspectorControls>
 			<InspectorControls>
 				<PanelBody
 					initialOpen
@@ -384,24 +496,24 @@ export function Edit( { attributes, clientId, context, setAttributes }: StepSlid
 						</Notice>
 					) }
 					<RangeControl
-						allowReset
 						help={ __(
-							'0 hides the gradient overlay.',
+							'Opacity on the text side, from 0 to 100. Both stops at 0 hide the overlay.',
 							'skvn-marine-blocks'
 						) }
-						label={ __( 'Overlay opacity', 'skvn-marine-blocks' ) }
+						label={ __( 'Text side', 'skvn-marine-blocks' ) }
 						max={ 100 }
 						min={ 0 }
-						onChange={ ( value ) =>
-							setAttributes( {
-								overlayOpacity:
-									typeof value === 'number'
-										? Math.min( 100, Math.max( 0, value ) )
-										: 100,
-							} )
-						}
+						onChange={ commitTextSide }
 						step={ 1 }
-						value={ overlayOpacity }
+						value={ resolvedOverlay.text }
+					/>
+					<RangeControl
+						label={ __( 'Far side', 'skvn-marine-blocks' ) }
+						max={ 100 }
+						min={ 0 }
+						onChange={ commitFarSide }
+						step={ 1 }
+						value={ resolvedOverlay.far }
 					/>
 					<TextControl
 						help={ __(
@@ -510,13 +622,13 @@ export function Edit( { attributes, clientId, context, setAttributes }: StepSlid
 						className="skvn-step-slide__image"
 						src={ imageUrl }
 					/>
-					{ overlayOpacity > 0 && (
+					{ resolvedOverlay.style && (
 						<span
 							aria-hidden="true"
-							className={ stepSlideOverlayClassName(
-								attributes.overlayPreset
-							) }
-							style={ stepSlideOverlayStyle( overlayOpacity ) }
+							className="skvn-step-slide__overlay"
+							style={
+								resolvedOverlay.style as Record< string, string >
+							}
 						/>
 					) }
 				</div>

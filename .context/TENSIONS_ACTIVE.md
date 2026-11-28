@@ -75,3 +75,17 @@ Evidence:   MILESTONES.md §1.3.3 acceptance còn nhiều ô trống + QA đẩy
 Status:     RESOLVED_ACTIVE
 Resolved:   2026-10-06
 Decision:   Phương án B (full custom). Giữ 1.3.3 custom dynamic blocks tự own query + render PHP; chấp nhận maintenance xung quanh query. Human resolve 2026-10-06.
+
+## [2026-11-26 18:25] | step-slide
+Tension:    Plan 098 ghi biến overlay trên span của `save()` và `style.css` đọc biến đó, nhưng frontend Step Slide không dùng HTML `save()`. PHP `render_callback` bỏ `$content` và tự dựng span từ `overlayOpacity` / `overlayPreset`. Không sửa PHP thì trang không có ba biến, editor và frontend lệch sau khi Update.
+Context:    Implement plan 098 (overlay color + text/far stops) đúng mục 6. Human: không sửa ngoài plan; muốn sửa thì lập tension.
+Proposal:   Khi human cho phép: `skvn_marine_blocks_render_step_slide()` xuất cùng ba biến CSS (`--skvn-step-overlay-color|text|far`) theo cùng luật đọc (màu hex, stop 0–100, cả hai stop vắng thì nhân `overlayOpacity`, cả hai bằng 0 thì không render span). Giữ span cũ khi block chưa có stop mới và chưa resave, để rule CSS cũ còn hiệu lực. Không đụng plan 095/097, không bump.
+Constraint: Plan 098 §6: "Không sửa PHP render." Human 2026-11-26: "đừng có làm bậy bạ sửa những thứ ngoài plan, cái nào muốn sửa thì phải lập tension."
+Severity:   high
+Tags:       blocks, slider, php
+Milestone:  V1 / 1.3.25
+Evidence:   `skvn-marine-blocks.php` gắn `render_callback` `skvn_marine_blocks_render_step_slide` và `skip_inner_blocks`. `modules/step-slider-render/step-slider-render.php` `skvn_marine_blocks_render_step_slide()` gọi `unset( $content )` rồi span overlay từ `overlayOpacity` (dòng đọc opacity và sprintf class `is-overlay-` / `style="opacity:…"`). `save()` không phải HTML frontend.
+Default:    DỪNG chờ human
+Status:     RESOLVED_ACTIVE
+Resolved:   2026-11-26
+Decision:   Human authorized plan 099 and the PHP span now matches `resolveStepSlideOverlay()`.

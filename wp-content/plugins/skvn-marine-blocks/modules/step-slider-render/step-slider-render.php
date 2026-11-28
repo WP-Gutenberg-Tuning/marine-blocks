@@ -306,6 +306,141 @@ function skvn_marine_blocks_normalize_step_overlay_preset( $value ) {
 }
 
 /**
+ * One overlay ink color. Only #rgb or #rrggbb, lowercase.
+ * Anything else is #040c14. Mirrors normalizeOverlayColor().
+ *
+ * @param mixed $value Raw attribute value.
+ * @return string
+ */
+function skvn_marine_blocks_normalize_step_overlay_color( $value ) {
+	if ( is_string( $value ) ) {
+		$value = trim( $value );
+		if ( 1 === preg_match( '/\A#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})\z/', $value ) ) {
+			return strtolower( $value );
+		}
+	}
+
+	return '#040c14';
+}
+
+/**
+ * Overlay ink. Mirrors resolveOverlayInk().
+ * Valid customOverlayColor hex, then a legacy hex still in overlayColor,
+ * then a palette slug as var(--wp--preset--color--{slug}), else #040c14.
+ *
+ * @param mixed $attributes Block attributes.
+ * @return string
+ */
+function skvn_marine_blocks_step_overlay_ink( $attributes ) {
+	$attributes = is_array( $attributes ) ? $attributes : array();
+	$hex        = '/\A#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})\z/';
+
+	$custom = $attributes['customOverlayColor'] ?? null;
+	if ( is_string( $custom ) && 1 === preg_match( $hex, trim( $custom ) ) ) {
+		return strtolower( trim( $custom ) );
+	}
+
+	$overlay = $attributes['overlayColor'] ?? null;
+	if ( is_string( $overlay ) ) {
+		$overlay = trim( $overlay );
+		if ( 1 === preg_match( $hex, $overlay ) ) {
+			return strtolower( $overlay );
+		}
+		$slug = strtolower( $overlay );
+		if ( 1 === preg_match( '/\A[a-z0-9]+(?:-[a-z0-9]+)*\z/', $slug ) ) {
+			return 'var(--wp--preset--color--' . $slug . ')';
+		}
+	}
+
+	return '#040c14';
+}
+
+/**
+ * Resolve overlay color and the two stops. Mirrors resolveStepSlideOverlay().
+ *
+ * A missing key is absent. Integer 0 and a numeric string such as "84" are
+ * saved stops. Both stops absent: scale 84 and 0 by overlayOpacity clamped
+ * to 0–100; a missing or non-numeric opacity counts as 100. Once either stop
+ * is present, an in-range integer is kept and any other present value falls
+ * back to that field's default (text 84, far 0) without scaling again.
+ * Both resolved stops 0: no style string.
+ *
+ * @param mixed $attributes Block attributes.
+ * @return array{color:string,text:int,far:int,style?:string}
+ */
+function skvn_marine_blocks_resolve_step_overlay( $attributes ) {
+	$attributes = is_array( $attributes ) ? $attributes : array();
+	$color      = skvn_marine_blocks_step_overlay_ink( $attributes );
+
+	$saved_stop = static function ( $value, $fallback ) {
+		if ( is_int( $value ) ) {
+			return ( $value >= 0 && $value <= 100 ) ? $value : $fallback;
+		}
+
+		if ( is_float( $value ) && is_finite( $value ) && $value >= 0 && $value <= 100 && floor( $value ) === $value ) {
+			return (int) $value;
+		}
+
+		if ( is_string( $value ) && 1 === preg_match( '/\A-?\d+\z/', trim( $value ) ) ) {
+			$number = (int) trim( $value );
+			if ( $number >= 0 && $number <= 100 ) {
+				return $number;
+			}
+		}
+
+		return $fallback;
+	};
+
+	$text_absent = ! array_key_exists( 'overlayTextOpacity', $attributes );
+	$far_absent  = ! array_key_exists( 'overlayFarOpacity', $attributes );
+
+	if ( $text_absent && $far_absent ) {
+		$opacity = 100.0;
+
+		if ( array_key_exists( 'overlayOpacity', $attributes ) ) {
+			$raw = $attributes['overlayOpacity'];
+			if ( is_int( $raw ) || ( is_float( $raw ) && is_finite( $raw ) ) ) {
+				$opacity = (float) $raw;
+			} elseif ( is_string( $raw ) && is_numeric( trim( $raw ) ) ) {
+				$opacity = (float) trim( $raw );
+			}
+
+			if ( $opacity < 0 ) {
+				$opacity = 0.0;
+			} elseif ( $opacity > 100 ) {
+				$opacity = 100.0;
+			}
+		}
+
+		$text = (int) round( ( 84 * $opacity ) / 100 );
+		$far  = (int) round( ( 0 * $opacity ) / 100 );
+	} else {
+		$text = $text_absent ? 84 : $saved_stop( $attributes['overlayTextOpacity'], 84 );
+		$far  = $far_absent ? 0 : $saved_stop( $attributes['overlayFarOpacity'], 0 );
+	}
+
+	if ( 0 === $text && 0 === $far ) {
+		return array(
+			'color' => $color,
+			'text'  => $text,
+			'far'   => $far,
+		);
+	}
+
+	return array(
+		'color' => $color,
+		'text'  => $text,
+		'far'   => $far,
+		'style' => sprintf(
+			'--skvn-step-overlay-color:%1$s;--skvn-step-overlay-text:%2$d;--skvn-step-overlay-far:%3$d',
+			$color,
+			$text,
+			$far
+		),
+	);
+}
+
+/**
  * Normalize the step-slide text position.
  *
  * @param mixed $value Raw attribute value.
@@ -437,13 +572,6 @@ function skvn_marine_blocks_render_step_slide( $attributes, $content, $block ) {
 	}
 	$has_image = '' !== $image_html;
 
-	$overlay_opacity = skvn_marine_blocks_normalize_slider_integer(
-		$attributes['overlayOpacity'] ?? 100,
-		100,
-		0,
-		100,
-		1
-	);
 	$text_position   = skvn_marine_blocks_normalize_step_text_position( $attributes['textPosition'] ?? 'left' );
 	$text_surface    = ! empty( $attributes['textSurface'] );
 	$fill_mode       = skvn_marine_blocks_normalize_slide_fill_mode( $attributes['backgroundFillMode'] ?? '' );
@@ -492,22 +620,11 @@ function skvn_marine_blocks_render_step_slide( $attributes, $content, $block ) {
 		$output .= $image_html;
 	}
 
-	if ( $overlay_opacity > 0 ) {
-		$overlay_preset = skvn_marine_blocks_normalize_step_overlay_preset(
-			$attributes['overlayPreset'] ?? ''
-		);
-		$overlay_class  = 'skvn-step-slide__overlay is-overlay-' . $overlay_preset;
-		$overlay_style    = '';
-		if ( 100 !== $overlay_opacity ) {
-			$overlay_style = sprintf(
-				' style="opacity:%s"',
-				esc_attr( number_format( $overlay_opacity / 100, 2, '.', '' ) )
-			);
-		}
+	$overlay = skvn_marine_blocks_resolve_step_overlay( $attributes );
+	if ( isset( $overlay['style'] ) ) {
 		$output .= sprintf(
-			'<span aria-hidden="true" class="%1$s"%2$s></span>',
-			esc_attr( $overlay_class ),
-			$overlay_style
+			'<span aria-hidden="true" class="skvn-step-slide__overlay" style="%s"></span>',
+			esc_attr( $overlay['style'] )
 		);
 	}
 

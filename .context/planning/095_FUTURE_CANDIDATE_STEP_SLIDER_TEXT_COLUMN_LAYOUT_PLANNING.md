@@ -118,6 +118,7 @@ Cấm:
 - Per-slide text column.
 - Đuổi theo `container_width` tùy chỉnh của từng site.
 - Palette hoặc hình tròn màu trong footer editor. Ý tưởng để kho 1.4.x: plan [097](097_FUTURE_CANDIDATE_1_4_X_STEP_SLIDER_FOOTER_PALETTE_PLANNING.md). Không làm trong plan này.
+- Màu overlay và hai mức opacity. Plan để làm: [098](098_FUTURE_CANDIDATE_STEP_SLIDE_OVERLAY_COLOR_STOPS_PLANNING.md). Không làm trong plan này.
 
 ## 8. CSS đã viết rồi bỏ — không phải bản làm
 

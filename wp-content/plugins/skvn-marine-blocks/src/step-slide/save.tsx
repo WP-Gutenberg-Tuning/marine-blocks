@@ -9,10 +9,7 @@ import {
 	resolveCustomFillBackground,
 	type SlideFillAttributes,
 } from '../slide/fill';
-import {
-	stepSlideOverlayClassName,
-	stepSlideOverlayStyle,
-} from './overlay-preset';
+import { resolveStepSlideOverlay } from './overlay-preset';
 
 type StepSlideAttributes = SlideFillAttributes & {
 	backgroundImageId: number;
@@ -21,6 +18,10 @@ type StepSlideAttributes = SlideFillAttributes & {
 	backgroundImageFocalPoint?: FocalPoint;
 	overlayPreset: string;
 	overlayOpacity: number;
+	overlayColor?: string;
+	customOverlayColor?: string;
+	overlayTextOpacity?: number;
+	overlayFarOpacity?: number;
 	textSurface: boolean;
 	tabLabel: string;
 	textPosition: string;
@@ -41,10 +42,7 @@ function normalizeTextPosition( value: string ): string {
 export function save( { attributes }: StepSlideSaveProps ) {
 	const hasImage = Boolean( attributes.backgroundImageUrl );
 	const fillMode = normalizeFillMode( attributes.backgroundFillMode );
-	const overlayOpacity =
-		typeof attributes.overlayOpacity === 'number'
-			? Math.min( 100, Math.max( 0, attributes.overlayOpacity ) )
-			: 100;
+	const overlay = resolveStepSlideOverlay( attributes );
 
 	const positionClass = `is-position-${ normalizeTextPosition(
 		attributes.textPosition
@@ -85,13 +83,11 @@ export function save( { attributes }: StepSlideSaveProps ) {
 						src={ attributes.backgroundImageUrl }
 					/>
 				) }
-				{ overlayOpacity > 0 && (
+				{ overlay.style && (
 					<span
 						aria-hidden="true"
-						className={ stepSlideOverlayClassName(
-							attributes.overlayPreset
-						) }
-						style={ stepSlideOverlayStyle( overlayOpacity ) }
+						className="skvn-step-slide__overlay"
+						style={ overlay.style as Record< string, string > }
 					/>
 				) }
 			</div>
