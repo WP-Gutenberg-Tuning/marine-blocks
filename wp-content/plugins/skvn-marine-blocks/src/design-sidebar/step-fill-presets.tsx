@@ -199,6 +199,40 @@ export function useStepFillPresets(): StepFillPresetsModel {
 	return { snapshot, loading, error, canManageOptions, reload, save, remove };
 }
 
+const SAVED_PRESET_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+function isSavedPresetSlug( value: unknown ): value is string {
+	return typeof value === 'string' && value.length >= 1 && value.length <= 80 && SAVED_PRESET_SLUG.test( value );
+}
+
+/**
+ * Create a guest preset. Sends operation save with an empty slug so the server
+ * assigns one. savedSlug must be a slug and must appear in this response.
+ * Cache and notify match save(), so the Plugin tab and the preset select update.
+ */
+export async function createStepFillPreset( name: string, fills: string[] ): Promise< string > {
+	const result = await post< StepFillPresetsSnapshot & { savedSlug?: unknown } >( {
+		operation: 'save',
+		slug: '',
+		name,
+		fills: JSON.stringify( fills ),
+	} );
+	const savedSlug = result.savedSlug;
+	const presets = Array.isArray( result.presets ) ? result.presets : [];
+	const listed = presets.some( ( preset ) => preset && preset.slug === savedSlug );
+	if ( ! isSavedPresetSlug( savedSlug ) || ! listed ) {
+		throw new StepFillPresetsError(
+			__( 'The preset could not be added. The Step Slider was not changed.', 'skvn-marine-blocks' )
+		);
+	}
+	cache = {
+		presets: result.presets,
+		canManageOptions: result.canManageOptions,
+	};
+	notify();
+	return savedSlug;
+}
+
 /**
  * SelectControl bound to the step-slider fillPreset attribute. The caller
  * decides which block attribute is written (the step-slider itself, or the

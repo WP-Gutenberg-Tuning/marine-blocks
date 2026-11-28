@@ -422,7 +422,13 @@ function skvn_marine_blocks_step_fill_presets_ajax() {
 		// autoload = false: step presets are read on the step-slider render path only.
 		update_option( SKVN_MARINE_BLOCKS_STEP_FILL_PRESETS_OPTION, $presets, false );
 
-		wp_send_json_success( skvn_marine_blocks_step_fill_presets_snapshot() );
+		// $slug is the slug just written, after sanitize_title and any duplicate suffix.
+		wp_send_json_success(
+			array_merge(
+				skvn_marine_blocks_step_fill_presets_snapshot(),
+				array( 'savedSlug' => $slug )
+			)
+		);
 	}
 
 	if ( 'delete' === $operation ) {
