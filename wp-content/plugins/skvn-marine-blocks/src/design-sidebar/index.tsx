@@ -11,6 +11,7 @@ import type { CategoryGridAttributes } from '../product-category-grid/types';
 import { canUseDesignSidebar, designGroups, designStore, resetDesign } from './navigation';
 import { MarineBlocksSidebarIcon } from './sidebar-icon';
 import { StepFillPresetsLibrary, StepFillPresetSelect } from './step-fill-presets';
+import { StepSliderTransferPanel } from './step-slider-transfer-panel';
 import { ThemeDesign, useThemeDesign } from './theme-design';
 
 type ThemeDesignModel = ReturnType< typeof useThemeDesign >;
@@ -128,6 +129,9 @@ function PostDesignSidebarPanels( { theme }: { theme: ThemeDesignModel } ) {
 					</> }
 				</PanelBody>
 			) }
+			{ ui.tab === 'selected' && slider && block ? (
+				<StepSliderTransferPanel selectedClientId={ block.clientId } sliderClientId={ slider.clientId } />
+			) : null }
 		</>
 	);
 }
