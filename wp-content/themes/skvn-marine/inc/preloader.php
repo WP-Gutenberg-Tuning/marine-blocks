@@ -482,7 +482,7 @@ function skvn_marine_preloader_bootstrap_js( $cfg, $hasOverlay, $transitionEligi
 		'smooth_initial_loading'   => ! empty( $cfg['smooth_initial_loading'] ),
 		'page_transition'          => $cfg['page_transition'] ?? 'none',
 		'frequency'                => $cfg['frequency'] ?? 'once',
-		'loading_show_after'       => max( 0, min( 500, (int) ( $cfg['loading_show_after'] ?? 150 ) ) ),
+		'loading_show_after'       => max( 0, min( 2000, (int) ( $cfg['loading_show_after'] ?? 150 ) ) ),
 		'loading_fade_duration'    => max( 100, min( 500, (int) ( $cfg['loading_fade_duration'] ?? 200 ) ) ),
 		'page_transition_duration' => max( 100, min( 400, (int) ( $cfg['page_transition_duration'] ?? 180 ) ) ),
 		'logo_fallback_text'       => $fallbackText,

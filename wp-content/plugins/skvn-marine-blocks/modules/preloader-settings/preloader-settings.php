@@ -165,7 +165,7 @@ function skvn_marine_blocks_sanitize_preloader( $value ) {
 		'smooth_initial_loading'   => ! empty( $value['smooth_initial_loading'] ),
 		'page_transition'          => $choice( $value['page_transition'] ?? '', array( 'none', 'fade' ), $defaults['page_transition'] ),
 		'frequency'                => $choice( $value['frequency'] ?? '', array( 'once', 'every' ), $defaults['frequency'] ),
-		'loading_show_after'       => max( 0, min( 500, absint( $value['loading_show_after'] ?? $saved['loading_show_after'] ?? $defaults['loading_show_after'] ) ) ),
+		'loading_show_after'       => max( 0, min( 2000, absint( $value['loading_show_after'] ?? $saved['loading_show_after'] ?? $defaults['loading_show_after'] ) ) ),
 		'loading_fade_duration'    => max( 100, min( 500, absint( $value['loading_fade_duration'] ?? $saved['loading_fade_duration'] ?? $defaults['loading_fade_duration'] ) ) ),
 		'page_transition_duration' => max( 100, min( 400, isset( $value['page_transition_duration'] ) ? absint( $value['page_transition_duration'] ) : $defaults['page_transition_duration'] ) ),
 	);
@@ -352,7 +352,7 @@ function skvn_marine_blocks_render_preloader_page() {
 			<table class="form-table" role="presentation">
 				<tr>
 					<th scope="row"><?php esc_html_e( 'Show loading after (ms)', 'skvn-marine-blocks' ); ?></th>
-					<td><input type="number" min="0" max="500" step="1" class="small-text" name="<?php echo esc_attr( "{$opt}[loading_show_after]" ); ?>" value="<?php echo esc_attr( (string) $s['loading_show_after'] ); ?>"></td>
+					<td><input type="number" min="0" max="2000" step="1" class="small-text" name="<?php echo esc_attr( "{$opt}[loading_show_after]" ); ?>" value="<?php echo esc_attr( (string) $s['loading_show_after'] ); ?>"></td>
 				</tr>
 				<tr>
 					<th scope="row"><?php esc_html_e( 'Loading fade duration (ms)', 'skvn-marine-blocks' ); ?></th>
