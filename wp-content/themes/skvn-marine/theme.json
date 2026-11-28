@@ -118,29 +118,46 @@
           "name": "XL"
         },
         {
+          "slug": "2xl",
+          "size": "1.5rem",
+          "name": "2XL"
+        },
+        {
+          "slug": "3xl",
+          "size": "1.875rem",
+          "name": "3XL"
+        },
+        {
+          "slug": "4xl",
+          "size": "2.25rem",
+          "name": "4XL"
+        },
+        {
+          "slug": "5xl",
+          "size": "3rem",
+          "name": "5XL"
+        },
+        {
           "slug": "display",
           "size": "4rem",
           "name": "Display"
         },
         {
-          "slug": "2xl",
-          "size": "1.5rem",
-          "name": "2XL"
+          "slug": "6xl",
+          "size": "4.5rem",
+          "name": "6XL"
         },
-        { 
-          "slug": "3xl", 
-          "size": "1.875rem", 
-          "name": "3XL" 
+        {
+          "slug": "7xl",
+          "size": "6rem",
+          "name": "7XL"
         },
-        { 
-          "slug": "4xl", 
-          "size": "2.25rem", 
-          "name": "4XL" 
-        },
-        { "slug": "5xl", 
-        "size": "3rem", 
-        "name": "5XL" 
-      }]
+        {
+          "slug": "8xl",
+          "size": "8rem",
+          "name": "8XL"
+        }
+      ]
     }
   },
   "styles": {
