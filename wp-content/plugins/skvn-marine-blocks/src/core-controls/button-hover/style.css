@@ -20,17 +20,143 @@
 	color: var( --skvn-btn-hover-text ) !important;
 }
 
-.wp-block.has-skvn-button-hover.has-skvn-btn-hover-bg .wp-block-button .wp-block-button__link:hover,
-.wp-block.has-skvn-button-hover.has-skvn-btn-hover-bg .wp-block-button .wp-block-button__link:focus-visible {
+.wp-block.has-skvn-button-hover.has-skvn-btn-hover-bg:not(.has-skvn-btn-hover-rise):not(.has-skvn-btn-hover-pop):not(.has-skvn-btn-hover-slide):not(.has-skvn-btn-hover-wipe):not(.has-skvn-btn-hover-bounce) .wp-block-button .wp-block-button__link:hover,
+.wp-block.has-skvn-button-hover.has-skvn-btn-hover-bg:not(.has-skvn-btn-hover-rise):not(.has-skvn-btn-hover-pop):not(.has-skvn-btn-hover-slide):not(.has-skvn-btn-hover-wipe):not(.has-skvn-btn-hover-bounce) .wp-block-button .wp-block-button__link:focus-visible {
 	background: var( --skvn-btn-hover-bg ) !important;
 }
 
-.has-skvn-button-hover .wp-block-button .wp-block-button__link {
+.wp-block.has-skvn-button-hover:not(.has-skvn-btn-hover-rise):not(.has-skvn-btn-hover-pop):not(.has-skvn-btn-hover-slide):not(.has-skvn-btn-hover-wipe):not(.has-skvn-btn-hover-bounce) .wp-block-button .wp-block-button__link {
 	transition: color 0.15s ease, background 0.15s ease;
 }
 
+/* Rise: ::before is the only paint that moves. The link background stays
+   put, including when the resting color is only a theme rule (fallback
+   transparent). A theme background transition on the link was fading the
+   whole face in on hover and hiding the clip; the clip only showed while
+   the link went transparent again on the way out.
+   Both clip values use four percentages so the enter and leave interpolate.
+   Transition is repeated on :hover::before. No !important on clip-path
+   or transition (plans 089/090, 096). */
+.wp-block.has-skvn-button-hover.has-skvn-btn-hover-rise.has-skvn-btn-hover-bg .wp-block-button .wp-block-button__link,
+.wp-block.has-skvn-button-hover.has-skvn-btn-hover-pop.has-skvn-btn-hover-bg .wp-block-button .wp-block-button__link,
+.wp-block.has-skvn-button-hover.has-skvn-btn-hover-slide.has-skvn-btn-hover-bg .wp-block-button .wp-block-button__link,
+.wp-block.has-skvn-button-hover.has-skvn-btn-hover-wipe.has-skvn-btn-hover-bg .wp-block-button .wp-block-button__link,
+.wp-block.has-skvn-button-hover.has-skvn-btn-hover-bounce.has-skvn-btn-hover-bg .wp-block-button .wp-block-button__link {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	transition: color 0.15s ease;
+}
+
+.wp-block.has-skvn-button-hover.has-skvn-btn-hover-rise.has-skvn-btn-hover-bg .wp-block-button .wp-block-button__link:hover,
+.wp-block.has-skvn-button-hover.has-skvn-btn-hover-rise.has-skvn-btn-hover-bg .wp-block-button .wp-block-button__link:focus-visible,
+.wp-block.has-skvn-button-hover.has-skvn-btn-hover-pop.has-skvn-btn-hover-bg .wp-block-button .wp-block-button__link:hover,
+.wp-block.has-skvn-button-hover.has-skvn-btn-hover-pop.has-skvn-btn-hover-bg .wp-block-button .wp-block-button__link:focus-visible,
+.wp-block.has-skvn-button-hover.has-skvn-btn-hover-slide.has-skvn-btn-hover-bg .wp-block-button .wp-block-button__link:hover,
+.wp-block.has-skvn-button-hover.has-skvn-btn-hover-slide.has-skvn-btn-hover-bg .wp-block-button .wp-block-button__link:focus-visible,
+.wp-block.has-skvn-button-hover.has-skvn-btn-hover-wipe.has-skvn-btn-hover-bg .wp-block-button .wp-block-button__link:hover,
+.wp-block.has-skvn-button-hover.has-skvn-btn-hover-wipe.has-skvn-btn-hover-bg .wp-block-button .wp-block-button__link:focus-visible,
+.wp-block.has-skvn-button-hover.has-skvn-btn-hover-bounce.has-skvn-btn-hover-bg .wp-block-button .wp-block-button__link:hover,
+.wp-block.has-skvn-button-hover.has-skvn-btn-hover-bounce.has-skvn-btn-hover-bg .wp-block-button .wp-block-button__link:focus-visible {
+	background: var( --skvn-btn-rest-bg, transparent ) !important;
+}
+
+.wp-block.has-skvn-button-hover.has-skvn-btn-hover-rise.has-skvn-btn-hover-bg .wp-block-button .wp-block-button__link::before,
+.wp-block.has-skvn-button-hover.has-skvn-btn-hover-pop.has-skvn-btn-hover-bg .wp-block-button .wp-block-button__link::before,
+.wp-block.has-skvn-button-hover.has-skvn-btn-hover-slide.has-skvn-btn-hover-bg .wp-block-button .wp-block-button__link::before,
+.wp-block.has-skvn-button-hover.has-skvn-btn-hover-wipe.has-skvn-btn-hover-bg .wp-block-button .wp-block-button__link::before,
+.wp-block.has-skvn-button-hover.has-skvn-btn-hover-bounce.has-skvn-btn-hover-bg .wp-block-button .wp-block-button__link::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	border-radius: inherit;
+	background: var( --skvn-btn-hover-bg );
+}
+
+.wp-block.has-skvn-button-hover.has-skvn-btn-hover-rise.has-skvn-btn-hover-bg .wp-block-button .wp-block-button__link::before {
+	clip-path: inset(100% 0% 0% 0%);
+	transition: clip-path 600ms var(--skvn-btn-hover-ease, ease-in-out);
+}
+
+.wp-block.has-skvn-button-hover.has-skvn-btn-hover-rise.has-skvn-btn-hover-bg .wp-block-button .wp-block-button__link:hover::before,
+.wp-block.has-skvn-button-hover.has-skvn-btn-hover-rise.has-skvn-btn-hover-bg .wp-block-button .wp-block-button__link:focus-visible::before {
+	clip-path: inset(0% 0% 0% 0%);
+	transition: clip-path 600ms var(--skvn-btn-hover-ease, ease-in-out);
+}
+
+.wp-block.has-skvn-button-hover.has-skvn-btn-hover-pop.has-skvn-btn-hover-bg .wp-block-button .wp-block-button__link::before {
+	transform: scale(0.6);
+	transform-origin: center;
+	transition: transform 600ms var(--skvn-btn-hover-ease, ease-in-out);
+}
+
+.wp-block.has-skvn-button-hover.has-skvn-btn-hover-pop.has-skvn-btn-hover-bg .wp-block-button .wp-block-button__link:hover::before,
+.wp-block.has-skvn-button-hover.has-skvn-btn-hover-pop.has-skvn-btn-hover-bg .wp-block-button .wp-block-button__link:focus-visible::before {
+	transform: scale(1);
+	transition: transform 600ms var(--skvn-btn-hover-ease, ease-in-out);
+}
+
+.wp-block.has-skvn-button-hover.has-skvn-btn-hover-slide.has-skvn-btn-hover-bg .wp-block-button .wp-block-button__link::before {
+	transform: translateX(-100%);
+	transform-origin: left center;
+	transition: transform 600ms var(--skvn-btn-hover-ease, ease-in-out);
+}
+
+.wp-block.has-skvn-button-hover.has-skvn-btn-hover-slide.has-skvn-btn-hover-bg .wp-block-button .wp-block-button__link:hover::before,
+.wp-block.has-skvn-button-hover.has-skvn-btn-hover-slide.has-skvn-btn-hover-bg .wp-block-button .wp-block-button__link:focus-visible::before {
+	transform: translateX(0);
+	transition: transform 600ms var(--skvn-btn-hover-ease, ease-in-out);
+}
+
+.wp-block.has-skvn-button-hover.has-skvn-btn-hover-wipe.has-skvn-btn-hover-bg .wp-block-button .wp-block-button__link::before {
+	clip-path: inset(0% 100% 0% 0%);
+	transition: clip-path 600ms var(--skvn-btn-hover-ease, ease-in-out);
+}
+
+.wp-block.has-skvn-button-hover.has-skvn-btn-hover-wipe.has-skvn-btn-hover-bg .wp-block-button .wp-block-button__link:hover::before,
+.wp-block.has-skvn-button-hover.has-skvn-btn-hover-wipe.has-skvn-btn-hover-bg .wp-block-button .wp-block-button__link:focus-visible::before {
+	clip-path: inset(0% 0% 0% 0%);
+	transition: clip-path 600ms var(--skvn-btn-hover-ease, ease-in-out);
+}
+
+.wp-block.has-skvn-button-hover.has-skvn-btn-hover-bounce.has-skvn-btn-hover-bg .wp-block-button .wp-block-button__link::before {
+	transform: scale(0.6);
+	transform-origin: center;
+	transition: transform 600ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.wp-block.has-skvn-button-hover.has-skvn-btn-hover-bounce.has-skvn-btn-hover-bg .wp-block-button .wp-block-button__link:hover::before,
+.wp-block.has-skvn-button-hover.has-skvn-btn-hover-bounce.has-skvn-btn-hover-bg .wp-block-button .wp-block-button__link:focus-visible::before {
+	transform: scale(1);
+	transition: transform 600ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
 @media ( prefers-reduced-motion: reduce ) {
-	.has-skvn-button-hover .wp-block-button .wp-block-button__link {
+	.has-skvn-button-hover .wp-block-button .wp-block-button__link,
+	.has-skvn-button-hover.has-skvn-btn-hover-rise .wp-block-button .wp-block-button__link::before,
+	.has-skvn-button-hover.has-skvn-btn-hover-pop .wp-block-button .wp-block-button__link::before,
+	.has-skvn-button-hover.has-skvn-btn-hover-slide .wp-block-button .wp-block-button__link::before,
+	.has-skvn-button-hover.has-skvn-btn-hover-wipe .wp-block-button .wp-block-button__link::before,
+	.has-skvn-button-hover.has-skvn-btn-hover-bounce .wp-block-button .wp-block-button__link::before {
 		transition: none;
+	}
+
+	.has-skvn-button-hover.has-skvn-btn-hover-pop .wp-block-button .wp-block-button__link:hover::before,
+	.has-skvn-button-hover.has-skvn-btn-hover-pop .wp-block-button .wp-block-button__link:focus-visible::before,
+	.has-skvn-button-hover.has-skvn-btn-hover-bounce .wp-block-button .wp-block-button__link:hover::before,
+	.has-skvn-button-hover.has-skvn-btn-hover-bounce .wp-block-button .wp-block-button__link:focus-visible::before {
+		transform: scale(1);
+	}
+
+	.has-skvn-button-hover.has-skvn-btn-hover-slide .wp-block-button .wp-block-button__link:hover::before,
+	.has-skvn-button-hover.has-skvn-btn-hover-slide .wp-block-button .wp-block-button__link:focus-visible::before {
+		transform: translateX(0);
+	}
+
+	.has-skvn-button-hover.has-skvn-btn-hover-wipe .wp-block-button .wp-block-button__link:hover::before,
+	.has-skvn-button-hover.has-skvn-btn-hover-wipe .wp-block-button .wp-block-button__link:focus-visible::before {
+		clip-path: inset(0% 0% 0% 0%);
 	}
 }

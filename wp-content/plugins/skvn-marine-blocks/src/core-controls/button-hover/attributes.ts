@@ -11,4 +11,12 @@ export const BUTTON_HOVER_ATTRIBUTES = {
 		type: 'string' as const,
 		default: '',
 	},
+	skvnHoverAnimation: {
+		type: 'string' as const,
+		default: '',
+	},
+	skvnHoverEasing: {
+		type: 'string' as const,
+		default: '',
+	},
 };
