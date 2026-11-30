@@ -1,6 +1,9 @@
 # Core Button hover fill — màu dâng từ dưới lên (Future Candidate 1.4.x)
 
-**Status:** `FUTURE_CANDIDATE` — plan đã chốt hình, chưa implementation, chưa gán SemVer patch, không bump metadata.  
+**Status:** `SOURCE DONE 2026-11-30` — human lệnh làm cùng setting **Animation**. Chưa build, chưa runtime PASS. Không gán SemVer, không bump. Current giữ 1.3.25.  
+Plan thực thi Rise: `.local/plan-drafts/button-hover-animation.md` (gitignored). Easing là plan [107](107_FUTURE_CANDIDATE_1_4_X_CORE_BUTTON_HOVER_EASING_PLANNING.md), source đã làm 2026-11-30. Copy/Paste styles là plan [108](108_FUTURE_CANDIDATE_1_4_X_CORE_BUTTON_HOVER_PASTE_STYLES_PLANNING.md), source đã làm cùng ngày. Câu “không control easing” ở mục 5 là quyết định 2026-11-26, bị 107 thay cho riêng easing. Pop là đề xuất 107 mục 6, chưa code. Scale cả nút vẫn ngoài phạm vi.
+
+**Status cũ 2026-11-26, đã thay bởi dòng SOURCE DONE ở trên.**  
 **Recorded:** 2026-11-26. Human: thêm animation nút kiểu Slider Revolution “From Soil to Harvest” (màu tô từ dưới lên như nước dâng) vào Hover Colors của `core/button`; gắn milestone **1.4.x**; số patch `x` chốt khi sang 1.4.  
 **Current giữ:** V1 / 1.3.25. Không thuộc acceptance 1.3.25 (convention gap, DP-12, hover marker 089/090).
 

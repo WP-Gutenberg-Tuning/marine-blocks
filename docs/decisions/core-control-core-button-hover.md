@@ -348,6 +348,23 @@ Do not ship the editor extension until this gate passes.
 - Complex block hierarchies survive visual-editor copy/paste.
 - Native Gutenberg clipboard behavior is never overridden.
 
+## Hover animation (2026-11-30)
+
+Human added one setting inside Hover Colors. The label is **Animation**.
+The attribute is `skvnHoverAnimation` (`''` or `rise`). Saved buttons that
+omit it stay on the existing 0.15s background fade.
+
+`rise` paints `--skvn-btn-hover-bg` on `::before`, clipped from the bottom
+edge over 600ms. It runs only when a hover background is set. Text color
+still fades over 0.15s from `--skvn-btn-hover-text`. A readable core/button
+resting background is copied to `--skvn-btn-rest-bg` at render and locked on
+the link while the fill rises. No resting color is invented.
+
+`!important` stays only on `color` and `background`, per plans 089/090.
+`clip-path` and `transition` do not use it. The older acceptance line that
+says this feature uses no `!important` describes the 1.3.4 contract and is
+superseded for those two properties by 089/090.
+
 ## Implementation workflow
 
 Before implementation, the agent must load the plugin module context and create
