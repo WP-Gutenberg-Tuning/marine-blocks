@@ -184,7 +184,9 @@
 }
 
 /* step-overlay-vars: horizontal stops follow text position.
-   Half the text-side opacity at 44%. Far opacity at 70%.
+   The 44% stop is the midpoint of the text and far stops, (text + far) / 2.
+   Far opacity at 70%, then held to the edge.
+   Text 84 and far 0 still land on 42, the same as the static rule above.
    Bottom fade stays 60% at the bottom, clear at 26% of the height.
    The clear stop is 0.01%, not 0%. The build strips 0% inside color-mix
    to a bare 0, and that bare 0 drops the whole background.
@@ -201,7 +203,7 @@
 		linear-gradient(
 			var(--skvn-step-overlay-angle, 90deg),
 			color-mix(in srgb, var(--skvn-step-overlay-color, #040c14) calc(var(--skvn-step-overlay-text, 84) * 1%), transparent) 0%,
-			color-mix(in srgb, var(--skvn-step-overlay-color, #040c14) calc(var(--skvn-step-overlay-text, 84) * 0.5 * 1%), transparent) 44%,
+			color-mix(in srgb, var(--skvn-step-overlay-color, #040c14) calc((var(--skvn-step-overlay-text, 84) + var(--skvn-step-overlay-far, 0)) * 0.5 * 1%), transparent) 44%,
 			color-mix(in srgb, var(--skvn-step-overlay-color, #040c14) calc(var(--skvn-step-overlay-far, 0) * 1%), transparent) 70%
 		);
 }

@@ -387,6 +387,7 @@
 }
 
 /* Editor overlay uses the same formula as style.css (step-overlay-vars).
+   The 44% stop is the midpoint of text and far, (text + far) / 2.
    Replaces the old vertical editor scrim on purpose.
    The clear stop is 0.01%, not 0%. The build strips 0% inside color-mix
    to a bare 0, and that bare 0 drops the whole background.
@@ -405,7 +406,7 @@
 		linear-gradient(
 			var(--skvn-step-overlay-angle, 90deg),
 			color-mix(in srgb, var(--skvn-step-overlay-color, #040c14) calc(var(--skvn-step-overlay-text, 84) * 1%), transparent) 0%,
-			color-mix(in srgb, var(--skvn-step-overlay-color, #040c14) calc(var(--skvn-step-overlay-text, 84) * 0.5 * 1%), transparent) 44%,
+			color-mix(in srgb, var(--skvn-step-overlay-color, #040c14) calc((var(--skvn-step-overlay-text, 84) + var(--skvn-step-overlay-far, 0)) * 0.5 * 1%), transparent) 44%,
 			color-mix(in srgb, var(--skvn-step-overlay-color, #040c14) calc(var(--skvn-step-overlay-far, 0) * 1%), transparent) 70%
 		);
 }
