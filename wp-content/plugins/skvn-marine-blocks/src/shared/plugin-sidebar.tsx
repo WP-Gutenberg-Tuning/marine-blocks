@@ -1,10 +1,11 @@
-import type { ComponentType, ReactNode } from '@wordpress/element';
+import type { ComponentType, ReactElement, ReactNode } from '@wordpress/element';
 
 type PluginSidebarProps = {
 	name: string;
 	title: string;
 	className?: string;
-	icon?: ComponentType | string;
+	// Element, not a function. The editor ⋮ menu cloneElement()s this icon.
+	icon?: ReactElement | ComponentType | string;
 	children?: ReactNode;
 };
 

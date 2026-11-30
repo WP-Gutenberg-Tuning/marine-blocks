@@ -28,10 +28,11 @@ function DesignSidebar() {
 	// Kept on the always-mounted shell so closing the panel cannot discard Theme Design drafts.
 	const theme = useThemeDesign( isOpen && ui.tab === 'plugin' );
 	const iconUrl = window.skvnMarineDesign?.iconUrl;
-	// Branded icon on the sidebar tab whenever bootstrap has iconUrl (plan 080). Do not gate on
-	// isOpen — closed tab showed admin-customizer (pencil/customize) and looked like a regression.
-	// PostDesignSidebarPanels / useThemeDesign stay lazy when closed (DP-20); icon only uses useSelect for .is-open.
-	const icon = typeof iconUrl === 'string' && iconUrl ? MarineBlocksSidebarIcon : 'admin-customizer';
+	// Branded mark whenever bootstrap has iconUrl (plan 080). Pass an element, not the function.
+	// The editor ⋮ menu (Code editor) cloneElement()s PluginSidebar's icon. A function has no
+	// .type, so cloneElement builds an element of type undefined and React throws #130 on open.
+	// Do not swap this for the admin-customizer dashicon while the tab is closed.
+	const icon = typeof iconUrl === 'string' && iconUrl ? <MarineBlocksSidebarIcon /> : 'admin-customizer';
 	return (
 		<PluginSidebar
 			name="design"

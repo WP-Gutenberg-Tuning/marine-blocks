@@ -127,6 +127,12 @@ function skvn_marine_blocks_register_blocks() {
 		$asset       = require $editor_asset;
 		$editor_deps = isset( $asset['dependencies'] ) ? $asset['dependencies'] : array();
 		$editor_ver  = isset( $asset['version'] ) ? $asset['version'] : $editor_ver;
+		// wp-scripts may omit wp-editor / wp-edit-post; missing file on deploy used to clear deps (DP-20 → React #130).
+		$editor_deps = array_values(
+			array_unique(
+				array_merge( $editor_deps, skvn_marine_blocks_editor_script_fallback_dependencies() )
+			)
+		);
 	} elseif ( file_exists( $editor_script ) ) {
 		$editor_deps = skvn_marine_blocks_editor_script_fallback_dependencies();
 	}

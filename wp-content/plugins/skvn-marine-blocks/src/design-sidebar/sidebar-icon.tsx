@@ -2,7 +2,9 @@
  * Marine Blocks brand mark for the editor sidebar indicator.
  *
  * The Icon component treats a plain string as a Dashicon name, so the branded
- * SVG must be passed as a component instead of a URL string. The URLs ride the
+ * SVG cannot be a URL string. Callers pass `<MarineBlocksSidebarIcon />` (an
+ * element). The editor ⋮ MenuItem cloneElement()s that icon; passing this
+ * function itself yields React #130. The URLs ride the
  * window.skvnMarineDesign bootstrap payload, keeping the ~33KB path data out
  * of the editor bundle.
  *
