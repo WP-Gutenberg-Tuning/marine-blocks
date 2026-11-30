@@ -1143,17 +1143,33 @@ Nguồn: [093](planning/093_FUTURE_CANDIDATE_1_4_X_SLIDER_START_ANIMATION_PLANNI
 
 ### 1.4.x — Core Button hover fill (Future Candidate, SemVer TBD)
 
-Status: **STOCKPILE — plan đã chốt hình (2026-11-26); chưa gán SemVer patch, chưa xếp slot, chưa start.**
+Status: **SOURCE DONE 2026-11-30 — chưa gán SemVer, chưa runtime PASS. Current giữ 1.3.25, không bump.**
 
-Human: thêm animation nền hover của `core/button` — màu tô từ dưới lên, cùng kiểu nút “View Our Approach” trên template Slider Revolution From Soil to Harvest. Gắn **1.4.x**. Số patch `x` chốt khi sang 1.4. Không implement trong current 1.3.25. Không chen hàng đã chốt 1.4.0 → 1.4.1 → 1.4.2 → 1.4.3 → Inserter.
+Human 2026-11-26: nền hover dâng từ dưới lên. Human 2026-11-30: gom plan, làm, thêm setting **Animation** trong Hover Colors (`None` giữ fade, `Rise` tô 600ms). Không chen 1.4.0 → 1.4.3 → Inserter.
 
 | Hạng mục | Ghi chú |
 |---|---|
-| Motion | Clip từ mép dưới lên 100% trong 600ms, ease tương đương power3.inOut. Màu là Hover Colors → Background đã có |
-| Không thêm control | Không attribute mới, không picker animation. Chỉ màu chữ thì không có lớp tô |
-| Phụ thuộc | Cascade marker 089/090 phải là rule nền hover đang thắng trước khi đổi rule đó thành nền nghỉ + `::before` |
+| Setting | Panel Styles → Hover Colors → **Animation**. Attribute `skvnHoverAnimation`: `''` hoặc `rise` |
+| Motion | `rise` clip từ mép dưới lên 100% trong 600ms, `cubic-bezier(0.65, 0.05, 0.36, 1)`. Màu là Background đã có. Chữ vẫn fade 0,15s |
+| Phụ thuộc | Cascade marker 089/090 đã nằm trong source. Rise bỏ `background` hover của link và khóa `--skvn-btn-rest-bg` khi đọc được màu nghỉ |
 
-Nguồn: [096](planning/096_FUTURE_CANDIDATE_1_4_X_CORE_BUTTON_HOVER_FILL_PLANNING.md). Tension OPEN trong `TENSIONS_OPEN.md` (2026-11-26, blocks).
+File chính — source đã xong, runtime chưa PASS:
+
+- [x] `wp-content/plugins/skvn-marine-blocks/src/core-controls/button-hover/attributes.ts`
+- [x] `wp-content/plugins/skvn-marine-blocks/src/core-controls/button-hover/index.tsx`
+- [x] `wp-content/plugins/skvn-marine-blocks/src/core-controls/button-hover/style.css`
+- [x] `wp-content/plugins/skvn-marine-blocks/modules/core-control/features/button-hover.php`
+- [x] `tests/core-control-button-hover.test.mjs`
+- [x] `docs/decisions/core-control-core-button-hover.md`
+- [ ] Build + onsite: Animation None giữ fade; Rise dâng từ dưới; chỉ Text thì không có lớp tô
+
+Nguồn Rise: [096](planning/096_FUTURE_CANDIDATE_1_4_X_CORE_BUTTON_HOVER_FILL_PLANNING.md). Tension 2026-11-26 15:03 chuyển RESOLVED_ACTIVE.
+
+Easing: [107](planning/107_FUTURE_CANDIDATE_1_4_X_CORE_BUTTON_HOVER_EASING_PLANNING.md). Source 2026-11-30. Panel Hover Colors thêm **Easing** khi Animation = Rise: Ease in and out (mặc định), Ease in, Ease out. Chưa build, chưa runtime PASS. Không bump.
+
+Đề xuất, plan [109](planning/109_FUTURE_CANDIDATE_1_4_X_CORE_BUTTON_HOVER_FADE_POP_PLANNING.md): Fade và Pop đã có source 2026-11-30, chưa build, chưa runtime PASS. Mốc 20:50 cùng ngày, mục 10 của plan 109: **Slide**, **Wipe**, **Bounce** đã có source, chưa build, chưa runtime PASS. Bounce không dùng Easing.
+
+Copy/Paste styles: [108](planning/108_FUTURE_CANDIDATE_1_4_X_CORE_BUTTON_HOVER_PASTE_STYLES_PLANNING.md). Source 2026-11-30. Hover đi theo object `style` (`style.skvnHover`) vì Paste styles không chép attribute hover. Chưa build, chưa runtime PASS.
 
 ### Future Candidate — Image upload SEO (SemVer TBD)
 

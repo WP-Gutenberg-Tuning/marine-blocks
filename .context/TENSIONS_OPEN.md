@@ -140,20 +140,6 @@ Status:     OPEN
 Resolved:
 Decision:   OPEN
 
-## [2026-11-26 15:03] | blocks, planning
-Tension:    Hover Colors của `core/button` đang đổ nền hover lên cả link (fade 0,15s, `background !important`). Human muốn nền dâng từ dưới lên. Hai cách không cùng sở hữu `:hover` background. Chưa được code trong 1.3.25 và chưa có số patch 1.4.
-Context:    2026-11-26. Human chốt hình theo template Slider Revolution From Soil to Harvest (shape clip `orig: b`, 0% → 100%, 600ms, power3.inOut) và lệnh gắn milestone 1.4.x; `x` chốt khi sang 1.4.
-Proposal:   Khi có slot: `::before` mang `--skvn-btn-hover-bg`, clip từ mép dưới. Link giữ nền nghỉ. Không attribute mới, không control mới. Không chen 1.4.0 → 1.4.3 → Inserter. Sửa decision `core-control-core-button-hover.md` trong đợt code.
-Constraint: Một owner hover (DP-18 / AP-16). Cascade marker 089/090 phải thắng trước khi đổi rule nền. Plugin CSS đi cùng zip. `prefers-reduced-motion` thì hiện đủ màu, không nhịp dâng. Không `opacity: 0` trên chữ.
-Severity:   low
-Tags:       blocks, planning, milestone
-Milestone:  V1 / 1.4.x
-Evidence:   `button-hover.php` rule `background: var(--skvn-btn-hover-bg) !important` và `transition` 0,15s. Template: layer `SR7_2196_1-7433-17`, scene_1 clip `c: 100%` / 600ms / power3.inOut. Plan [096](.context/planning/096_FUTURE_CANDIDATE_1_4_X_CORE_BUTTON_HOVER_FILL_PLANNING.md). Kho MILESTONES §1.4.x Core Button hover fill.
-Default:    Không code. Giữ fade nền hiện tại. Không gán 1.4.4. Start chỉ sau khi human chốt `x` và ra lệnh.
-Status:     OPEN
-Resolved:
-Decision:   OPEN
-
 ## [2026-11-25 08:46] | theme, editor-governance, planning
 Tension:    Căn giữa nội dung page vẫn phụ thuộc meta GeneratePress **Content Container**; preset SKVN (Landing Canvas + Full width canvas) không đủ — editor/frontend trông lệch trái cho đến khi human đổi GP Layout. Xung đột mục tiêu Marine Blocks / SKVN surface **độc lập GP** (chỉ cài plugin + theme không GP meta).
 Context:    Human test 1.3.25 / page settings. Workaround: Page sidebar → Layout (GP) → Content Container. Quan sát với SKVN Landing Canvas, Full width canvas ON, Content Container = Full Width.

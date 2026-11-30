@@ -36,6 +36,7 @@
 - **Phân rã đúng:** Giữ lazy `PostDesignSidebarPanels`, shell `useThemeDesign`, product `useEntityProp` guard, wrappers DP-20 — **không** gate branded `icon` bằng `isOpen`. `MarineBlocksSidebarIcon` chỉ `useSelect` tên sidebar cho class `.is-open`; không cần unmount cả component khỏi tab đóng.
 - **Rule (workflow):** Hotfix crash/editor (#130, mount guard) — **không đổi** icon, label, vị trí tab/pin đã nghiệm thu trừ human approve hoặc test chrome trước-sau. Trước sửa: `git show parent:…` + plan acceptance. Map đúng surface (block ⋮ ≠ sidebar tab — bảng DP-20). Crash fix tách commit/section khỏi chrome nếu có thể.
 - **Fixed (source 2026-11-25, chưa onsite PASS):** `src/design-sidebar/index.tsx` — `icon = iconUrl ? MarineBlocksSidebarIcon : 'admin-customizer'` (bỏ `isOpen &&`). Phân tích workflow: `docs/workflows/agent-hotfix-editor-chrome-regression-method.md`.
+- **[CORRECTED 2026-11-30]:** Truyền **hàm** `MarineBlocksSidebarIcon` vẫn làm React #130 khi mở menu ⋮ của editor (Code editor). Giữ logo trên rail, nhưng icon phải là **element** `<MarineBlocksSidebarIcon />`. Cơ chế và file: DP-20 case Design sidebar, mục 2026-11-30.
 - **Evidence:** Commit `22370c2`; parent `c6c1864` `design-sidebar/index.tsx`; plan [080](.context/planning/080_FUTURE_CANDIDATE_MARINE_BLOCKS_SIDEBAR_ICON_STATES_PLANNING.md); DP-20 § Fixed icon **[CORRECTED]**.
 - **Tránh:** Coi “giảm re-render” là đủ mà không verify tab đóng. Deploy DP-20 mà không nhắc human kiểm icon rail. Dùng `admin-customizer` làm icon Marine Blocks khi bootstrap đã có `iconUrl`.
 
@@ -602,8 +603,11 @@ Marine Blocks chạm **bốn loại “menu/panel” khác nhau**. Nhầm surfac
 - **Không phải (lượt 2):** Product `useEntityProp` sau shell fix; `block-content-actions` (`contentActions: false`); Rank Math; page-display theme khi gỡ design đã OK.
 - **Fixed (source 2026-11-24):** `src/design-sidebar/index.tsx` — (1) **`icon`:** chỉ truyền `MarineBlocksSidebarIcon` khi `getActiveGeneralSidebarName() === 'skvn-marine-design/design'`; khi đóng dùng Dashicon `admin-customizer`. (2) **Mount panel:** children sidebar (`PostDesignSidebarPanels`) chỉ khi `isOpen`; `useThemeDesign` giữ trên shell luôn mount để không discard draft Theme Design. **Onsite:** chờ build/deploy + verify 1–3 (page ⋮; mở/đóng sidebar icon; draft tab Plugin).
 - **[CORRECTED 2026-11-25 — icon, AP-16]:** Mục (1) gây regression chrome (tab đóng = cây bút, mở = shift). **Không** giữ: branded icon phải luôn khi `iconUrl` (plan 080). Giữ mục (2) + wrappers/asset. Chi tiết `docs/workflows/agent-hotfix-editor-chrome-regression-method.md`.
+- **[CORRECTED 2026-11-30 — icon là element, vipafood]:** Bisect lại cùng plugin. `block_clipboard: false` (không có `skvn-marine-block-clipboard`). `wp.editor.PluginMoreMenuItem` và `wp.editPost.PluginMoreMenuItem` đều `"function"`. Human: `unregisterPlugin('skvn-marine-design')` thì menu ⋮ chạy bình thường; hai panel product không phải nguồn. Editor đã load; #130 chỉ khi bấm ⋮ (stack `onToggle` / `onClick` trong `components.min.js`).
+- **Cơ chế (quan sát source WordPress, không còn là suy luận “useSelect”):** `PluginSidebar` đưa `icon` vào `ComplementaryArea`, và area đó render `ComplementaryAreaMoreMenuItem` **bên trong menu ⋮** (`wp-includes/js/dist/editor.js`, `ComplementaryArea`). `MenuItem` (`wp-includes/js/dist/components.js`, `UnforwardedMenuItem`) với icon không phải string gọi `cloneElement(icon)`. Hàm `MarineBlocksSidebarIcon` không có `.type`. `cloneElement` tạo element type `undefined` → React #130 đúng lúc menu mở. Nút pin trên rail đi qua `Icon`, nhánh `typeof icon === "function"` gọi `createElement(icon)`, nên tab đóng vẫn hiện logo và không tự crash. `useSelect` trong icon không phải câu lệnh gây #130.
+- **Fixed (source 2026-11-30, chưa deploy vipafood):** `src/design-sidebar/index.tsx` — `icon = iconUrl ? <MarineBlocksSidebarIcon /> : 'admin-customizer'`. `src/shared/plugin-sidebar.tsx` nhận `ReactElement`. `cloneElement` giữ `type` là component. Logo rail, hover, class `.is-open` giữ nguyên. Lazy `PostDesignSidebarPanels` giữ nguyên.
 - **Chẩn đoán nhanh:** Lệnh luôn `wp.plugins.unregisterPlugin( '…' )` — không gọi `unregisterPlugin` trần. Reload editor trước mỗi vòng bisect. Liệt kê plugin: `Object.values( wp.plugins.getPlugins() ).map( ( p ) => p.name )` — không tin `Object.keys` khi runtime trả dạng lạ.
-- **Quy ước:** `PluginSidebar` `icon` custom (component có hook) — cân nhắc chỉ mount khi sidebar active, hoặc Dashicon khi đóng (plan 080 hover/selected CSS vẫn áp khi panel mở).
+- **Quy ước:** `PluginSidebar` `icon` branded là **element** `<MarineBlocksSidebarIcon />` khi có `iconUrl`. Không truyền hàm component. Không đổi sang dashicon `admin-customizer` lúc tab đóng (AP-16).
 
 #### Quy ước code — resolver Fill/slot (Marine Blocks; PCA-10 gap)
 
@@ -651,7 +655,7 @@ Marine Blocks chạm **bốn loại “menu/panel” khác nhau**. Nhầm surfac
 | `src/shared/block-settings-menu-controls.tsx` | `wp.blockEditor.BlockSettingsMenuControls` (menu ⋮ block — onsite 2026-11-24) |
 | `src/core-controls/block-content/index.tsx` | → `block-settings-menu-controls`; `registerPlugin` chỉ khi `hasBlockSettingsMenuControls()` |
 | `src/product-design/panel.tsx`, `src/pdp-related/panel.tsx` | Shell `postType` → inner fields; `useEntityProp` chỉ khi `product` (Options ⋮ #130 vipafood 2026-11-24 lượt 1) |
-| `src/design-sidebar/index.tsx` | `PluginSidebar` icon branded chỉ khi sidebar mở; lazy mount `PostDesignSidebarPanels`; `useThemeDesign` trên shell (Options ⋮ #130 vipafood lượt 2) |
+| `src/design-sidebar/index.tsx` | Lazy mount `PostDesignSidebarPanels`; `useThemeDesign` trên shell. **[CORRECTED 2026-11-30]** icon là `<MarineBlocksSidebarIcon />`, không phải hàm và không gate `isOpen` (AP-16 + MenuItem `cloneElement`) |
 
 (Giữ `src/shared/plugin-document-setting-panel.tsx` — DP-19.)
 
