@@ -46,7 +46,7 @@ Before coding any branding change, update or verify this document first. If a ne
 | Shared motion | `wp-content/themes/skvn-marine/assets/js/animations.js` | `style.css` motion classes | Must respect `prefers-reduced-motion` |
 | Page display controls UI | `wp-content/themes/skvn-marine/assets/js/page-display-controls.js` | `assets/css/page-display-controls-editor.css` | Editor/admin control surface |
 | Page display meta | Theme PHP files that register/save `_skvn_*` meta | None | Keep page chrome controls in theme |
-| Media ALT automation | `wp-content/themes/skvn-marine/inc/media.php` | None | Fill ALT only when empty |
+| Media ALT automation | Plugin `modules/seo-settings/seo-settings.php`, option `skvn_image_upload_seo` | None | Fill ALT only when empty, on new uploads. Theme `inc/media.php` đã xóa. Không auto caption. |
 | Woo visual override | `wp-content/themes/skvn-marine/inc/woocommerce.php` | `style.css` | Visual only; no product data ownership |
 | Woo archive category disclosure | Theme `style.css` `.skvn-archive-categories__toggle` | `inc/woocommerce.php`, `assets/js/archive-categories.js`, plan059§12–13 | Existing white/navy/surface/primary and archive border; theme-only conditional script, no new palette; source2026-11-07, onsite pending |
 | WindPress integration | `wp-content/themes/skvn-marine/inc/windpress.php` | None | Tailwind is not the production brand source of truth |
@@ -119,7 +119,7 @@ token_changes_needed
 
 Artifact colors must map back to SKVN theme tokens. Prototype hex/rgb/hsl values and Tailwind color utilities must not be preserved as the production contract. If a token is missing, the translator records `token_changes_needed`; it does not add raw color declarations, inline styles, or utility-heavy prototype color classes to Gutenberg content.
 
-V1 / 0.5.1 documents this contract only. Theme-owned brand profile and token implementation remain deferred to V1 / 0.7.0.
+Brand profile đã có từ 0.7.0 và vẫn active. Token map nằm ở `docs/decisions/brand-profile-theme-tokens.md`.
 
 When the importer outputs a new `skvn-*` class, record the class contract in the workflow output and implement its styling in the theme files listed above.
 
@@ -137,7 +137,7 @@ For SKVN Marine translated artifacts, prefer implemented CSS families first:
 - `skvn-button*`
 - `is-style-skvn-primary`
 
-Do not use new layout-critical families such as `skvn-card-grid`, `skvn-logo-grid`, `skvn-testimonial-grid`, or `skvn-hero__*` unless the same task implements theme CSS or the translator lists them under `missing_theme_classes`.
+`skvn-card-grid` và block `skvn-marine/card-grid` đã có; dùng khi scan còn thấy. Không thêm family layout mới như `skvn-logo-grid`, `skvn-testimonial-grid`, hoặc `skvn-hero__*` trừ khi cùng task viết CSS hoặc translator ghi class đó vào `missing_theme_classes`.
 
 ## Guardrails
 

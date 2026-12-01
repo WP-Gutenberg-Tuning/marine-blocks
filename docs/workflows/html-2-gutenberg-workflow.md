@@ -10,6 +10,8 @@ Positioning: **Best for SEO** because the final output remains editable, semanti
 
 Use **HTML-2-Gutenberg** consistently in docs, UI, and agent instructions.
 
+Agent instruction hiện hành là `.agents/skills/html-2-gutenberg/SKILL.md`. Khi file này còn câu "deferred to V1 / 0.7.0" hoặc cấm `skvn-card-grid`, bỏ hai câu đó: brand profile đã active trong `docs/decisions/brand-profile-theme-tokens.md`, và `skvn-marine/card-grid` / `.skvn-card-grid` dùng được khi scan còn thấy.
+
 ## Scope
 
 Use this workflow when a human provides:
@@ -174,8 +176,7 @@ Rules:
 - Use prototype/Tailwind colors only to infer intent; do not keep them as the production contract.
 - If no SKVN token exists, use the closest existing token for paste-ready markup and record the gap in `token_changes_needed`.
 - Do not put raw hex/rgb/hsl colors, inline styles, or utility-heavy color classes into Gutenberg content to compensate for missing tokens.
-- Theme-owned implementation of new brand profile tokens is deferred to V1 / 0.7.0.
-- 0.5.1 only documents the contract and prepares translator output; it does not implement a brand profile UI or new token system.
+- Brand profile đã có từ 0.7.0 và vẫn active. Map sang token trong `docs/decisions/brand-profile-theme-tokens.md`. Không mở brand-profile UI mới trong một lượt dịch markup.
 
 ## Ownership Boundary
 
@@ -203,12 +204,13 @@ Decision rule:
 
 ```text
 If changing the theme would remove the tool itself, the tool belongs to the plugin.
-If changing the theme would only change the look of translated output, the visual contract belongs to the theme.
+If changing the theme would only change the look of a theme pattern, that visual contract belongs to the theme.
+If the section is an existing plugin block, that block's CSS and runtime belong to the plugin.
 ```
 
 Do not implement HTML-2-Gutenberg admin tooling inside the theme.
 
-Do not make the plugin own the primary SKVN visual system.
+Do not make the plugin own the primary SKVN visual system. Do not put a plugin block's width fix only in theme CSS.
 
 ## Input Review
 
@@ -233,7 +235,8 @@ For each artifact, identify:
 | Content image | `core/image` |
 | Repeated visual cards | Group/card pattern |
 | Decorative layer, wave, particle, background | Theme CSS/background layer |
-| Complex interaction with controls/state | Plugin block later, not forced into core blocks |
+| Stepped process, hero motion, feature panels, FAQ, live products/posts, breakpoint gap | Existing plugin block (`step-slider`, `slider`, `feature-showcase`, `accordion`, `product-collection`, `post-collection`, `product-category-grid`, `card-grid`, `responsive-spacer`). Do not invent a new block. |
+| Interaction that still has no block | Contract only. Feature-tabs plan 087 is not started. |
 
 ## Translation Output
 
@@ -285,7 +288,7 @@ skvn-placeholder-media
 skvn-card
 ```
 
-Do not invent class families such as `skvn-hero__*`, `skvn-card-grid`, `skvn-logo-grid`, or `skvn-testimonial-grid` unless CSS is implemented or the class is listed as missing.
+Do not invent a class the scan did not find. `skvn-card-grid` and `skvn-marine/card-grid` are implemented; use them when the scan still shows them. Families such as `skvn-hero__*`, `skvn-logo-grid`, or `skvn-testimonial-grid` stay unused until CSS exists or the class is listed as missing.
 
 ### `missing_theme_classes`
 
