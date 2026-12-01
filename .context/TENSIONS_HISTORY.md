@@ -119,3 +119,53 @@ Resolved:   2026-10-19
 Decision:   Phương án (b). Human xác nhận 2026-10-19: SemVer **V1 / 1.3.19 — Hero Slider Contrast Repair**, chạy dạng **hotfix ngoài current milestone**. Khi quyết định này được ghi, current là V1 / 1.3.17; từ 2026-10-19 current đã chuyển sang V1 / 1.3.18 — 1.3.19 vẫn là hotfix ngoài current, không archive, không bump metadata cho 1.3.19. CTA Hero theo phương án white-pill + navy `#073b5a`. Ghi mapping M5 → 1.3.19 vào roadmap 039 và section milestone không-current trong MILESTONES.md. 1.3.19 chỉ đụng Hero contrast; T-DEMO-1 (1.3.15 parallax) vẫn OPEN và không bị 1.3.19 xử lý. Human resolve 2026-10-19.
 
 Archive note 2026-11-13: 1.3.21 đóng **DONE_WITH_CARRY_OVER** theo lệnh human “Đã xong toàn phần 1.3.21” + “Chuyển sang 1.3.22 ngay”. Hero contrast cùng Slider Editor UI Redesign là acceptance của 1.3.21; quyết định white-pill + navy `#073b5a` vẫn là nền Hero hiện hành. Entry archived theo Transition Rule, không mở lại quyết định.
+
+## [2026-11-17 15:43] | slider, theme
+Tension:    Đo chiều cao header để trừ viewport hiện chỉ Slider thường có (`syncViewportHeight`, preset Viewport below header). Lần thứ hai cần tính năng tương tự phải báo human trước khi code.
+Context:    Human 2026-11-17 chốt Step Slider giữ `100svh` (O02-H). Đánh giá tách hàm dùng chung: chưa có lần lặp, selector `#masthead` buộc GeneratePress, tách shared lúc này là sớm.
+Constraint: O02-H: đồng bộ header với Step làm sau khi theme tách khỏi GeneratePress. Không sửa `themes/generatepress/`.
+Severity:   high
+Tags:       slider, theme, agent
+Milestone:  V1 / 1.3.24
+Evidence:   `src/slider/view.ts` `syncViewportHeight`. Step slider `frontend.ts` `syncShellOffset` đo `getBoundingClientRect().top + scrollY` của chính block, ghi `--skvn-step-slider-offset`.
+Default:    DỪNG nếu task sửa `.site-header` để phủ hero, hoặc copy `syncViewportHeight` / selector GeneratePress sang Step Slider.
+Status:     ARCHIVED
+Resolved:   2026-11-19
+Decision:   Human 2026-11-19: header là của cả site và còn GeneratePress, không phủ lên hero. Hero nằm dưới header trắng. Step slider tự đo offset của chính nó. Không copy hàm Slider, không selector `#masthead` / `.site-header`.
+
+Archive note 2026-12-01: milestone transition 1.3.25 → 1.4.0.
+
+## [2026-11-18 13:36] | slider, editor-governance
+Tension:    Step Slider cần hex cho màu progress và màu nền không ảnh, trong khi editor control cấm raw hex cho người dùng marketing.
+Context:    Human 2026-11-18: mỗi trang một palette. Giữ 4 palette cố định từ artifact. Hai màu kia chỉnh hex cho nhanh.
+Constraint: AGENTS.md SKVN Editor Controls: không bắt người dùng nhập raw hex/rgb/hsl. Plan 081 từng ghi không thêm màu raw.
+Severity:   low
+Tags:       slider, editor-governance, blocks
+Milestone:  V1 / 1.3.24
+Evidence:   Plan 081 mục màu 2026-11-18. Artifact bốn nền đã đo ở delta, mục brave 23:29.
+Default:    DỪNG nếu task mở hex parent cho nền không ảnh, mở hex/custom cho màu ngoài progress, đổi default `#7ec8e3`, đổi tên hoặc migrate `progressColor`, hay gỡ custom picker của progress vì `color.custom: false`.
+Status:     ARCHIVED
+Resolved:   2026-11-18
+Decision:   Human 2026-11-18 sáng: hex tùy chọn trên progress và nền không ảnh; bốn palette cố định; sanitize; không mở raw hex cho màu khác.
+            Amended 2026-11-18 muộn — plan 083 §13, SS-DS-01. Phần còn hiệu lực:
+            - Progress: giữ quyền màu tùy chọn. UI là palette slug + color picker, không TextControl “Hex only”. Attribute giữ tên `progressColor`, default `#7ec8e3`. Giá trị là slug palette hoặc hex `#RGB` / `#RRGGBB`. Picker custom của riêng control này bỏ qua `theme.json` `color.custom: false`. Không đổi tên attribute, không migrate bài đã lưu, không đổi default sang slug.
+            - Nền không ảnh: không còn ngoại lệ hex trên slider cha. COL-02 (B) đóng hex parent. Nền không ảnh chỉ per-step (4 gradient default + custom fill trên step-slide). Không mở lại ô hex nền cha từ tension này.
+            - Không supersede tension này thành “cấm hex progress”. Không áp bypass `color.custom` cho fill, overlay, hay màu khác.
+
+Archive note 2026-12-01: milestone transition 1.3.25 → 1.4.0.
+
+## [2026-11-26 18:25] | step-slide
+Tension:    Plan 098 ghi biến overlay trên span của `save()` và `style.css` đọc biến đó, nhưng frontend Step Slide không dùng HTML `save()`. PHP `render_callback` bỏ `$content` và tự dựng span từ `overlayOpacity` / `overlayPreset`. Không sửa PHP thì trang không có ba biến, editor và frontend lệch sau khi Update.
+Context:    Implement plan 098 (overlay color + text/far stops) đúng mục 6. Human: không sửa ngoài plan; muốn sửa thì lập tension.
+Proposal:   Khi human cho phép: `skvn_marine_blocks_render_step_slide()` xuất cùng ba biến CSS (`--skvn-step-overlay-color|text|far`) theo cùng luật đọc (màu hex, stop 0–100, cả hai stop vắng thì nhân `overlayOpacity`, cả hai bằng 0 thì không render span). Giữ span cũ khi block chưa có stop mới và chưa resave, để rule CSS cũ còn hiệu lực. Không đụng plan 095/097, không bump.
+Constraint: Plan 098 §6: "Không sửa PHP render." Human 2026-11-26: "đừng có làm bậy bạ sửa những thứ ngoài plan, cái nào muốn sửa thì phải lập tension."
+Severity:   high
+Tags:       blocks, slider, php
+Milestone:  V1 / 1.3.25
+Evidence:   `skvn-marine-blocks.php` gắn `render_callback` `skvn_marine_blocks_render_step_slide` và `skip_inner_blocks`. `modules/step-slider-render/step-slider-render.php` `skvn_marine_blocks_render_step_slide()` gọi `unset( $content )` rồi span overlay từ `overlayOpacity` (dòng đọc opacity và sprintf class `is-overlay-` / `style="opacity:…"`). `save()` không phải HTML frontend.
+Default:    DỪNG chờ human
+Status:     ARCHIVED
+Resolved:   2026-11-26
+Decision:   Human authorized plan 099 and the PHP span now matches `resolveStepSlideOverlay()`.
+
+Archive note 2026-12-01: milestone transition 1.3.25 → 1.4.0.

@@ -243,7 +243,7 @@ Technical reports (không phải decision scope):
 - Replace hàng loạt chỉ theo inventory plugin/theme/shared. Hàm nội bộ có thể đổi đồng bộ; wrapper chỉ cần cho consumer chưa chuyển. Saved blocks/markup, option/meta keys phải có compatibility hoặc migration riêng; không global replace `skvn` trong repo/DB.
 - Identity GU Supercharger và mục tiêu full-FSE bị thay thế. Migration sớm hơn không tự thay public-launch gate sau 1.5.x, reset version về 0.0.1, hoặc hủy acceptance/milestone cũ.
 - Source of truth: `.context/planning/047_VER_1_4_0_MARINE_BLOCKS_MIGRATION_PLANNING.md`.
-- Bổ sung 2026-11-26: câu “current vẫn 1.3.18” trong mục Marine Blocks này là snapshot ngày chốt. Current là 1.3.25. 1.4.0 vẫn chưa start. Chi tiết ở plan 047.
+- Bổ sung 2026-12-01: human chuyển current **1.4.0** (metadata bump; naming source `skvn-*` giữ đến MB PASS). 1.3.25 → `MILESTONES_HISTORY` §1.3.25. Câu “current vẫn 1.3.18/1.3.25” phía trên là snapshot lịch sử. Chi tiết ở plan 047.
 
 [manual] Architecture Decisions — Project-Wide
 

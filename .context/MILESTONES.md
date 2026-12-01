@@ -8,8 +8,9 @@
 
 ## Current Milestone
 
-Current: **V1 / 1.3.25 — Plugin convention gap (DP-12 / A9 / A5.11)**
-Status: **PLANNED — SemVer đề xuất 2026-11-19; chưa start, chưa có runtime evidence**
+Current: **V1 / 1.4.0 — Marine Blocks Identity & Compatibility Migration**
+Status: **IN PROGRESS — milestone development build; source naming vẫn `skvn-marine-blocks` cho đến khi migration PASS**
+Human transition **2026-12-01:** 1.3.25 → **DONE_WITH_CARRY_OVER** (source đã merge `main`; PCA/WP6 runtime evidence và stockpile chưa đóng đầy đủ — carry giữ nguyên checklist, không xóa acceptance); current chuyển **V1 / 1.4.0**. Snapshot đầy đủ: `MILESTONES_HISTORY.md` §1.3.25. Plan: [047](planning/047_VER_1_4_0_MARINE_BLOCKS_MIGRATION_PLANNING.md); acceptance **MB-01–MB-09** tại §1.4.0 bên dưới.
 Human transition **2026-11-23:** 1.3.24 → **DONE** (human UI test pass 2026-11-23); current chuyển **V1 / 1.3.25 — Plugin convention gap** (PLANNED, SemVer đề xuất 2026-11-19; chưa bump metadata, chưa start).
 Human transition **2026-11-16 (sáng):** 1.3.22 → DONE_WITH_CARRY_OVER; mở **1.3.23** (metadata bump-only `1.3.23`, implementation Chưa làm).
 Human transition **2026-11-16 (boundary):** defer **1.3.23 — Post Page Basic Design Controls** → **stockpile 1.4.x**; lý do: chưa chốt tách Theme/template surfaces vs Block (plan [078](planning/078_FUTURE_CANDIDATE_THEME_BLOCK_TEMPLATE_SURFACE_BOUNDARY_PLANNING.md), decision `docs/decisions/template-surface-theme-block-boundary.md`). **Không auto-start 1.3.24**; coding cần lệnh human. Working metadata có thể vẫn `1.3.23` cho đến bump lần tới — không bắt buộc rollback bump.
@@ -786,11 +787,11 @@ Acceptance draft:
 
 ### 1.4.0 — Marine Blocks Identity & Compatibility Migration
 
-Status: **PLANNED — Chưa làm**
+Status: **IN PROGRESS — current từ 2026-12-01; milestone development build (metadata bump 1.4.0); migration source naming chưa rename**
 
-Human decision **2026-11-04**: chốt **1.4.0** cho migration; Setup UI cũ 1.4.0 → **1.4.1**, Layout/Quote Validation cũ 1.4.1 → **1.4.2**, cả hai PENDING và giữ nguyên acceptance. Chưa start; current 1.3.18 và metadata giữ nguyên. MINOR 1.4.0 dành cho scope chuyển identity/compatibility sản phẩm; không chỉ sửa nhãn PATCH. Migration phải bảo vệ dữ liệu/consumer cũ theo plan 047.
+Human decision **2026-11-04**: chốt **1.4.0** cho migration; Setup UI cũ 1.4.0 → **1.4.1**, Layout/Quote Validation cũ 1.4.1 → **1.4.2**, cả hai PENDING và giữ nguyên acceptance. MINOR 1.4.0 dành cho scope chuyển identity/compatibility sản phẩm; không chỉ sửa nhãn PATCH. Migration phải bảo vệ dữ liệu/consumer cũ theo plan 047.
 
-**Bổ sung 2026-11-26:** câu “current 1.3.18” ngay trên là mốc lúc chốt version, superseded. Current là **V1 / 1.3.25**. 1.4.0 vẫn chưa start, không bump. Chi tiết nằm ở plan 047, mục cập nhật cùng ngày.
+**Bổ sung 2026-12-01:** human “đẩy milestone lên 1.4.0” sau khi merge nhánh convention gap / step slider / editor hardening vào `main`. **1.3.25** archive §HISTORY; không tự coi MB-* PASS chỉ vì chuyển mốc. Chi tiết plan 047.
 
 Plan: `.context/planning/047_VER_1_4_0_MARINE_BLOCKS_MIGRATION_PLANNING.md` — mapping, evidence baseline, P0–P4, MB-01–MB-09.
 
@@ -1047,30 +1048,14 @@ Rationale tách mốc: Product cần QA Woo gallery/specs/Request Quote; Post c�
 
 ### 1.3.25 — Plugin convention gap (DP-12 / A9 / A5.11)
 
-Status: **PLANNED — current từ 2026-11-23; chưa start, chưa bump.**  
-Confirmed SemVer: human **2026-11-19** — current lúc đó **1.3.24 + 1**. Transition current: header file này, 2026-11-23. Chưa implement cho đến lệnh start.
-
-Version rationale: **PATCH** — hardening plugin (width/alignfull reset, chrome Accordion/Card Grid vào zip, SelectControl/optional attr, enqueue heading-number, runtime `wp.components`). Không feature surface mới. Không gộp 1.4.0 rename.
-
-Scope: plan [084](planning/084_VER_1_3_25_PLUGIN_CONVENTION_GAP_AUDIT.md) WP1–WP6. Loại trừ sửa file Step Slider. PCA-01–21; HIGH = PCA-01–05. Thực thi chi tiết WP1–WP5: [092](planning/092_VER_1_3_25_WP1_WP5_EXECUTION_PLAN.md) (2026-11-24, plan only, chưa code). WP6 giữ [090](planning/090_VER_1_3_25_WP6_HOVER_MARKER_CASCADE_EXECUTION_PLAN.md).
-
-Scope addition **2026-11-23:** Hover Colors thắng preset theme, và năm luật AP-16. Plan [089](planning/089_VER_1_3_25_HOVER_MARKER_PRESET_CASCADE_REPAIR_PLAN.md) = WP6. HMGP-009/010/011 vẫn OPEN đến khi code. Hướng A. Chưa digest `CONVENTION.md`. Reaudit 2026-11-23: 009/010/011 còn đúng với hướng A. Plan thực thi chi tiết [090](planning/090_VER_1_3_25_WP6_HOVER_MARKER_CASCADE_EXECUTION_PLAN.md) lưu 2026-11-23 theo lệnh human “lập plan implement chi tiết theo contract, lưu lại trước khi làm” — chưa code, start cần lệnh riêng. Thực thi: human “tiến hành” 2026-11-23 → source done commit `08085b2` (nhánh `planning/1.3.25-wp6-hover-marker`), chưa build, chưa runtime PASS.
-
-Acceptance — tất cả **Chưa làm**:
-
-- [ ] PCA-HIGH: plugin-only (không theme SKVN / không `body.skvn-full-width-canvas`) Slider + Collection `full` + Feature Showcase `full` không GP bleed; Accordion + Card Grid chrome đi cùng zip plugin. Thực thi: plan 092 §4–§5. Chưa code.
-- [ ] WP3: SelectControl fallback; optional attrs có danh sách hoặc default đã chốt A5.10. Thực thi: plan 092 §6. Chưa code.
-- [ ] WP4: heading-number frontend enqueue; runtime check `PluginDocumentSettingPanel` trên WP đích. Thực thi: plan 092 §7. Chưa code.
-- [ ] WP6: HMGP-009/010/011 source theo plan 089 hướng A (thực thi chi tiết: plan [090](planning/090_VER_1_3_25_WP6_HOVER_MARKER_CASCADE_EXECUTION_PLAN.md)); contract Quy tắc 2 hết câu “iframe không có theme rule”; năm luật AP-16 nằm trong contract đó. Chưa runtime PASS. Source 2026-11-23: commit `08085b2`; chờ human build + T0–T8 (runbook `docs/testing/wp6-hover-marker-cascade-1.3.25.md`).
-- [ ] Không sửa GeneratePress; không sửa file Step Slider; không global replace `skvn`.
-- [ ] Bump metadata cần lệnh human riêng. Start code cần lệnh riêng.
+**Archived** — snapshot đầy đủ (checklist, scope, acceptance gốc): `MILESTONES_HISTORY.md` §1.3.25. Human transition **2026-12-01** → current **1.4.0**; status đóng **DONE_WITH_CARRY_OVER**.
 
 ### 1.4.3 — Interactive Illustrated Map
 
 Status: **PLANNED — Chưa làm, chưa start**.
 Confirmed: **2026-11-04** — human chốt 1.4.3 sau 1.4.2 và trước 1.5.0; current vẫn V1 / 1.3.18.
 
-**Bổ sung 2026-11-26:** câu “current vẫn 1.3.18” superseded. Current là 1.3.25. 1.4.3 vẫn PLANNED, chưa start. Không có file plan đánh số; nguồn vẫn `docs/ideations/svg-maps/README.md`.
+**Bổ sung 2026-12-01:** current là **1.4.0**. 1.4.3 vẫn PLANNED, chưa start. Không có file plan đánh số; nguồn vẫn `docs/ideations/svg-maps/README.md`.
 
 Version rationale: đây là feature mới, thông thường tăng MINOR; **1.4.3 là ngoại lệ đánh số cụ thể do human xác nhận**, không đổi Version Naming Rule. Không đổi scope 1.4.0 Migration, 1.4.1 Setup UI, 1.4.2 Layout/Quote Validation, 1.5.0 Woo Catalog, 1.5.3 TOC hoặc 1.6.0 Surface Presets. Xác nhận version/commit tài liệu không phải lệnh start, bump metadata hoặc release.
 
@@ -1118,7 +1103,7 @@ Nguồn: [078](planning/078_FUTURE_CANDIDATE_THEME_BLOCK_TEMPLATE_SURFACE_BOUNDA
 
 Status: **STOCKPILE — discussion doc only (2026-11-24); chưa gán SemVer, chưa start.**
 
-Human: plugin tự dev khó nhớ đường vào cài đặt (admin vs editor sidebar vs Core Control); muốn dọn lại cho dễ dùng khi tới 1.4.x. Không implement trong current 1.3.25.
+Human: plugin tự dev khó nhớ đường vào cài đặt (admin vs editor sidebar vs Core Control); muốn dọn lại cho dễ dùng khi tới 1.4.x. Không implement trong current 1.4.0 trừ khi human gộp scope.
 
 | Hạng mục | Ghi chú |
 |---|---|
@@ -1131,7 +1116,7 @@ Nguồn: [091](planning/091_FUTURE_CANDIDATE_1_4_X_MARINE_SETTINGS_UX_REORGANIZA
 
 Status: **STOCKPILE — tension only (2026-11-24); chưa gán SemVer, chưa xếp slot, chưa start.**
 
-Human: lập plan animation cho slider lúc bắt đầu; chỉ ghi tension; load vào 1.4.x để sắp lịch sau. Không implement trong current 1.3.25. Không chen hàng đã chốt 1.4.0 → 1.4.1 → 1.4.2 → 1.4.3 → Inserter.
+Human: lập plan animation cho slider lúc bắt đầu; chỉ ghi tension; load vào 1.4.x để sắp lịch sau. Không implement trong current 1.4.0 (migration). Không chen hàng đã chốt 1.4.0 → 1.4.1 → 1.4.2 → 1.4.3 → Inserter.
 
 | Hạng mục | Ghi chú |
 |---|---|
@@ -1143,7 +1128,7 @@ Nguồn: [093](planning/093_FUTURE_CANDIDATE_1_4_X_SLIDER_START_ANIMATION_PLANNI
 
 ### 1.4.x — Core Button hover fill (Future Candidate, SemVer TBD)
 
-Status: **SOURCE DONE 2026-11-30 — chưa gán SemVer, chưa runtime PASS. Current giữ 1.3.25, không bump.**
+Status: **SOURCE DONE 2026-11-30 — chưa gán SemVer, chưa runtime PASS. Stockpile 1.4.x; không chen MB-01–09.**
 
 Human 2026-11-26: nền hover dâng từ dưới lên. Human 2026-11-30: gom plan, làm, thêm setting **Animation** trong Hover Colors (`None` giữ fade, `Rise` tô 600ms). Không chen 1.4.0 → 1.4.3 → Inserter.
 
@@ -1173,7 +1158,7 @@ Copy/Paste styles: [108](planning/108_FUTURE_CANDIDATE_1_4_X_CORE_BUTTON_HOVER_P
 
 ### Future Candidate — Image upload SEO (SemVer TBD)
 
-Status: **STOCKPILE — source đã viết (2026-11-27); acceptance vẫn Chưa làm / chờ kiểm chứng; chưa runtime PASS. Chưa gán SemVer, chưa xếp slot. Current giữ 1.3.25, không bump.**
+Status: **STOCKPILE — source đã viết (2026-11-27); acceptance vẫn Chưa làm / chờ kiểm chứng; chưa runtime PASS. Chưa gán SemVer, chưa xếp slot.**
 
 Human: dời tự điền Alt từ theme sang plugin; trang SEO có bật/tắt và prefix cho title lẫn Alt lúc upload. Chọn phương án A. Không thuộc acceptance 1.3.25. Không chen hàng đã chốt 1.4.0 → 1.4.1 → 1.4.2 → 1.4.3 → Inserter.
 
@@ -1191,11 +1176,24 @@ Status: **PLANNED — chưa start**.
 
 Human decision **2026-11-05**: Inserter hiện rối, icon thiếu phân biệt và grouping chưa phù hợp nên chính người dựng plugin cũng hay bấm nhầm. Ghi scope sửa **sau các mục1.4.x đã có**, hiện là sau1.4.3 Interactive Illustrated Map. Thứ tự: 1.4.0 Migration → 1.4.1 Setup UI → 1.4.2 Layout/Quote Validation → 1.4.3 Map → Inserter SVG & Organization. Chưa tự gán1.4.4 hoặc chuyển current1.3.19; số SemVer/start cần xác nhận trước implementation theo Version Naming Rule.
 
-**Bổ sung 2026-11-26:** câu “current 1.3.19” superseded. Current là 1.3.25. Inserter vẫn chưa start. SemVer vẫn TBD.
+**Bổ sung 2026-12-01:** current là **1.4.0**. Inserter vẫn chưa start. SemVer vẫn TBD.
 
 Scope: inventory base blocks/variations/inner blocks; SVG phù hợp công dụng, family nhất quán; grouping theo nhiệm vụ, tên/search rõ; audit entry trùng hoặc không nên chèn độc lập. Giữ saved-content compatibility, namespaces/attrs/defaults khi thay presentation; không patch core/private DOM. Không đồng nhất với Design Sidebar visual controls054 hoặc preview frame053/055; các acceptance đó giữ riêng.
 
 Plan/source evidence/acceptance draft **IO-UX-01–03, IO-TECH-01–02**: `planning/056_FUTURE_CANDIDATE_BLOCK_INSERTER_ORGANIZATION.md`. Tất cả **Chưa làm**; human đã chốt lịch/scope, chưa duyệt SVG/grouping cụ thể hoặc runtime PASS. Mockup toàn Inserter và onsite thử tìm/chọn block trước nghiệm thu; runbook tạo khi mở task. Không bump/build trong lượt note này.
+
+### 1.4.x — Product Category Grid: heading thẻ + query tag/category (Future Candidate, SemVer TBD)
+
+Status: **STOCKPILE — noted 2026-12-01; chưa gán SemVer, chưa start.**
+
+Human 2026-12-01: thêm vào danh sách việc của **1.4.x** (lời nhắn ghi "0.4.x"; danh sách trong file này là 1.4.x). Không implement trong current 1.4.0. Không chen hàng đã chốt 1.4.0 → 1.4.1 → 1.4.2 → 1.4.3 → Inserter. Spec 1.3.20 cố ý không mở tags; đây là scope mới, không mở lại acceptance CG-*.
+
+| Hạng mục | Ghi chú |
+|---|---|
+| Heading của title thẻ | Chọn mức heading (h1, h2, …) cho title trên card. Hiện editor và frontend đều cố định `h3`: `src/product-category-grid/preview.tsx`, `modules/category-grid/render.php`. Thiếu attribute thì giữ `h3` để bài đã lưu không đổi outline |
+| Query tag hoặc category | Nguồn term chọn được product category (`product_cat`, hiện tại) hoặc product tag (`product_tag`). Hằng `SKVN_MARINE_BLOCKS_CATEGORY_GRID_TAXONOMY` đang khóa `product_cat`. Block đã lưu giữ category cho đến khi có migrate |
+
+Chưa code. SemVer và lệnh start cần human chốt riêng.
 
 ### Sau 1.4.x — Step Slider editor sidebar (Future Candidate, SemVer TBD)
 

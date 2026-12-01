@@ -7,7 +7,9 @@
 
 ## 0. Milestone hiện tại
 
-Current milestone: **V1 / 1.3.25 — Plugin convention gap (DP-12 / A9 / A5.11)** (PLANNED — chưa start, chưa bump)
+Current milestone: **V1 / 1.4.0 — Marine Blocks Identity & Compatibility Migration** (IN PROGRESS — development build; naming source `skvn-*` giữ đến MB PASS)
+
+Human transition **2026-12-01:** 1.3.25 → **DONE_WITH_CARRY_OVER** (archive `MILESTONES_HISTORY` §1.3.25); current **1.4.0** — plan [047](.context/planning/047_VER_1_4_0_MARINE_BLOCKS_MIGRATION_PLANNING.md). Metadata bump 1.4.0 theo lệnh chuyển mốc; không coi MB-* PASS chỉ vì transition.
 
 Human transition 2026-11-23: 1.3.24 → DONE (UI test pass cùng ngày). Scope addition cùng ngày: WP6 hover marker / năm luật AP-16, plan [089](.context/planning/089_VER_1_3_25_HOVER_MARKER_PRESET_CASCADE_REPAIR_PLAN.md). Chưa code. Không bump metadata trừ lệnh riêng.
 
@@ -769,13 +771,13 @@ Mỗi task đưa cho AI nên có đủ 6 phần:
 | 1.3.22 | Product Page Basic Design Controls + PDP Related plan076/077 — DONE_WITH_CARRY_OVER (tạm PASS theo human 2026-11-16; rework 1.4.x) |
 | 1.3.23 | Post Page Basic Design Controls — **deferred → 1.4.x stockpile** (boundary plan 078) |
 | 1.3.24 | Fullscreen Step Slider — **current pointer** (PLANNED, chưa start) |
-| 1.3.25 | Plugin convention gap (DP-12 / A9 / A5.11) + WP6 hover marker / AP-16 (plan 089) — current từ 2026-11-23, PLANNED, chưa start |
+| 1.3.25 | Plugin convention gap (DP-12 / A9 / A5.11) + WP6 hover marker / AP-16 — DONE_WITH_CARRY_OVER (transition 2026-12-01) |
+| 1.4.0 | Marine Blocks Migration — **current** từ 2026-12-01, IN PROGRESS |
 | 1.4.1 | SKVN Theme Init Setup UI |
 | 1.4.2 | Layout Blocks Validation & Quote Evaluation |
 | 1.5.0 | Woo Catalog Plugin |
 | 1.6.0 | SKVN Surface Presets |
 | 1.7.0 | Front page trang Chuyển đổi số |
-| 1.4.0 | Marine Blocks Migration — planned, chưa start |
 | Post 1.5.x | Marine Blocks Public Launch — version riêng cần xác nhận |
 
 ### Version naming rules

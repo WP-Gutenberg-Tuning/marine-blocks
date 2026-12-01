@@ -6,6 +6,36 @@
 
 ---
 
+## V1 / 1.3.25 — Plugin convention gap (DP-12 / A9 / A5.11) — DONE_WITH_CARRY_OVER
+
+Status: **DONE_WITH_CARRY_OVER** — human transition **2026-12-01** (“đẩy milestone lên 1.4.0”); source đáng kể đã merge `main` (convention gap WP1–WP5, step slider, editor hardening, image SEO, core button hover source, v.v.); checklist PCA/WP6 và runtime PASS chưa đóng đầy đủ — carry giữ nguyên, không xóa acceptance.
+Started: **2026-11-23** (human transition sau 1.3.24 DONE).
+Transitioned: **2026-12-01** — current chuyển **V1 / 1.4.0 — Marine Blocks Identity & Compatibility Migration**.
+
+Evidence ledger (không thay runtime PASS): merge `planning/1.3.25-wp1-wp4-convention-gap` → `main`; runbook `docs/testing/plugin-convention-gap-1.3.25.md`; WP6 source `08085b2` + nhánh hover; stockpile items ghi trong MILESTONES §1.4.x (button hover fill, image SEO, …) viết trong kỳ 1.3.25 nhưng chưa gán SemVer.
+
+### 1.3.25 — archived snapshot
+
+Status: **PLANNED — current từ 2026-11-23; chưa start, chưa bump.**  
+Confirmed SemVer: human **2026-11-19** — current lúc đó **1.3.24 + 1**. Transition current: `MILESTONES.md` header, 2026-11-23. Chưa implement cho đến lệnh start.
+
+Version rationale: **PATCH** — hardening plugin (width/alignfull reset, chrome Accordion/Card Grid vào zip, SelectControl/optional attr, enqueue heading-number, runtime `wp.components`). Không feature surface mới. Không gộp 1.4.0 rename.
+
+Scope: plan [084](planning/084_VER_1_3_25_PLUGIN_CONVENTION_GAP_AUDIT.md) WP1–WP6. Loại trừ sửa file Step Slider. PCA-01–21; HIGH = PCA-01–05. Thực thi chi tiết WP1–WP5: [092](planning/092_VER_1_3_25_WP1_WP5_EXECUTION_PLAN.md) (2026-11-24, plan only, chưa code). WP6 giữ [090](planning/090_VER_1_3_25_WP6_HOVER_MARKER_CASCADE_EXECUTION_PLAN.md).
+
+Scope addition **2026-11-23:** Hover Colors thắng preset theme, và năm luật AP-16. Plan [089](planning/089_VER_1_3_25_HOVER_MARKER_PRESET_CASCADE_REPAIR_PLAN.md) = WP6. HMGP-009/010/011 vẫn OPEN đến khi code. Hướng A. Chưa digest `CONVENTION.md`. Reaudit 2026-11-23: 009/010/011 còn đúng với hướng A. Plan thực thi chi tiết [090](planning/090_VER_1_3_25_WP6_HOVER_MARKER_CASCADE_EXECUTION_PLAN.md) lưu 2026-11-23 theo lệnh human “lập plan implement chi tiết theo contract, lưu lại trước khi làm” — chưa code, start cần lệnh riêng. Thực thi: human “tiến hành” 2026-11-23 → source done commit `08085b2` (nhánh `planning/1.3.25-wp6-hover-marker`), chưa build, chưa runtime PASS.
+
+Acceptance — trạng thái tại thời điểm archive (checkbox giữ nguyên để agent tra cứu):
+
+- [ ] PCA-HIGH: plugin-only (không theme SKVN / không `body.skvn-full-width-canvas`) Slider + Collection `full` + Feature Showcase `full` không GP bleed; Accordion + Card Grid chrome đi cùng zip plugin. Thực thi: plan 092 §4–§5. Chưa code.
+- [ ] WP3: SelectControl fallback; optional attrs có danh sách hoặc default đã chốt A5.10. Thực thi: plan 092 §6. Chưa code.
+- [ ] WP4: heading-number frontend enqueue; runtime check `PluginDocumentSettingPanel` trên WP đích. Thực thi: plan 092 §7. Chưa code.
+- [ ] WP6: HMGP-009/010/011 source theo plan 089 hướng A (thực thi chi tiết: plan [090](planning/090_VER_1_3_25_WP6_HOVER_MARKER_CASCADE_EXECUTION_PLAN.md)); contract Quy tắc 2 hết câu “iframe không có theme rule”; năm luật AP-16 nằm trong contract đó. Chưa runtime PASS. Source 2026-11-23: commit `08085b2`; chờ human build + T0–T8 (runbook `docs/testing/wp6-hover-marker-cascade-1.3.25.md`).
+- [ ] Không sửa GeneratePress; không sửa file Step Slider; không global replace `skvn`.
+- [ ] Bump metadata cần lệnh human riêng. Start code cần lệnh riêng.
+
+---
+
 ## V1 / 1.3.24 — Fullscreen Step Slider — DONE (human UI test pass 2026-11-23)
 
 Status: **DONE** — human UI test pass 2026-11-23 (human “đẩy milestone lên” sau UI tests pass → current **V1 / 1.3.25 — Plugin convention gap**, PLANNED, SemVer đề xuất 2026-11-19, chưa start, chưa bump).
