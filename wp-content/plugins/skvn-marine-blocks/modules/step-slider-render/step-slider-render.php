@@ -737,6 +737,44 @@ function skvn_marine_blocks_render_step_slider( $attributes, $content, $block ) 
 		$output .= '<button type="button" class="skvn-step-slider__play" hidden>' . esc_html__( 'Play', 'skvn-marine-blocks' ) . '</button>';
 	}
 	$output .= '</div>';
+	$output .= skvn_marine_blocks_step_slider_noscript_fallback();
 
 	return $output;
+}
+
+/**
+ * Boot-fallback wait. One place. Longer than the theme preloader cap (4s).
+ * Slow 3G must pass before this number is treated as final.
+ */
+const SKVN_MARINE_BLOCKS_STEP_SLIDER_BOOT_MS = 8000;
+
+/**
+ * Inline script printed before the view file. A blocked src does not skip it.
+ *
+ * @return string
+ */
+function skvn_marine_blocks_step_slider_boot_fallback_js() {
+	$ms = (int) SKVN_MARINE_BLOCKS_STEP_SLIDER_BOOT_MS;
+
+	return 'window.setTimeout(function(){var n=document.querySelectorAll(".skvn-step-slider");for(var i=0;i<n.length;i++){if(!n[i].classList.contains("is-ready")){n[i].classList.add("is-failed");}}},' . $ms . ');';
+}
+
+/**
+ * No-JS restore. Same selector as the pre-init hide rule in style.css.
+ * Printed once per frontend request. Ignored while JavaScript runs.
+ *
+ * @return string
+ */
+function skvn_marine_blocks_step_slider_noscript_fallback() {
+	static $done = false;
+
+	if ( $done || is_admin() || wp_is_json_request() ) {
+		return '';
+	}
+
+	$done = true;
+
+	$css = '.skvn-step-slider:not(.skvn-step-slider--height-content):not(.skvn-step-slider--editor):not(.is-ready):not(.is-failed) .swiper-slide:not(:first-child){visibility:visible;height:auto;min-height:100svh;overflow:visible}';
+
+	return '<noscript><style>' . $css . '</style></noscript>';
 }

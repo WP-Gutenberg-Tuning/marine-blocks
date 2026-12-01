@@ -145,6 +145,24 @@
 	display: none;
 }
 
+/*
+ * Before init, only the first slide occupies space. Specificity is (0, 7, 0)
+ * so this beats the (0, 4, 0) min-height:100svh rule above in this file.
+ * A3's one-class cap cannot override that sibling rule.
+ * :not(.is-failed) releases the stack when the 8s boot fallback fires.
+ * height-content is excluded: equalizeContentHeights() writes inline
+ * min-height while a hide rule would still be active.
+ * Not display:none: Swiper 11.2.10 measures once in the constructor,
+ * before .is-ready. The <noscript> style in step-slider-render.php must
+ * use this same selector.
+ */
+.skvn-step-slider:not(.skvn-step-slider--height-content):not(.skvn-step-slider--editor):not(.is-ready):not(.is-failed) .swiper-slide:not(:first-child) {
+	visibility: hidden;
+	height: 0;
+	min-height: 0;
+	overflow: hidden;
+}
+
 .skvn-step-slide {
 	position: relative;
 	overflow: hidden;

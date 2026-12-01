@@ -2,7 +2,7 @@
 /**
  * Plugin Name: SKVN Marine Blocks
  * Description: Custom Gutenberg blocks for SKVN Marine.
- * Version: 1.3.25
+ * Version: 1.4.0
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Text Domain: skvn-marine-blocks
@@ -237,6 +237,14 @@ function skvn_marine_blocks_register_blocks() {
 			$step_slider_view_ver,
 			true
 		);
+		wp_add_inline_script(
+			'skvn-marine-step-slider-view',
+			skvn_marine_blocks_step_slider_boot_fallback_js(),
+			'before'
+		);
+		if ( ! has_filter( 'wp_preload_resources', 'skvn_marine_blocks_preload_step_slider_view' ) ) {
+			add_filter( 'wp_preload_resources', 'skvn_marine_blocks_preload_step_slider_view' );
+		}
 	}
 
 	$step_slider_core_style = __DIR__ . '/build/frontend.ts.css';
@@ -557,4 +565,74 @@ function skvn_marine_blocks_maybe_enqueue_collection_view() {
 	if ( wp_style_is( 'skvn-marine-blocks-collection-view', 'registered' ) ) {
 		wp_enqueue_style( 'skvn-marine-blocks-collection-view' );
 	}
+}
+
+/**
+ * Preload the step-slider view script when the queried singular post contains the block.
+ *
+ * The href follows WP_Scripts::do_item() in WordPress 6.5: append ver, then
+ * script_loader_src, then esc_url_raw. A missing preload does not change the CSS gate.
+ *
+ * @param mixed $resources Preload list from wp_preload_resources.
+ * @return array
+ */
+function skvn_marine_blocks_preload_step_slider_view( $resources ) {
+	if ( ! is_array( $resources ) ) {
+		$resources = array();
+	}
+
+	if ( is_admin() || ! is_singular() ) {
+		return $resources;
+	}
+
+	$post = get_queried_object();
+	if ( ! ( $post instanceof WP_Post ) || ! has_block( 'skvn-marine/step-slider', $post ) ) {
+		return $resources;
+	}
+
+	$handle = 'skvn-marine-step-slider-view';
+	if ( ! wp_script_is( $handle, 'registered' ) ) {
+		return $resources;
+	}
+
+	$scripts = wp_scripts();
+	if ( ! isset( $scripts->registered[ $handle ] ) ) {
+		return $resources;
+	}
+
+	$obj = $scripts->registered[ $handle ];
+	$src = isset( $obj->src ) ? (string) $obj->src : '';
+	if ( '' === $src ) {
+		return $resources;
+	}
+
+	$ver_to_add = '';
+	if ( empty( $obj->ver ) && null !== $obj->ver && is_string( $scripts->default_version ) ) {
+		$ver_to_add = $scripts->default_version;
+	} elseif ( is_scalar( $obj->ver ) ) {
+		$ver_to_add = (string) $obj->ver;
+	}
+
+	if ( '' !== $ver_to_add ) {
+		$fragment = strstr( $src, '#' );
+		if ( false !== $fragment ) {
+			$src = substr( $src, 0, -strlen( $fragment ) );
+		}
+		$src .= ( false !== strpos( $src, '?' ) ? '&' : '?' ) . 'ver=' . rawurlencode( $ver_to_add );
+		if ( false !== $fragment ) {
+			$src .= $fragment;
+		}
+	}
+
+	$src = esc_url_raw( apply_filters( 'script_loader_src', $src, $handle ) );
+	if ( ! is_string( $src ) || '' === $src ) {
+		return $resources;
+	}
+
+	$resources[] = array(
+		'href' => $src,
+		'as'   => 'script',
+	);
+
+	return $resources;
 }
