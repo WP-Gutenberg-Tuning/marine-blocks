@@ -2,7 +2,7 @@
 Theme Name: SKVN Marine
 Template: generatepress
 Text Domain: skvn-marine
-Version: 1.3.25
+Version: 1.4.0
 Requires at least: 6.5
 Requires PHP: 7.4
 Update URI: false
@@ -1946,6 +1946,22 @@ body.skvn-full-width-canvas .site-content .entry-content .alignfull {
 	width: 100%;
 }
 
+.skvn-card.skvn-card--image-inset > .wp-block-image.skvn-card__mark,
+.skvn-card.skvn-card--image-full-bleed > .wp-block-image.skvn-card__mark {
+	margin: 0 0 1rem;
+	width: 46px;
+}
+
+.skvn-card.skvn-card--image-inset > .wp-block-image.skvn-card__mark img,
+.skvn-card.skvn-card--image-full-bleed > .wp-block-image.skvn-card__mark img {
+	aspect-ratio: auto;
+	border-radius: 0;
+	display: block;
+	height: 46px;
+	object-fit: contain;
+	width: 46px;
+}
+
 .skvn-section__header--centered {
 	margin-bottom: 3.5rem;
 	margin-inline: auto;
@@ -1954,7 +1970,8 @@ body.skvn-full-width-canvas .site-content .entry-content .alignfull {
 }
 
 .skvn-section__header--centered .skvn-section__eyebrow,
-.skvn-section__header--centered .skvn-section__heading {
+.skvn-section__header--centered .skvn-section__heading,
+.skvn-section__header--centered .skvn-section__lead {
 	text-align: center;
 }
 
