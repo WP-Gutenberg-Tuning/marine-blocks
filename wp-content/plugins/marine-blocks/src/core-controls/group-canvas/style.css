@@ -1,0 +1,38 @@
+/* Editor preview for Core Group Canvas Color. The marker class sits on the
+ * outer BlockListBlock wrapper, so consuming selectors must target the
+ * .wp-block-group inside it (editor DOM ≠ frontend DOM). */
+
+.marine-blocks-group-canvas__swatches {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-block-end: 8px;
+}
+
+.marine-blocks-group-canvas__swatch {
+	width: 32px;
+	height: 32px;
+	padding: 2px;
+	border-radius: 50%;
+}
+
+.marine-blocks-group-canvas__color {
+	display: block;
+	width: 100%;
+	height: 100%;
+	border-radius: 50%;
+	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+}
+
+/* 100vmax here is only the box-shadow spread and clip-path inset that paint
+ * the band outside the group box; it is never an element layout width
+ * (css-layout-safety-contract). clip-path limits the band vertically to the
+ * group's own render height. */
+.has-marine-blocks-canvas-color .wp-block-group {
+	box-shadow: 0 0 0 100vmax var(--marine-blocks-canvas-color);
+	clip-path: inset(0 -100vmax);
+}
+
+.has-marine-blocks-canvas-color .wp-block-group:not(.has-background) {
+	background: var(--marine-blocks-canvas-color);
+}
