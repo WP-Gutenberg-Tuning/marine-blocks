@@ -1975,6 +1975,69 @@ body.skvn-full-width-canvas .site-content .entry-content .alignfull {
 	text-align: center;
 }
 
+.skvn-why-grid {
+	box-sizing: border-box;
+	display: grid;
+	gap: 1.5rem;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	margin-inline: auto;
+	max-width: var(--skvn-wide-width);
+	width: 100%;
+}
+
+.skvn-why-grid > .wp-block-group.skvn-why-card {
+	align-self: stretch;
+}
+
+/* Editor: inner blocks sit inside .block-editor-block-list__layout, not direct grid children. */
+.editor-styles-wrapper .wp-block-group.skvn-why-grid > .block-editor-inner-blocks > .block-editor-block-list__layout {
+	display: grid !important;
+	gap: 1.5rem;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	width: 100%;
+}
+
+.editor-styles-wrapper .wp-block-group.skvn-why-grid > .block-editor-inner-blocks > .block-editor-block-list__layout > .wp-block {
+	max-width: none;
+}
+
+.skvn-why-card {
+	background: var(--skvn-color-white);
+	border: 1px solid rgba(51, 65, 85, 0.12);
+	border-radius: var(--skvn-radius-card);
+	box-shadow: 0 8px 22px rgba(8, 47, 73, 0.06);
+	box-sizing: border-box;
+	height: 100%;
+	padding: 1.5rem 1.35rem;
+}
+
+.skvn-why-card__mark {
+	margin: 0 0 1rem;
+	width: 46px;
+}
+
+.skvn-why-card__mark img {
+	display: block;
+	height: 46px;
+	object-fit: contain;
+	width: 46px;
+}
+
+.skvn-why-card__title {
+	color: var(--skvn-color-blue-950);
+	font-size: 1.1rem;
+	font-weight: 800;
+	line-height: 1.2;
+	margin-block: 0 0.5rem;
+}
+
+.skvn-why-card__copy {
+	color: var(--skvn-color-slate-700);
+	font-size: 0.92rem;
+	line-height: 1.55;
+	margin-block: 0;
+}
+
 .skvn-stat-grid {
 	display: grid !important;
 	gap: 1.25rem;
@@ -2628,7 +2691,9 @@ body.skvn-full-width-canvas .site-content .entry-content .alignfull {
 @media (max-width: 1024px) {
 	.skvn-card-grid.skvn-card-grid--3,
 	.skvn-card-grid.skvn-card-grid--4,
-	.skvn-card-grid.skvn-card-grid--5 {
+	.skvn-card-grid.skvn-card-grid--5,
+	.skvn-why-grid,
+	.editor-styles-wrapper .wp-block-group.skvn-why-grid > .block-editor-inner-blocks > .block-editor-block-list__layout {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
@@ -2638,7 +2703,9 @@ body.skvn-full-width-canvas .site-content .entry-content .alignfull {
 	.skvn-card-grid.skvn-card-grid--2,
 	.skvn-card-grid.skvn-card-grid--3,
 	.skvn-card-grid.skvn-card-grid--4,
-	.skvn-card-grid.skvn-card-grid--5 {
+	.skvn-card-grid.skvn-card-grid--5,
+	.skvn-why-grid,
+	.editor-styles-wrapper .wp-block-group.skvn-why-grid > .block-editor-inner-blocks > .block-editor-block-list__layout {
 		grid-template-columns: 1fr;
 	}
 
