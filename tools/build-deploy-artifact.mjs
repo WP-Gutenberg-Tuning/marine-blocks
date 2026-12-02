@@ -62,11 +62,15 @@ if (existsSync(resolve(pluginSource, 'modules'))) {
 if (existsSync(resolve(pluginSource, 'assets'))) {
 	cpSync(resolve(pluginSource, 'assets'), resolve(pluginTarget, 'assets'), { recursive: true });
 }
+if (existsSync(resolve(pluginSource, 'compat'))) {
+	cpSync(resolve(pluginSource, 'compat'), resolve(pluginTarget, 'compat'), { recursive: true });
+}
 
 assertExists(resolve(pluginTarget, 'marine-blocks.php'), 'plugin bootstrap');
 assertExists(resolve(pluginTarget, 'build'), 'plugin build directory');
 assertExists(resolve(pluginTarget, 'modules/collection-render/cards.php'), 'public product card presenter');
 assertExists(resolve(pluginTarget, 'assets/css/product-card.css'), 'standalone product card stylesheet');
+assertExists(resolve(pluginTarget, 'compat/public-functions.php'), 'compat public functions required by the bootstrap');
 assertExists(resolve(themeTarget, 'inc/templates/archive-product-card.php'), 'native Woo archive card adapter');
 assertExists(resolve(themeTarget, 'inc/templates/related-product-card.php'), 'native Woo related card adapter');
 if (existsSync(resolve(pluginSource, 'modules'))) {
