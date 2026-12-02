@@ -707,3 +707,7 @@ function marine_blocks_preload_step_slider_view( $resources ) {
 }
 
 require_once __DIR__ . '/compat/public-functions.php';
+
+if ( defined( 'WP_CLI' ) && WP_CLI ) {
+	require_once __DIR__ . '/compat/rename-blocks-command.php';
+}
