@@ -10,6 +10,7 @@ const DEFAULTS: CoreControlsConfig = {
 	block_clipboard: false,
 	button_hover: false,
 	post_heading_numbers: false,
+	group_canvas_color: false,
 };
 
 export function getCoreControlsConfig(): CoreControlsConfig {
