@@ -20,6 +20,7 @@ Gate launch hiện hành vẫn theo [quyết định public launch](../decisions
 |---|---|---|---|---|
 | SP-01 | Content Actions — Copy content / Paste content only | Tái sử dụng nội dung giữa các block cùng loại/cùng cấu trúc, giữ thiết kế block đích, giảm nhập lại khi dựng lại section | Source `0a53a2d`, repair `8ee4a3f`;18/18 model tests human báo2026-11-06;11/11 controller tests với WP APIs mock. Build/lint/onsite chưa nghiệm thu | Đã xác nhận là sale point; lưu brief, chưa viết listing/demo bán hàng |
 | SP-02 | Organized Editor UI — khung làm việc có thứ tự | Phân biệt rõ các block và nhóm công việc, giúp người biên tập định hướng và hạn chế nhầm lẫn | Human chọn2026-11-06; evidence UI cần chụp sau deploy, acceptance của từng surface vẫn riêng | Tổng hợp nội bộ; agent nhắc chụp ảnh lúc deploy, trình bày khi chuẩn bị marketplace |
+| SP-03 | Core Group Canvas Color | Tách màu nền section full-bleed khỏi độ rộng nội dung Group (Wide/Content) | Spec ideation + plan [111](../../.context/planning/111_VER_1_4_0_GROUP_CANVAS_COLOR_EXECUTION_PLAN.md); chưa source, chưa runtime | Tổng hợp intro nội bộ2026-12-01; chưa chọn là sale point marketplace, chưa public claim |
 
 ## 3. SP-01 — Content Actions
 
@@ -75,7 +76,7 @@ Demo cần chuẩn bị **khi tới giai đoạn trình bày**: hai block cùng 
 
 ## 4. Source of truth và cập nhật tiếp
 
-SP-02 brief tại§5; các tính năng được human chọn tiếp theo dùng SP-03,SP-04… Không tái dùng ID đã có.
+SP-02 brief tại§5; SP-03 tại§7. **Khung giới thiệu plugin / Core Control** tại§6 — dùng khi viết landing, marketplace hoặc mô tả vì sao cần Marine Blocks. Các tính năng human chọn tiếp theo dùng SP-04… Không tái dùng ID đã có.
 
 - Product/technical policies, thảo luận và quyết định tiếp tục ở [plan057](../../.context/planning/057_FUTURE_CANDIDATE_BLOCK_CONTENT_COPY_PASTE.md), không tạo spec song song tại đây.
 - Acceptance/evidence: [runbook Content Actions](../testing/block-content-actions.md); giữ CCP-* và R01–R06.
@@ -100,3 +101,63 @@ Giá trị dự kiến: khung preview, nhãn loại block, nhóm nội dung/quer
 | Inserter SVG/grouping | Plan056 future1.4.x riêng; không quảng cáo vấn đề icon/grouping đã giải quyết |
 | Chứng minh giảm nhầm lẫn | Giá trị human muốn nhấn mạnh; chưa có đo lường, không công bố tỷ lệ cải thiện |
 | Listing/visual marketing/publication | Để giai đoạn marketplace, chưa thực hiện |
+
+## 6. Marine Blocks — intro framing (Core Control & Gutenberg stuck points)
+
+Mục này là **ngân hàng câu tiếng Anh** để viết giới thiệu tính năng / landing / marketplace. Không phải listing đã duyệt, không thay spec kỹ thuật. Cập nhật khi thêm Core Control feature; mỗi feature gắn stuck point cụ thể ở brief SP riêng.
+
+### Vì sao cần plugin này (paragraph — English)
+
+```text
+Marine Blocks exists because Gutenberg is powerful but hits predictable stuck points: section background width is locked to the same control as content width, theme CSS wins over core block hover colors, and everyday layout tasks turn into workarounds instead of governed editor controls. Marine Blocks keeps native core blocks and saved markup familiar, and adds opt-in Core Control enhancements that fix those stuck points without replacing the block editor or forking WordPress.
+```
+
+### Một câu — định vị (English)
+
+```text
+Improve core Gutenberg where teams get stuck—width, color, and workflow—so you ship sections faster with blocks you already use.
+```
+
+### Cách gắn vào từng tính năng
+
+1. Mở bằng stuck point **cụ thể** (một câu tiếng Anh, ghi ở brief SP).
+2. Nối **cách Core Control giải quyết** (panel, palette, opt-in, không đổi block gốc).
+3. Không hứa “mọi core block”, “mọi theme”, hoặc timeline tiết kiệm khi chưa có evidence.
+
+Các tính năng custom block (Slider, Collection, …) có brief riêng ngoài Core Control; không ép vào khung stuck-point core trừ khi human gộp narrative.
+
+## 7. SP-03 — Core Group Canvas Color
+
+**Recorded2026-12-01:** Ghi intro để tổng hợp trước marketplace; **chưa** xác nhận là sale point đã duyệt như SP-01. Technical: plan [111](../../.context/planning/111_VER_1_4_0_GROUP_CANVAS_COLOR_EXECUTION_PLAN.md), spec `docs/ideations/skvn-canvas-color-spec.md`.
+
+### Stuck point (English — dùng đầu section giới thiệu)
+
+```text
+Gutenberg ties Group background width to layout width, so a full-bleed section background forces Full width and pulls your content with it—Canvas Color separates band color from content width.
+```
+
+### Admin one-liner — Core Control registry (English)
+
+```text
+Add a Canvas Color control to core/group so section backgrounds span the full site width while inner content keeps Wide or Content width—without switching the group to Full width.
+```
+
+### Value / workflow (English — mở rộng khi viết listing)
+
+Editors keep the group at **Wide** or **Content** width for typography and alignment, pick **Canvas Color** from the theme palette, and get a full-width section band on the frontend and in the editor canvas. Background (core) and Canvas Color can differ: core background paints inside the content box; canvas color fills the side bands. Opt-in via Core Control; default off.
+
+### Phạm vi khi trình bày
+
+| Hạng mục | Giới hạn |
+|---|---|
+| Block | `core/group` only; palette slugs from active theme |
+| Không hứa | Gradient/image canvas, nested-group guarantees, theme token mới trong cùng task |
+| Evidence | Chờ GCC-* PASS sau implement 1.4.0 trailing; không public claim trước runtime |
+
+### Evidence
+
+| Mục | Trạng thái |
+|---|---|
+| Intro copy trong register | Đã ghi2026-12-01 |
+| Human chọn là sale point marketplace | Chưa — chỉ intro bank |
+| Source / onsite | Chưa làm |

@@ -49,7 +49,7 @@ Write `css_source_scan` first: classes found, classes missing, block or pattern 
 | Banner, one message, one CTA | `skvn-marine/slider` (hero preset), or a static `skvn-translated-hero` group if nothing moves |
 | Feature panels that open sideways | `skvn-marine/feature-showcase` |
 | Tab label + media-panel tour | No block. Plan 087 is not started. Do not substitute Step Slider. |
-| Repeated static cards | `skvn-marine/card` and `skvn-marine/card-grid` when the scan still shows them; otherwise `core/columns` + `.skvn-card` |
+| Repeated static cards | `skvn-marine/card` + `skvn-marine/card-grid` for product-style cards with CTA and photo treatments. For landing “feature tile” sections (icon + title + copy, no CTA), prefer theme pattern `why-choose-us.php`: `core/group` + `.skvn-why-grid` / `.skvn-why-card` — no plugin blocks. Otherwise `core/columns` + `.skvn-card` |
 | Live products or categories | `skvn-marine/product-collection` or `skvn-marine/product-category-grid`. Save query attributes only. Do not paste product snapshots. |
 | Live posts | `skvn-marine/post-collection` |
 | FAQ / disclosure | `skvn-marine/accordion` |
@@ -57,7 +57,7 @@ Write `css_source_scan` first: classes found, classes missing, block or pattern 
 | Quote form | Existing quote pattern + CF7 shortcode (`skvn-form`, `skvn-quote-form`, `skvn-button`, `skvn-button--primary`). Do not write a form handler. |
 | Intro, split, KPI, trust, newsletter | Closest theme pattern, then scanned `skvn-translated-*`, `skvn-section__*`, `skvn-kpi-strip*` |
 
-Patterns to check before inventing structure: `section-intro.php`, `trust-strip.php`, `newsletter-band.php`, `card-grid-test.php`, `woo-product-grid.php`, `woo-category-strip.php`, `request-quote-page.php`, `b2b-seafood-feature-showcase.php`, `artifact-exporter-test.php`. Change copy, links, images, and counts. Do not rename working classes.
+Patterns to check before inventing structure: `section-intro.php`, `trust-strip.php`, `why-choose-us.php`, `newsletter-band.php`, `card-grid-test.php`, `woo-product-grid.php`, `woo-category-strip.php`, `request-quote-page.php`, `b2b-seafood-feature-showcase.php`, `artifact-exporter-test.php`. Change copy, links, images, and counts. Do not rename working classes. Theme patterns that must work with theme CSS only should use core blocks (see `trust-strip`, `why-choose-us`); plugin blocks belong in patterns that target card/collection/slider behavior.
 
 A new `skvn-*` family is allowed only when the scan has nothing close and the same task adds the CSS to the owner (theme for site chrome, plugin for that block). Otherwise use `core/group` or `core/columns` and list the wished-for class under `missing_theme_classes`. A missing class must not be the only reason a grid, width, or sticky position works.
 

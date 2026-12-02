@@ -793,7 +793,7 @@ Human decision **2026-11-04**: chốt **1.4.0** cho migration; Setup UI cũ 1.4.
 
 **Bổ sung 2026-12-01:** human “đẩy milestone lên 1.4.0” sau khi merge nhánh convention gap / step slider / editor hardening vào `main`. **1.3.25** archive §HISTORY; không tự coi MB-* PASS chỉ vì chuyển mốc. Chi tiết plan 047.
 
-Plan: `.context/planning/047_VER_1_4_0_MARINE_BLOCKS_MIGRATION_PLANNING.md` — mapping, evidence baseline, P0–P4, MB-01–MB-09.
+Plan: `.context/planning/047_VER_1_4_0_MARINE_BLOCKS_MIGRATION_PLANNING.md` — mapping, evidence baseline, P0–P4, MB-01–MB-09. Thực thi đổi tên: [112](planning/112_VER_1_4_0_MARINE_BLOCKS_RENAME_EXECUTION_PLAN.md) (R1–R3 source đã commit trên `feature/1.4.0-marine-blocks-migration`; R4 chưa mở; MB-* chưa PASS).
 
 - Marine Blocks (`marine-blocks`, PHP `marine_blocks_`) thay identity GU Supercharger; theme SKVN Marine giữ nguyên.
 - Bộ block chuyên dụng và patterns để dựng/chỉnh sửa/bàn giao nhanh; không full-FSE supercharger. Plugin styling/runtime độc lập; WindPress enhance core/pattern website.
@@ -806,6 +806,8 @@ Plan: `.context/planning/047_VER_1_4_0_MARINE_BLOCKS_MIGRATION_PLANNING.md` — 
 - Menu top-level `SKVN Marine` → label source Marine Blocks khi 1.4.0; không option đổi tên trong plugin (ASE onsite). Related global admin là plan 077: câu “chưa start” superseded 2026-11-26 (source `2f11904`, human tạm PASS cùng 1.3.22). Rework adapter theme/plugin vẫn tension OPEN, không gộp vào migration cho đến khi chọn B hoặc C.
 
 Migration không đồng nghĩa public launch; gate sau 1.5.x giữ tới quyết định riêng, không tự reset version 0.0.1 hoặc hủy acceptance cũ.
+
+**Bổ sung 2026-12-01 — Core Group Canvas Color (trailing 1.4.0):** human giao làm trong **1.4.0 sau đổi tên** (sau P1 plan [047](planning/047_VER_1_4_0_MARINE_BLOCKS_MIGRATION_PLANNING.md)). Plan [111](planning/111_VER_1_4_0_GROUP_CANVAS_COLOR_EXECUTION_PLAN.md); spec `docs/ideations/skvn-canvas-color-spec.md`. Acceptance **GCC-01–11** trong plan 111; **không** thay **MB-01–MB-09**. Chưa start cho đến cổng P1 + lệnh implement.
 
 ### 1.4.1 — SKVN Theme Init Setup UI
 
