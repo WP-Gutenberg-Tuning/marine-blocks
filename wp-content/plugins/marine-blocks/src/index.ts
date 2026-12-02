@@ -1,4 +1,4 @@
-import { registerBlockType } from '@wordpress/blocks';
+import { registerBlockType, type BlockConfiguration } from '@wordpress/blocks';
 
 import './core-controls';
 import './design-sidebar';
@@ -60,25 +60,55 @@ import productCategoryGridMetadata from './product-category-grid/block.json';
 import { Edit as ProductCategoryGridEdit } from './product-category-grid/edit';
 import './product-category-grid/style.css';
 
-registerBlockType( spacerMetadata.name, {
+function registerMarineBlock( name: string, settings: BlockConfiguration ): void {
+	registerBlockType( name, settings );
+
+	const legacyName = name.replace( /^marine-blocks\//, 'skvn-marine/' );
+	if ( legacyName === name ) {
+		return;
+	}
+
+	const legacySettings: BlockConfiguration = {
+		...settings,
+		name: legacyName,
+		supports: {
+			...( settings.supports ?? {} ),
+			inserter: false,
+		},
+	};
+	if ( Array.isArray( settings.parent ) ) {
+		legacySettings.parent = settings.parent.map( ( blockName ) =>
+			blockName.replace( /^marine-blocks\//, 'skvn-marine/' )
+		);
+	}
+	if ( Array.isArray( settings.allowedBlocks ) ) {
+		legacySettings.allowedBlocks = settings.allowedBlocks.map( ( blockName ) =>
+			blockName.replace( /^marine-blocks\//, 'skvn-marine/' )
+		);
+	}
+
+	registerBlockType( legacyName, legacySettings );
+}
+
+registerMarineBlock( spacerMetadata.name, {
 	...spacerMetadata,
 	edit: SpacerEdit,
 	save: spacerSave,
 } );
 
-registerBlockType( accordionMetadata.name, {
+registerMarineBlock( accordionMetadata.name, {
 	...accordionMetadata,
 	edit: AccordionEdit,
 	save: accordionSave,
 } );
 
-registerBlockType( slideMetadata.name, {
+registerMarineBlock( slideMetadata.name, {
 	...slideMetadata,
 	edit: SlideEdit,
 	save: slideSave,
 } );
 
-registerBlockType( sliderMetadata.name, {
+registerMarineBlock( sliderMetadata.name, {
 	...sliderMetadata,
 	deprecated: sliderDeprecated,
 	edit: SliderEdit,
@@ -86,53 +116,53 @@ registerBlockType( sliderMetadata.name, {
 } );
 registerSliderVariations();
 
-registerBlockType( stepSlideMetadata.name, {
+registerMarineBlock( stepSlideMetadata.name, {
 	...stepSlideMetadata,
 	deprecated: stepSlideDeprecated,
 	edit: StepSlideEdit,
 	save: stepSlideSave,
 } );
 
-registerBlockType( stepSliderMetadata.name, {
+registerMarineBlock( stepSliderMetadata.name, {
 	...stepSliderMetadata,
 	edit: StepSliderEdit,
 	save: stepSliderSave,
 } );
 
-registerBlockType( cardGridMetadata.name, {
+registerMarineBlock( cardGridMetadata.name, {
 	...cardGridMetadata,
 	edit: CardGridEdit,
 	save: cardGridSave,
 } );
 
-registerBlockType( cardMetadata.name, {
+registerMarineBlock( cardMetadata.name, {
 	...cardMetadata,
 	edit: CardEdit,
 	save: cardSave,
 } );
 
-registerBlockType( featureShowcaseMetadata.name, {
+registerMarineBlock( featureShowcaseMetadata.name, {
 	...featureShowcaseMetadata,
 	deprecated: featureShowcaseDeprecated,
 	edit: FeatureShowcaseEdit,
 	save: featureShowcaseSave,
 } );
 
-registerBlockType( postCollectionMetadata.name, {
+registerMarineBlock( postCollectionMetadata.name, {
 	...postCollectionMetadata,
 	edit: PostCollectionEdit,
 	save: postCollectionSave,
 } );
 registerPostCollectionVariations();
 
-registerBlockType( productCollectionMetadata.name, {
+registerMarineBlock( productCollectionMetadata.name, {
 	...productCollectionMetadata,
 	edit: ProductCollectionEdit,
 	save: productCollectionSave,
 } );
 registerProductCollectionVariations();
 
-registerBlockType( productCategoryGridMetadata.name, {
+registerMarineBlock( productCategoryGridMetadata.name, {
 	...productCategoryGridMetadata,
 	edit: ProductCategoryGridEdit,
 	// Dynamic block: the front end is rendered by PHP, so nothing is stored.

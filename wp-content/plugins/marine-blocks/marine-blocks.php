@@ -108,7 +108,75 @@ function marine_blocks_editor_script_fallback_dependencies() {
 }
 
 /**
- * Register SKVN Marine custom blocks.
+ * Point a block-name list at the pre-1.4.0 namespace.
+ *
+ * @param mixed $names Block names from the current registration.
+ * @return mixed
+ */
+function marine_blocks_legacy_block_names( $names ) {
+	if ( ! is_array( $names ) ) {
+		return $names;
+	}
+
+	$legacy = array();
+	foreach ( $names as $name ) {
+		$legacy[] = is_string( $name ) ? str_replace( 'marine-blocks/', 'skvn-marine/', $name ) : $name;
+	}
+
+	return $legacy;
+}
+
+/**
+ * Register skvn-marine/{slug} beside marine-blocks/{slug}.
+ *
+ * Saved content keeps the old name until the content tool runs. The alias is
+ * hidden from the inserter. Remove the registration with that tool, not in 1.4.0.
+ *
+ * @param string $slug Block directory slug.
+ * @return void
+ */
+function marine_blocks_register_legacy_block( $slug ) {
+	if ( ! class_exists( 'WP_Block_Type_Registry' ) ) {
+		return;
+	}
+
+	$registry     = WP_Block_Type_Registry::get_instance();
+	$primary_name = 'marine-blocks/' . $slug;
+	$legacy_name  = 'skvn-marine/' . $slug;
+	if ( ! $registry->is_registered( $primary_name ) || $registry->is_registered( $legacy_name ) ) {
+		return;
+	}
+
+	$primary  = $registry->get_registered( $primary_name );
+	$supports = is_array( $primary->supports ) ? $primary->supports : array();
+	$supports['inserter'] = false;
+	$args     = array(
+		'api_version'      => $primary->api_version,
+		'title'            => $primary->title,
+		'description'      => $primary->description,
+		'category'         => $primary->category,
+		'attributes'       => $primary->attributes,
+		'supports'         => $supports,
+		'uses_context'     => $primary->uses_context,
+		'provides_context' => $primary->provides_context,
+		'parent'           => marine_blocks_legacy_block_names( $primary->parent ),
+	);
+
+	if ( is_callable( $primary->render_callback ) ) {
+		$args['render_callback'] = $primary->render_callback;
+	}
+	if ( property_exists( $primary, 'skip_inner_blocks' ) && ! empty( $primary->skip_inner_blocks ) ) {
+		$args['skip_inner_blocks'] = true;
+	}
+	if ( property_exists( $primary, 'allowed_blocks' ) && is_array( $primary->allowed_blocks ) ) {
+		$args['allowed_blocks'] = marine_blocks_legacy_block_names( $primary->allowed_blocks );
+	}
+
+	register_block_type( $legacy_name, $args );
+}
+
+/**
+ * Register Marine Blocks custom blocks.
  *
  * @return void
  */
@@ -547,6 +615,7 @@ function marine_blocks_register_blocks() {
 			}
 
 			register_block_type( $block_path, $args );
+			marine_blocks_register_legacy_block( $block );
 		}
 	}
 }
