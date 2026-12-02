@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
-const pluginRoot = resolve(root, 'wp-content/plugins/skvn-marine-blocks');
+const pluginRoot = resolve(root, 'wp-content/plugins/marine-blocks');
 
 const read = (path) => readFileSync(resolve(pluginRoot, path), 'utf8');
 const readJson = (path) => JSON.parse(read(path));
@@ -11,7 +11,7 @@ const readJson = (path) => JSON.parse(read(path));
 const packageJson = readJson('package.json');
 const sliderBlock = readJson('src/slider/block.json');
 const slideBlock = readJson('src/slide/block.json');
-const pluginPhp = read('skvn-marine-blocks.php');
+const pluginPhp = read('marine-blocks.php');
 const indexTs = read('src/index.ts');
 const sliderEdit = read('src/slider/edit.tsx');
 const sliderDeprecated = read('src/slider/deprecated.tsx');
@@ -31,10 +31,10 @@ const controlsDecision = readFileSync(
 	'utf8',
 );
 
-assert.equal(sliderBlock.name, 'skvn-marine/slider');
-assert.equal(slideBlock.name, 'skvn-marine/slide');
-assert.deepEqual(sliderBlock.allowedBlocks, ['skvn-marine/slide']);
-assert.deepEqual(slideBlock.parent, ['skvn-marine/slider']);
+assert.equal(sliderBlock.name, 'marine-blocks/slider');
+assert.equal(slideBlock.name, 'marine-blocks/slide');
+assert.deepEqual(sliderBlock.allowedBlocks, ['marine-blocks/slide']);
+assert.deepEqual(slideBlock.parent, ['marine-blocks/slider']);
 
 for (const attribute of [
 	'autoplay',
@@ -210,7 +210,7 @@ assert.match(sliderRenderer, /\$show_pagination\s*=\s*\$show_pagination && \$has
 assert.match(sliderRenderer, /skvn-slider__controls--cluster/);
 assert.match(
 	sliderRenderer,
-	/skvn_marine_blocks_slider_controls_use_flank/,
+	/marine_blocks_slider_controls_use_flank/,
 	'PHP must expose flank predicate helper',
 );
 assert.match(
@@ -220,12 +220,12 @@ assert.match(
 );
 assert.match(
 	sliderRenderer,
-	/skvn_marine_blocks_render_slider_arrow_button[\s\S]*skvn_marine_blocks_render_slider_pagination[\s\S]*skvn_marine_blocks_render_slider_arrow_button/,
+	/marine_blocks_render_slider_arrow_button[\s\S]*marine_blocks_render_slider_pagination[\s\S]*marine_blocks_render_slider_arrow_button/,
 	'flank markup order must be prev, pagination, next',
 );
 assert.match(
 	sliderRenderer,
-	/if\s*\(\s*\$use_flank\s*\)[\s\S]*skvn_marine_blocks_render_slider_arrows[\s\S]*skvn-slider__controls-separator/,
+	/if\s*\(\s*\$use_flank\s*\)[\s\S]*marine_blocks_render_slider_arrows[\s\S]*skvn-slider__controls-separator/,
 	'default cluster branch must keep arrows wrapper and separator',
 );
 assert.match(sliderStyle, /skvn-slider__controls--cluster-flank/);

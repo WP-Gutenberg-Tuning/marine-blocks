@@ -58,7 +58,7 @@ type SlideEditProps = {
 	attributes: SlideAttributes;
 	clientId: string;
 	context: {
-		'skvn-marine/sliderPreset'?: string;
+		'marine-blocks/sliderPreset'?: string;
 	};
 	setAttributes: ( attributes: Partial< SlideAttributes > ) => void;
 };
@@ -113,7 +113,7 @@ const SlideBackgroundPreview = memo( function SlideBackgroundPreview( {
 									onClick={ open }
 									variant="secondary"
 								>
-									{ __( 'Choose background image', 'skvn-marine-blocks' ) }
+									{ __( 'Choose background image', 'marine-blocks' ) }
 								</Button>
 							) }
 						/>
@@ -131,7 +131,7 @@ export const Edit = memo( function SlideEdit( {
 	setAttributes,
 }: SlideEditProps ) {
 	const editorFocus = useContext( SliderEditorFocusContext );
-	const preset = String( context[ 'skvn-marine/sliderPreset' ] || '' );
+	const preset = String( context[ 'marine-blocks/sliderPreset' ] || '' );
 	const attachment = useSelect(
 		( select ) => {
 			if ( ! attributes.backgroundImageId ) {
@@ -162,7 +162,7 @@ export const Edit = memo( function SlideEdit( {
 					.find(
 						( parentId ) =>
 							editor.getBlockName( parentId ) ===
-							'skvn-marine/slider'
+							'marine-blocks/slider'
 					) || ''
 			);
 		},
@@ -230,24 +230,24 @@ export const Edit = memo( function SlideEdit( {
 	return (
 		<div { ...blockProps }>
 			<InspectorControls>
-				<PanelBody title={ __( 'Slider settings', 'skvn-marine-blocks' ) }>
+				<PanelBody title={ __( 'Slider settings', 'marine-blocks' ) }>
 					<Button
 						disabled={ ! parentSliderClientId }
 						onClick={ () => selectBlock( parentSliderClientId ) }
 						variant="secondary"
 					>
-						{ __( 'Open Slider settings', 'skvn-marine-blocks' ) }
+						{ __( 'Open Slider settings', 'marine-blocks' ) }
 					</Button>
 				</PanelBody>
 				{ supportsBackgroundImage ? (
 					<PanelBody
 						initialOpen
-						title={ __( 'Background', 'skvn-marine-blocks' ) }
+						title={ __( 'Background', 'marine-blocks' ) }
 					>
 						{ preset === 'hero' && (
 							<>
 								<RadioControl
-									label={ __( 'Fill', 'skvn-marine-blocks' ) }
+									label={ __( 'Fill', 'marine-blocks' ) }
 									onChange={ ( value ) =>
 										setAttributes( {
 											backgroundFillMode:
@@ -258,21 +258,21 @@ export const Edit = memo( function SlideEdit( {
 										{
 											label: __(
 												'Use preset default (Hero navy gradient)',
-												'skvn-marine-blocks'
+												'marine-blocks'
 											),
 											value: 'default',
 										},
 										{
 											label: __(
 												'Custom color or gradient',
-												'skvn-marine-blocks'
+												'marine-blocks'
 											),
 											value: 'custom',
 										},
 										{
 											label: __(
 												'Transparent (no fill layer)',
-												'skvn-marine-blocks'
+												'marine-blocks'
 											),
 											value: 'transparent',
 										},
@@ -291,7 +291,7 @@ export const Edit = memo( function SlideEdit( {
 													undefined,
 												label: __(
 													'Fill',
-													'skvn-marine-blocks'
+													'marine-blocks'
 												),
 												onColorChange: ( value: string | undefined ) => {
 													if ( value === undefined ) return;
@@ -313,7 +313,7 @@ export const Edit = memo( function SlideEdit( {
 										] }
 										title={ __(
 											'Custom fill',
-											'skvn-marine-blocks'
+											'marine-blocks'
 										) }
 									/>
 								) }
@@ -321,7 +321,7 @@ export const Edit = memo( function SlideEdit( {
 									<Notice status="warning" isDismissible={ false }>
 										{ __(
 											'Transparent fill removes the Hero navy layer. Text may be hard to read without a background image or custom text colors.',
-											'skvn-marine-blocks'
+											'marine-blocks'
 										) }
 									</Notice>
 								) }
@@ -336,11 +336,11 @@ export const Edit = memo( function SlideEdit( {
 										{ hasImage
 											? __(
 													'Replace image',
-													'skvn-marine-blocks'
+													'marine-blocks'
 											  )
 											: __(
 													'Choose image',
-													'skvn-marine-blocks'
+													'marine-blocks'
 											  ) }
 									</Button>
 								) }
@@ -355,7 +355,7 @@ export const Edit = memo( function SlideEdit( {
 							>
 								{ __(
 									'Remove image',
-									'skvn-marine-blocks'
+									'marine-blocks'
 								) }
 							</Button>
 						) }
@@ -364,7 +364,7 @@ export const Edit = memo( function SlideEdit( {
 								<p className="skvn-slide-focal__label">
 									{ __(
 										'Background image focal point',
-										'skvn-marine-blocks'
+										'marine-blocks'
 									) }
 								</p>
 								<FocalPointPicker
@@ -389,7 +389,7 @@ export const Edit = memo( function SlideEdit( {
 								>
 									{ __(
 										'Reset to center',
-										'skvn-marine-blocks'
+										'marine-blocks'
 									) }
 								</Button>
 								<p className="skvn-slide-focal__position">
@@ -397,7 +397,7 @@ export const Edit = memo( function SlideEdit( {
 										/* translators: %s: focal x and y percentages */
 										__(
 											'Position: %s',
-											'skvn-marine-blocks'
+											'marine-blocks'
 										),
 										formatFocalPositionLabel( focalPoint )
 									) }
@@ -408,7 +408,7 @@ export const Edit = memo( function SlideEdit( {
 							<RangeControl
 								label={ __(
 									'Overlay opacity',
-									'skvn-marine-blocks'
+									'marine-blocks'
 								) }
 								max={ 80 }
 								min={ 0 }
@@ -428,7 +428,7 @@ export const Edit = memo( function SlideEdit( {
 							>
 								{ __(
 									'Apply to other slides…',
-									'skvn-marine-blocks'
+									'marine-blocks'
 								) }
 							</Button>
 						) }
@@ -438,13 +438,13 @@ export const Edit = memo( function SlideEdit( {
 						<PanelBody
 							title={ __(
 								'Unused background image',
-								'skvn-marine-blocks'
+								'marine-blocks'
 							) }
 						>
 							<p>
 								{ __(
 									'This Slider preset uses its Image block instead of a Slide background image.',
-									'skvn-marine-blocks'
+									'marine-blocks'
 								) }
 							</p>
 							<Button
@@ -454,7 +454,7 @@ export const Edit = memo( function SlideEdit( {
 							>
 								{ __(
 									'Remove unused background',
-									'skvn-marine-blocks'
+									'marine-blocks'
 								) }
 							</Button>
 						</PanelBody>

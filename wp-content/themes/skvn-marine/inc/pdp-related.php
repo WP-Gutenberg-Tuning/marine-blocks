@@ -2,11 +2,11 @@
 /**
  * PDP related products card profile — theme-side defaults, sanitize, getter.
  *
- * The getter delegates to the plugin resolve when skvn-marine-blocks is
+ * The getter delegates to the plugin resolve when marine-blocks is
  * active and otherwise returns safe defaults only. It never reads the raw
  * option or meta directly (sanitize on read, no poisoned-DB fallback).
  * Keep in sync with the plugin copy in
- * `skvn-marine-blocks/modules/pdp-related-settings/pdp-related-settings.php`.
+ * `marine-blocks/modules/pdp-related-settings/pdp-related-settings.php`.
  *
  * @package skvn-marine
  */
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Default related card profile (19 keys, no override).
  *
- * Keep in sync with skvn_marine_blocks_get_default_pdp_related() in plugin.
+ * Keep in sync with marine_blocks_get_default_pdp_related() in plugin.
  *
  * @return array<string,mixed>
  */
@@ -49,7 +49,7 @@ function skvn_marine_get_default_pdp_related() {
 /**
  * Sanitize a bool related profile flag.
  *
- * Keep in sync with skvn_marine_blocks_sanitize_pdp_related_bool() in plugin.
+ * Keep in sync with marine_blocks_sanitize_pdp_related_bool() in plugin.
  *
  * @param mixed $value Raw value.
  * @return bool
@@ -65,7 +65,7 @@ function skvn_marine_sanitize_pdp_related_bool( $value ) {
  * default. 0 stays valid where the bound allows it (displayTagLimit).
  * Deliberately not absint() because 0 is meaningful.
  *
- * Keep in sync with skvn_marine_blocks_sanitize_pdp_related_int() in plugin.
+ * Keep in sync with marine_blocks_sanitize_pdp_related_int() in plugin.
  *
  * @param mixed $raw     Raw value.
  * @param int   $default Default when invalid.
@@ -96,7 +96,7 @@ function skvn_marine_sanitize_pdp_related_int( $raw, $default, $min, $max ) {
  * falls back to that key's default and unknown keys are dropped. A single
  * bad key never discards the whole array.
  *
- * Keep in sync with skvn_marine_blocks_sanitize_pdp_related() in plugin.
+ * Keep in sync with marine_blocks_sanitize_pdp_related() in plugin.
  *
  * @param mixed $raw Raw stored value.
  * @return array<string,mixed>
@@ -190,14 +190,14 @@ function skvn_marine_sanitize_pdp_related( $raw ) {
  * Plugin active: delegate to the plugin resolve (it owns option/meta reads).
  * Plugin absent: safe defaults only — never raw get_option/get_post_meta.
  * Use this getter (not raw meta/option) before calling
- * skvn_marine_blocks_pdp_related_is_active() when the plugin is loaded.
+ * marine_blocks_pdp_related_is_active() when the plugin is loaded.
  *
  * @param int $product_id Product post ID.
  * @return array<string,mixed>
  */
 function skvn_marine_get_pdp_related( $product_id ) {
-	if ( function_exists( 'skvn_marine_blocks_get_pdp_related' ) ) {
-		return skvn_marine_blocks_get_pdp_related( $product_id );
+	if ( function_exists( 'marine_blocks_get_pdp_related' ) ) {
+		return marine_blocks_get_pdp_related( $product_id );
 	}
 
 	return skvn_marine_get_default_pdp_related();
@@ -238,16 +238,16 @@ function skvn_marine_related_enqueue_card_assets() {
 		return;
 	}
 	$GLOBALS['skvn_marine_related_product_id'] = (int) get_queried_object_id();
-	if ( ! function_exists( 'skvn_marine_blocks_render_product_card' )
-		|| ! function_exists( 'skvn_marine_blocks_pdp_related_is_active' )
-		|| ! function_exists( 'skvn_marine_blocks_enqueue_product_card_assets' ) ) {
+	if ( ! function_exists( 'marine_blocks_render_product_card' )
+		|| ! function_exists( 'marine_blocks_pdp_related_is_active' )
+		|| ! function_exists( 'marine_blocks_enqueue_product_card_assets' ) ) {
 		return;
 	}
 	$resolved = skvn_marine_get_pdp_related( skvn_marine_related_product_id() );
-	if ( ! skvn_marine_blocks_pdp_related_is_active( $resolved ) ) {
+	if ( ! marine_blocks_pdp_related_is_active( $resolved ) ) {
 		return;
 	}
-	$GLOBALS['skvn_marine_related_card_assets_ready'] = skvn_marine_blocks_enqueue_product_card_assets();
+	$GLOBALS['skvn_marine_related_card_assets_ready'] = marine_blocks_enqueue_product_card_assets();
 }
 
 /**
@@ -287,17 +287,17 @@ function skvn_marine_related_shared_card_ready(): bool {
 	if ( ! class_exists( 'WooCommerce' ) ) {
 		return false;
 	}
-	if ( ! function_exists( 'skvn_marine_blocks_render_product_card' )
-		|| ! function_exists( 'skvn_marine_blocks_pdp_related_is_active' ) ) {
+	if ( ! function_exists( 'marine_blocks_render_product_card' )
+		|| ! function_exists( 'marine_blocks_pdp_related_is_active' ) ) {
 		return false;
 	}
 	$resolved = skvn_marine_get_pdp_related( skvn_marine_related_product_id() );
-	if ( ! skvn_marine_blocks_pdp_related_is_active( $resolved ) ) {
+	if ( ! marine_blocks_pdp_related_is_active( $resolved ) ) {
 		return false;
 	}
 	if ( empty( $GLOBALS['skvn_marine_related_card_assets_ready'] )
-		&& function_exists( 'skvn_marine_blocks_enqueue_product_card_assets' ) ) {
-		$GLOBALS['skvn_marine_related_card_assets_ready'] = skvn_marine_blocks_enqueue_product_card_assets();
+		&& function_exists( 'marine_blocks_enqueue_product_card_assets' ) ) {
+		$GLOBALS['skvn_marine_related_card_assets_ready'] = marine_blocks_enqueue_product_card_assets();
 	}
 
 	return true;
@@ -391,7 +391,7 @@ function skvn_marine_related_is_woo_default_content_product( $template ): bool {
  * @param WC_Product $product Current related product.
  */
 function skvn_marine_related_shared_product_content( $product ): void {
-	$html      = skvn_marine_blocks_render_product_card( $product, skvn_marine_get_pdp_related( skvn_marine_related_product_id() ), 'related' );
+	$html      = marine_blocks_render_product_card( $product, skvn_marine_get_pdp_related( skvn_marine_related_product_id() ), 'related' );
 	$callbacks = array(
 		'woocommerce_before_shop_loop_item'       => array( 'woocommerce_template_loop_product_link_open' ),
 		'woocommerce_before_shop_loop_item_title' => array( 'woocommerce_show_product_loop_sale_flash', 'woocommerce_template_loop_product_thumbnail' ),

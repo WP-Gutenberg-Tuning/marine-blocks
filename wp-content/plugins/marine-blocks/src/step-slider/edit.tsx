@@ -38,7 +38,7 @@ import { StepSliderEditorFocusContext } from './editor-focus';
 
 import './editor.css';
 
-const STEP_BLOCK = 'skvn-marine/step-slide';
+const STEP_BLOCK = 'marine-blocks/step-slide';
 
 const TEMPLATE: [ string, Record< string, never > ][] = [
 	[ STEP_BLOCK, {} ],
@@ -54,9 +54,9 @@ const MAX_STEPS = 8;
 const DWELL_OPTIONS = [ '5', '8', '10' ] as const;
 
 const DWELL_SELECT_OPTIONS = [
-	{ value: '5', label: __( '5 seconds', 'skvn-marine-blocks' ) },
-	{ value: '8', label: __( '8 seconds', 'skvn-marine-blocks' ) },
-	{ value: '10', label: __( '10 seconds', 'skvn-marine-blocks' ) },
+	{ value: '5', label: __( '5 seconds', 'marine-blocks' ) },
+	{ value: '8', label: __( '8 seconds', 'marine-blocks' ) },
+	{ value: '10', label: __( '10 seconds', 'marine-blocks' ) },
 ];
 
 const TEXT_ANIMATION_OPTIONS = [ 'slide', 'rise' ] as const;
@@ -64,26 +64,26 @@ const TEXT_ANIMATION_OPTIONS = [ 'slide', 'rise' ] as const;
 const HEIGHT_MODE_OPTIONS = [
 	{
 		value: 'viewport',
-		label: __( 'Viewport (slider + tabs, min 100svh)', 'skvn-marine-blocks' ),
+		label: __( 'Viewport (slider + tabs, min 100svh)', 'marine-blocks' ),
 	},
 	{
 		value: 'tall',
-		label: __( 'Tall viewport (desktop min 900px shell)', 'skvn-marine-blocks' ),
+		label: __( 'Tall viewport (desktop min 900px shell)', 'marine-blocks' ),
 	},
 	{
 		value: 'content',
-		label: __( 'Content (height follows content)', 'skvn-marine-blocks' ),
+		label: __( 'Content (height follows content)', 'marine-blocks' ),
 	},
 ];
 
 const TEXT_COLUMN_OPTIONS = [
 	{
 		value: 'fullscreen',
-		label: __( 'Full screen', 'skvn-marine-blocks' ),
+		label: __( 'Full screen', 'marine-blocks' ),
 	},
 	{
 		value: 'contained',
-		label: __( 'Contained', 'skvn-marine-blocks' ),
+		label: __( 'Contained', 'marine-blocks' ),
 	},
 ];
 
@@ -99,12 +99,12 @@ function stepSliderHeightModeClass( heightMode: string | undefined ): string {
 
 function stepSliderHeightBadgeLabel( heightMode: string | undefined ): string {
 	if ( heightMode === 'content' ) {
-		return __( 'Height: Content', 'skvn-marine-blocks' );
+		return __( 'Height: Content', 'marine-blocks' );
 	}
 	if ( heightMode === 'tall' ) {
-		return __( 'Height: Tall', 'skvn-marine-blocks' );
+		return __( 'Height: Tall', 'marine-blocks' );
 	}
-	return __( 'Height: Viewport', 'skvn-marine-blocks' );
+	return __( 'Height: Viewport', 'marine-blocks' );
 }
 
 const DEFAULT_PROGRESS_COLOR = '#7ec8e3';
@@ -452,7 +452,7 @@ function StepMover( {
 			ref={ rootRef }
 		>
 			<button
-				aria-label={ __( 'Move left', 'skvn-marine-blocks' ) }
+				aria-label={ __( 'Move left', 'marine-blocks' ) }
 				className="skvn-step-slider-editor__mover-btn"
 				disabled={ moveLeftDisabled }
 				onClick={ onMoveLeft }
@@ -461,7 +461,7 @@ function StepMover( {
 				<StepMoverChevron direction="left" />
 			</button>
 			<button
-				aria-label={ __( 'Move right', 'skvn-marine-blocks' ) }
+				aria-label={ __( 'Move right', 'marine-blocks' ) }
 				className="skvn-step-slider-editor__mover-btn"
 				disabled={ moveRightDisabled }
 				onClick={ onMoveRight }
@@ -752,8 +752,8 @@ export const Edit = memo( function StepSliderEdit( {
 		`skvn-step-slider-tab-label-${ clientId }-${ stepId }`;
 
 	const badgeLabel = autoplay
-		? __( 'Autoplay on', 'skvn-marine-blocks' )
-		: __( 'Manual', 'skvn-marine-blocks' );
+		? __( 'Autoplay on', 'marine-blocks' )
+		: __( 'Manual', 'marine-blocks' );
 	const heightBadgeLabel = stepSliderHeightBadgeLabel( heightMode );
 	const dwellSeconds = sprintf(
 		/* translators: %d: autoplay dwell time in seconds */
@@ -761,35 +761,35 @@ export const Edit = memo( function StepSliderEdit( {
 			'%d second',
 			'%d seconds',
 			Number( dwellValue ),
-			'skvn-marine-blocks'
+			'marine-blocks'
 		),
 		Number( dwellValue )
 	);
 	const statusParts = [ badgeLabel, dwellSeconds ];
 	if ( loop ) {
-		statusParts.push( __( 'Loop on', 'skvn-marine-blocks' ) );
+		statusParts.push( __( 'Loop on', 'marine-blocks' ) );
 	}
 	const tabHeightPx = clampTabHeight( tabHeight );
 	statusParts.push(
 		sprintf(
 			/* translators: %d: height of each bottom step tab in pixels */
-			__( 'Tab height: %dpx', 'skvn-marine-blocks' ),
+			__( 'Tab height: %dpx', 'marine-blocks' ),
 			tabHeightPx
 		)
 	);
 	statusParts.push(
 		sprintf(
 			/* translators: %s: Full screen or Contained */
-			__( 'Text Column: %s', 'skvn-marine-blocks' ),
+			__( 'Text Column: %s', 'marine-blocks' ),
 			textColumn === 'contained'
-				? __( 'Contained', 'skvn-marine-blocks' )
-				: __( 'Full screen', 'skvn-marine-blocks' )
+				? __( 'Contained', 'marine-blocks' )
+				: __( 'Full screen', 'marine-blocks' )
 		)
 	);
 	const statusText = statusParts.join( ' · ' );
 	const countText = sprintf(
 		/* translators: %d: number of steps */
-		_n( '%d step', '%d steps', blockCount, 'skvn-marine-blocks' ),
+		_n( '%d step', '%d steps', blockCount, 'marine-blocks' ),
 		blockCount
 	);
 	const stageClass = snapshot.supported
@@ -801,14 +801,14 @@ export const Edit = memo( function StepSliderEdit( {
 			<InspectorControls>
 				<PanelBody
 					initialOpen
-					title={ __( 'Layout', 'skvn-marine-blocks' ) }
+					title={ __( 'Layout', 'marine-blocks' ) }
 				>
 					<SelectControl
 						help={ __(
 							'Viewport fills the screen height (slides and tabs together). Tall adds a 900px minimum shell on tablet/desktop while keeping offset math. Content sizes to the tallest step copy.',
-							'skvn-marine-blocks'
+							'marine-blocks'
 						) }
-						label={ __( 'Height', 'skvn-marine-blocks' ) }
+						label={ __( 'Height', 'marine-blocks' ) }
 						onChange={ ( value: string ) =>
 							setAttributes( { heightMode: value || 'viewport' } )
 						}
@@ -819,9 +819,9 @@ export const Edit = memo( function StepSliderEdit( {
 						allowReset
 						help={ __(
 							'Height of each bottom step tab, in pixels. Default 54 matches the design.',
-							'skvn-marine-blocks'
+							'marine-blocks'
 						) }
-						label={ __( 'Step tab height', 'skvn-marine-blocks' ) }
+						label={ __( 'Step tab height', 'marine-blocks' ) }
 						max={ TAB_HEIGHT_MAX }
 						min={ TAB_HEIGHT_MIN }
 						onChange={ ( value ) =>
@@ -835,9 +835,9 @@ export const Edit = memo( function StepSliderEdit( {
 					<SelectControl
 						help={ __(
 							'Places the heading, text, and button in the page column. The image still covers the whole slide.',
-							'skvn-marine-blocks'
+							'marine-blocks'
 						) }
-						label={ __( 'Text column', 'skvn-marine-blocks' ) }
+						label={ __( 'Text column', 'marine-blocks' ) }
 						onChange={ ( value: string ) =>
 							setAttributes( {
 								textColumn:
@@ -854,13 +854,13 @@ export const Edit = memo( function StepSliderEdit( {
 						}
 					/>
 				</PanelBody>
-				<PanelBody title={ __( 'Motion', 'skvn-marine-blocks' ) }>
+				<PanelBody title={ __( 'Motion', 'marine-blocks' ) }>
 					<SelectControl
 						help={ __(
 							'Slide moves copy in from the right. Fade + Rise is safer for long copy and small screens.',
-							'skvn-marine-blocks'
+							'marine-blocks'
 						) }
-						label={ __( 'Text animation', 'skvn-marine-blocks' ) }
+						label={ __( 'Text animation', 'marine-blocks' ) }
 						onChange={ ( value: string ) =>
 							setAttributes( {
 								textAnimation:
@@ -870,13 +870,13 @@ export const Edit = memo( function StepSliderEdit( {
 						options={ [
 							{
 								value: 'slide',
-								label: __( 'Slide', 'skvn-marine-blocks' ),
+								label: __( 'Slide', 'marine-blocks' ),
 							},
 							{
 								value: 'rise',
 								label: __(
 									'Fade + Rise',
-									'skvn-marine-blocks'
+									'marine-blocks'
 								),
 							},
 						] }
@@ -889,10 +889,10 @@ export const Edit = memo( function StepSliderEdit( {
 						}
 					/>
 				</PanelBody>
-				<PanelBody title={ __( 'Playback', 'skvn-marine-blocks' ) }>
+				<PanelBody title={ __( 'Playback', 'marine-blocks' ) }>
 					<ToggleControl
 						checked={ autoplay }
-						label={ __( 'Autoplay', 'skvn-marine-blocks' ) }
+						label={ __( 'Autoplay', 'marine-blocks' ) }
 						onChange={ ( value: boolean ) =>
 							setAttributes( { autoplay: value } )
 						}
@@ -900,7 +900,7 @@ export const Edit = memo( function StepSliderEdit( {
 					<SelectControl
 						label={ __(
 							'Dwell (5/8/10 seconds)',
-							'skvn-marine-blocks'
+							'marine-blocks'
 						) }
 						onChange={ ( value: string ) =>
 							setAttributes( {
@@ -912,24 +912,24 @@ export const Edit = memo( function StepSliderEdit( {
 					/>
 					<ToggleControl
 						checked={ loop }
-						label={ __( 'Loop', 'skvn-marine-blocks' ) }
+						label={ __( 'Loop', 'marine-blocks' ) }
 						onChange={ ( value: boolean ) =>
 							setAttributes( { loop: value } )
 						}
 					/>
 					<ToggleControl
 						checked={ pauseOnHover !== false }
-						label={ __( 'Pause on hover', 'skvn-marine-blocks' ) }
+						label={ __( 'Pause on hover', 'marine-blocks' ) }
 						onChange={ ( value: boolean ) =>
 							setAttributes( { pauseOnHover: value } )
 						}
 					/>
 					<ToggleControl
 						checked={ showPlayButton !== false }
-						label={ __( 'Show play button', 'skvn-marine-blocks' ) }
+						label={ __( 'Show play button', 'marine-blocks' ) }
 						help={ __(
 							'Turn off to remove the play button.',
-							'skvn-marine-blocks'
+							'marine-blocks'
 						) }
 						onChange={ ( value: boolean ) =>
 							setAttributes( { showPlayButton: value } )
@@ -945,16 +945,16 @@ export const Edit = memo( function StepSliderEdit( {
 							clearable: true,
 							colorValue: progressPickerValue,
 							disableCustomColors: false,
-							label: __( 'Progress bar', 'skvn-marine-blocks' ),
+							label: __( 'Progress bar', 'marine-blocks' ),
 							onColorChange: onProgressColorChange,
 						},
 					] }
-					title={ __( 'Progress bar', 'skvn-marine-blocks' ) }
+					title={ __( 'Progress bar', 'marine-blocks' ) }
 				/>
 				<p className="skvn-step-slider-progress-color__help">
 					{ __(
 						'A theme color follows the palette. A custom color stays as chosen.',
-						'skvn-marine-blocks'
+						'marine-blocks'
 					) }
 				</p>
 			</InspectorControls>
@@ -967,7 +967,7 @@ export const Edit = memo( function StepSliderEdit( {
 						▥
 					</span>
 					<span className="skvn-step-slider-editor__label">
-						{ __( 'Step Slider', 'skvn-marine-blocks' ) }
+						{ __( 'Step Slider', 'marine-blocks' ) }
 					</span>
 					<span className="skvn-step-slider-editor__badge">
 						{ badgeLabel }
@@ -986,7 +986,7 @@ export const Edit = memo( function StepSliderEdit( {
 					<Notice isDismissible={ false } status="warning">
 						{ __(
 							'Focused editing is unavailable in this context. Native block editing remains available below.',
-							'skvn-marine-blocks'
+							'marine-blocks'
 						) }
 					</Notice>
 				) }
@@ -1000,7 +1000,7 @@ export const Edit = memo( function StepSliderEdit( {
 						<p className="skvn-step-slider-editor__empty">
 							{ __(
 								'Add a step to start editing.',
-								'skvn-marine-blocks'
+								'marine-blocks'
 							) }
 						</p>
 					) }
@@ -1015,7 +1015,7 @@ export const Edit = memo( function StepSliderEdit( {
 					ref={ stepsFrameRef }
 				>
 				<div
-					aria-label={ __( 'Steps', 'skvn-marine-blocks' ) }
+					aria-label={ __( 'Steps', 'marine-blocks' ) }
 					className="skvn-step-slider-editor__steps"
 					onScroll={ () => setMoverTip( null ) }
 					role="tablist"
@@ -1093,7 +1093,7 @@ export const Edit = memo( function StepSliderEdit( {
 										}
 										placeholder={ __(
 											'Step',
-											'skvn-marine-blocks'
+											'marine-blocks'
 										) }
 										tagName="span"
 										value={ step.tabLabel }
@@ -1130,12 +1130,12 @@ export const Edit = memo( function StepSliderEdit( {
 					>
 						<span className="skvn-step-slider-editor__mover-tip-item">
 							<StepMoverChevron direction="left" />
-							{ __( 'Move left', 'skvn-marine-blocks' ) }
+							{ __( 'Move left', 'marine-blocks' ) }
 						</span>
 						<span className="skvn-step-slider-editor__mover-tip-sep" />
 						<span className="skvn-step-slider-editor__mover-tip-item">
 							<StepMoverChevron direction="right" />
-							{ __( 'Move right', 'skvn-marine-blocks' ) }
+							{ __( 'Move right', 'marine-blocks' ) }
 						</span>
 					</div>
 				) }
@@ -1150,7 +1150,7 @@ export const Edit = memo( function StepSliderEdit( {
 							} }
 							variant="secondary"
 						>
-							{ __( 'Add step', 'skvn-marine-blocks' ) }
+							{ __( 'Add step', 'marine-blocks' ) }
 						</Button>
 					) }
 				</div>

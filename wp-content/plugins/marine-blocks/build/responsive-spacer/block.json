@@ -1,13 +1,13 @@
 {
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
-  "name": "skvn-marine/responsive-spacer",
+  "name": "marine-blocks/responsive-spacer",
   "version": "1.4.0",
   "title": "Responsive Spacer",
   "category": "skvn-marine",
   "icon": "image-flip-vertical",
   "description": "Add vertical spacing with separate desktop, tablet, and mobile values.",
-  "textdomain": "skvn-marine-blocks",
+  "textdomain": "marine-blocks",
   "style": "skvn-marine-responsive-spacer",
   "attributes": {
     "desktopHeight": {

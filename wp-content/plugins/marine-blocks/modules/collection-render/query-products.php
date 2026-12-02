@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param array $attributes Block attributes.
  * @return array
  */
-function skvn_marine_blocks_query_collection_products( $attributes ) {
+function marine_blocks_query_collection_products( $attributes ) {
 	if ( ! function_exists( 'wc_get_products' ) ) {
 		return array();
 	}
@@ -23,7 +23,7 @@ function skvn_marine_blocks_query_collection_products( $attributes ) {
 	$limit      = isset( $attributes['itemsToShow'] ) ? absint( $attributes['itemsToShow'] ) : 3;
 	$limit      = min( 20, max( 1, $limit ) );
 	$order_mode = isset( $attributes['orderMode'] ) ? sanitize_key( $attributes['orderMode'] ) : 'newest';
-	$tax_query  = skvn_marine_blocks_build_collection_tax_query(
+	$tax_query  = marine_blocks_build_collection_tax_query(
 		$attributes,
 		array(
 			'category' => 'product_cat',
@@ -50,7 +50,7 @@ function skvn_marine_blocks_query_collection_products( $attributes ) {
 			'date'       => 'DESC',
 		);
 	} elseif ( 'shuffle-balanced' === $order_mode ) {
-		return skvn_marine_blocks_query_collection_products_shuffle( $attributes, $limit, $tax_query );
+		return marine_blocks_query_collection_products_shuffle( $attributes, $limit, $tax_query );
 	} else {
 		$args['orderby'] = 'date';
 		$args['order']   = 'DESC';
@@ -67,7 +67,7 @@ function skvn_marine_blocks_query_collection_products( $attributes ) {
  * @param array $tax_query  Prepared taxonomy query.
  * @return WC_Product[]
  */
-function skvn_marine_blocks_query_collection_products_shuffle( $attributes, $limit, $tax_query ) {
+function marine_blocks_query_collection_products_shuffle( $attributes, $limit, $tax_query ) {
 	$base_args = array(
 		'status' => 'publish',
 		'return' => 'ids',
@@ -93,10 +93,10 @@ function skvn_marine_blocks_query_collection_products_shuffle( $attributes, $lim
 		$ids = wc_get_products( $base_args );
 	} else {
 		$ids = array_merge(
-			skvn_marine_blocks_query_collection_product_ids( $base_args, 15, 'title', 'ASC' ),
-			skvn_marine_blocks_query_collection_product_ids( $base_args, 15, 'title', 'DESC' ),
-			skvn_marine_blocks_query_collection_product_ids( $base_args, 15, 'date', 'DESC' ),
-			skvn_marine_blocks_query_collection_product_ids( $base_args, 15, 'date', 'ASC' )
+			marine_blocks_query_collection_product_ids( $base_args, 15, 'title', 'ASC' ),
+			marine_blocks_query_collection_product_ids( $base_args, 15, 'title', 'DESC' ),
+			marine_blocks_query_collection_product_ids( $base_args, 15, 'date', 'DESC' ),
+			marine_blocks_query_collection_product_ids( $base_args, 15, 'date', 'ASC' )
 		);
 	}
 
@@ -128,7 +128,7 @@ function skvn_marine_blocks_query_collection_products_shuffle( $attributes, $lim
  * @param string $order     Order direction.
  * @return int[]
  */
-function skvn_marine_blocks_query_collection_product_ids( $base_args, $limit, $orderby, $order ) {
+function marine_blocks_query_collection_product_ids( $base_args, $limit, $orderby, $order ) {
 	return wc_get_products(
 		array_merge(
 			$base_args,

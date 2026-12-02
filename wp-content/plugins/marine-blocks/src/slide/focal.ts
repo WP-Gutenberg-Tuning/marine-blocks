@@ -18,7 +18,7 @@ function roundFocalCoord( value: number ): number {
 }
 
 /**
- * Mirror `skvn_marine_blocks_normalize_slide_background_focal_point()`.
+ * Mirror `marine_blocks_normalize_slide_background_focal_point()`.
  */
 export function normalizeFocalPoint(
 	raw?: Partial< FocalPoint > | null

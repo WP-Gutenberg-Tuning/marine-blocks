@@ -11,14 +11,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-add_filter( 'render_block_core/button', 'skvn_marine_blocks_render_button_hover', 10, 2 );
+add_filter( 'render_block_core/button', 'marine_blocks_render_button_hover', 10, 2 );
 
 /**
  * Enqueue frontend hover rules once per request when a hover button renders.
  *
  * @return void
  */
-function skvn_marine_blocks_enqueue_button_hover_frontend_style(): void {
+function marine_blocks_enqueue_button_hover_frontend_style(): void {
 	static $enqueued = false;
 
 	if ( $enqueued ) {
@@ -185,7 +185,7 @@ function skvn_marine_blocks_enqueue_button_hover_frontend_style(): void {
  * @param string $value Raw attribute value from PanelColorGradientSettings.
  * @return string Sanitized value, or empty string if unrecognised.
  */
-function skvn_marine_blocks_sanitize_hover_bg( string $value ): string {
+function marine_blocks_sanitize_hover_bg( string $value ): string {
 	if ( '' === $value ) {
 		return '';
 	}
@@ -213,7 +213,7 @@ function skvn_marine_blocks_sanitize_hover_bg( string $value ): string {
  * @param string $value Raw slug.
  * @return string
  */
-function skvn_marine_blocks_sanitize_preset_slug( string $value ): string {
+function marine_blocks_sanitize_preset_slug( string $value ): string {
 	$slug = strtolower( trim( $value ) );
 
 	if ( 1 === preg_match( '/\A[a-z0-9]+(?:-[a-z0-9]+)*\z/', $slug ) ) {
@@ -229,7 +229,7 @@ function skvn_marine_blocks_sanitize_preset_slug( string $value ): string {
  * @param mixed $value Raw attribute.
  * @return string
  */
-function skvn_marine_blocks_sanitize_hover_animation( $value ): string {
+function marine_blocks_sanitize_hover_animation( $value ): string {
 	if ( ! is_string( $value ) ) {
 		return '';
 	}
@@ -246,7 +246,7 @@ function skvn_marine_blocks_sanitize_hover_animation( $value ): string {
  * @param mixed $value Raw attribute.
  * @return string
  */
-function skvn_marine_blocks_sanitize_hover_easing( $value ): string {
+function marine_blocks_sanitize_hover_easing( $value ): string {
 	if ( ! is_string( $value ) ) {
 		return 'ease-in-out';
 	}
@@ -267,33 +267,33 @@ function skvn_marine_blocks_sanitize_hover_easing( $value ): string {
  * @param array<string, mixed> $attrs Block attributes.
  * @return string
  */
-function skvn_marine_blocks_button_rest_background( array $attrs ): string {
+function marine_blocks_button_rest_background( array $attrs ): string {
 	$style = isset( $attrs['style'] ) && is_array( $attrs['style'] ) ? $attrs['style'] : array();
 	$color = isset( $style['color'] ) && is_array( $style['color'] ) ? $style['color'] : array();
 
 	if ( isset( $color['gradient'] ) && is_string( $color['gradient'] ) ) {
-		$gradient = skvn_marine_blocks_sanitize_hover_bg( $color['gradient'] );
+		$gradient = marine_blocks_sanitize_hover_bg( $color['gradient'] );
 		if ( '' !== $gradient ) {
 			return $gradient;
 		}
 	}
 
 	if ( isset( $attrs['gradient'] ) && is_string( $attrs['gradient'] ) ) {
-		$slug = skvn_marine_blocks_sanitize_preset_slug( $attrs['gradient'] );
+		$slug = marine_blocks_sanitize_preset_slug( $attrs['gradient'] );
 		if ( '' !== $slug ) {
 			return 'var(--wp--preset--gradient--' . $slug . ')';
 		}
 	}
 
 	if ( isset( $color['background'] ) && is_string( $color['background'] ) ) {
-		$background = skvn_marine_blocks_sanitize_hover_bg( $color['background'] );
+		$background = marine_blocks_sanitize_hover_bg( $color['background'] );
 		if ( '' !== $background ) {
 			return $background;
 		}
 	}
 
 	if ( isset( $attrs['backgroundColor'] ) && is_string( $attrs['backgroundColor'] ) ) {
-		$slug = skvn_marine_blocks_sanitize_preset_slug( $attrs['backgroundColor'] );
+		$slug = marine_blocks_sanitize_preset_slug( $attrs['backgroundColor'] );
 		if ( '' !== $slug ) {
 			return 'var(--wp--preset--color--' . $slug . ')';
 		}
@@ -312,7 +312,7 @@ function skvn_marine_blocks_button_rest_background( array $attrs ): string {
  * @param array<string, mixed> $attrs Block attributes.
  * @return array{text:string,background:string,gradient:string,animation:mixed,easing:mixed}
  */
-function skvn_marine_blocks_hover_field_source( array $attrs ): array {
+function marine_blocks_hover_field_source( array $attrs ): array {
 	$style = isset( $attrs['style'] ) && is_array( $attrs['style'] ) ? $attrs['style'] : array();
 	if ( isset( $style['skvnHover'] ) && is_array( $style['skvnHover'] ) ) {
 		$mirror = $style['skvnHover'];
@@ -341,16 +341,16 @@ function skvn_marine_blocks_hover_field_source( array $attrs ): array {
  * @param array  $block         Block data including attrs.
  * @return string
  */
-function skvn_marine_blocks_render_button_hover( string $block_content, array $block ): string {
+function marine_blocks_render_button_hover( string $block_content, array $block ): string {
 	$attrs  = isset( $block['attrs'] ) && is_array( $block['attrs'] ) ? $block['attrs'] : array();
-	$fields = skvn_marine_blocks_hover_field_source( $attrs );
+	$fields = marine_blocks_hover_field_source( $attrs );
 	$hover_text = sanitize_hex_color( $fields['text'] );
 
 	// Gradient and solid color live in separate fields; gradient wins when set.
 	$hover_bg_gradient = (string) $fields['gradient'];
 	$hover_bg_solid    = (string) $fields['background'];
 	$hover_bg_raw      = '' !== $hover_bg_gradient ? $hover_bg_gradient : $hover_bg_solid;
-	$hover_bg          = skvn_marine_blocks_sanitize_hover_bg( $hover_bg_raw );
+	$hover_bg          = marine_blocks_sanitize_hover_bg( $hover_bg_raw );
 
 	if ( ! $hover_text && ! $hover_bg ) {
 		return $block_content;
@@ -368,13 +368,13 @@ function skvn_marine_blocks_render_button_hover( string $block_content, array $b
 		$markers[]  = 'has-skvn-btn-hover-bg';
 	}
 
-	$animation = skvn_marine_blocks_sanitize_hover_animation( $fields['animation'] );
+	$animation = marine_blocks_sanitize_hover_animation( $fields['animation'] );
 	if ( in_array( $animation, array( 'rise', 'pop', 'slide', 'wipe', 'bounce' ), true ) && $hover_bg ) {
 		$markers[] = 'has-skvn-btn-hover-' . $animation;
 		if ( 'bounce' !== $animation ) {
-			$css_vars[] = '--skvn-btn-hover-ease:' . skvn_marine_blocks_sanitize_hover_easing( $fields['easing'] );
+			$css_vars[] = '--skvn-btn-hover-ease:' . marine_blocks_sanitize_hover_easing( $fields['easing'] );
 		}
-		$rest_bg    = skvn_marine_blocks_button_rest_background( $attrs );
+		$rest_bg    = marine_blocks_button_rest_background( $attrs );
 		if ( '' !== $rest_bg ) {
 			$css_vars[] = '--skvn-btn-rest-bg:' . $rest_bg;
 			$markers[]  = 'has-skvn-btn-rest-bg';
@@ -409,7 +409,7 @@ function skvn_marine_blocks_render_button_hover( string $block_content, array $b
 		1
 	);
 
-	skvn_marine_blocks_enqueue_button_hover_frontend_style();
+	marine_blocks_enqueue_button_hover_frontend_style();
 
 	return $block_content;
 }

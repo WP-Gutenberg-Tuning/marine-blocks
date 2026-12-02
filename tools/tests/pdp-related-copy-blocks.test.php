@@ -25,7 +25,7 @@ function esc_url_raw( $url ) {
 	return $url;
 }
 
-require __DIR__ . '/../../wp-content/plugins/skvn-marine-blocks/modules/pdp-related-settings/pdp-related-settings.php';
+require __DIR__ . '/../../wp-content/plugins/marine-blocks/modules/pdp-related-settings/pdp-related-settings.php';
 
 $checks = 0;
 
@@ -43,30 +43,34 @@ function check( $condition, $message ) {
 }
 
 check(
-	skvn_marine_blocks_pdp_related_page_has_collection_marker( '<!-- wp:skvn-marine/product-collection /-->' ),
+	marine_blocks_pdp_related_page_has_collection_marker( '<!-- wp:marine-blocks/product-collection /-->' ),
 	'marker present'
 );
 check(
-	! skvn_marine_blocks_pdp_related_page_has_collection_marker( '<!-- wp:paragraph -->' ),
+	marine_blocks_pdp_related_page_has_collection_marker( '<!-- wp:skvn-marine/product-collection /-->' ),
+	'legacy marker present'
+);
+check(
+	! marine_blocks_pdp_related_page_has_collection_marker( '<!-- wp:paragraph -->' ),
 	'marker absent'
 );
 
 $root_first = array(
 	array(
-		'blockName' => 'skvn-marine/product-collection',
+		'blockName' => 'marine-blocks/product-collection',
 		'attrs'     => array( 'imageRatio' => '4:3' ),
 	),
 	array(
 		'blockName'  => 'core/group',
 		'innerBlocks' => array(
 			array(
-				'blockName' => 'skvn-marine/product-collection',
+				'blockName' => 'marine-blocks/product-collection',
 				'attrs'     => array( 'imageRatio' => '16:9' ),
 			),
 		),
 	),
 );
-$found = skvn_marine_blocks_pdp_related_first_collection_block( $root_first );
+$found = marine_blocks_pdp_related_first_collection_block( $root_first );
 check( '4:3' === ( $found['attrs']['imageRatio'] ?? '' ), 'document order: root collection before nested' );
 
 $nested_only = array(
@@ -77,7 +81,7 @@ $nested_only = array(
 				'blockName'   => 'core/column',
 				'innerBlocks' => array(
 					array(
-						'blockName' => 'skvn-marine/product-collection',
+						'blockName' => 'marine-blocks/product-collection',
 						'attrs'     => array( 'chipStyle' => 'dot' ),
 					),
 				),
@@ -85,22 +89,22 @@ $nested_only = array(
 		),
 	),
 );
-$found2 = skvn_marine_blocks_pdp_related_first_collection_block( $nested_only );
+$found2 = marine_blocks_pdp_related_first_collection_block( $nested_only );
 check( 'dot' === ( $found2['attrs']['chipStyle'] ?? '' ), 'DFS finds nested collection' );
 
 $two_siblings = array(
 	array(
-		'blockName' => 'skvn-marine/product-collection',
+		'blockName' => 'marine-blocks/product-collection',
 		'attrs'     => array( 'relatedCount' => 2 ),
 	),
 	array(
-		'blockName' => 'skvn-marine/product-collection',
+		'blockName' => 'marine-blocks/product-collection',
 		'attrs'     => array( 'relatedCount' => 9 ),
 	),
 );
-$found3 = skvn_marine_blocks_pdp_related_first_collection_block( $two_siblings );
+$found3 = marine_blocks_pdp_related_first_collection_block( $two_siblings );
 check( 2 === ( $found3['attrs']['relatedCount'] ?? 0 ), 'two siblings → first attrs only' );
 
-check( null === skvn_marine_blocks_pdp_related_first_collection_block( array() ), 'empty tree → null' );
+check( null === marine_blocks_pdp_related_first_collection_block( array() ), 'empty tree → null' );
 
 fwrite( STDOUT, $checks . ' checks passed' . PHP_EOL );

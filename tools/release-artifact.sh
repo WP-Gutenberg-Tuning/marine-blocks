@@ -120,9 +120,9 @@ bash tools/package-plugin-zip.sh
 echo
 echo "Artifacts ready:"
 echo "- build/skvn-marine.zip"
-echo "- build/skvn-marine-blocks.zip"
+echo "- build/marine-blocks.zip"
 echo "- build/wp-content/themes/skvn-marine/"
-echo "- build/wp-content/plugins/skvn-marine-blocks/"
+echo "- build/wp-content/plugins/marine-blocks/"
 
 if [[ "$no_version" -eq 1 ]]; then
 	local_env="$repo_root/.local/ENVIRONMENT.md"
@@ -143,7 +143,7 @@ if [[ "$no_version" -eq 1 ]]; then
 		"$repo_root/build/wp-content/themes/skvn-marine/" \
 		"$wp_runtime/wp-content/themes/skvn-marine/"
 	rsync -a --delete \
-		"$repo_root/build/wp-content/plugins/skvn-marine-blocks/" \
-		"$wp_runtime/wp-content/plugins/skvn-marine-blocks/"
+		"$repo_root/build/wp-content/plugins/marine-blocks/" \
+		"$wp_runtime/wp-content/plugins/marine-blocks/"
 	echo "Local sync done."
 fi

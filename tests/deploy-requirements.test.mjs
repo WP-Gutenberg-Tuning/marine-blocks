@@ -8,7 +8,7 @@ const themeStyle = readFileSync(
 	'utf8',
 );
 const pluginPhp = readFileSync(
-	resolve(root, 'wp-content/plugins/skvn-marine-blocks/skvn-marine-blocks.php'),
+	resolve(root, 'wp-content/plugins/marine-blocks/marine-blocks.php'),
 	'utf8',
 );
 const deployWorkflow = readFileSync(

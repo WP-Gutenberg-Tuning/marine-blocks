@@ -319,7 +319,7 @@ function setPaginationA11y(
 			bullet.setAttribute(
 				'aria-label',
 				sprintf(
-					__( 'Go to slide %d', 'skvn-marine-blocks' ),
+					__( 'Go to slide %d', 'marine-blocks' ),
 					index + 1
 				)
 			);
@@ -652,19 +652,19 @@ function initSlider( slider: SliderElement ): void {
 				a11y: {
 					containerRoleDescriptionMessage: __(
 						'Content slider',
-						'skvn-marine-blocks'
+						'marine-blocks'
 					),
 					nextSlideMessage: __(
 						'Next slide',
-						'skvn-marine-blocks'
+						'marine-blocks'
 					),
 					prevSlideMessage: __(
 						'Previous slide',
-						'skvn-marine-blocks'
+						'marine-blocks'
 					),
 					slideLabelMessage: __(
 						'{{index}} of {{slidesLength}}',
-						'skvn-marine-blocks'
+						'marine-blocks'
 					),
 				},
 				autoplay:

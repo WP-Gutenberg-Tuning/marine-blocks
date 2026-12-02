@@ -28,25 +28,25 @@ export function Edit( props: SpacerControlsProps ) {
 	} );
 	return <>
 		<InspectorControls>
-			<PanelBody title={ __( 'Spacing height', 'skvn-marine-blocks' ) }>
+			<PanelBody title={ __( 'Spacing height', 'marine-blocks' ) }>
 				<SpacerControls { ...props } />
 			</PanelBody>
 		</InspectorControls>
 		<div { ...blockProps }>
-			<div className="skvn-editor-preview-frame__label">{ __( 'Responsive Spacer', 'skvn-marine-blocks' ) }</div>
+			<div className="skvn-editor-preview-frame__label">{ __( 'Responsive Spacer', 'marine-blocks' ) }</div>
 			<div className="skvn-spacer-preview__summary">
 				{ ( [ 'desktop', 'tablet', 'mobile' ] as SpacerDevice[] ).map( ( tier ) => {
 					const inherited = tier !== 'desktop' && ! isValidHeight( props.attributes[ `${ tier }Height` ] );
 					return <span key={ tier } className={ tier === device ? 'skvn-spacer-preview__current' : undefined } aria-current={ tier === device ? 'true' : undefined }>
 						<span aria-hidden="true">{ deviceEmoji[ tier ] } </span>
-						{ labels[ tier ] }: { heights[ tier ] }px{ inherited ? ` (${ __( 'inherited', 'skvn-marine-blocks' ) })` : '' }
+						{ labels[ tier ] }: { heights[ tier ] }px{ inherited ? ` (${ __( 'inherited', 'marine-blocks' ) })` : '' }
 					</span>;
 				} ) }
 			</div>
 			<div className="skvn-spacer-preview__indicator" style={ { paddingTop: previewPadding( height ), paddingBottom: previewPadding( height ) } }>
 				<span aria-hidden="true">↕ </span>{ height }px
 			</div>
-			{ height > 200 && <div className="skvn-spacer-preview__note">{ __( 'Preview capped at 200px', 'skvn-marine-blocks' ) }</div> }
+			{ height > 200 && <div className="skvn-spacer-preview__note">{ __( 'Preview capped at 200px', 'marine-blocks' ) }</div> }
 		</div>
 	</>;
 }

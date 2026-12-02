@@ -8,8 +8,8 @@ export function EditorArrowPreview( { attributes, index, count }: { attributes: 
 			{ model.arrowsVisible && <><span className="skvn-slider-editor__arrow">‹</span><span className="skvn-slider-editor__arrow">›</span></> }
 		</div>
 		<div className="skvn-slider-editor__caption">
-			<span>{ __( 'Arrow Style:', 'skvn-marine-blocks' ) } <strong>{ model.arrowLabel }</strong></span>
-			<span>{ __( 'Position:', 'skvn-marine-blocks' ) } <strong>{ model.arrowPosition }</strong></span>
+			<span>{ __( 'Arrow Style:', 'marine-blocks' ) } <strong>{ model.arrowLabel }</strong></span>
+			<span>{ __( 'Position:', 'marine-blocks' ) } <strong>{ model.arrowPosition }</strong></span>
 		</div>
 	</div>;
 }
@@ -26,9 +26,9 @@ export function EditorPaginationPreview( { attributes, index, count }: { attribu
 				className={ `skvn-slider-editor__${ attributes.paginationStyle === 'dots' ? 'dot' : 'segment' }${ position === model.index ? ' is-current' : '' }` } /> ) ) }
 		</div>
 		<div className="skvn-slider-editor__caption">
-			<span>{ __( 'Pagination Indicator:', 'skvn-marine-blocks' ) } <strong>{ model.paginationLabel }</strong></span>
-			<span>{ __( 'Position:', 'skvn-marine-blocks' ) } <strong>{ model.paginationPosition }</strong></span>
-			{ model.paginationVisible && <span className="screen-reader-text">{ sprintf( __( 'Static preview, slide %1$d of %2$d.', 'skvn-marine-blocks' ), model.index + 1, count ) }</span> }
+			<span>{ __( 'Pagination Indicator:', 'marine-blocks' ) } <strong>{ model.paginationLabel }</strong></span>
+			<span>{ __( 'Position:', 'marine-blocks' ) } <strong>{ model.paginationPosition }</strong></span>
+			{ model.paginationVisible && <span className="screen-reader-text">{ sprintf( __( 'Static preview, slide %1$d of %2$d.', 'marine-blocks' ), model.index + 1, count ) }</span> }
 		</div>
 	</div>;
 }

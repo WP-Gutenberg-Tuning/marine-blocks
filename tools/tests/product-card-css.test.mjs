@@ -2,12 +2,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-const require = createRequire( new URL( '../../wp-content/plugins/skvn-marine-blocks/package.json', import.meta.url ) );
+const require = createRequire( new URL( '../../wp-content/plugins/marine-blocks/package.json', import.meta.url ) );
 const postcss = require( 'postcss' );
 const selectorParser = require( 'postcss-selector-parser' );
 const { JSDOM } = require( 'jsdom' );
-const asset = readFileSync( new URL( '../../wp-content/plugins/skvn-marine-blocks/assets/css/product-card.css', import.meta.url ), 'utf8' );
-const collection = readFileSync( new URL( '../../wp-content/plugins/skvn-marine-blocks/src/collection/style.css', import.meta.url ), 'utf8' );
+const asset = readFileSync( new URL( '../../wp-content/plugins/marine-blocks/assets/css/product-card.css', import.meta.url ), 'utf8' );
+const collection = readFileSync( new URL( '../../wp-content/plugins/marine-blocks/src/collection/style.css', import.meta.url ), 'utf8' );
 const css = postcss.parse( asset + '\n' + collection );
 const compare = ( a, b ) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
 function specificity( selector ) {
@@ -73,7 +73,7 @@ test( 'archive media is square and static without a Collection wrapper', () => {
 } );
 test( 'standalone card asset excludes carousel and editor layout', () => {
 	assert.doesNotMatch( collection, /@import.*product-card|^\.skvn-collection-card\s*\{/m );
-	const bootstrap = readFileSync( new URL( '../../wp-content/plugins/skvn-marine-blocks/skvn-marine-blocks.php', import.meta.url ), 'utf8' );
+	const bootstrap = readFileSync( new URL( '../../wp-content/plugins/marine-blocks/marine-blocks.php', import.meta.url ), 'utf8' );
 	assert.match( bootstrap, /plugins_url\( 'build\/style-index\.ts\.css', __FILE__ \),\s*\$card_style_deps/ );
 	assert.match( bootstrap, /plugins_url\( 'build\/collection-view\.ts\.css', __FILE__ \),\s*\$card_style_deps/ );
 	assert.doesNotMatch( asset, /swiper|skvn-collection__carousel|skvn-collection__editor/ );

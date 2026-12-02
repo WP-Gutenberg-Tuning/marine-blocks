@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param bool   $default    Default when the attribute is absent.
  * @return bool
  */
-function skvn_marine_blocks_category_grid_bool( $attributes, $key, $default ) {
+function marine_blocks_category_grid_bool( $attributes, $key, $default ) {
 	return array_key_exists( $key, $attributes ) ? (bool) $attributes[ $key ] : $default;
 }
 
@@ -33,7 +33,7 @@ function skvn_marine_blocks_category_grid_bool( $attributes, $key, $default ) {
  *
  * @return string[]
  */
-function skvn_marine_blocks_category_grid_color_slugs() {
+function marine_blocks_category_grid_color_slugs() {
 	return array(
 		'skvn-blue-950',
 		'skvn-blue-900',
@@ -56,7 +56,7 @@ function skvn_marine_blocks_category_grid_color_slugs() {
  * @param string   $default Default value.
  * @return string
  */
-function skvn_marine_blocks_category_grid_choice( $value, array $allowed, $default ) {
+function marine_blocks_category_grid_choice( $value, array $allowed, $default ) {
 	$value = is_scalar( $value ) ? sanitize_key( (string) $value ) : '';
 
 	return in_array( $value, $allowed, true ) ? $value : $default;
@@ -69,7 +69,7 @@ function skvn_marine_blocks_category_grid_choice( $value, array $allowed, $defau
  * @param int   $default Default column count.
  * @return int
  */
-function skvn_marine_blocks_category_grid_columns( $value, $default ) {
+function marine_blocks_category_grid_columns( $value, $default ) {
 	$value = is_numeric( $value ) ? (int) $value : (int) $default;
 
 	return min( 4, max( 1, $value ) );
@@ -88,7 +88,7 @@ function skvn_marine_blocks_category_grid_columns( $value, $default ) {
  * @param int   $fallback Default when invalid.
  * @return int
  */
-function skvn_marine_blocks_category_grid_bounded_int( $value, $min, $max, $fallback ) {
+function marine_blocks_category_grid_bounded_int( $value, $min, $max, $fallback ) {
 	if ( ! is_numeric( $value ) ) {
 		return $fallback;
 	}
@@ -109,7 +109,7 @@ function skvn_marine_blocks_category_grid_bounded_int( $value, $min, $max, $fall
 }
 
 /**
- * Same contract as `skvn_marine_blocks_category_grid_bounded_int()` for an
+ * Same contract as `marine_blocks_category_grid_bounded_int()` for an
  * optional attribute: absent or invalid values resolve to `null` (the caller
  * decides what "absent" means - for `actionGapPx` that is the Default gap).
  *
@@ -118,7 +118,7 @@ function skvn_marine_blocks_category_grid_bounded_int( $value, $min, $max, $fall
  * @param int   $max   Inclusive upper bound.
  * @return int|null
  */
-function skvn_marine_blocks_category_grid_optional_int( $value, $min, $max ) {
+function marine_blocks_category_grid_optional_int( $value, $min, $max ) {
 	if ( null === $value || '' === $value || ! is_numeric( $value ) ) {
 		return null;
 	}
@@ -146,28 +146,28 @@ function skvn_marine_blocks_category_grid_optional_int( $value, $min, $max ) {
  * @param array $attributes Block attributes.
  * @return string
  */
-function skvn_marine_blocks_category_grid_wrapper_class( $attributes ) {
-	$gap       = skvn_marine_blocks_category_grid_choice(
+function marine_blocks_category_grid_wrapper_class( $attributes ) {
+	$gap       = marine_blocks_category_grid_choice(
 		isset( $attributes['gap'] ) ? $attributes['gap'] : '',
 		array( 'small', 'medium', 'large' ),
 		'medium'
 	);
-	$media_fit = skvn_marine_blocks_category_grid_choice(
+	$media_fit = marine_blocks_category_grid_choice(
 		isset( $attributes['mediaFit'] ) ? $attributes['mediaFit'] : '',
 		array( 'contain', 'cover' ),
 		'contain'
 	);
-	$radius    = skvn_marine_blocks_category_grid_choice(
+	$radius    = marine_blocks_category_grid_choice(
 		isset( $attributes['cardRadius'] ) ? $attributes['cardRadius'] : '',
 		array( 'none', 'sm', 'md', 'lg' ),
 		'md'
 	);
-	$padding   = skvn_marine_blocks_category_grid_choice(
+	$padding   = marine_blocks_category_grid_choice(
 		isset( $attributes['cardPadding'] ) ? $attributes['cardPadding'] : '',
 		array( 'none', 'sm', 'md', 'lg' ),
 		'md'
 	);
-	$shadow    = skvn_marine_blocks_category_grid_choice(
+	$shadow    = marine_blocks_category_grid_choice(
 		isset( $attributes['cardShadow'] ) ? $attributes['cardShadow'] : '',
 		array( 'none', 'soft', 'strong' ),
 		'soft'
@@ -181,9 +181,9 @@ function skvn_marine_blocks_category_grid_wrapper_class( $attributes ) {
 		'skvn-category-grid--shadow-' . $shadow,
 	);
 
-	$background = skvn_marine_blocks_category_grid_choice(
+	$background = marine_blocks_category_grid_choice(
 		isset( $attributes['cardBackground'] ) ? $attributes['cardBackground'] : '',
-		skvn_marine_blocks_category_grid_color_slugs(),
+		marine_blocks_category_grid_color_slugs(),
 		''
 	);
 
@@ -194,8 +194,8 @@ function skvn_marine_blocks_category_grid_wrapper_class( $attributes ) {
 	// Call to action geometry classes (plan 061 §3.3/§5.2). Emitted only while
 	// the CTA is shown; default branches (Auto / Left / Pill / bottom) emit no
 	// class so the baseline markup of old blocks stays byte-identical.
-	if ( skvn_marine_blocks_category_grid_bool( $attributes, 'showCta', false ) ) {
-		$width_mode = skvn_marine_blocks_category_grid_choice(
+	if ( marine_blocks_category_grid_bool( $attributes, 'showCta', false ) ) {
+		$width_mode = marine_blocks_category_grid_choice(
 			isset( $attributes['actionWidthMode'] ) ? $attributes['actionWidthMode'] : '',
 			array( 'auto', 'full', 'custom' ),
 			'auto'
@@ -207,7 +207,7 @@ function skvn_marine_blocks_category_grid_wrapper_class( $attributes ) {
 			$classes[] = 'skvn-category-grid--cta-width-custom';
 		}
 
-		$action_align = skvn_marine_blocks_category_grid_choice(
+		$action_align = marine_blocks_category_grid_choice(
 			isset( $attributes['actionAlign'] ) ? $attributes['actionAlign'] : '',
 			array( 'left', 'center', 'right' ),
 			'left'
@@ -219,7 +219,7 @@ function skvn_marine_blocks_category_grid_wrapper_class( $attributes ) {
 			$classes[] = 'skvn-category-grid--cta-align-right';
 		}
 
-		$radius_mode = skvn_marine_blocks_category_grid_choice(
+		$radius_mode = marine_blocks_category_grid_choice(
 			isset( $attributes['actionRadiusMode'] ) ? $attributes['actionRadiusMode'] : '',
 			array( 'pill', 'custom' ),
 			'pill'
@@ -229,7 +229,7 @@ function skvn_marine_blocks_category_grid_wrapper_class( $attributes ) {
 			$classes[] = 'skvn-category-grid--cta-radius-custom';
 		}
 
-		$placement = skvn_marine_blocks_category_grid_choice(
+		$placement = marine_blocks_category_grid_choice(
 			isset( $attributes['actionPlacement'] ) ? $attributes['actionPlacement'] : '',
 			array( 'flow', 'bottom' ),
 			'bottom'
@@ -255,21 +255,21 @@ function skvn_marine_blocks_category_grid_wrapper_class( $attributes ) {
  * @param array $attributes Block attributes.
  * @return string Semicolon-separated custom property declarations ('' if none).
  */
-function skvn_marine_blocks_category_grid_wrapper_style( $attributes ) {
-	if ( ! skvn_marine_blocks_category_grid_bool( $attributes, 'showCta', false ) ) {
+function marine_blocks_category_grid_wrapper_style( $attributes ) {
+	if ( ! marine_blocks_category_grid_bool( $attributes, 'showCta', false ) ) {
 		return '';
 	}
 
 	$style = array();
 
-	$width_mode = skvn_marine_blocks_category_grid_choice(
+	$width_mode = marine_blocks_category_grid_choice(
 		isset( $attributes['actionWidthMode'] ) ? $attributes['actionWidthMode'] : '',
 		array( 'auto', 'full', 'custom' ),
 		'auto'
 	);
 
 	if ( 'custom' === $width_mode ) {
-		$style[] = '--skvn-category-grid-cta-width: ' . skvn_marine_blocks_category_grid_bounded_int(
+		$style[] = '--skvn-category-grid-cta-width: ' . marine_blocks_category_grid_bounded_int(
 			isset( $attributes['actionWidthPercent'] ) ? $attributes['actionWidthPercent'] : null,
 			1,
 			100,
@@ -277,14 +277,14 @@ function skvn_marine_blocks_category_grid_wrapper_style( $attributes ) {
 		) . '%';
 	}
 
-	$radius_mode = skvn_marine_blocks_category_grid_choice(
+	$radius_mode = marine_blocks_category_grid_choice(
 		isset( $attributes['actionRadiusMode'] ) ? $attributes['actionRadiusMode'] : '',
 		array( 'pill', 'custom' ),
 		'pill'
 	);
 
 	if ( 'custom' === $radius_mode ) {
-		$style[] = '--skvn-category-grid-cta-radius: ' . skvn_marine_blocks_category_grid_bounded_int(
+		$style[] = '--skvn-category-grid-cta-radius: ' . marine_blocks_category_grid_bounded_int(
 			isset( $attributes['actionRadiusPx'] ) ? $attributes['actionRadiusPx'] : null,
 			0,
 			100,
@@ -292,7 +292,7 @@ function skvn_marine_blocks_category_grid_wrapper_style( $attributes ) {
 		) . 'px';
 	}
 
-	$gap = skvn_marine_blocks_category_grid_optional_int(
+	$gap = marine_blocks_category_grid_optional_int(
 		isset( $attributes['actionGapPx'] ) ? $attributes['actionGapPx'] : null,
 		0,
 		128
@@ -310,8 +310,8 @@ function skvn_marine_blocks_category_grid_wrapper_style( $attributes ) {
  * @param array $attributes Block attributes.
  * @return string
  */
-function skvn_marine_blocks_category_grid_description_align_class( $attributes ) {
-	$align = skvn_marine_blocks_category_grid_choice(
+function marine_blocks_category_grid_description_align_class( $attributes ) {
+	$align = marine_blocks_category_grid_choice(
 		isset( $attributes['descriptionAlign'] ) ? $attributes['descriptionAlign'] : '',
 		array( 'left', 'center', 'right', 'justify' ),
 		'left'
@@ -335,18 +335,18 @@ function skvn_marine_blocks_category_grid_description_align_class( $attributes )
  * @param array $attributes Block attributes.
  * @return string
  */
-function skvn_marine_blocks_category_grid_grid_class( $attributes ) {
+function marine_blocks_category_grid_grid_class( $attributes ) {
 	$classes = array(
 		'skvn-category-grid__grid',
-		'skvn-category-grid--cols-d' . skvn_marine_blocks_category_grid_columns(
+		'skvn-category-grid--cols-d' . marine_blocks_category_grid_columns(
 			isset( $attributes['columnsDesktop'] ) ? $attributes['columnsDesktop'] : '',
 			3
 		),
-		'skvn-category-grid--cols-t' . skvn_marine_blocks_category_grid_columns(
+		'skvn-category-grid--cols-t' . marine_blocks_category_grid_columns(
 			isset( $attributes['columnsTablet'] ) ? $attributes['columnsTablet'] : '',
 			2
 		),
-		'skvn-category-grid--cols-m' . skvn_marine_blocks_category_grid_columns(
+		'skvn-category-grid--cols-m' . marine_blocks_category_grid_columns(
 			isset( $attributes['columnsMobile'] ) ? $attributes['columnsMobile'] : '',
 			1
 		),
@@ -368,8 +368,8 @@ function skvn_marine_blocks_category_grid_grid_class( $attributes ) {
  * @param string[] $allowed  Allowed values.
  * @return string
  */
-function skvn_marine_blocks_category_grid_role_class( $attributes, $role, $modifier, $attribute, array $allowed ) {
-	$value = skvn_marine_blocks_category_grid_choice(
+function marine_blocks_category_grid_role_class( $attributes, $role, $modifier, $attribute, array $allowed ) {
+	$value = marine_blocks_category_grid_choice(
 		isset( $attributes[ $attribute ] ) ? $attributes[ $attribute ] : '',
 		$allowed,
 		''
@@ -395,7 +395,7 @@ function skvn_marine_blocks_category_grid_role_class( $attributes, $role, $modif
  * @param string $size Image size.
  * @return string
  */
-function skvn_marine_blocks_category_grid_render_media( $term, $size = 'medium_large' ) {
+function marine_blocks_category_grid_render_media( $term, $size = 'medium_large' ) {
 	$thumbnail = isset( $term['thumbnail'] ) && is_array( $term['thumbnail'] ) ? $term['thumbnail'] : array();
 	$image_id  = isset( $thumbnail['id'] ) ? absint( $thumbnail['id'] ) : 0;
 	$alt       = isset( $thumbnail['alt'] ) && '' !== $thumbnail['alt'] ? $thumbnail['alt'] : ( isset( $term['name'] ) ? $term['name'] : '' );
@@ -440,16 +440,16 @@ function skvn_marine_blocks_category_grid_render_media( $term, $size = 'medium_l
  * @param array $attributes Block attributes.
  * @return string
  */
-function skvn_marine_blocks_render_product_category_grid( $attributes ) {
+function marine_blocks_render_product_category_grid( $attributes ) {
 	if ( ! is_array( $attributes ) ) {
 		$attributes = array();
 	}
 
-	if ( ! skvn_marine_blocks_category_grid_is_available() ) {
+	if ( ! marine_blocks_category_grid_is_available() ) {
 		return '';
 	}
 
-	$items = skvn_marine_blocks_category_grid_normalize_items(
+	$items = marine_blocks_category_grid_normalize_items(
 		isset( $attributes['categories'] ) ? $attributes['categories'] : array()
 	);
 
@@ -462,41 +462,41 @@ function skvn_marine_blocks_render_product_category_grid( $attributes ) {
 		$term_ids[] = $item['termId'];
 	}
 
-	$resolved = skvn_marine_blocks_category_grid_resolve( $term_ids, 'view' );
+	$resolved = marine_blocks_category_grid_resolve( $term_ids, 'view' );
 
-	$show_image          = skvn_marine_blocks_category_grid_bool( $attributes, 'showImage', true );
-	$show_name           = skvn_marine_blocks_category_grid_bool( $attributes, 'showName', true );
-	$show_description    = skvn_marine_blocks_category_grid_bool( $attributes, 'showDescription', false );
-	$description_display = skvn_marine_blocks_category_grid_choice(
+	$show_image          = marine_blocks_category_grid_bool( $attributes, 'showImage', true );
+	$show_name           = marine_blocks_category_grid_bool( $attributes, 'showName', true );
+	$show_description    = marine_blocks_category_grid_bool( $attributes, 'showDescription', false );
+	$description_display = marine_blocks_category_grid_choice(
 		isset( $attributes['descriptionDisplay'] ) ? $attributes['descriptionDisplay'] : '',
 		array( 'excerpt', 'full' ),
 		'excerpt'
 	);
-	$show_path           = skvn_marine_blocks_category_grid_bool( $attributes, 'showPath', false );
-	$show_count          = skvn_marine_blocks_category_grid_bool( $attributes, 'showCount', false );
-	$show_cta            = skvn_marine_blocks_category_grid_bool( $attributes, 'showCta', false );
+	$show_path           = marine_blocks_category_grid_bool( $attributes, 'showPath', false );
+	$show_count          = marine_blocks_category_grid_bool( $attributes, 'showCount', false );
+	$show_cta            = marine_blocks_category_grid_bool( $attributes, 'showCta', false );
 	$cta_label           = isset( $attributes['ctaLabel'] ) ? sanitize_text_field( (string) $attributes['ctaLabel'] ) : '';
 
 	if ( '' === $cta_label ) {
-		$cta_label = __( 'Explore category', 'skvn-marine-blocks' );
+		$cta_label = __( 'Explore category', 'marine-blocks' );
 	}
 
 	$name_class = 'skvn-category-grid__name'
-		. skvn_marine_blocks_category_grid_role_class(
+		. marine_blocks_category_grid_role_class(
 			$attributes,
 			'name',
 			'color',
 			'nameColor',
-			skvn_marine_blocks_category_grid_color_slugs()
+			marine_blocks_category_grid_color_slugs()
 		)
-		. skvn_marine_blocks_category_grid_role_class(
+		. marine_blocks_category_grid_role_class(
 			$attributes,
 			'name',
 			'font',
 			'nameFontFamily',
 			array( 'skvn-system', 'skvn-heading', 'skvn-ui' )
 		)
-		. skvn_marine_blocks_category_grid_role_class(
+		. marine_blocks_category_grid_role_class(
 			$attributes,
 			'name',
 			'size',
@@ -505,14 +505,14 @@ function skvn_marine_blocks_render_product_category_grid( $attributes ) {
 		);
 
 	$details_class = 'skvn-category-grid__details'
-		. skvn_marine_blocks_category_grid_role_class(
+		. marine_blocks_category_grid_role_class(
 			$attributes,
 			'details',
 			'color',
 			'detailsColor',
-			skvn_marine_blocks_category_grid_color_slugs()
+			marine_blocks_category_grid_color_slugs()
 		)
-		. skvn_marine_blocks_category_grid_role_class(
+		. marine_blocks_category_grid_role_class(
 			$attributes,
 			'details',
 			'size',
@@ -521,33 +521,33 @@ function skvn_marine_blocks_render_product_category_grid( $attributes ) {
 		);
 
 	$action_class = 'skvn-category-grid__cta'
-		. skvn_marine_blocks_category_grid_role_class(
+		. marine_blocks_category_grid_role_class(
 			$attributes,
 			'action',
 			'color',
 			'actionTextColor',
-			skvn_marine_blocks_category_grid_color_slugs()
+			marine_blocks_category_grid_color_slugs()
 		)
-		. skvn_marine_blocks_category_grid_role_class(
+		. marine_blocks_category_grid_role_class(
 			$attributes,
 			'action',
 			'bg',
 			'actionBackgroundColor',
-			skvn_marine_blocks_category_grid_color_slugs()
+			marine_blocks_category_grid_color_slugs()
 		)
-		. skvn_marine_blocks_category_grid_role_class(
+		. marine_blocks_category_grid_role_class(
 			$attributes,
 			'action',
 			'hover-bg',
 			'actionHoverBackgroundColor',
-			skvn_marine_blocks_category_grid_color_slugs()
+			marine_blocks_category_grid_color_slugs()
 		)
-		. skvn_marine_blocks_category_grid_role_class(
+		. marine_blocks_category_grid_role_class(
 			$attributes,
 			'action',
 			'hover-color',
 			'actionHoverTextColor',
-			skvn_marine_blocks_category_grid_color_slugs()
+			marine_blocks_category_grid_color_slugs()
 		);
 
 	$cards = '';
@@ -573,7 +573,7 @@ function skvn_marine_blocks_render_product_category_grid( $attributes ) {
 			continue;
 		}
 
-		$href = skvn_marine_blocks_category_grid_item_link(
+		$href = marine_blocks_category_grid_item_link(
 			$term,
 			$item['destination'],
 			$item['customUrl']
@@ -591,7 +591,7 @@ function skvn_marine_blocks_render_product_category_grid( $attributes ) {
 		$card .= '<a class="skvn-category-grid__card" href="' . esc_url( $href ) . '">';
 
 		if ( $show_image ) {
-			$media = skvn_marine_blocks_category_grid_render_media( $term );
+			$media = marine_blocks_category_grid_render_media( $term );
 
 			if ( '' !== $media ) {
 				$card .= '<div class="skvn-category-grid__media">' . $media . '</div>';
@@ -614,7 +614,7 @@ function skvn_marine_blocks_render_product_category_grid( $attributes ) {
 					. esc_html(
 						sprintf(
 							/* translators: %s: number of products in the category. */
-							_n( '%s product', '%s products', $count, 'skvn-marine-blocks' ),
+							_n( '%s product', '%s products', $count, 'marine-blocks' ),
 							number_format_i18n( $count )
 						)
 					)
@@ -627,7 +627,7 @@ function skvn_marine_blocks_render_product_category_grid( $attributes ) {
 				. esc_html(
 					sprintf(
 						/* translators: %s: number of products in the category. */
-						_n( '%s product', '%s products', $count, 'skvn-marine-blocks' ),
+						_n( '%s product', '%s products', $count, 'marine-blocks' ),
 						number_format_i18n( $count )
 					)
 				)
@@ -647,7 +647,7 @@ function skvn_marine_blocks_render_product_category_grid( $attributes ) {
 
 			// Empty descriptions render no paragraph (plan 061 §3.1).
 			if ( '' !== $description_text ) {
-				$content_html .= '<p class="skvn-category-grid__description' . ( 'full' === $description_display ? ' skvn-category-grid__description--full' : '' ) . skvn_marine_blocks_category_grid_description_align_class( $attributes ) . ' ' . esc_attr( trim( $details_class ) ) . '">'
+				$content_html .= '<p class="skvn-category-grid__description' . ( 'full' === $description_display ? ' skvn-category-grid__description--full' : '' ) . marine_blocks_category_grid_description_align_class( $attributes ) . ' ' . esc_attr( trim( $details_class ) ) . '">'
 					. esc_html( $description_text )
 					. '</p>';
 			}
@@ -677,10 +677,10 @@ function skvn_marine_blocks_render_product_category_grid( $attributes ) {
 	}
 
 	$wrapper_args = array(
-		'class' => skvn_marine_blocks_category_grid_wrapper_class( $attributes ),
+		'class' => marine_blocks_category_grid_wrapper_class( $attributes ),
 	);
 
-	$wrapper_style = skvn_marine_blocks_category_grid_wrapper_style( $attributes );
+	$wrapper_style = marine_blocks_category_grid_wrapper_style( $attributes );
 
 	if ( '' !== $wrapper_style ) {
 		$wrapper_args['style'] = $wrapper_style;
@@ -688,5 +688,5 @@ function skvn_marine_blocks_render_product_category_grid( $attributes ) {
 
 	$wrapper = get_block_wrapper_attributes( $wrapper_args );
 
-	return '<div ' . $wrapper . '><ul class="' . esc_attr( skvn_marine_blocks_category_grid_grid_class( $attributes ) ) . '">' . $cards . '</ul></div>';
+	return '<div ' . $wrapper . '><ul class="' . esc_attr( marine_blocks_category_grid_grid_class( $attributes ) ) . '">' . $cards . '</ul></div>';
 }

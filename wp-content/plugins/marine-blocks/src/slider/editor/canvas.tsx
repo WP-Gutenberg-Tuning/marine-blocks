@@ -16,7 +16,7 @@ import { appendNativeSlide, hasSlideLimit, readSlideSelection, resolveActiveSlid
 	type ActiveSlideState, type SlideInsertionReader } from './selection';
 
 type CanvasStore = SlideInsertionReader & { getBlocks: ( root: string ) => NativeSlideBlock[] };
-const TEMPLATE = [ [ 'skvn-marine/slide' ], [ 'skvn-marine/slide' ] ];
+const TEMPLATE = [ [ 'marine-blocks/slide' ], [ 'marine-blocks/slide' ] ];
 
 export function SliderEditorCanvas( { clientId, attributes }: { clientId: string; attributes: SliderAttributes } ) {
 	const [ pendingAdd, setPendingAdd ] = useState< string | null >( null );
@@ -90,35 +90,35 @@ export function SliderEditorCanvas( { clientId, attributes }: { clientId: string
 	}, [ clientId, actions.selectBlock ] );
 	const add = () => {
 		const id = appendNativeSlide( select( blockEditorStore ) as CanvasStore, actions,
-			() => createBlock( 'skvn-marine/slide' ), clientId, attributes.preset );
+			() => createBlock( 'marine-blocks/slide' ), clientId, attributes.preset );
 		if ( id ) setPendingAdd( id );
 	};
 	const focusContext = useMemo( () => state.snapshot.supported
 		? { rootClientId: clientId, activeSlideClientId: activeId } : null,
 	[ clientId, activeId, state.snapshot.supported ] );
 	const pickerId = `skvn-slider-editor-picker-${ clientId }`;
-	const addHint = state.insertionReason === 'limit' ? __( 'This preset supports up to five slides.', 'skvn-marine-blocks' ) :
-		state.insertionReason ? __( 'Adding slides is unavailable in this editing context.', 'skvn-marine-blocks' ) :
-		__( 'Adds and selects a new slide', 'skvn-marine-blocks' );
-	const presetLabel = attributes.preset === 'hero' ? __( 'Slider / Hero', 'skvn-marine-blocks' ) :
-		attributes.preset === 'product-showcase' ? __( 'Slider / Product Showcase', 'skvn-marine-blocks' ) :
-		attributes.preset === 'card-carousel' ? __( 'Slider / Card Carousel', 'skvn-marine-blocks' ) : __( 'Slider', 'skvn-marine-blocks' );
+	const addHint = state.insertionReason === 'limit' ? __( 'This preset supports up to five slides.', 'marine-blocks' ) :
+		state.insertionReason ? __( 'Adding slides is unavailable in this editing context.', 'marine-blocks' ) :
+		__( 'Adds and selects a new slide', 'marine-blocks' );
+	const presetLabel = attributes.preset === 'hero' ? __( 'Slider / Hero', 'marine-blocks' ) :
+		attributes.preset === 'product-showcase' ? __( 'Slider / Product Showcase', 'marine-blocks' ) :
+		attributes.preset === 'card-carousel' ? __( 'Slider / Card Carousel', 'marine-blocks' ) : __( 'Slider', 'marine-blocks' );
 	return <SliderEditorFocusContext.Provider value={ focusContext }>
 		<div className="skvn-slider-editor__chrome" ref={ chrome }>
 			<div className="skvn-slider-editor__header">
 				<span className="skvn-slider-editor__mark" aria-hidden="true">▥</span><span className="skvn-slider-editor__label">{ presetLabel }</span>
 				{ attributes.enableParallax && <span className="skvn-slider-editor__badge">{ attributes.parallaxAdvanced
-					? __( 'Parallax ON · Custom', 'skvn-marine-blocks' ) : attributes.parallaxIntensity === 'strong'
-						? __( 'Parallax ON · Strong', 'skvn-marine-blocks' ) : attributes.parallaxIntensity === 'subtle'
-							? __( 'Parallax ON · Subtle', 'skvn-marine-blocks' ) : __( 'Parallax ON · Medium', 'skvn-marine-blocks' ) }</span> }
-				<span className="skvn-slider-editor__status">{ sprintf( _n( '%d slide', '%d slides', count, 'skvn-marine-blocks' ), count ) }{ hasSlideLimit( attributes.preset ) && ` · ${ __( 'Limit 5', 'skvn-marine-blocks' ) }` }</span>
+					? __( 'Parallax ON · Custom', 'marine-blocks' ) : attributes.parallaxIntensity === 'strong'
+						? __( 'Parallax ON · Strong', 'marine-blocks' ) : attributes.parallaxIntensity === 'subtle'
+							? __( 'Parallax ON · Subtle', 'marine-blocks' ) : __( 'Parallax ON · Medium', 'marine-blocks' ) }</span> }
+				<span className="skvn-slider-editor__status">{ sprintf( _n( '%d slide', '%d slides', count, 'marine-blocks' ), count ) }{ hasSlideLimit( attributes.preset ) && ` · ${ __( 'Limit 5', 'marine-blocks' ) }` }</span>
 			</div>
-			{ ! state.snapshot.supported && <Notice status="warning" isDismissible={ false }>{ __( 'Focused editing is unavailable in this context. Native block editing remains available below.', 'skvn-marine-blocks' ) }</Notice> }
-			{ state.snapshot.multiSelection && <div className="skvn-slider-editor__hint">{ __( 'Multiple blocks selected. The stage shows the selection anchor; native selection is retained.', 'skvn-marine-blocks' ) }</div> }
-			<div className="skvn-slider-editor__picker"><label htmlFor={ pickerId }>{ __( 'Editing slide', 'skvn-marine-blocks' ) }</label>
+			{ ! state.snapshot.supported && <Notice status="warning" isDismissible={ false }>{ __( 'Focused editing is unavailable in this context. Native block editing remains available below.', 'marine-blocks' ) }</Notice> }
+			{ state.snapshot.multiSelection && <div className="skvn-slider-editor__hint">{ __( 'Multiple blocks selected. The stage shows the selection anchor; native selection is retained.', 'marine-blocks' ) }</div> }
+			<div className="skvn-slider-editor__picker"><label htmlFor={ pickerId }>{ __( 'Editing slide', 'marine-blocks' ) }</label>
 				<select id={ pickerId } ref={ picker } value={ activeId || '' } disabled={ ! state.snapshot.supported || ! count }
 					onChange={ ( event ) => choose( event.target.value ) }>
-					{ ! count && <option value="">{ __( 'No slides', 'skvn-marine-blocks' ) }</option> }
+					{ ! count && <option value="">{ __( 'No slides', 'marine-blocks' ) }</option> }
 					{ state.slides.map( ( slide ) => <option key={ slide.clientId } value={ slide.clientId }>{ slide.position + 1 } · { slide.label }</option> ) }
 				</select>
 			</div>
@@ -126,18 +126,18 @@ export function SliderEditorCanvas( { clientId, attributes }: { clientId: string
 				<SlideRail slides={ state.slides } activeId={ activeId } enabled={ state.snapshot.supported } choose={ choose } listRef={ list } rows={ rows } />
 				<div className="skvn-slider-editor__stage">
 					<div className="skvn-slider-editor__section-heading"><span role="status" aria-live="polite">{ ! state.snapshot.supported
-						? __( 'Native editing view', 'skvn-marine-blocks' ) : count ? sprintf( __( 'Editing slide %1$d of %2$d', 'skvn-marine-blocks' ), index + 1, count ) : __( 'No slides', 'skvn-marine-blocks' ) }</span>
-						<span className="skvn-slider-editor__muted">{ __( 'Static preview', 'skvn-marine-blocks' ) }</span></div>
-					{ ! count && <div className="skvn-slider-editor__empty">{ __( 'Add a slide to start editing.', 'skvn-marine-blocks' ) }</div> }
-					<div className="skvn-slider-editor__blocks"><InnerBlocks allowedBlocks={ atLimit ? [] : [ 'skvn-marine/slide' ] } renderAppender={ false } template={ TEMPLATE } /></div>
-					<div className="skvn-slider-editor__hint">{ __( 'Edit the content directly. Use List View to reorder or manage slides.', 'skvn-marine-blocks' ) }</div>
+						? __( 'Native editing view', 'marine-blocks' ) : count ? sprintf( __( 'Editing slide %1$d of %2$d', 'marine-blocks' ), index + 1, count ) : __( 'No slides', 'marine-blocks' ) }</span>
+						<span className="skvn-slider-editor__muted">{ __( 'Static preview', 'marine-blocks' ) }</span></div>
+					{ ! count && <div className="skvn-slider-editor__empty">{ __( 'Add a slide to start editing.', 'marine-blocks' ) }</div> }
+					<div className="skvn-slider-editor__blocks"><InnerBlocks allowedBlocks={ atLimit ? [] : [ 'marine-blocks/slide' ] } renderAppender={ false } template={ TEMPLATE } /></div>
+					<div className="skvn-slider-editor__hint">{ __( 'Edit the content directly. Use List View to reorder or manage slides.', 'marine-blocks' ) }</div>
 				</div>
 			</div>
 			<div className="skvn-slider-editor__footer">
 				<EditorArrowPreview attributes={ attributes } index={ index } count={ count } />
 				<div className="skvn-slider-editor__add-group"><Button className="skvn-slider-editor__add" variant="secondary" icon={ plus } iconSize={ 20 }
 					disabled={ Boolean( state.insertionReason ) } onClick={ ( event ) => { event.stopPropagation(); add(); } }
-					aria-describedby={ `${ pickerId }-add-hint` }>{ __( 'Add slide', 'skvn-marine-blocks' ) }</Button>
+					aria-describedby={ `${ pickerId }-add-hint` }>{ __( 'Add slide', 'marine-blocks' ) }</Button>
 					<span id={ `${ pickerId }-add-hint` } className="skvn-slider-editor__add-hint">{ addHint }</span></div>
 				<EditorPaginationPreview attributes={ attributes } index={ index } count={ count } />
 			</div>

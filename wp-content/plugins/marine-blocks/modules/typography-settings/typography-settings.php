@@ -10,17 +10,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const SKVN_MARINE_BLOCKS_TYPOGRAPHY_OPTION = 'skvn_typography';
-const SKVN_MARINE_BLOCKS_PRODUCT_DESIGN_OPTION = 'skvn_product_design';
+const MARINE_BLOCKS_TYPOGRAPHY_OPTION = 'skvn_typography';
+const MARINE_BLOCKS_PRODUCT_DESIGN_OPTION = 'skvn_product_design';
 
-add_action( 'admin_menu', 'skvn_marine_blocks_typography_menu' );
-add_action( 'admin_init', 'skvn_marine_blocks_register_typography_settings' );
-add_action( 'enqueue_block_editor_assets', 'skvn_marine_blocks_design_bootstrap' );
-add_action( 'wp_ajax_skvn_marine_design_settings', 'skvn_marine_blocks_design_settings_ajax' );
-add_action( 'wp_ajax_skvn_marine_design_session', 'skvn_marine_blocks_design_session_ajax' );
+add_action( 'admin_menu', 'marine_blocks_typography_menu' );
+add_action( 'admin_init', 'marine_blocks_register_typography_settings' );
+add_action( 'enqueue_block_editor_assets', 'marine_blocks_design_bootstrap' );
+add_action( 'wp_ajax_marine_blocks_design_settings', 'marine_blocks_design_settings_ajax' );
+add_action( 'wp_ajax_marine_blocks_design_session', 'marine_blocks_design_session_ajax' );
 
 /** Exact active child plus explicit theme contract; parent/name alone is insufficient. */
-function skvn_marine_blocks_design_theme_supported() {
+function marine_blocks_design_theme_supported() {
 	if ( 'skvn-marine' !== get_stylesheet() || ! function_exists( 'skvn_marine_design_sidebar_contract' ) ) {
 		return false;
 	}
@@ -33,7 +33,7 @@ function skvn_marine_blocks_design_theme_supported() {
 }
 
 /** Optimistic group revision, checked only after acquiring the storage-owner lock. */
-function skvn_marine_blocks_design_revision( $value ) {
+function marine_blocks_design_revision( $value ) {
 	return hash( 'sha256', wp_json_encode( $value ) );
 }
 
@@ -42,32 +42,32 @@ function skvn_marine_blocks_design_revision( $value ) {
  * Native update_option() remains responsible for sanitize/filter/action/cache
  * semantics and serialization; this adapter never writes option rows directly.
  */
-function skvn_marine_blocks_design_refresh_owner( $owner ) {
+function marine_blocks_design_refresh_owner( $owner ) {
 	global $wpdb;
 	wp_cache_delete( $owner, 'options' );
 	wp_cache_delete( 'alloptions', 'options' );
 	wp_cache_delete( 'notoptions', 'options' );
 	$row = $wpdb->get_row( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s LIMIT 1", $owner ), ARRAY_A );
 	if ( $wpdb->last_error ) {
-		return new WP_Error( 'storage_error', __( 'Saved settings could not be read. Your draft is kept.', 'skvn-marine-blocks' ) );
+		return new WP_Error( 'storage_error', __( 'Saved settings could not be read. Your draft is kept.', 'marine-blocks' ) );
 	}
 	return array( 'value' => is_array( $row ) ? maybe_unserialize( $row['option_value'] ) : false );
 }
 
 /** Return errors to AJAX only after finally releases the connection-owned lock. */
-function skvn_marine_blocks_design_save_group( $group, $raw, $revision ) {
+function marine_blocks_design_save_group( $group, $raw, $revision ) {
 	global $wpdb;
 	static $held_owners = array();
 	$stylesheet = get_option( 'stylesheet' );
 	if ( 'fonts' === $group ) {
 		$owner = 'theme_mods_' . $stylesheet;
 	} elseif ( 'product' === $group ) {
-		$owner = SKVN_MARINE_BLOCKS_PRODUCT_DESIGN_OPTION;
+		$owner = MARINE_BLOCKS_PRODUCT_DESIGN_OPTION;
 	} else {
-		$owner = SKVN_MARINE_BLOCKS_TYPOGRAPHY_OPTION;
+		$owner = MARINE_BLOCKS_TYPOGRAPHY_OPTION;
 	}
 	if ( isset( $held_owners[ $owner ] ) ) {
-		return new WP_Error( 'busy', __( 'A settings hook attempted a recursive save. Your draft is kept.', 'skvn-marine-blocks' ), array( 'status' => 503 ) );
+		return new WP_Error( 'busy', __( 'A settings hook attempted a recursive save. Your draft is kept.', 'marine-blocks' ), array( 'status' => 503 ) );
 	}
 	// MySQL/MariaDB names are server-wide and limited to 64 characters.
 	// Database + options table scopes separate sites, blogs, prefixes and owners.
@@ -75,14 +75,14 @@ function skvn_marine_blocks_design_save_group( $group, $raw, $revision ) {
 	$lock = substr( $lock, 0, 63 );
 	$acquired = $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, 0)', $lock ) );
 	if ( '1' !== (string) $acquired ) {
-		return new WP_Error( 'busy', __( 'Another design save is in progress, or the database cannot lock this owner. Your draft is kept. Try Save again.', 'skvn-marine-blocks' ), array( 'status' => 503 ) );
+		return new WP_Error( 'busy', __( 'Another design save is in progress, or the database cannot lock this owner. Your draft is kept. Try Save again.', 'marine-blocks' ), array( 'status' => 503 ) );
 	}
 	$held_owners[ $owner ] = true;
 	try {
-		if ( ! skvn_marine_blocks_design_theme_supported() || $stylesheet !== get_option( 'stylesheet' ) || ! current_user_can( 'fonts' === $group ? 'edit_theme_options' : 'manage_options' ) ) {
-			return new WP_Error( 'unavailable', __( 'The theme or your permissions changed. Your draft is kept, but this group cannot be saved.', 'skvn-marine-blocks' ), array( 'status' => 403 ) );
+		if ( ! marine_blocks_design_theme_supported() || $stylesheet !== get_option( 'stylesheet' ) || ! current_user_can( 'fonts' === $group ? 'edit_theme_options' : 'manage_options' ) ) {
+			return new WP_Error( 'unavailable', __( 'The theme or your permissions changed. Your draft is kept, but this group cannot be saved.', 'marine-blocks' ), array( 'status' => 403 ) );
 		}
-		$persisted = skvn_marine_blocks_design_refresh_owner( $owner );
+		$persisted = marine_blocks_design_refresh_owner( $owner );
 		if ( is_wp_error( $persisted ) ) {
 			return $persisted;
 		}
@@ -94,9 +94,9 @@ function skvn_marine_blocks_design_save_group( $group, $raw, $revision ) {
 			$value = is_array( $persisted['value'] ) ? $persisted['value'] : array();
 		}
 		$value = is_array( $value ) ? $value : array();
-		$current = skvn_marine_blocks_design_snapshot()['groups'][ $group ];
+		$current = marine_blocks_design_snapshot()['groups'][ $group ];
 		if ( ! hash_equals( $current['revision'], $revision ) ) {
-			return new WP_Error( 'conflict', __( 'This group changed in another session. Review the saved values and your draft before saving.', 'skvn-marine-blocks' ), array( 'status' => 409, 'current' => $current ) );
+			return new WP_Error( 'conflict', __( 'This group changed in another session. Review the saved values and your draft before saving.', 'marine-blocks' ), array( 'status' => 409, 'current' => $current ) );
 		}
 		if ( 'fonts' === $group ) {
 			$changes = array( 'skvn_font_preset' => skvn_marine_sanitize_font_preset( $raw['preset'] ), 'skvn_font_heading_scope' => skvn_marine_sanitize_heading_scope( $raw['scope'] ) );
@@ -105,7 +105,7 @@ function skvn_marine_blocks_design_save_group( $group, $raw, $revision ) {
 				$value[ $key ] = apply_filters( "pre_set_theme_mod_{$key}", $next, isset( $value[ $key ] ) ? $value[ $key ] : false );
 			}
 		} elseif ( 'product' === $group ) {
-			$value = skvn_marine_blocks_sanitize_product_design( $raw );
+			$value = marine_blocks_sanitize_product_design( $raw );
 		} else {
 			// Merge the other registered group; the native registered sanitizer
 			// still owns its established policy for unrecognized option keys.
@@ -114,22 +114,22 @@ function skvn_marine_blocks_design_save_group( $group, $raw, $revision ) {
 		// A reconnect can drop connection-owned locks. Never write unguarded.
 		$owns_lock = $wpdb->get_var( $wpdb->prepare( 'SELECT IS_USED_LOCK(%s) = CONNECTION_ID()', $lock ) );
 		if ( '1' !== (string) $owns_lock ) {
-			return new WP_Error( 'busy', __( 'The design save lock was lost. Your draft is kept. Try Save again.', 'skvn-marine-blocks' ), array( 'status' => 503 ) );
+			return new WP_Error( 'busy', __( 'The design save lock was lost. Your draft is kept. Try Save again.', 'marine-blocks' ), array( 'status' => 503 ) );
 		}
 		// Retains native absent-row add_option(), sanitize_option(), option
 		// pre-update filters/actions, serialized equality and cache management.
 		update_option( $owner, $value );
-		$check = skvn_marine_blocks_design_refresh_owner( $owner );
+		$check = marine_blocks_design_refresh_owner( $owner );
 		if ( is_wp_error( $check ) ) {
 			return $check;
 		}
-		$saved = skvn_marine_blocks_design_snapshot()['groups'][ $group ];
+		$saved = marine_blocks_design_snapshot()['groups'][ $group ];
 		if ( 'fonts' === $group ) {
 			$expected = $raw;
 		} elseif ( 'product' === $group ) {
-			$expected = skvn_marine_blocks_sanitize_product_design( $raw );
+			$expected = marine_blocks_sanitize_product_design( $raw );
 		} else {
-			$expected = skvn_marine_blocks_sanitize_typography( array( $group => $raw ) )[ $group ];
+			$expected = marine_blocks_sanitize_typography( array( $group => $raw ) )[ $group ];
 		}
 		$physical = is_array( $check['value'] ) ? $check['value'] : array();
 		if ( 'fonts' === $group ) {
@@ -138,12 +138,12 @@ function skvn_marine_blocks_design_save_group( $group, $raw, $revision ) {
 				'scope' => skvn_marine_sanitize_heading_scope( isset( $physical['skvn_font_heading_scope'] ) && is_string( $physical['skvn_font_heading_scope'] ) ? $physical['skvn_font_heading_scope'] : 'h1-h3' ),
 			);
 		} elseif ( 'product' === $group ) {
-			$physical_group = skvn_marine_blocks_sanitize_product_design( $physical );
+			$physical_group = marine_blocks_sanitize_product_design( $physical );
 		} else {
-			$physical_group = skvn_marine_blocks_sanitize_typography( $physical )[ $group ];
+			$physical_group = marine_blocks_sanitize_typography( $physical )[ $group ];
 		}
 		if ( $physical_group !== $expected || $saved['value'] !== $expected ) {
-			return new WP_Error( 'storage_error', __( 'The saved values differ from your draft, possibly because of a settings filter. Your draft is kept. Reload this group to review saved settings.', 'skvn-marine-blocks' ) );
+			return new WP_Error( 'storage_error', __( 'The saved values differ from your draft, possibly because of a settings filter. Your draft is kept. Reload this group to review saved settings.', 'marine-blocks' ) );
 		}
 		return $saved;
 	} finally {
@@ -154,8 +154,8 @@ function skvn_marine_blocks_design_save_group( $group, $raw, $revision ) {
 }
 
 /** Read current storage owners without creating a second settings store. */
-function skvn_marine_blocks_design_snapshot() {
-	$supported = skvn_marine_blocks_design_theme_supported();
+function marine_blocks_design_snapshot() {
+	$supported = marine_blocks_design_theme_supported();
 	$result = array(
 		'available' => $supported,
 		'incompatible' => 'skvn-marine' === get_stylesheet() && ! $supported,
@@ -165,7 +165,7 @@ function skvn_marine_blocks_design_snapshot() {
 	if ( ! $supported ) {
 		return $result;
 	}
-	$typography = skvn_marine_blocks_get_typography();
+	$typography = marine_blocks_get_typography();
 	$values = array(
 		'palette' => $typography['palette'],
 		'heading' => $typography['heading'],
@@ -173,14 +173,14 @@ function skvn_marine_blocks_design_snapshot() {
 	);
 	$contract = skvn_marine_design_sidebar_contract();
 	if ( is_array( $contract ) && isset( $contract['capabilities'] ) && is_array( $contract['capabilities'] ) && in_array( 'product', $contract['capabilities'], true ) ) {
-		$values['product'] = skvn_marine_blocks_sanitize_product_design(
-			get_option( SKVN_MARINE_BLOCKS_PRODUCT_DESIGN_OPTION, array() )
+		$values['product'] = marine_blocks_sanitize_product_design(
+			get_option( MARINE_BLOCKS_PRODUCT_DESIGN_OPTION, array() )
 		);
 	}
 	foreach ( $values as $group => $value ) {
 		$result['groups'][ $group ] = array(
 			'value' => $value,
-			'revision' => skvn_marine_blocks_design_revision( $value ),
+			'revision' => marine_blocks_design_revision( $value ),
 			'canEdit' => current_user_can( 'fonts' === $group ? 'edit_theme_options' : 'manage_options' ),
 		);
 	}
@@ -206,17 +206,17 @@ function skvn_marine_blocks_design_snapshot() {
  * PluginSidebar renders in the parent document editor, so the style rides this
  * hook (dep wp-components), never the block editorStyle bundle or the canvas iframe.
  */
-function skvn_marine_blocks_design_bootstrap() {
-	if ( ! wp_script_is( 'skvn-marine-blocks-editor', 'registered' ) ) {
+function marine_blocks_design_bootstrap() {
+	if ( ! wp_script_is( 'marine-blocks-editor', 'registered' ) ) {
 		return;
 	}
 
-	$plugin_dir    = defined( 'SKVN_MARINE_BLOCKS_PLUGIN_DIR' ) ? SKVN_MARINE_BLOCKS_PLUGIN_DIR : dirname( __DIR__, 2 );
-	$plugin_file   = defined( 'SKVN_MARINE_BLOCKS_PLUGIN_FILE' ) ? SKVN_MARINE_BLOCKS_PLUGIN_FILE : $plugin_dir . '/skvn-marine-blocks.php';
+	$plugin_dir    = defined( 'MARINE_BLOCKS_PLUGIN_DIR' ) ? MARINE_BLOCKS_PLUGIN_DIR : dirname( __DIR__, 2 );
+	$plugin_file   = defined( 'MARINE_BLOCKS_PLUGIN_FILE' ) ? MARINE_BLOCKS_PLUGIN_FILE : $plugin_dir . '/marine-blocks.php';
 	$sidebar_style = $plugin_dir . '/assets/css/design-sidebar.css';
 	if ( file_exists( $sidebar_style ) ) {
 		wp_enqueue_style(
-			'skvn-marine-blocks-design-sidebar',
+			'marine-blocks-design-sidebar',
 			plugins_url( 'assets/css/design-sidebar.css', $plugin_file ),
 			array( 'wp-components' ),
 			filemtime( $sidebar_style )
@@ -226,8 +226,8 @@ function skvn_marine_blocks_design_bootstrap() {
 	$screen  = get_current_screen();
 	$payload = array(
 		'url'                  => admin_url( 'admin-ajax.php' ),
-		'nonce'                => wp_create_nonce( 'skvn_marine_design_settings' ),
-		'promoteNonce'         => wp_create_nonce( 'skvn_marine_pdp_related_promote' ),
+		'nonce'                => wp_create_nonce( 'marine_blocks_design_settings' ),
+		'promoteNonce'         => wp_create_nonce( 'marine_blocks_pdp_related_promote' ),
 		'canManageOptions'     => current_user_can( 'manage_options' ),
 		'woocommerceAvailable' => class_exists( 'WooCommerce' ),
 		'postEditor'           => (bool) ( $screen && 'post' === $screen->base && $screen->is_block_editor() ),
@@ -251,50 +251,50 @@ function skvn_marine_blocks_design_bootstrap() {
 	}
 
 	wp_add_inline_script(
-		'skvn-marine-blocks-editor',
+		'marine-blocks-editor',
 		'window.skvnMarineDesign = ' . $json . ';',
 		'before'
 	);
 }
 
 /** Authenticated, read-only token recovery. No settings values are returned or written. */
-function skvn_marine_blocks_design_session_ajax() {
+function marine_blocks_design_session_ajax() {
 	nocache_headers();
 	if ( ! current_user_can( 'edit_posts' ) && ! current_user_can( 'edit_pages' ) && ! current_user_can( 'edit_theme_options' ) ) {
-		wp_send_json_error( array( 'code' => 'unavailable', 'canEdit' => false, 'message' => __( 'Sign in with an account that can access design settings.', 'skvn-marine-blocks' ) ), 403 );
+		wp_send_json_error( array( 'code' => 'unavailable', 'canEdit' => false, 'message' => __( 'Sign in with an account that can access design settings.', 'marine-blocks' ) ), 403 );
 	}
-	wp_send_json_success( array( 'nonce' => wp_create_nonce( 'skvn_marine_design_settings' ) ) );
+	wp_send_json_success( array( 'nonce' => wp_create_nonce( 'marine_blocks_design_settings' ) ) );
 }
 
 /**
  * Authenticated Theme Design transport. Each request rechecks theme and capability.
  * Read/save are independent of Page Save. Writes merge only the requested group.
  */
-function skvn_marine_blocks_design_settings_ajax() {
-	if ( false === check_ajax_referer( 'skvn_marine_design_settings', 'nonce', false ) ) {
-		wp_send_json_error( array( 'code' => 'expired_session', 'message' => __( 'Your design session expired. Refresh the session before saving. Your draft is kept.', 'skvn-marine-blocks' ) ), 403 );
+function marine_blocks_design_settings_ajax() {
+	if ( false === check_ajax_referer( 'marine_blocks_design_settings', 'nonce', false ) ) {
+		wp_send_json_error( array( 'code' => 'expired_session', 'message' => __( 'Your design session expired. Refresh the session before saving. Your draft is kept.', 'marine-blocks' ) ), 403 );
 	}
 	if ( ! current_user_can( 'edit_posts' ) && ! current_user_can( 'edit_pages' ) && ! current_user_can( 'edit_theme_options' ) ) {
-		wp_send_json_error( array( 'code' => 'unavailable', 'canEdit' => false, 'message' => __( 'You cannot access design settings.', 'skvn-marine-blocks' ) ), 403 );
+		wp_send_json_error( array( 'code' => 'unavailable', 'canEdit' => false, 'message' => __( 'You cannot access design settings.', 'marine-blocks' ) ), 403 );
 	}
 	$operation = isset( $_POST['operation'] ) && is_string( $_POST['operation'] ) ? sanitize_key( wp_unslash( $_POST['operation'] ) ) : 'read';
 	if ( 'read' === $operation ) {
-		wp_send_json_success( skvn_marine_blocks_design_snapshot() );
+		wp_send_json_success( marine_blocks_design_snapshot() );
 	}
 	$group = isset( $_POST['group'] ) && is_string( $_POST['group'] ) ? sanitize_key( wp_unslash( $_POST['group'] ) ) : '';
 	if ( 'save' !== $operation || ! in_array( $group, array( 'palette', 'heading', 'fonts', 'product' ), true ) ) {
-		wp_send_json_error( array( 'message' => __( 'Unknown settings group.', 'skvn-marine-blocks' ) ), 400 );
+		wp_send_json_error( array( 'message' => __( 'Unknown settings group.', 'marine-blocks' ) ), 400 );
 	}
-	if ( ! skvn_marine_blocks_design_theme_supported() || ! current_user_can( 'fonts' === $group ? 'edit_theme_options' : 'manage_options' ) ) {
-		wp_send_json_error( array( 'code' => 'unavailable', 'canEdit' => false, 'message' => __( 'This theme or your permissions do not support saving this group.', 'skvn-marine-blocks' ) ), 403 );
+	if ( ! marine_blocks_design_theme_supported() || ! current_user_can( 'fonts' === $group ? 'edit_theme_options' : 'manage_options' ) ) {
+		wp_send_json_error( array( 'code' => 'unavailable', 'canEdit' => false, 'message' => __( 'This theme or your permissions do not support saving this group.', 'marine-blocks' ) ), 403 );
 	}
-	$current = skvn_marine_blocks_design_snapshot();
+	$current = marine_blocks_design_snapshot();
 	$revision = isset( $_POST['revision'] ) && is_string( $_POST['revision'] ) ? sanitize_text_field( wp_unslash( $_POST['revision'] ) ) : '';
 	$raw = isset( $_POST['value'] ) && is_string( $_POST['value'] ) ? json_decode( wp_unslash( $_POST['value'] ), true ) : null;
 	$valid = is_array( $raw ) && in_array( $group, array( 'palette', 'heading', 'fonts' ), true ) && count( $raw ) === count( $current['groups'][ $group ]['value'] );
 	if ( 'product' === $group ) {
 		$valid = is_array( $raw ) && 14 === count( $raw );
-		$defaults = skvn_marine_blocks_get_default_product_design();
+		$defaults = marine_blocks_get_default_product_design();
 		$allowlists = array(
 			'columns'    => array( 'gallery-left', 'gallery-right', 'stacked' ),
 			'ratio'      => array( '1-1', '3-2', '2-3' ),
@@ -331,21 +331,21 @@ function skvn_marine_blocks_design_settings_ajax() {
 			} else {
 				$valid = $valid && isset( $raw[ $key ] ) && is_array( $raw[ $key ] ) && 2 === count( $raw[ $key ] )
 					&& isset( $raw[ $key ]['size'], $raw[ $key ]['weight'] ) && is_string( $raw[ $key ]['size'] ) && is_string( $raw[ $key ]['weight'] )
-					&& (bool) skvn_marine_blocks_sanitize_css_size( $raw[ $key ]['size'] ) && (bool) skvn_marine_blocks_sanitize_font_weight( $raw[ $key ]['weight'] );
+					&& (bool) marine_blocks_sanitize_css_size( $raw[ $key ]['size'] ) && (bool) marine_blocks_sanitize_font_weight( $raw[ $key ]['weight'] );
 			}
 		}
 	}
 	if ( ! $valid ) {
-		wp_send_json_error( array( 'message' => __( 'Check the values in this group. Colors must be hex; heading sizes use px or rem and weights use 100–900.', 'skvn-marine-blocks' ) ), 400 );
+		wp_send_json_error( array( 'message' => __( 'Check the values in this group. Colors must be hex; heading sizes use px or rem and weights use 100–900.', 'marine-blocks' ) ), 400 );
 	}
-	$saved = skvn_marine_blocks_design_save_group( $group, $raw, $revision );
+	$saved = marine_blocks_design_save_group( $group, $raw, $revision );
 	if ( is_wp_error( $saved ) ) {
 		$data = $saved->get_error_data();
 		wp_send_json_error( array(
 			'code' => $saved->get_error_code(),
 			'message' => $saved->get_error_message(),
 			'current' => isset( $data['current'] ) ? $data['current'] : null,
-			'canEdit' => skvn_marine_blocks_design_theme_supported() && current_user_can( 'fonts' === $group ? 'edit_theme_options' : 'manage_options' ),
+			'canEdit' => marine_blocks_design_theme_supported() && current_user_can( 'fonts' === $group ? 'edit_theme_options' : 'manage_options' ),
 		), isset( $data['status'] ) ? $data['status'] : 500 );
 	}
 	wp_send_json_success( $saved );
@@ -362,7 +362,7 @@ function skvn_marine_blocks_design_settings_ajax() {
  *
  * @return array<string,mixed>
  */
-function skvn_marine_blocks_get_default_product_design() {
+function marine_blocks_get_default_product_design() {
 	return array(
 		'columns'     => 'gallery-left',
 		'ratio'       => '1-1',
@@ -388,7 +388,7 @@ function skvn_marine_blocks_get_default_product_design() {
  * @param mixed $value Raw value.
  * @return bool
  */
-function skvn_marine_blocks_sanitize_product_design_bool( $value ) {
+function marine_blocks_sanitize_product_design_bool( $value ) {
 	return true === $value || 1 === $value;
 }
 
@@ -400,8 +400,8 @@ function skvn_marine_blocks_sanitize_product_design_bool( $value ) {
  * @param mixed $raw Raw stored value.
  * @return array<string,mixed>
  */
-function skvn_marine_blocks_sanitize_product_design( $raw ) {
-	$defaults = skvn_marine_blocks_get_default_product_design();
+function marine_blocks_sanitize_product_design( $raw ) {
+	$defaults = marine_blocks_get_default_product_design();
 
 	if ( ! is_array( $raw ) ) {
 		return $defaults;
@@ -421,7 +421,7 @@ function skvn_marine_blocks_sanitize_product_design( $raw ) {
 
 	foreach ( $defaults as $key => $default ) {
 		if ( str_starts_with( $key, 'show' ) ) {
-			$out[ $key ] = isset( $raw[ $key ] ) ? skvn_marine_blocks_sanitize_product_design_bool( $raw[ $key ] ) : $default;
+			$out[ $key ] = isset( $raw[ $key ] ) ? marine_blocks_sanitize_product_design_bool( $raw[ $key ] ) : $default;
 			continue;
 		}
 
@@ -441,14 +441,14 @@ function skvn_marine_blocks_sanitize_product_design( $raw ) {
  * @param mixed $raw Raw meta value.
  * @return array<string,mixed>
  */
-function skvn_marine_blocks_sanitize_product_design_meta( $raw ) {
-	if ( ! is_array( $raw ) || ( ! skvn_marine_blocks_sanitize_product_design_bool( $raw['override'] ?? false ) ) ) {
+function marine_blocks_sanitize_product_design_meta( $raw ) {
+	if ( ! is_array( $raw ) || ( ! marine_blocks_sanitize_product_design_bool( $raw['override'] ?? false ) ) ) {
 		return array( 'override' => false );
 	}
 
 	return array_merge(
 		array( 'override' => true ),
-		skvn_marine_blocks_sanitize_product_design( $raw )
+		marine_blocks_sanitize_product_design( $raw )
 	);
 }
 
@@ -463,7 +463,7 @@ function skvn_marine_blocks_sanitize_product_design_meta( $raw ) {
  *
  * @return array<string,mixed>
  */
-function skvn_marine_blocks_get_default_typography() {
+function marine_blocks_get_default_typography() {
 	return array(
 		'palette' => array(
 			'primary' => '#0369a1',
@@ -485,9 +485,9 @@ function skvn_marine_blocks_get_default_typography() {
  *
  * @return array<string,mixed>
  */
-function skvn_marine_blocks_get_typography() {
-	return skvn_marine_blocks_sanitize_typography(
-		get_option( SKVN_MARINE_BLOCKS_TYPOGRAPHY_OPTION, skvn_marine_blocks_get_default_typography() )
+function marine_blocks_get_typography() {
+	return marine_blocks_sanitize_typography(
+		get_option( MARINE_BLOCKS_TYPOGRAPHY_OPTION, marine_blocks_get_default_typography() )
 	);
 }
 
@@ -504,8 +504,8 @@ function skvn_marine_blocks_get_typography() {
  * @param mixed $value Raw option value.
  * @return array<string,mixed>
  */
-function skvn_marine_blocks_sanitize_typography( $value ) {
-	$defaults = skvn_marine_blocks_get_default_typography();
+function marine_blocks_sanitize_typography( $value ) {
+	$defaults = marine_blocks_get_default_typography();
 	$value    = is_array( $value ) ? wp_unslash( $value ) : array();
 
 	$saved = array(
@@ -525,8 +525,8 @@ function skvn_marine_blocks_sanitize_typography( $value ) {
 		$raw_size   = isset( $value['heading'][ $level ]['size'] )   ? $value['heading'][ $level ]['size']   : '';
 		$raw_weight = isset( $value['heading'][ $level ]['weight'] ) ? $value['heading'][ $level ]['weight'] : '';
 
-		$size   = skvn_marine_blocks_sanitize_css_size( $raw_size );
-		$weight = skvn_marine_blocks_sanitize_font_weight( $raw_weight );
+		$size   = marine_blocks_sanitize_css_size( $raw_size );
+		$weight = marine_blocks_sanitize_font_weight( $raw_weight );
 
 		$saved['heading'][ $level ] = array(
 			'size'   => $size   ? $size   : $defaults['heading'][ $level ]['size'],
@@ -543,7 +543,7 @@ function skvn_marine_blocks_sanitize_typography( $value ) {
  * @param string $value Raw input.
  * @return string Sanitized value or empty string.
  */
-function skvn_marine_blocks_sanitize_css_size( $value ) {
+function marine_blocks_sanitize_css_size( $value ) {
 	$value = sanitize_text_field( wp_unslash( $value ) );
 
 	if ( preg_match( '/^\d+(\.\d+)?(rem|px)$/', $value ) ) {
@@ -559,7 +559,7 @@ function skvn_marine_blocks_sanitize_css_size( $value ) {
  * @param string $value Raw input.
  * @return string Sanitized value or empty string.
  */
-function skvn_marine_blocks_sanitize_font_weight( $value ) {
+function marine_blocks_sanitize_font_weight( $value ) {
 	$value   = sanitize_text_field( wp_unslash( $value ) );
 	$allowed = array( '100', '200', '300', '400', '500', '600', '700', '800', '900' );
 
@@ -575,14 +575,14 @@ function skvn_marine_blocks_sanitize_font_weight( $value ) {
  *
  * @return void
  */
-function skvn_marine_blocks_typography_menu() {
+function marine_blocks_typography_menu() {
 	add_submenu_page(
 		'skvn-marine',
-		esc_html__( 'Typography Settings', 'skvn-marine-blocks' ),
-		esc_html__( 'Typography', 'skvn-marine-blocks' ),
+		esc_html__( 'Typography Settings', 'marine-blocks' ),
+		esc_html__( 'Typography', 'marine-blocks' ),
 		'manage_options',
 		'skvn-marine-typography',
-		'skvn_marine_blocks_render_typography_page'
+		'marine_blocks_render_typography_page'
 	);
 }
 
@@ -595,48 +595,48 @@ function skvn_marine_blocks_typography_menu() {
  *
  * @return void
  */
-function skvn_marine_blocks_register_typography_settings() {
+function marine_blocks_register_typography_settings() {
 	register_setting(
-		'skvn_marine_blocks_typography_settings',
-		SKVN_MARINE_BLOCKS_TYPOGRAPHY_OPTION,
+		'marine_blocks_typography_settings',
+		MARINE_BLOCKS_TYPOGRAPHY_OPTION,
 		array(
 			'type'              => 'array',
-			'sanitize_callback' => 'skvn_marine_blocks_sanitize_typography',
-			'default'           => skvn_marine_blocks_get_default_typography(),
+			'sanitize_callback' => 'marine_blocks_sanitize_typography',
+			'default'           => marine_blocks_get_default_typography(),
 		)
 	);
 
 	// Section: Brand Palette.
 	add_settings_section(
-		'skvn_marine_blocks_typography_palette',
-		esc_html__( 'Brand Palette', 'skvn-marine-blocks' ),
-		'skvn_marine_blocks_render_typography_palette_section',
+		'marine_blocks_typography_palette',
+		esc_html__( 'Brand Palette', 'marine-blocks' ),
+		'marine_blocks_render_typography_palette_section',
 		'skvn-marine-typography-settings'
 	);
 
 	$palette_labels = array(
-		'primary' => esc_html__( 'Primary — heading, button, link', 'skvn-marine-blocks' ),
-		'accent'  => esc_html__( 'Accent — hover, badge, highlight', 'skvn-marine-blocks' ),
-		'surface' => esc_html__( 'Surface — card bg, section bg', 'skvn-marine-blocks' ),
-		'text'    => esc_html__( 'Text — body, label, caption', 'skvn-marine-blocks' ),
+		'primary' => esc_html__( 'Primary — heading, button, link', 'marine-blocks' ),
+		'accent'  => esc_html__( 'Accent — hover, badge, highlight', 'marine-blocks' ),
+		'surface' => esc_html__( 'Surface — card bg, section bg', 'marine-blocks' ),
+		'text'    => esc_html__( 'Text — body, label, caption', 'marine-blocks' ),
 	);
 
 	foreach ( $palette_labels as $slot => $label ) {
 		add_settings_field(
 			'skvn_typography_palette_' . $slot,
 			$label,
-			'skvn_marine_blocks_render_palette_field',
+			'marine_blocks_render_palette_field',
 			'skvn-marine-typography-settings',
-			'skvn_marine_blocks_typography_palette',
+			'marine_blocks_typography_palette',
 			array( 'slot' => $slot )
 		);
 	}
 
 	// Section: Heading Scale.
 	add_settings_section(
-		'skvn_marine_blocks_typography_heading',
-		esc_html__( 'Heading Scale', 'skvn-marine-blocks' ),
-		'skvn_marine_blocks_render_typography_heading_section',
+		'marine_blocks_typography_heading',
+		esc_html__( 'Heading Scale', 'marine-blocks' ),
+		'marine_blocks_render_typography_heading_section',
 		'skvn-marine-typography-settings'
 	);
 
@@ -644,9 +644,9 @@ function skvn_marine_blocks_register_typography_settings() {
 		add_settings_field(
 			'skvn_typography_heading_' . $level,
 			esc_html( strtoupper( $level ) ),
-			'skvn_marine_blocks_render_heading_field',
+			'marine_blocks_render_heading_field',
 			'skvn-marine-typography-settings',
-			'skvn_marine_blocks_typography_heading',
+			'marine_blocks_typography_heading',
 			array( 'level' => $level )
 		);
 	}
@@ -661,8 +661,8 @@ function skvn_marine_blocks_register_typography_settings() {
  *
  * @return void
  */
-function skvn_marine_blocks_render_typography_palette_section() {
-	echo '<p>' . esc_html__( 'Semantic color slots applied site-wide. Heading, button, and link colors follow the Primary slot.', 'skvn-marine-blocks' ) . '</p>';
+function marine_blocks_render_typography_palette_section() {
+	echo '<p>' . esc_html__( 'Semantic color slots applied site-wide. Heading, button, and link colors follow the Primary slot.', 'marine-blocks' ) . '</p>';
 }
 
 /**
@@ -670,8 +670,8 @@ function skvn_marine_blocks_render_typography_palette_section() {
  *
  * @return void
  */
-function skvn_marine_blocks_render_typography_heading_section() {
-	echo '<p>' . esc_html__( 'Global defaults for each heading level. Use rem or px (e.g. 2.25rem). Per-block overrides in the editor still apply.', 'skvn-marine-blocks' ) . '</p>';
+function marine_blocks_render_typography_heading_section() {
+	echo '<p>' . esc_html__( 'Global defaults for each heading level. Use rem or px (e.g. 2.25rem). Per-block overrides in the editor still apply.', 'marine-blocks' ) . '</p>';
 }
 
 // ---------------------------------------------------------------------------
@@ -684,12 +684,12 @@ function skvn_marine_blocks_render_typography_heading_section() {
  * @param array<string,string> $args Field args — expects 'slot' key.
  * @return void
  */
-function skvn_marine_blocks_render_palette_field( $args ) {
+function marine_blocks_render_palette_field( $args ) {
 	$slot     = isset( $args['slot'] ) ? sanitize_key( $args['slot'] ) : '';
-	$settings = skvn_marine_blocks_get_typography();
+	$settings = marine_blocks_get_typography();
 	$value    = isset( $settings['palette'][ $slot ] ) ? $settings['palette'][ $slot ] : '';
 	$id       = 'skvn_typography_palette_' . $slot;
-	$name     = SKVN_MARINE_BLOCKS_TYPOGRAPHY_OPTION . '[palette][' . $slot . ']';
+	$name     = MARINE_BLOCKS_TYPOGRAPHY_OPTION . '[palette][' . $slot . ']';
 	?>
 	<input
 		type="color"
@@ -707,36 +707,36 @@ function skvn_marine_blocks_render_palette_field( $args ) {
  * @param array<string,string> $args Field args — expects 'level' key.
  * @return void
  */
-function skvn_marine_blocks_render_heading_field( $args ) {
+function marine_blocks_render_heading_field( $args ) {
 	$level    = isset( $args['level'] ) ? sanitize_key( $args['level'] ) : '';
-	$settings = skvn_marine_blocks_get_typography();
+	$settings = marine_blocks_get_typography();
 	$size     = isset( $settings['heading'][ $level ]['size'] )   ? $settings['heading'][ $level ]['size']   : '';
 	$weight   = isset( $settings['heading'][ $level ]['weight'] ) ? $settings['heading'][ $level ]['weight'] : '';
 
 	$size_id     = 'skvn_typography_heading_' . $level . '_size';
 	$weight_id   = 'skvn_typography_heading_' . $level . '_weight';
-	$size_name   = SKVN_MARINE_BLOCKS_TYPOGRAPHY_OPTION . '[heading][' . $level . '][size]';
-	$weight_name = SKVN_MARINE_BLOCKS_TYPOGRAPHY_OPTION . '[heading][' . $level . '][weight]';
+	$size_name   = MARINE_BLOCKS_TYPOGRAPHY_OPTION . '[heading][' . $level . '][size]';
+	$weight_name = MARINE_BLOCKS_TYPOGRAPHY_OPTION . '[heading][' . $level . '][weight]';
 
 	$weight_options = array(
-		'400' => __( '400 — Regular', 'skvn-marine-blocks' ),
-		'500' => __( '500 — Medium', 'skvn-marine-blocks' ),
-		'600' => __( '600 — Semi Bold', 'skvn-marine-blocks' ),
-		'700' => __( '700 — Bold', 'skvn-marine-blocks' ),
-		'800' => __( '800 — Extra Bold', 'skvn-marine-blocks' ),
+		'400' => __( '400 — Regular', 'marine-blocks' ),
+		'500' => __( '500 — Medium', 'marine-blocks' ),
+		'600' => __( '600 — Semi Bold', 'marine-blocks' ),
+		'700' => __( '700 — Bold', 'marine-blocks' ),
+		'800' => __( '800 — Extra Bold', 'marine-blocks' ),
 	);
 	?>
-	<label for="<?php echo esc_attr( $size_id ); ?>"><?php esc_html_e( 'Size', 'skvn-marine-blocks' ); ?></label>
+	<label for="<?php echo esc_attr( $size_id ); ?>"><?php esc_html_e( 'Size', 'marine-blocks' ); ?></label>
 	<input
 		type="text"
 		id="<?php echo esc_attr( $size_id ); ?>"
 		name="<?php echo esc_attr( $size_name ); ?>"
 		value="<?php echo esc_attr( $size ); ?>"
-		placeholder="<?php echo esc_attr__( 'e.g. 2.25rem', 'skvn-marine-blocks' ); ?>"
+		placeholder="<?php echo esc_attr__( 'e.g. 2.25rem', 'marine-blocks' ); ?>"
 		class="small-text"
 	>
 	&nbsp;&nbsp;
-	<label for="<?php echo esc_attr( $weight_id ); ?>"><?php esc_html_e( 'Weight', 'skvn-marine-blocks' ); ?></label>
+	<label for="<?php echo esc_attr( $weight_id ); ?>"><?php esc_html_e( 'Weight', 'marine-blocks' ); ?></label>
 	<select
 		id="<?php echo esc_attr( $weight_id ); ?>"
 		name="<?php echo esc_attr( $weight_name ); ?>"
@@ -759,18 +759,18 @@ function skvn_marine_blocks_render_heading_field( $args ) {
  *
  * @return void
  */
-function skvn_marine_blocks_render_typography_page() {
+function marine_blocks_render_typography_page() {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		return;
 	}
 	?>
 	<div class="wrap">
-		<h1><?php esc_html_e( 'Typography Settings', 'skvn-marine-blocks' ); ?></h1>
+		<h1><?php esc_html_e( 'Typography Settings', 'marine-blocks' ); ?></h1>
 		<form action="<?php echo esc_url( admin_url( 'options.php' ) ); ?>" method="post">
 			<?php
-			settings_fields( 'skvn_marine_blocks_typography_settings' );
+			settings_fields( 'marine_blocks_typography_settings' );
 			do_settings_sections( 'skvn-marine-typography-settings' );
-			submit_button( __( 'Save Typography Settings', 'skvn-marine-blocks' ) );
+			submit_button( __( 'Save Typography Settings', 'marine-blocks' ) );
 			?>
 		</form>
 	</div>

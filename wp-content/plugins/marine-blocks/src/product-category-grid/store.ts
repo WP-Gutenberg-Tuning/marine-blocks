@@ -388,7 +388,7 @@ export async function saveDrafts(
 			draft.status = 'error';
 			draft.error = __(
 				'The server did not confirm this category. Try saving again.',
-				'skvn-marine-blocks'
+				'marine-blocks'
 			);
 		} );
 

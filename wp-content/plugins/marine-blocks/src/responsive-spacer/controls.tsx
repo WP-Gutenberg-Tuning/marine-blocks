@@ -9,9 +9,9 @@ export type SpacerControlsProps = {
 };
 
 export const deviceLabels = () => ( {
-	desktop: __( 'Desktop', 'skvn-marine-blocks' ),
-	tablet: __( 'Tablet', 'skvn-marine-blocks' ),
-	mobile: __( 'Mobile', 'skvn-marine-blocks' ),
+	desktop: __( 'Desktop', 'marine-blocks' ),
+	tablet: __( 'Tablet', 'marine-blocks' ),
+	mobile: __( 'Mobile', 'marine-blocks' ),
 } );
 
 function HeightControl( { device, attributes, setAttributes }: SpacerControlsProps & { device: SpacerDevice } ) {
@@ -22,14 +22,14 @@ function HeightControl( { device, attributes, setAttributes }: SpacerControlsPro
 	const [ invalid, setInvalid ] = useState( false );
 	useEffect( () => { setDraft( String( value ) ); setInvalid( false ); }, [ value, explicit ] );
 	const inheritedHelp = device === 'mobile' && isValidHeight( attributes.tabletHeight )
-		? __( 'Inherited from Tablet.', 'skvn-marine-blocks' )
-		: __( 'Inherited from Desktop.', 'skvn-marine-blocks' );
+		? __( 'Inherited from Tablet.', 'marine-blocks' )
+		: __( 'Inherited from Desktop.', 'marine-blocks' );
 	return <div>
 		<TextControl
 			label={ `${ deviceLabels()[ device ] } (px)` }
 			type="number" min={ 0 } step={ 1 } value={ draft }
 			aria-invalid={ invalid }
-			help={ invalid ? __( 'Enter a non-negative whole number in pixels.', 'skvn-marine-blocks' ) : device !== 'desktop' && ! explicit ? inheritedHelp : __( 'Spacing height in pixels.', 'skvn-marine-blocks' ) }
+			help={ invalid ? __( 'Enter a non-negative whole number in pixels.', 'marine-blocks' ) : device !== 'desktop' && ! explicit ? inheritedHelp : __( 'Spacing height in pixels.', 'marine-blocks' ) }
 			onChange={ ( next ) => {
 				setDraft( next );
 				const valid = /^\d+$/.test( next ) && isValidHeight( Number( next ) );
@@ -44,14 +44,14 @@ function HeightControl( { device, attributes, setAttributes }: SpacerControlsPro
 				setAttributes( { [ key ]: device === 'desktop' ? DEFAULT_HEIGHT : undefined } );
 				setInvalid( false );
 			} }
-		>{ device === 'desktop' ? __( 'Reset to default', 'skvn-marine-blocks' ) : __( 'Reset to inherited', 'skvn-marine-blocks' ) }</Button>
+		>{ device === 'desktop' ? __( 'Reset to default', 'marine-blocks' ) : __( 'Reset to inherited', 'marine-blocks' ) }</Button>
 	</div>;
 }
 
 export function SpacerControls( props: SpacerControlsProps ) {
 	return <>
 		{ ( [ 'desktop', 'tablet', 'mobile' ] as SpacerDevice[] ).map( ( device ) => <HeightControl key={ device } device={ device } { ...props } /> ) }
-		<p>{ __( 'Adds this height. Parent block spacing and section margins may add extra space.', 'skvn-marine-blocks' ) }</p>
-		<p>{ __( 'The editor frame includes labels and an indicator. Its total height differs from the frontend spacing.', 'skvn-marine-blocks' ) }</p>
+		<p>{ __( 'Adds this height. Parent block spacing and section margins may add extra space.', 'marine-blocks' ) }</p>
+		<p>{ __( 'The editor frame includes labels and an indicator. Its total height differs from the frontend spacing.', 'marine-blocks' ) }</p>
 	</>;
 }

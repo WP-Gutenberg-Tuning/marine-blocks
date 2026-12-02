@@ -1,13 +1,13 @@
 {
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
-  "name": "skvn-marine/card-grid",
+  "name": "marine-blocks/card-grid",
   "version": "1.4.0",
   "title": "SKVN Card Grid",
   "category": "skvn-marine",
   "icon": "grid-view",
   "description": "Governed responsive card grid for repeated SKVN layout sections.",
-  "textdomain": "skvn-marine-blocks",
+  "textdomain": "marine-blocks",
   "attributes": {
     "columns": {
       "type": "number",
@@ -39,7 +39,7 @@
     }
   },
   "allowedBlocks": [
-    "skvn-marine/card",
+    "marine-blocks/card",
     "core/group"
   ],
   "supports": {

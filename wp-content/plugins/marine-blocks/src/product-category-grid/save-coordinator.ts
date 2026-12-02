@@ -53,7 +53,7 @@ export async function flushDirtyDrafts( source: 'page-save' | 'manual' = 'manual
 		notify(
 			__(
 				'The page was saved, but some category details are still unsaved. Review the Category details panel.',
-				'skvn-marine-blocks'
+				'marine-blocks'
 			),
 			'warning'
 		);

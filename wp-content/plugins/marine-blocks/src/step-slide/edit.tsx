@@ -117,7 +117,7 @@ function imageUrlFromSelection( image: SelectedImage ): string {
 }
 
 type StepSlideReadOnlyContext = {
-	'skvn-marine/stepFillPreset'?: string;
+	'marine-blocks/stepFillPreset'?: string;
 };
 
 type StepSlideEditProps = {
@@ -302,8 +302,8 @@ export function Edit( { attributes, clientId, context, setAttributes }: StepSlid
 		slideBackground = customBg ? { background: customBg } : undefined;
 	} else {
 		const fillPreset =
-			context && typeof context[ 'skvn-marine/stepFillPreset' ] === 'string'
-				? context[ 'skvn-marine/stepFillPreset' ]
+			context && typeof context[ 'marine-blocks/stepFillPreset' ] === 'string'
+				? context[ 'marine-blocks/stepFillPreset' ]
 				: '';
 		const presetFills = stepFillPresetFillsFor( presetsModel.snapshot?.presets, fillPreset );
 		slideBackground = {
@@ -374,11 +374,11 @@ export function Edit( { attributes, clientId, context, setAttributes }: StepSlid
 									{ hasImage
 										? __(
 												'Replace image',
-												'skvn-marine-blocks'
+												'marine-blocks'
 										  )
 										: __(
 												'Choose image',
-												'skvn-marine-blocks'
+												'marine-blocks'
 										  ) }
 								</ToolbarButton>
 							) }
@@ -391,7 +391,7 @@ export function Edit( { attributes, clientId, context, setAttributes }: StepSlid
 					</MediaUploadCheck>
 					{ hasImage && (
 						<ToolbarButton onClick={ removeImage }>
-							{ __( 'Remove image', 'skvn-marine-blocks' ) }
+							{ __( 'Remove image', 'marine-blocks' ) }
 						</ToolbarButton>
 					) }
 				</ToolbarGroup>
@@ -404,7 +404,7 @@ export function Edit( { attributes, clientId, context, setAttributes }: StepSlid
 						{
 							clearable: true,
 							colorValue: overlaySwatch,
-							label: __( 'Overlay color', 'skvn-marine-blocks' ),
+							label: __( 'Overlay color', 'marine-blocks' ),
 							onColorChange: ( value: string | undefined ) => {
 								setAttributes(
 									overlayColorAttributesFromPicker(
@@ -415,16 +415,16 @@ export function Edit( { attributes, clientId, context, setAttributes }: StepSlid
 							},
 						},
 					] }
-					title={ __( 'Overlay color', 'skvn-marine-blocks' ) }
+					title={ __( 'Overlay color', 'marine-blocks' ) }
 				/>
 			</InspectorControls>
 			<InspectorControls>
 				<PanelBody
 					initialOpen
-					title={ __( 'Background', 'skvn-marine-blocks' ) }
+					title={ __( 'Background', 'marine-blocks' ) }
 				>
 					<RadioControl
-						label={ __( 'Fill', 'skvn-marine-blocks' ) }
+						label={ __( 'Fill', 'marine-blocks' ) }
 						onChange={ ( value ) =>
 							setAttributes( {
 								backgroundFillMode: normalizeFillMode( value ),
@@ -434,21 +434,21 @@ export function Edit( { attributes, clientId, context, setAttributes }: StepSlid
 							{
 								label: __(
 									'Use preset default (step gradients)',
-									'skvn-marine-blocks'
+									'marine-blocks'
 								),
 								value: 'default',
 							},
 							{
 								label: __(
 									'Custom color or gradient',
-									'skvn-marine-blocks'
+									'marine-blocks'
 								),
 								value: 'custom',
 							},
 							{
 								label: __(
 									'Transparent (no fill layer)',
-									'skvn-marine-blocks'
+									'marine-blocks'
 								),
 								value: 'transparent',
 							},
@@ -465,7 +465,7 @@ export function Edit( { attributes, clientId, context, setAttributes }: StepSlid
 									gradientValue:
 										attributes.backgroundFillGradient ||
 										undefined,
-									label: __( 'Fill', 'skvn-marine-blocks' ),
+									label: __( 'Fill', 'marine-blocks' ),
 									onColorChange: ( value: string | undefined ) => {
 										if ( value === undefined ) return;
 										setAttributes( {
@@ -484,23 +484,23 @@ export function Edit( { attributes, clientId, context, setAttributes }: StepSlid
 									},
 								},
 							] }
-							title={ __( 'Custom fill', 'skvn-marine-blocks' ) }
+							title={ __( 'Custom fill', 'marine-blocks' ) }
 						/>
 					) }
 					{ fillMode === 'transparent' && (
 						<Notice isDismissible={ false } status="warning">
 							{ __(
 								'Transparent fill removes the step background layer when no image is set.',
-								'skvn-marine-blocks'
+								'marine-blocks'
 							) }
 						</Notice>
 					) }
 					<RangeControl
 						help={ __(
 							'Opacity on the text side, from 0 to 100. Both stops at 0 hide the overlay.',
-							'skvn-marine-blocks'
+							'marine-blocks'
 						) }
-						label={ __( 'Text side', 'skvn-marine-blocks' ) }
+						label={ __( 'Text side', 'marine-blocks' ) }
 						max={ 100 }
 						min={ 0 }
 						onChange={ commitTextSide }
@@ -508,7 +508,7 @@ export function Edit( { attributes, clientId, context, setAttributes }: StepSlid
 						value={ resolvedOverlay.text }
 					/>
 					<RangeControl
-						label={ __( 'Far side', 'skvn-marine-blocks' ) }
+						label={ __( 'Far side', 'marine-blocks' ) }
 						max={ 100 }
 						min={ 0 }
 						onChange={ commitFarSide }
@@ -518,11 +518,11 @@ export function Edit( { attributes, clientId, context, setAttributes }: StepSlid
 					<TextControl
 						help={ __(
 							'Describes the background image. Leave empty to use the attachment alt.',
-							'skvn-marine-blocks'
+							'marine-blocks'
 						) }
 						label={ __(
 							'Background image alt text',
-							'skvn-marine-blocks'
+							'marine-blocks'
 						) }
 						onChange={ ( value: string ) =>
 							setAttributes( { backgroundImageAlt: value } )
@@ -535,7 +535,7 @@ export function Edit( { attributes, clientId, context, setAttributes }: StepSlid
 							<p className="skvn-slide-focal__label">
 								{ __(
 									'Background image focal point',
-									'skvn-marine-blocks'
+									'marine-blocks'
 								) }
 							</p>
 							<FocalPointPicker
@@ -560,7 +560,7 @@ export function Edit( { attributes, clientId, context, setAttributes }: StepSlid
 							>
 								{ __(
 									'Reset to center',
-									'skvn-marine-blocks'
+									'marine-blocks'
 								) }
 							</Button>
 							<p className="skvn-slide-focal__position">
@@ -568,7 +568,7 @@ export function Edit( { attributes, clientId, context, setAttributes }: StepSlid
 									/* translators: %s: focal x and y percentages */
 									__(
 										'Position: %s',
-										'skvn-marine-blocks'
+										'marine-blocks'
 									),
 									formatFocalPositionLabel( focalPoint )
 								) }
@@ -576,9 +576,9 @@ export function Edit( { attributes, clientId, context, setAttributes }: StepSlid
 						</div>
 					) }
 				</PanelBody>
-				<PanelBody title={ __( 'Step layout', 'skvn-marine-blocks' ) }>
+				<PanelBody title={ __( 'Step layout', 'marine-blocks' ) }>
 					<RadioControl
-						label={ __( 'Text position', 'skvn-marine-blocks' ) }
+						label={ __( 'Text position', 'marine-blocks' ) }
 						onChange={ ( value: string ) =>
 							setAttributes( {
 								textPosition: normalizeTextPosition( value ),
@@ -586,15 +586,15 @@ export function Edit( { attributes, clientId, context, setAttributes }: StepSlid
 						}
 						options={ [
 							{
-								label: __( 'Left', 'skvn-marine-blocks' ),
+								label: __( 'Left', 'marine-blocks' ),
 								value: 'left',
 							},
 							{
-								label: __( 'Center', 'skvn-marine-blocks' ),
+								label: __( 'Center', 'marine-blocks' ),
 								value: 'center',
 							},
 							{
-								label: __( 'Right', 'skvn-marine-blocks' ),
+								label: __( 'Right', 'marine-blocks' ),
 								value: 'right',
 							},
 						] }
@@ -606,9 +606,9 @@ export function Edit( { attributes, clientId, context, setAttributes }: StepSlid
 						checked={ Boolean( attributes.textSurface ) }
 						help={ __(
 							'Show a frosted background behind the text column.',
-							'skvn-marine-blocks'
+							'marine-blocks'
 						) }
-						label={ __( 'Text surface', 'skvn-marine-blocks' ) }
+						label={ __( 'Text surface', 'marine-blocks' ) }
 						onChange={ ( value: boolean ) =>
 							setAttributes( { textSurface: value } )
 						}

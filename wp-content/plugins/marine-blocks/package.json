@@ -1,8 +1,8 @@
 {
-  "name": "skvn-marine-blocks",
+  "name": "marine-blocks",
   "version": "1.4.0",
   "private": true,
-  "description": "Custom Gutenberg blocks for SKVN Marine.",
+  "description": "Custom Gutenberg blocks for Marine Blocks.",
   "scripts": {
     "build": "wp-scripts build src/index.ts src/slider/view.ts src/motion-view.ts src/collection-view.ts src/step-slider/frontend.ts --output-path=build --webpack-copy-php",
     "start": "wp-scripts start src/index.ts src/slider/view.ts src/motion-view.ts src/collection-view.ts src/step-slider/frontend.ts --output-path=build --webpack-copy-php",

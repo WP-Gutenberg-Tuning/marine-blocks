@@ -15,7 +15,7 @@ export type CategoryQuery = {
 	perPage?: number;
 };
 
-const BASE = '/skvn-marine-blocks/v1/product-categories';
+const BASE = '/marine-blocks/v1/product-categories';
 
 /** Read product categories from the native taxonomy. */
 export async function fetchCategories(

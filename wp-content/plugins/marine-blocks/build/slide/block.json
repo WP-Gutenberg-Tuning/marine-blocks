@@ -1,19 +1,19 @@
 {
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
-  "name": "skvn-marine/slide",
+  "name": "marine-blocks/slide",
   "version": "1.4.0",
   "title": "SKVN Slide",
   "category": "skvn-marine",
   "icon": "slides",
   "description": "Single slide for the SKVN slider block.",
   "parent": [
-    "skvn-marine/slider"
+    "marine-blocks/slider"
   ],
   "usesContext": [
-    "skvn-marine/sliderPreset"
+    "marine-blocks/sliderPreset"
   ],
-  "textdomain": "skvn-marine-blocks",
+  "textdomain": "marine-blocks",
   "attributes": {
     "backgroundImageId": {
       "type": "number",

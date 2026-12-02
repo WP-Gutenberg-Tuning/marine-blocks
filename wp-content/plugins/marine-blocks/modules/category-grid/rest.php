@@ -4,9 +4,9 @@
  *
  * Two read/write surfaces only:
  *
- * 1. GET  /skvn-marine-blocks/v1/product-categories
+ * 1. GET  /marine-blocks/v1/product-categories
  *    Picker/search list resolved from WooCommerce product categories.
- * 2. POST /skvn-marine-blocks/v1/product-categories/details
+ * 2. POST /marine-blocks/v1/product-categories/details
  *    Batch write of the native category description/thumbnail (Category
  *    details), with per-item capability checks, optimistic conflict checks and
  *    partial results.
@@ -27,8 +27,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * The eligible count needs a product query per batch, so the scan is bounded
  * instead of walking an unbounded category tree in one request.
  */
-if ( ! defined( 'SKVN_MARINE_BLOCKS_CATEGORY_SCAN_LIMIT' ) ) {
-	define( 'SKVN_MARINE_BLOCKS_CATEGORY_SCAN_LIMIT', 500 );
+if ( ! defined( 'MARINE_BLOCKS_CATEGORY_SCAN_LIMIT' ) ) {
+	define( 'MARINE_BLOCKS_CATEGORY_SCAN_LIMIT', 500 );
 }
 
 /**
@@ -38,7 +38,7 @@ if ( ! defined( 'SKVN_MARINE_BLOCKS_CATEGORY_SCAN_LIMIT' ) ) {
  *
  * @return bool
  */
-function skvn_marine_blocks_category_grid_can_read() {
+function marine_blocks_category_grid_can_read() {
 	return current_user_can( 'edit_posts' ) || current_user_can( 'edit_products' );
 }
 
@@ -51,21 +51,21 @@ function skvn_marine_blocks_category_grid_can_read() {
  * @param string  $img_size  Image size for the thumbnail.
  * @return array
  */
-function skvn_marine_blocks_category_grid_term_payload( $term, $counts, $details, $img_size = 'thumbnail' ) {
+function marine_blocks_category_grid_term_payload( $term, $counts, $details, $img_size = 'thumbnail' ) {
 	$term_id  = absint( $term->term_id );
 	$count    = isset( $counts[ $term_id ] ) ? (int) $counts[ $term_id ] : 0;
 	$can_edit = current_user_can( 'edit_term', $term_id );
-	$thumb    = skvn_marine_blocks_category_grid_thumbnail( $term_id, $img_size );
+	$thumb    = marine_blocks_category_grid_thumbnail( $term_id, $img_size );
 
 	$payload = array(
 		'id'                 => $term_id,
 		'name'               => $term->name,
 		'slug'               => $term->slug,
 		'parent'             => absint( $term->parent ),
-		'path'               => skvn_marine_blocks_category_grid_term_path( $term_id ),
+		'path'               => marine_blocks_category_grid_term_path( $term_id ),
 		'count'              => $count,
 		'hasProducts'        => $count > 0,
-		'descriptionExcerpt' => skvn_marine_blocks_category_grid_description_excerpt( $term->description ),
+		'descriptionExcerpt' => marine_blocks_category_grid_description_excerpt( $term->description ),
 		'canEdit'            => $can_edit,
 		'thumbnail'          => array(
 			'id'          => (int) $thumb['id'],
@@ -79,7 +79,7 @@ function skvn_marine_blocks_category_grid_term_payload( $term, $counts, $details
 	if ( $details ) {
 		// Full plain text for the canvas. Every editor role that can read this
 		// route sees it; the raw `description` below stays permission-gated.
-		$payload['descriptionText'] = skvn_marine_blocks_category_grid_description_text( $term->description );
+		$payload['descriptionText'] = marine_blocks_category_grid_description_text( $term->description );
 	}
 
 	if ( $details && $can_edit ) {
@@ -97,16 +97,16 @@ function skvn_marine_blocks_category_grid_term_payload( $term, $counts, $details
  * @param WP_REST_Request $request Request.
  * @return WP_REST_Response|WP_Error
  */
-function skvn_marine_blocks_category_grid_rest_list( $request ) {
-	if ( ! skvn_marine_blocks_category_grid_is_available() ) {
+function marine_blocks_category_grid_rest_list( $request ) {
+	if ( ! marine_blocks_category_grid_is_available() ) {
 		return new WP_Error(
-			'skvn_marine_blocks_woocommerce_unavailable',
-			__( 'WooCommerce product categories are not available.', 'skvn-marine-blocks' ),
+			'marine_blocks_woocommerce_unavailable',
+			__( 'WooCommerce product categories are not available.', 'marine-blocks' ),
 			array( 'status' => 503 )
 		);
 	}
 
-	$taxonomy     = skvn_marine_blocks_category_grid_taxonomy();
+	$taxonomy     = marine_blocks_category_grid_taxonomy();
 	$search       = (string) $request->get_param( 'search' );
 	$include      = (array) $request->get_param( 'include' );
 	$only_filled  = (bool) $request->get_param( 'onlyWithProducts' );
@@ -142,7 +142,7 @@ function skvn_marine_blocks_category_grid_rest_list( $request ) {
 		$scanned       = 0;
 		$kept          = array();
 
-		while ( $scanned < SKVN_MARINE_BLOCKS_CATEGORY_SCAN_LIMIT ) {
+		while ( $scanned < MARINE_BLOCKS_CATEGORY_SCAN_LIMIT ) {
 			$batch_args              = $base_args;
 			$batch_args['number']    = $scan_per_page;
 			$batch_args['offset']    = $scanned;
@@ -152,7 +152,7 @@ function skvn_marine_blocks_category_grid_rest_list( $request ) {
 
 			if ( is_wp_error( $batch ) ) {
 				return new WP_Error(
-					'skvn_marine_blocks_category_query_failed',
+					'marine_blocks_category_query_failed',
 					$batch->get_error_message(),
 					array( 'status' => 500 )
 				);
@@ -163,7 +163,7 @@ function skvn_marine_blocks_category_grid_rest_list( $request ) {
 			}
 
 			$batch_ids = array_map( 'absint', wp_list_pluck( $batch, 'term_id' ) );
-			$counts    = skvn_marine_blocks_category_grid_eligible_counts( $batch_ids );
+			$counts    = marine_blocks_category_grid_eligible_counts( $batch_ids );
 
 			foreach ( $batch as $batch_term ) {
 				$term_id = absint( $batch_term->term_id );
@@ -196,7 +196,7 @@ function skvn_marine_blocks_category_grid_rest_list( $request ) {
 
 		if ( is_wp_error( $counted ) ) {
 			return new WP_Error(
-				'skvn_marine_blocks_category_query_failed',
+				'marine_blocks_category_query_failed',
 				$counted->get_error_message(),
 				array( 'status' => 500 )
 			);
@@ -213,7 +213,7 @@ function skvn_marine_blocks_category_grid_rest_list( $request ) {
 
 		if ( is_wp_error( $page_terms ) ) {
 			return new WP_Error(
-				'skvn_marine_blocks_category_query_failed',
+				'marine_blocks_category_query_failed',
 				$page_terms->get_error_message(),
 				array( 'status' => 500 )
 			);
@@ -223,12 +223,12 @@ function skvn_marine_blocks_category_grid_rest_list( $request ) {
 	}
 
 	$term_ids = array_map( 'absint', wp_list_pluck( $items, 'term_id' ) );
-	$counts   = skvn_marine_blocks_category_grid_eligible_counts( $term_ids );
+	$counts   = marine_blocks_category_grid_eligible_counts( $term_ids );
 	$img_size = $with_details ? 'medium' : 'thumbnail';
 	$payload  = array();
 
 	foreach ( $items as $term ) {
-		$payload[] = skvn_marine_blocks_category_grid_term_payload( $term, $counts, $with_details, $img_size );
+		$payload[] = marine_blocks_category_grid_term_payload( $term, $counts, $with_details, $img_size );
 	}
 
 	return new WP_REST_Response(
@@ -255,7 +255,7 @@ function skvn_marine_blocks_category_grid_rest_list( $request ) {
  *
  * @return array
  */
-function skvn_marine_blocks_category_grid_description_allowed_html() {
+function marine_blocks_category_grid_description_allowed_html() {
 	$allowed = wp_kses_allowed_html( 'pre_term_description' );
 
 	return is_array( $allowed ) ? $allowed : array();
@@ -267,18 +267,18 @@ function skvn_marine_blocks_category_grid_description_allowed_html() {
  * @param mixed $value Raw value.
  * @return string
  */
-function skvn_marine_blocks_category_grid_sanitize_description( $value ) {
+function marine_blocks_category_grid_sanitize_description( $value ) {
 	if ( ! is_scalar( $value ) ) {
 		return '';
 	}
 
-	return wp_kses( (string) $value, skvn_marine_blocks_category_grid_description_allowed_html() );
+	return wp_kses( (string) $value, marine_blocks_category_grid_description_allowed_html() );
 }
 
 /**
  * Read the raw persisted thumbnail ID for a term.
  *
- * Kept separate from `skvn_marine_blocks_category_grid_thumbnail()` on purpose:
+ * Kept separate from `marine_blocks_category_grid_thumbnail()` on purpose:
  * the conflict check must compare the stored meta value the editor received,
  * not a resolved/placeholder image, so an invalid attachment ID still counts as
  * a real difference instead of silently matching "no image".
@@ -286,7 +286,7 @@ function skvn_marine_blocks_category_grid_sanitize_description( $value ) {
  * @param int $term_id Term ID.
  * @return int
  */
-function skvn_marine_blocks_category_grid_stored_thumbnail_id( $term_id ) {
+function marine_blocks_category_grid_stored_thumbnail_id( $term_id ) {
 	return absint( get_term_meta( $term_id, 'thumbnail_id', true ) );
 }
 
@@ -302,14 +302,14 @@ function skvn_marine_blocks_category_grid_stored_thumbnail_id( $term_id ) {
  * @param string $fallback    Description to use when the term cannot be read.
  * @return void
  */
-function skvn_marine_blocks_category_grid_set_persisted_payload( &$result, $term_id, $fallback = '' ) {
-	$taxonomy = skvn_marine_blocks_category_grid_taxonomy();
+function marine_blocks_category_grid_set_persisted_payload( &$result, $term_id, $fallback = '' ) {
+	$taxonomy = marine_blocks_category_grid_taxonomy();
 	$fresh    = get_term( $term_id, $taxonomy );
-	$thumb    = skvn_marine_blocks_category_grid_thumbnail( $term_id, 'medium' );
+	$thumb    = marine_blocks_category_grid_thumbnail( $term_id, 'medium' );
 	$stored   = $fresh && ! is_wp_error( $fresh ) ? (string) $fresh->description : (string) $fallback;
 
 	$result['description']        = $stored;
-	$result['descriptionExcerpt'] = skvn_marine_blocks_category_grid_description_excerpt( $stored );
+	$result['descriptionExcerpt'] = marine_blocks_category_grid_description_excerpt( $stored );
 	$result['thumbnailId']        = (int) $thumb['storedId'];
 	$result['thumbnail']          = array(
 		'id'          => (int) $thumb['id'],
@@ -327,8 +327,8 @@ function skvn_marine_blocks_category_grid_set_persisted_payload( &$result, $term
  * @param array $results Collector, by reference.
  * @return void
  */
-function skvn_marine_blocks_category_grid_save_details_item( $entry, &$results ) {
-	$taxonomy  = skvn_marine_blocks_category_grid_taxonomy();
+function marine_blocks_category_grid_save_details_item( $entry, &$results ) {
+	$taxonomy  = marine_blocks_category_grid_taxonomy();
 	$term_id   = isset( $entry['termId'] ) ? absint( $entry['termId'] ) : 0;
 	$revision  = isset( $entry['revision'] ) ? absint( $entry['revision'] ) : 0;
 	$base_desc = isset( $entry['descriptionBase'] ) && is_scalar( $entry['descriptionBase'] )
@@ -345,8 +345,8 @@ function skvn_marine_blocks_category_grid_save_details_item( $entry, &$results )
 	);
 
 	if ( ! $term_id ) {
-		$result['code']    = 'skvn_marine_blocks_invalid_term';
-		$result['message'] = __( 'Missing category ID.', 'skvn-marine-blocks' );
+		$result['code']    = 'marine_blocks_invalid_term';
+		$result['message'] = __( 'Missing category ID.', 'marine-blocks' );
 		$results[]         = $result;
 		return;
 	}
@@ -354,15 +354,15 @@ function skvn_marine_blocks_category_grid_save_details_item( $entry, &$results )
 	$term = get_term( $term_id, $taxonomy );
 
 	if ( ! $term || is_wp_error( $term ) ) {
-		$result['code']    = 'skvn_marine_blocks_invalid_term';
-		$result['message'] = __( 'This category no longer exists.', 'skvn-marine-blocks' );
+		$result['code']    = 'marine_blocks_invalid_term';
+		$result['message'] = __( 'This category no longer exists.', 'marine-blocks' );
 		$results[]         = $result;
 		return;
 	}
 
 	if ( ! current_user_can( 'edit_term', $term_id ) ) {
-		$result['code']    = 'skvn_marine_blocks_forbidden';
-		$result['message'] = __( 'You are not allowed to edit this category.', 'skvn-marine-blocks' );
+		$result['code']    = 'marine_blocks_forbidden';
+		$result['message'] = __( 'You are not allowed to edit this category.', 'marine-blocks' );
 		$results[]         = $result;
 		return;
 	}
@@ -372,14 +372,14 @@ function skvn_marine_blocks_category_grid_save_details_item( $entry, &$results )
 		&& absint( $entry['thumbnailId'] ) > 0;
 
 	if ( $needs_media_permission && ! current_user_can( 'upload_files' ) ) {
-		$result['code']    = 'skvn_marine_blocks_media_forbidden';
-		$result['message'] = __( 'You are not allowed to change category images.', 'skvn-marine-blocks' );
+		$result['code']    = 'marine_blocks_media_forbidden';
+		$result['message'] = __( 'You are not allowed to change category images.', 'marine-blocks' );
 		$results[]         = $result;
 		return;
 	}
 
 	$stored_desc     = (string) $term->description;
-	$stored_thumb    = skvn_marine_blocks_category_grid_stored_thumbnail_id( $term_id );
+	$stored_thumb    = marine_blocks_category_grid_stored_thumbnail_id( $term_id );
 	$thumbnail_base  = isset( $entry['thumbnailBase'] ) ? absint( $entry['thumbnailBase'] ) : 0;
 	$thumbnail_new   = isset( $entry['thumbnailId'] ) ? absint( $entry['thumbnailId'] ) : 0;
 	$description_new = isset( $entry['description'] ) && is_scalar( $entry['description'] )
@@ -399,10 +399,10 @@ function skvn_marine_blocks_category_grid_save_details_item( $entry, &$results )
 
 	if ( $description_conflict || $thumbnail_conflict ) {
 		$result['status']  = 'conflict';
-		$result['code']    = 'skvn_marine_blocks_conflict';
-		$result['message'] = __( 'This category was changed elsewhere. Reload to review the current value.', 'skvn-marine-blocks' );
+		$result['code']    = 'marine_blocks_conflict';
+		$result['message'] = __( 'This category was changed elsewhere. Reload to review the current value.', 'marine-blocks' );
 
-		skvn_marine_blocks_category_grid_set_persisted_payload( $result, $term_id, $stored_desc );
+		marine_blocks_category_grid_set_persisted_payload( $result, $term_id, $stored_desc );
 		$results[] = $result;
 		return;
 	}
@@ -410,16 +410,16 @@ function skvn_marine_blocks_category_grid_save_details_item( $entry, &$results )
 	// Validate the attachment before touching the term so an invalid media ID
 	// cannot leave a half-applied item.
 	if ( $wants_thumbnail && $thumbnail_new > 0 && ! wp_attachment_is_image( $thumbnail_new ) ) {
-		$result['code']    = 'skvn_marine_blocks_invalid_attachment';
-		$result['message'] = __( 'The selected image is not a valid media item.', 'skvn-marine-blocks' );
+		$result['code']    = 'marine_blocks_invalid_attachment';
+		$result['message'] = __( 'The selected image is not a valid media item.', 'marine-blocks' );
 
-		skvn_marine_blocks_category_grid_set_persisted_payload( $result, $term_id, $stored_desc );
+		marine_blocks_category_grid_set_persisted_payload( $result, $term_id, $stored_desc );
 		$results[] = $result;
 		return;
 	}
 
 	if ( $wants_description ) {
-		$clean = skvn_marine_blocks_category_grid_sanitize_description( $description_new );
+		$clean = marine_blocks_category_grid_sanitize_description( $description_new );
 
 		if ( $clean !== $description_new ) {
 			$sanitized = true;
@@ -437,7 +437,7 @@ function skvn_marine_blocks_category_grid_save_details_item( $entry, &$results )
 			$result['code']    = $updated->get_error_code();
 			$result['message'] = $updated->get_error_message();
 
-			skvn_marine_blocks_category_grid_set_persisted_payload( $result, $term_id, $stored_desc );
+			marine_blocks_category_grid_set_persisted_payload( $result, $term_id, $stored_desc );
 			$results[] = $result;
 			return;
 		}
@@ -461,7 +461,7 @@ function skvn_marine_blocks_category_grid_save_details_item( $entry, &$results )
 		$result['status'] = 'saved';
 
 		if ( $sanitized ) {
-			$result['notice'] = __( 'Some formatting is not allowed in category descriptions and was removed.', 'skvn-marine-blocks' );
+			$result['notice'] = __( 'Some formatting is not allowed in category descriptions and was removed.', 'marine-blocks' );
 		}
 	} else {
 		$result['status'] = 'unchanged';
@@ -469,7 +469,7 @@ function skvn_marine_blocks_category_grid_save_details_item( $entry, &$results )
 
 	// Always return the current persisted values so the editor can refresh one
 	// field, keep a newer draft, or show the conflicted value.
-	skvn_marine_blocks_category_grid_set_persisted_payload( $result, $term_id, $stored_desc );
+	marine_blocks_category_grid_set_persisted_payload( $result, $term_id, $stored_desc );
 
 	$results[] = $result;
 }
@@ -484,11 +484,11 @@ function skvn_marine_blocks_category_grid_save_details_item( $entry, &$results )
  * @param WP_REST_Request $request Request.
  * @return WP_REST_Response|WP_Error
  */
-function skvn_marine_blocks_category_grid_rest_save_details( $request ) {
-	if ( ! skvn_marine_blocks_category_grid_is_available() ) {
+function marine_blocks_category_grid_rest_save_details( $request ) {
+	if ( ! marine_blocks_category_grid_is_available() ) {
 		return new WP_Error(
-			'skvn_marine_blocks_woocommerce_unavailable',
-			__( 'WooCommerce product categories are not available.', 'skvn-marine-blocks' ),
+			'marine_blocks_woocommerce_unavailable',
+			__( 'WooCommerce product categories are not available.', 'marine-blocks' ),
 			array( 'status' => 503 )
 		);
 	}
@@ -497,8 +497,8 @@ function skvn_marine_blocks_category_grid_rest_save_details( $request ) {
 
 	if ( ! is_array( $items ) || empty( $items ) ) {
 		return new WP_Error(
-			'skvn_marine_blocks_empty_batch',
-			__( 'No category changes were sent.', 'skvn-marine-blocks' ),
+			'marine_blocks_empty_batch',
+			__( 'No category changes were sent.', 'marine-blocks' ),
 			array( 'status' => 400 )
 		);
 	}
@@ -508,7 +508,7 @@ function skvn_marine_blocks_category_grid_rest_save_details( $request ) {
 
 	foreach ( $items as $entry ) {
 		if ( is_array( $entry ) ) {
-			skvn_marine_blocks_category_grid_save_details_item( $entry, $results );
+			marine_blocks_category_grid_save_details_item( $entry, $results );
 		}
 	}
 
@@ -538,14 +538,14 @@ function skvn_marine_blocks_category_grid_rest_save_details( $request ) {
  *
  * @return void
  */
-function skvn_marine_blocks_category_grid_register_rest_routes() {
+function marine_blocks_category_grid_register_rest_routes() {
 	register_rest_route(
-		'skvn-marine-blocks/v1',
+		'marine-blocks/v1',
 		'/product-categories',
 		array(
 			'methods'             => WP_REST_Server::READABLE,
-			'callback'            => 'skvn_marine_blocks_category_grid_rest_list',
-			'permission_callback' => 'skvn_marine_blocks_category_grid_can_read',
+			'callback'            => 'marine_blocks_category_grid_rest_list',
+			'permission_callback' => 'marine_blocks_category_grid_can_read',
 			'args'                => array(
 				'search'           => array(
 					'type'              => 'string',
@@ -580,12 +580,12 @@ function skvn_marine_blocks_category_grid_register_rest_routes() {
 	);
 
 	register_rest_route(
-		'skvn-marine-blocks/v1',
+		'marine-blocks/v1',
 		'/product-categories/details',
 		array(
 			'methods'             => WP_REST_Server::CREATABLE,
-			'callback'            => 'skvn_marine_blocks_category_grid_rest_save_details',
-			'permission_callback' => 'skvn_marine_blocks_category_grid_can_read',
+			'callback'            => 'marine_blocks_category_grid_rest_save_details',
+			'permission_callback' => 'marine_blocks_category_grid_can_read',
 			'args'                => array(
 				'items' => array(
 					'type'     => 'array',
@@ -596,4 +596,4 @@ function skvn_marine_blocks_category_grid_register_rest_routes() {
 		)
 	);
 }
-add_action( 'rest_api_init', 'skvn_marine_blocks_category_grid_register_rest_routes' );
+add_action( 'rest_api_init', 'marine_blocks_category_grid_register_rest_routes' );

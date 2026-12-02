@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param mixed $value Raw preset value.
  * @return string
  */
-function skvn_marine_blocks_normalize_slider_preset( $value ) {
+function marine_blocks_normalize_slider_preset( $value ) {
 	$allowed = array( '', 'hero', 'product-showcase', 'card-carousel' );
 	$value   = is_string( $value ) ? $value : '';
 
@@ -32,7 +32,7 @@ function skvn_marine_blocks_normalize_slider_preset( $value ) {
  * @param int   $step     Allowed increment.
  * @return int
  */
-function skvn_marine_blocks_normalize_slider_integer( $value, $default, $minimum, $maximum, $step = 1 ) {
+function marine_blocks_normalize_slider_integer( $value, $default, $minimum, $maximum, $step = 1 ) {
 	if ( ! is_numeric( $value ) ) {
 		return $default;
 	}
@@ -56,7 +56,7 @@ function skvn_marine_blocks_normalize_slider_integer( $value, $default, $minimum
  * @param string $default Default value.
  * @return string
  */
-function skvn_marine_blocks_normalize_slider_choice( $value, $allowed, $default ) {
+function marine_blocks_normalize_slider_choice( $value, $allowed, $default ) {
 	$value = is_string( $value ) ? $value : '';
 
 	return in_array( $value, $allowed, true ) ? $value : $default;
@@ -69,7 +69,7 @@ function skvn_marine_blocks_normalize_slider_choice( $value, $allowed, $default 
  * @param WP_Block $block      Block instance.
  * @return array
  */
-function skvn_marine_blocks_get_slider_attributes( $attributes, $block ) {
+function marine_blocks_get_slider_attributes( $attributes, $block ) {
 	$raw_attributes = $block instanceof WP_Block && isset( $block->parsed_block['attrs'] )
 		? $block->parsed_block['attrs']
 		: array();
@@ -115,7 +115,7 @@ function skvn_marine_blocks_get_slider_attributes( $attributes, $block ) {
  * @param string $pagination_position Pagination position slug.
  * @return bool
  */
-function skvn_marine_blocks_slider_controls_use_flank(
+function marine_blocks_slider_controls_use_flank(
 	bool $show_arrows,
 	bool $show_pagination,
 	int $slide_count,
@@ -137,13 +137,13 @@ function skvn_marine_blocks_slider_controls_use_flank(
  * @param string $direction Arrow direction: prev or next.
  * @return string
  */
-function skvn_marine_blocks_render_slider_arrow_button( string $direction ): string {
+function marine_blocks_render_slider_arrow_button( string $direction ): string {
 	$is_next       = 'next' === $direction;
 	$arrow_class   = $is_next ? 'skvn-slider__arrow--next' : 'skvn-slider__arrow--prev';
 	$swiper_class  = $is_next ? 'swiper-button-next' : 'swiper-button-prev';
 	$aria_label    = $is_next
-		? esc_attr__( 'Next slide', 'skvn-marine-blocks' )
-		: esc_attr__( 'Previous slide', 'skvn-marine-blocks' );
+		? esc_attr__( 'Next slide', 'marine-blocks' )
+		: esc_attr__( 'Previous slide', 'marine-blocks' );
 
 	return sprintf(
 		'<button class="skvn-slider__arrow %1$s %2$s" type="button" aria-label="%3$s"></button>',
@@ -160,18 +160,18 @@ function skvn_marine_blocks_render_slider_arrow_button( string $direction ): str
  * @param string $position Arrow position.
  * @return string
  */
-function skvn_marine_blocks_render_slider_arrows( $style, $position ) {
+function marine_blocks_render_slider_arrows( $style, $position ) {
 	$class_name  = 'skvn-slider__arrows';
 	$class_name .= ' skvn-slider__arrows--' . $style;
 	$class_name .= ' skvn-slider__arrows--' . $position;
 	$output      = '<div class="' . esc_attr( $class_name ) . '">';
 	$output     .= sprintf(
 		'<button class="skvn-slider__arrow skvn-slider__arrow--prev swiper-button-prev" type="button" aria-label="%s"></button>',
-		esc_attr__( 'Previous slide', 'skvn-marine-blocks' )
+		esc_attr__( 'Previous slide', 'marine-blocks' )
 	);
 	$output     .= sprintf(
 		'<button class="skvn-slider__arrow skvn-slider__arrow--next swiper-button-next" type="button" aria-label="%s"></button>',
-		esc_attr__( 'Next slide', 'skvn-marine-blocks' )
+		esc_attr__( 'Next slide', 'marine-blocks' )
 	);
 	$output     .= '</div>';
 
@@ -185,7 +185,7 @@ function skvn_marine_blocks_render_slider_arrows( $style, $position ) {
  * @param string $position Pagination position.
  * @return string
  */
-function skvn_marine_blocks_render_slider_pagination( $style, $position ) {
+function marine_blocks_render_slider_pagination( $style, $position ) {
 	$class_name  = 'skvn-slider__pagination swiper-pagination';
 	$class_name .= ' skvn-slider__pagination--' . $style;
 	$class_name .= ' skvn-slider__pagination--' . $position;
@@ -199,7 +199,7 @@ function skvn_marine_blocks_render_slider_pagination( $style, $position ) {
  * @param WP_Block $block Block instance.
  * @return string
  */
-function skvn_marine_blocks_render_slider_inner_blocks( $block ) {
+function marine_blocks_render_slider_inner_blocks( $block ) {
 	if ( ! $block instanceof WP_Block ) {
 		return '';
 	}
@@ -221,13 +221,13 @@ function skvn_marine_blocks_render_slider_inner_blocks( $block ) {
  * @param WP_Block $block      Block instance.
  * @return string
  */
-function skvn_marine_blocks_render_slider( $attributes, $content, $block ) {
+function marine_blocks_render_slider( $attributes, $content, $block ) {
 	unset( $content );
 
-	$attributes        = skvn_marine_blocks_get_slider_attributes( $attributes, $block );
-	$preset            = skvn_marine_blocks_normalize_slider_preset( $attributes['preset'] ?? '' );
+	$attributes        = marine_blocks_get_slider_attributes( $attributes, $block );
+	$preset            = marine_blocks_normalize_slider_preset( $attributes['preset'] ?? '' );
 	$legacy_effect     = isset( $attributes['effect'] ) && 'fade' === $attributes['effect'] ? 'fade' : 'slide';
-	$transition_style  = skvn_marine_blocks_normalize_slider_choice(
+	$transition_style  = marine_blocks_normalize_slider_choice(
 		$attributes['transitionStyle'] ?? ( 'fade' === $legacy_effect ? 'fade' : 'directional-wipe' ),
 		array( 'directional-wipe', 'fade', 'zoom-out' ),
 		'directional-wipe'
@@ -239,7 +239,7 @@ function skvn_marine_blocks_render_slider( $attributes, $content, $block ) {
 	)
 		? (int) $attributes['transitionDuration']
 		: 800;
-	$height_preset     = skvn_marine_blocks_normalize_slider_choice(
+	$height_preset     = marine_blocks_normalize_slider_choice(
 		$attributes['heightPreset'] ?? 'default',
 		array( 'default', 'content', 'medium', 'tall', 'viewport-below-header' ),
 		'default'
@@ -247,7 +247,7 @@ function skvn_marine_blocks_render_slider( $attributes, $content, $block ) {
 	$responsive_slides = isset( $attributes['responsiveSlides'] ) && '3-2-1' === $attributes['responsiveSlides']
 		? '3-2-1'
 		: 'uniform';
-	$slides_per_view   = skvn_marine_blocks_normalize_slider_integer(
+	$slides_per_view   = marine_blocks_normalize_slider_integer(
 		$attributes['slidesPerView'] ?? 1,
 		1,
 		1,
@@ -276,22 +276,22 @@ function skvn_marine_blocks_render_slider( $attributes, $content, $block ) {
 	$show_pagination     = isset( $attributes['showPagination'] )
 		? (bool) $attributes['showPagination']
 		: ( isset( $attributes['dots'] ) ? (bool) $attributes['dots'] : true );
-	$arrow_style         = skvn_marine_blocks_normalize_slider_choice(
+	$arrow_style         = marine_blocks_normalize_slider_choice(
 		$attributes['arrowStyle'] ?? 'circle',
 		array( 'minimal', 'circle', 'pill' ),
 		'circle'
 	);
-	$arrow_position      = skvn_marine_blocks_normalize_slider_choice(
+	$arrow_position      = marine_blocks_normalize_slider_choice(
 		$attributes['arrowPosition'] ?? 'side-center',
 		array( 'side-center', 'bottom-left', 'bottom-center', 'bottom-right' ),
 		'side-center'
 	);
-	$pagination_style    = skvn_marine_blocks_normalize_slider_choice(
+	$pagination_style    = marine_blocks_normalize_slider_choice(
 		$attributes['paginationStyle'] ?? 'dots',
 		array( 'dots', 'fraction', 'timed-fraction', 'timed-segments' ),
 		'dots'
 	);
-	$pagination_position = skvn_marine_blocks_normalize_slider_choice(
+	$pagination_position = marine_blocks_normalize_slider_choice(
 		$attributes['paginationPosition'] ?? 'bottom-center',
 		array( 'bottom-left', 'bottom-center', 'bottom-right' ),
 		'bottom-center'
@@ -308,7 +308,7 @@ function skvn_marine_blocks_render_slider( $attributes, $content, $block ) {
 	$loop            = isset( $attributes['loop'] ) ? (bool) $attributes['loop'] : true;
 	$autoplay        = $autoplay && $has_multiple_slides;
 	$loop            = $loop && $has_multiple_slides;
-	$use_flank = skvn_marine_blocks_slider_controls_use_flank(
+	$use_flank = marine_blocks_slider_controls_use_flank(
 		$show_arrows,
 		$show_pagination,
 		$slide_count,
@@ -325,7 +325,7 @@ function skvn_marine_blocks_render_slider( $attributes, $content, $block ) {
 
 	$config = array(
 		'autoplay'          => $autoplay,
-		'autoplayDelay'     => skvn_marine_blocks_normalize_slider_integer(
+		'autoplayDelay'     => marine_blocks_normalize_slider_integer(
 			$autoplay_delay,
 			7000,
 			1000,
@@ -340,7 +340,7 @@ function skvn_marine_blocks_render_slider( $attributes, $content, $block ) {
 		'paginationPosition' => $pagination_position,
 		'transitionStyle'   => $transition_style,
 		'transitionDuration' => $transition_duration,
-		'contentMotion'     => skvn_marine_blocks_normalize_slider_choice(
+		'contentMotion'     => marine_blocks_normalize_slider_choice(
 			$attributes['contentMotion'] ?? 'off',
 			array( 'off', 'stagger', 'fade' ),
 			'off'
@@ -349,23 +349,23 @@ function skvn_marine_blocks_render_slider( $attributes, $content, $block ) {
 		'slidesPerView'     => $slides_per_view,
 		'slideCount'        => $slide_count,
 		'enableParallax'    => isset( $attributes['enableParallax'] ) ? (bool) $attributes['enableParallax'] : false,
-		'parallaxIntensity' => skvn_marine_blocks_normalize_slider_choice(
+		'parallaxIntensity' => marine_blocks_normalize_slider_choice(
 			$attributes['parallaxIntensity'] ?? 'medium',
 			array( 'subtle', 'medium', 'strong' ),
 			'medium'
 		),
 		'parallaxAdvanced'  => isset( $attributes['parallaxAdvanced'] ) ? (bool) $attributes['parallaxAdvanced'] : false,
-		'parallaxDepth'     => skvn_marine_blocks_normalize_slider_choice(
+		'parallaxDepth'     => marine_blocks_normalize_slider_choice(
 			$attributes['parallaxDepth'] ?? 'both',
 			array( 'both', 'translate', 'scale' ),
 			'both'
 		),
-		'parallaxDirection' => skvn_marine_blocks_normalize_slider_choice(
+		'parallaxDirection' => marine_blocks_normalize_slider_choice(
 			$attributes['parallaxDirection'] ?? 'horizontal',
 			array( 'horizontal', 'vertical' ),
 			'horizontal'
 		),
-		'parallaxTranslate' => skvn_marine_blocks_normalize_slider_integer(
+		'parallaxTranslate' => marine_blocks_normalize_slider_integer(
 			$attributes['parallaxTranslate'] ?? 30,
 			30,
 			0,
@@ -378,13 +378,13 @@ function skvn_marine_blocks_render_slider( $attributes, $content, $block ) {
 				is_numeric( $attributes['parallaxScale'] ?? null ) ? (float) $attributes['parallaxScale'] : 1.12
 			)
 		),
-		'parallaxInset'     => skvn_marine_blocks_normalize_slider_integer(
+		'parallaxInset'     => marine_blocks_normalize_slider_integer(
 			$attributes['parallaxInset'] ?? 35,
 			35,
 			0,
 			80
 		),
-		'parallaxBlur'      => skvn_marine_blocks_normalize_slider_integer(
+		'parallaxBlur'      => marine_blocks_normalize_slider_integer(
 			$attributes['parallaxBlur'] ?? 0,
 			0,
 			0,
@@ -427,11 +427,11 @@ function skvn_marine_blocks_render_slider( $attributes, $content, $block ) {
 	$wrapper_args = array(
 		'class'            => $class_name,
 		'data-skvn-slider' => wp_json_encode( $config ),
-		'aria-label'       => esc_attr__( 'SKVN content slider', 'skvn-marine-blocks' ),
+		'aria-label'       => esc_attr__( 'SKVN content slider', 'marine-blocks' ),
 	);
 
 	$wrapper_attributes = get_block_wrapper_attributes( $wrapper_args );
-	$slides             = skvn_marine_blocks_render_slider_inner_blocks( $block );
+	$slides             = marine_blocks_render_slider_inner_blocks( $block );
 	$output             = '<div ' . $wrapper_attributes . '>';
 	$output            .= '<div class="skvn-slider__wrapper swiper-wrapper">' . $slides . '</div>';
 
@@ -451,12 +451,12 @@ function skvn_marine_blocks_render_slider( $attributes, $content, $block ) {
 		$output .= '<div class="' . esc_attr( $controls_class ) . '">';
 
 		if ( $use_flank ) {
-			$output .= skvn_marine_blocks_render_slider_arrow_button( 'prev' );
-			$output .= skvn_marine_blocks_render_slider_pagination( $pagination_style, $pagination_position );
-			$output .= skvn_marine_blocks_render_slider_arrow_button( 'next' );
+			$output .= marine_blocks_render_slider_arrow_button( 'prev' );
+			$output .= marine_blocks_render_slider_pagination( $pagination_style, $pagination_position );
+			$output .= marine_blocks_render_slider_arrow_button( 'next' );
 		} else {
 			if ( $show_arrows ) {
-				$output .= skvn_marine_blocks_render_slider_arrows( $arrow_style, $arrow_position );
+				$output .= marine_blocks_render_slider_arrows( $arrow_style, $arrow_position );
 			}
 
 			if ( $cluster_position ) {
@@ -464,7 +464,7 @@ function skvn_marine_blocks_render_slider( $attributes, $content, $block ) {
 			}
 
 			if ( $show_pagination ) {
-				$output .= skvn_marine_blocks_render_slider_pagination( $pagination_style, $pagination_position );
+				$output .= marine_blocks_render_slider_pagination( $pagination_style, $pagination_position );
 			}
 		}
 
@@ -482,7 +482,7 @@ function skvn_marine_blocks_render_slider( $attributes, $content, $block ) {
  * @param mixed $value Raw attribute.
  * @return string default|custom|transparent
  */
-function skvn_marine_blocks_normalize_slide_fill_mode( $value ) {
+function marine_blocks_normalize_slide_fill_mode( $value ) {
 	if ( 'custom' === $value || 'transparent' === $value ) {
 		return $value;
 	}
@@ -496,7 +496,7 @@ function skvn_marine_blocks_normalize_slide_fill_mode( $value ) {
  * @param string $value Raw attribute value.
  * @return string Sanitized value, or empty string if unrecognised.
  */
-function skvn_marine_blocks_sanitize_slide_fill_background( $value ) {
+function marine_blocks_sanitize_slide_fill_background( $value ) {
 	if ( ! is_string( $value ) || '' === $value ) {
 		return '';
 	}
@@ -523,20 +523,20 @@ function skvn_marine_blocks_sanitize_slide_fill_background( $value ) {
  * @param array $attributes Block attributes.
  * @return string CSS background value or empty.
  */
-function skvn_marine_blocks_resolve_slide_fill_background( $attributes ) {
-	if ( 'custom' !== skvn_marine_blocks_normalize_slide_fill_mode( $attributes['backgroundFillMode'] ?? '' ) ) {
+function marine_blocks_resolve_slide_fill_background( $attributes ) {
+	if ( 'custom' !== marine_blocks_normalize_slide_fill_mode( $attributes['backgroundFillMode'] ?? '' ) ) {
 		return '';
 	}
 
 	$gradient = isset( $attributes['backgroundFillGradient'] ) && is_string( $attributes['backgroundFillGradient'] )
-		? skvn_marine_blocks_sanitize_slide_fill_background( $attributes['backgroundFillGradient'] )
+		? marine_blocks_sanitize_slide_fill_background( $attributes['backgroundFillGradient'] )
 		: '';
 	if ( '' !== $gradient ) {
 		return $gradient;
 	}
 
 	$color = isset( $attributes['backgroundFillColor'] ) && is_string( $attributes['backgroundFillColor'] )
-		? skvn_marine_blocks_sanitize_slide_fill_background( $attributes['backgroundFillColor'] )
+		? marine_blocks_sanitize_slide_fill_background( $attributes['backgroundFillColor'] )
 		: '';
 
 	return $color;
@@ -548,7 +548,7 @@ function skvn_marine_blocks_resolve_slide_fill_background( $attributes ) {
  * @param mixed $value Raw attribute value.
  * @return array{x: float, y: float}
  */
-function skvn_marine_blocks_normalize_slide_background_focal_point( $value ) {
+function marine_blocks_normalize_slide_background_focal_point( $value ) {
 	$default = array(
 		'x' => 0.5,
 		'y' => 0.5,
@@ -585,11 +585,11 @@ function skvn_marine_blocks_normalize_slide_background_focal_point( $value ) {
  * @param WP_Block $block      Block instance.
  * @return string
  */
-function skvn_marine_blocks_render_slide( $attributes, $content, $block ) {
+function marine_blocks_render_slide( $attributes, $content, $block ) {
 	unset( $content );
 
-	$preset          = skvn_marine_blocks_normalize_slider_preset(
-		$block instanceof WP_Block ? ( $block->context['skvn-marine/sliderPreset'] ?? '' ) : ''
+	$preset          = marine_blocks_normalize_slider_preset(
+		$block instanceof WP_Block ? ( $block->context['marine-blocks/sliderPreset'] ?? '' ) : ''
 	);
 	$image_id        = isset( $attributes['backgroundImageId'] ) ? absint( $attributes['backgroundImageId'] ) : 0;
 	$legacy_image_url = isset( $attributes['backgroundImageUrl'] ) && is_string( $attributes['backgroundImageUrl'] )
@@ -604,7 +604,7 @@ function skvn_marine_blocks_render_slide( $attributes, $content, $block ) {
 	if ( '' === $image_alt && $image_id ) {
 		$image_alt = sanitize_text_field( get_post_meta( $image_id, '_wp_attachment_image_alt', true ) );
 	}
-	$overlay_opacity = skvn_marine_blocks_normalize_slider_integer(
+	$overlay_opacity = marine_blocks_normalize_slider_integer(
 		$attributes['overlayOpacity'] ?? 35,
 		35,
 		0,
@@ -621,12 +621,12 @@ function skvn_marine_blocks_render_slide( $attributes, $content, $block ) {
 	}
 
 	if ( 'hero' === $preset ) {
-		$fill_mode = skvn_marine_blocks_normalize_slide_fill_mode( $attributes['backgroundFillMode'] ?? '' );
+		$fill_mode = marine_blocks_normalize_slide_fill_mode( $attributes['backgroundFillMode'] ?? '' );
 
 		if ( 'transparent' === $fill_mode ) {
 			$class_name .= ' skvn-slide--fill-transparent';
 		} elseif ( 'custom' === $fill_mode ) {
-			$fill_background = skvn_marine_blocks_resolve_slide_fill_background( $attributes );
+			$fill_background = marine_blocks_resolve_slide_fill_background( $attributes );
 			if ( '' !== $fill_background ) {
 				$class_name   .= ' skvn-slide--fill-custom';
 				// get_block_wrapper_attributes() escapes this value once.
@@ -636,7 +636,7 @@ function skvn_marine_blocks_render_slide( $attributes, $content, $block ) {
 	}
 
 	if ( $has_image ) {
-		$focal   = skvn_marine_blocks_normalize_slide_background_focal_point(
+		$focal   = marine_blocks_normalize_slide_background_focal_point(
 			$attributes['backgroundImageFocalPoint'] ?? null
 		);
 		$pos_x   = number_format( $focal['x'] * 100, 2, '.', '' ) . '%';
@@ -650,7 +650,7 @@ function skvn_marine_blocks_render_slide( $attributes, $content, $block ) {
 	}
 
 	$wrapper_attributes = get_block_wrapper_attributes( $wrapper_attrs );
-	$inner_content      = skvn_marine_blocks_render_slider_inner_blocks( $block );
+	$inner_content      = marine_blocks_render_slider_inner_blocks( $block );
 	$output             = '<div ' . $wrapper_attributes . '>';
 	$output            .= '<div class="skvn-slide__media">';
 

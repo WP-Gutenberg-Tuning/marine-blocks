@@ -239,7 +239,7 @@ if ( ! isCoreControlEnabled( 'button_hover' ) ) {
  */
 addFilter(
 	'blocks.registerBlockType',
-	'skvn-marine/button-hover-attributes',
+	'marine-blocks/button-hover-attributes',
 	( settings: BlockConfiguration, name: string ) => {
 		if ( name !== 'core/button' ) {
 			return settings;
@@ -265,7 +265,7 @@ addFilter(
  */
 addFilter(
 	'editor.BlockEdit',
-	'skvn-marine/button-hover-controls',
+	'marine-blocks/button-hover-controls',
 	( BlockEdit: React.ComponentType< any > ) => {
 		return function ButtonHoverControls( props: any ) {
 			if ( props.name !== 'core/button' ) {
@@ -311,7 +311,7 @@ addFilter(
 							<PanelColorGradientSettings
 								title={ __(
 									'Hover Colors',
-									'skvn-marine-blocks'
+									'marine-blocks'
 								) }
 								initialOpen={ false }
 								settings={ [
@@ -327,7 +327,7 @@ addFilter(
 										},
 										label: __(
 											'Text',
-											'skvn-marine-blocks'
+											'marine-blocks'
 										),
 									},
 									{
@@ -357,7 +357,7 @@ addFilter(
 										},
 										label: __(
 											'Background',
-											'skvn-marine-blocks'
+											'marine-blocks'
 										),
 									},
 								] }
@@ -365,9 +365,9 @@ addFilter(
 							<SelectControl
 								help={ __(
 									'Fade keeps the background fade. Rise fills from the bottom. Pop grows from the center. Slide moves in from the left. Wipe reveals from the left. Bounce grows and overshoots.',
-									'skvn-marine-blocks'
+									'marine-blocks'
 								) }
-								label={ __( 'Animation', 'skvn-marine-blocks' ) }
+								label={ __( 'Animation', 'marine-blocks' ) }
 								onChange={ ( value: string ) =>
 									commitHover( {
 										animation: hoverAnimation( value ),
@@ -377,42 +377,42 @@ addFilter(
 									{
 										label: __(
 											'Fade',
-											'skvn-marine-blocks'
+											'marine-blocks'
 										),
 										value: '',
 									},
 									{
 										label: __(
 											'Rise',
-											'skvn-marine-blocks'
+											'marine-blocks'
 										),
 										value: 'rise',
 									},
 									{
 										label: __(
 											'Pop',
-											'skvn-marine-blocks'
+											'marine-blocks'
 										),
 										value: 'pop',
 									},
 									{
 										label: __(
 											'Slide',
-											'skvn-marine-blocks'
+											'marine-blocks'
 										),
 										value: 'slide',
 									},
 									{
 										label: __(
 											'Wipe',
-											'skvn-marine-blocks'
+											'marine-blocks'
 										),
 										value: 'wipe',
 									},
 									{
 										label: __(
 											'Bounce',
-											'skvn-marine-blocks'
+											'marine-blocks'
 										),
 										value: 'bounce',
 									},
@@ -423,11 +423,11 @@ addFilter(
 								<SelectControl
 									help={ __(
 										'Changes the Rise, Pop, Slide, and Wipe curve on the way in and the way out. Fade keeps its own timing. Bounce uses a fixed overshoot.',
-										'skvn-marine-blocks'
+										'marine-blocks'
 									) }
 									label={ __(
 										'Easing',
-										'skvn-marine-blocks'
+										'marine-blocks'
 									) }
 									onChange={ ( value: string ) =>
 										commitHover( {
@@ -438,21 +438,21 @@ addFilter(
 										{
 											label: __(
 												'Ease in and out',
-												'skvn-marine-blocks'
+												'marine-blocks'
 											),
 											value: 'ease-in-out',
 										},
 										{
 											label: __(
 												'Ease in',
-												'skvn-marine-blocks'
+												'marine-blocks'
 											),
 											value: 'ease-in',
 										},
 										{
 											label: __(
 												'Ease out',
-												'skvn-marine-blocks'
+												'marine-blocks'
 											),
 											value: 'ease-out',
 										},
@@ -476,7 +476,7 @@ addFilter(
  */
 addFilter(
 	'editor.BlockListBlock',
-	'skvn-marine/button-hover-wrapper-props',
+	'marine-blocks/button-hover-wrapper-props',
 	( BlockListBlock: React.ComponentType< any > ) => {
 		return function ButtonHoverWrapper( props: any ) {
 			if (

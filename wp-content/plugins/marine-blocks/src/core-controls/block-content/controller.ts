@@ -41,7 +41,7 @@ type TargetInfo = {
 	identity?: string;
 };
 
-const TEXT_DOMAIN = 'skvn-marine-blocks';
+const TEXT_DOMAIN = 'marine-blocks';
 
 function notify(
 	status: 'success' | 'error' | 'warning',

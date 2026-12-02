@@ -6,7 +6,7 @@ import { stripTypeScriptTypes } from 'node:module';
 import vm from 'node:vm';
 import test from 'node:test';
 
-const source = readFileSync(new URL('../../wp-content/plugins/skvn-marine-blocks/src/design-sidebar/theme-design.tsx', import.meta.url), 'utf8');
+const source = readFileSync(new URL('../../wp-content/plugins/marine-blocks/src/design-sidebar/theme-design.tsx', import.meta.url), 'utf8');
 const hook = source.slice(source.indexOf('type Group ='), source.indexOf('const labels:')).replace('export function useThemeDesign', 'function useThemeDesign');
 const executable = stripTypeScriptTypes(hook) + '\nglobalThis.getModel = useThemeDesign;';
 const value = (color) => ({ primary: color });
@@ -145,7 +145,7 @@ test('session refresh after initial expiry initializes once without another read
 });
 
 test('editor context gate never touches edit-post outside post editor', () => {
-  const navigation = readFileSync(new URL('../../wp-content/plugins/skvn-marine-blocks/src/design-sidebar/navigation.tsx', import.meta.url), 'utf8');
+  const navigation = readFileSync(new URL('../../wp-content/plugins/marine-blocks/src/design-sidebar/navigation.tsx', import.meta.url), 'utf8');
   const guard = navigation.slice(navigation.indexOf('export function canUseDesignSidebar'), navigation.indexOf('export const designGroups')).replace('export function', 'function');
   let accesses = 0;
   const context = vm.createContext({ window: { skvnMarineDesign: { postEditor: false } }, select: () => { accesses++; return {}; }, dispatch: () => { accesses++; return {}; } });

@@ -44,11 +44,11 @@ jest.mock(
 
 import { buildStepSliderExport, readStepSliderExport } from './step-slider-transfer';
 
-const SCHEMA = 'skvn-marine/step-slider-export';
+const SCHEMA = 'marine-blocks/step-slider-export';
 
 function sliderBlock( fillPreset, extraAttributes = {}, slides ) {
 	return {
-		name: 'skvn-marine/step-slider',
+		name: 'marine-blocks/step-slider',
 		attributes: {
 			align: 'full',
 			heightMode: 'viewport',
@@ -66,7 +66,7 @@ function sliderBlock( fillPreset, extraAttributes = {}, slides ) {
 		},
 		innerBlocks: slides || [
 			{
-				name: 'skvn-marine/step-slide',
+				name: 'marine-blocks/step-slide',
 				attributes: { tabLabel: 'Sourcing' },
 				innerBlocks: [
 					{ name: 'core/heading', attributes: { content: 'Hello' }, innerBlocks: [] },
@@ -111,7 +111,7 @@ describe( 'buildStepSliderExport', () => {
 		expect( value ).not.toHaveProperty( 'preset' );
 		expect( value.slides ).toHaveLength( 1 );
 		expect( value.slides[ 0 ].innerContent ).toContain( 'wp:heading' );
-		expect( value.slides[ 0 ].innerContent ).not.toContain( 'wp:skvn-marine/step-slide' );
+		expect( value.slides[ 0 ].innerContent ).not.toContain( 'wp:marine-blocks/step-slide' );
 	} );
 
 	it( 'omits preset for process-strip', () => {

@@ -62,13 +62,13 @@ export function ApplyBackgroundModal( {
 
 			return editor
 				.getBlocks( parentSliderClientId )
-				.filter( ( block ) => block.name === 'skvn-marine/slide' )
+				.filter( ( block ) => block.name === 'marine-blocks/slide' )
 				.map( ( block, position ) => ( {
 					clientId: block.clientId,
 					position,
 					label: sprintf(
 						/* translators: %d: slide number */
-						__( 'Slide %d', 'skvn-marine-blocks' ),
+						__( 'Slide %d', 'marine-blocks' ),
 						position + 1
 					),
 					attributes: block.attributes,
@@ -212,11 +212,11 @@ export function ApplyBackgroundModal( {
 			onRequestClose={ onClose }
 			title={ __(
 				'Apply background to other slides',
-				'skvn-marine-blocks'
+				'marine-blocks'
 			) }
 		>
 			<SelectControl
-				label={ __( 'Source slide', 'skvn-marine-blocks' ) }
+				label={ __( 'Source slide', 'marine-blocks' ) }
 				onChange={ ( value ) => {
 					setTargetIds( ( current ) => {
 						const withoutNext = current.filter(
@@ -249,15 +249,15 @@ export function ApplyBackgroundModal( {
 				checked={ applyFill }
 				help={ __(
 					'Does not change background images on other slides unless you include image below.',
-					'skvn-marine-blocks'
+					'marine-blocks'
 				) }
-				label={ __( 'Fill style', 'skvn-marine-blocks' ) }
+				label={ __( 'Fill style', 'marine-blocks' ) }
 				onChange={ setApplyFill }
 			/>
 
 			<CheckboxControl
 				checked={ applyImage }
-				label={ __( 'Background image', 'skvn-marine-blocks' ) }
+				label={ __( 'Background image', 'marine-blocks' ) }
 				onChange={ ( checked ) => {
 					setApplyImage( checked );
 					if ( checked ) {
@@ -270,23 +270,23 @@ export function ApplyBackgroundModal( {
 				checked={ applyFocal }
 				help={ __(
 					'Does not replace images unless Background image is included.',
-					'skvn-marine-blocks'
+					'marine-blocks'
 				) }
-				label={ __( 'Image focal point', 'skvn-marine-blocks' ) }
+				label={ __( 'Image focal point', 'marine-blocks' ) }
 				onChange={ setApplyFocal }
 			/>
 
 			<CheckboxControl
 				checked={ applyOverlay }
 				disabled={ ! applyImage }
-				label={ __( 'Overlay opacity', 'skvn-marine-blocks' ) }
+				label={ __( 'Overlay opacity', 'marine-blocks' ) }
 				onChange={ setApplyOverlay }
 			/>
 
 			<div className="skvn-slide-apply-background__targets">
-				<p>{ __( 'Target slides', 'skvn-marine-blocks' ) }</p>
+				<p>{ __( 'Target slides', 'marine-blocks' ) }</p>
 				<Button onClick={ selectAllTargets } variant="link">
-					{ __( 'Select all', 'skvn-marine-blocks' ) }
+					{ __( 'Select all', 'marine-blocks' ) }
 				</Button>
 				{ slides
 					.filter( ( slide ) => slide.clientId !== sourceClientId )
@@ -310,7 +310,7 @@ export function ApplyBackgroundModal( {
 							'%d slide will have its background image replaced.',
 							'%d slides will have their background images replaced.',
 							replaceImageCount,
-							'skvn-marine-blocks'
+							'marine-blocks'
 						),
 						replaceImageCount
 					) }
@@ -319,7 +319,7 @@ export function ApplyBackgroundModal( {
 
 			<div className="skvn-slide-apply-background__actions">
 				<Button onClick={ onClose } variant="secondary">
-					{ __( 'Cancel', 'skvn-marine-blocks' ) }
+					{ __( 'Cancel', 'marine-blocks' ) }
 				</Button>
 				<Button
 					disabled={
@@ -329,7 +329,7 @@ export function ApplyBackgroundModal( {
 					onClick={ apply }
 					variant="primary"
 				>
-					{ __( 'Apply', 'skvn-marine-blocks' ) }
+					{ __( 'Apply', 'marine-blocks' ) }
 				</Button>
 			</div>
 		</Modal>

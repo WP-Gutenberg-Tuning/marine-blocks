@@ -92,12 +92,12 @@ const CORE_IMAGE_FIELDS: ContentField[] = [
 const STRUCTURAL_FIELDS: ContentField[] = [];
 
 const FIELD_SPECS: Record< string, ContentField[] > = {
-	'skvn-marine/product-collection': COLLECTION_FIELDS,
-	'skvn-marine/post-collection': POST_COLLECTION_FIELDS,
-	'skvn-marine/slider': SLIDER_FIELDS,
-	'skvn-marine/slide': SLIDE_FIELDS,
-	'skvn-marine/step-slider': STEP_SLIDER_FIELDS,
-	'skvn-marine/step-slide': STEP_SLIDE_FIELDS,
+	'marine-blocks/product-collection': COLLECTION_FIELDS,
+	'marine-blocks/post-collection': POST_COLLECTION_FIELDS,
+	'marine-blocks/slider': SLIDER_FIELDS,
+	'marine-blocks/slide': SLIDE_FIELDS,
+	'marine-blocks/step-slider': STEP_SLIDER_FIELDS,
+	'marine-blocks/step-slide': STEP_SLIDE_FIELDS,
 	'core/heading': CORE_HEADING_FIELDS,
 	'core/paragraph': CORE_PARAGRAPH_FIELDS,
 	'core/button': CORE_BUTTON_FIELDS,
@@ -110,18 +110,18 @@ const FIELD_SPECS: Record< string, ContentField[] > = {
 
 /** Roots that expose the actions in the block options menu. */
 const SUPPORTED_ROOTS = [
-	'skvn-marine/product-collection',
-	'skvn-marine/post-collection',
-	'skvn-marine/slider',
-	'skvn-marine/slide',
-	'skvn-marine/step-slider',
-	'skvn-marine/step-slide',
+	'marine-blocks/product-collection',
+	'marine-blocks/post-collection',
+	'marine-blocks/slider',
+	'marine-blocks/slide',
+	'marine-blocks/step-slider',
+	'marine-blocks/step-slide',
 ];
 
 /** Allowed child names per parent. A child outside this table rejects the paste. */
 const ALLOWED_CHILDREN: Record< string, string[] > = {
-	'skvn-marine/slider': [ 'skvn-marine/slide' ],
-	'skvn-marine/slide': [
+	'marine-blocks/slider': [ 'marine-blocks/slide' ],
+	'marine-blocks/slide': [
 		'core/heading',
 		'core/paragraph',
 		'core/buttons',
@@ -129,8 +129,8 @@ const ALLOWED_CHILDREN: Record< string, string[] > = {
 		'core/columns',
 		'core/group',
 	],
-	'skvn-marine/step-slider': [ 'skvn-marine/step-slide' ],
-	'skvn-marine/step-slide': [
+	'marine-blocks/step-slider': [ 'marine-blocks/step-slide' ],
+	'marine-blocks/step-slide': [
 		'core/heading',
 		'core/paragraph',
 		'core/list',
@@ -339,11 +339,11 @@ export function itemLimit(
 	name: string,
 	attributes: Record< string, unknown >
 ): number {
-	if ( name === 'skvn-marine/product-collection' ) {
+	if ( name === 'marine-blocks/product-collection' ) {
 		return 20;
 	}
 
-	if ( name === 'skvn-marine/post-collection' ) {
+	if ( name === 'marine-blocks/post-collection' ) {
 		return attributes.layout === 'carousel' ? 10 : 9;
 	}
 

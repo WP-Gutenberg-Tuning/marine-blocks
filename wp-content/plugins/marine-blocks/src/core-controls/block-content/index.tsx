@@ -25,7 +25,7 @@ import {
 	pasteBlockContent,
 } from './controller';
 
-const TEXT_DOMAIN = 'skvn-marine-blocks';
+const TEXT_DOMAIN = 'marine-blocks';
 
 /**
  * Module-level busy flag: the request keeps running after the Fill unmounts

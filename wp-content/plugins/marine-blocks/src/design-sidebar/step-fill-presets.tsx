@@ -6,8 +6,8 @@
  * Deep Marine is built into the plugin: shown, never editable, never deletable,
  * never written to the option. Guest presets live in the
  * skvn_marine_blocks_step_fill_presets option via a dedicated AJAX action and
- * nonce (skvn_marine_blocks_step_fill_presets), independent from
- * skvn_marine_design_settings. Read: users who can edit posts or pages.
+ * nonce (marine_blocks_step_fill_presets), independent from
+ * marine_blocks_design_settings. Read: users who can edit posts or pages.
  * Write and delete: manage_options, rechecked on the server.
  */
 
@@ -47,7 +47,7 @@ async function post< T >( data: RequestData, signal?: AbortSignal ): Promise< T 
 	const config = window.skvnMarineStepFillPresets;
 	if ( ! config ) {
 		throw new StepFillPresetsError(
-			__( 'Step fill presets are unavailable. Reload the editor after updating the plugin.', 'skvn-marine-blocks' )
+			__( 'Step fill presets are unavailable. Reload the editor after updating the plugin.', 'marine-blocks' )
 		);
 	}
 	const response = await fetch( config.url, {
@@ -56,7 +56,7 @@ async function post< T >( data: RequestData, signal?: AbortSignal ): Promise< T 
 		signal,
 		cache: 'no-store',
 		body: new URLSearchParams( {
-			action: 'skvn_marine_blocks_step_fill_presets',
+			action: 'marine_blocks_step_fill_presets',
 			nonce: config.nonce,
 			...data,
 		} ),
@@ -66,19 +66,19 @@ async function post< T >( data: RequestData, signal?: AbortSignal ): Promise< T 
 		json = await response.json();
 	} catch {
 		throw new StepFillPresetsError(
-			__( 'The server response could not be read. Your changes are kept in the form. Try again.', 'skvn-marine-blocks' )
+			__( 'The server response could not be read. Your changes are kept in the form. Try again.', 'marine-blocks' )
 		);
 	}
 	if ( ! json || typeof json !== 'object' || typeof json.success !== 'boolean' || ! json.data || typeof json.data !== 'object' ) {
 		throw new StepFillPresetsError(
-			__( 'The server returned an unexpected response. Reload the editor and try again.', 'skvn-marine-blocks' )
+			__( 'The server returned an unexpected response. Reload the editor and try again.', 'marine-blocks' )
 		);
 	}
 	if ( ! response.ok || ! json.success ) {
 		throw new StepFillPresetsError(
 			typeof json.data?.message === 'string' && json.data.message
 				? json.data.message
-				: __( 'Step fill presets could not be loaded or saved. Try again.', 'skvn-marine-blocks' )
+				: __( 'Step fill presets could not be loaded or saved. Try again.', 'marine-blocks' )
 		);
 	}
 	return json.data as T;
@@ -149,7 +149,7 @@ export function useStepFillPresets(): StepFillPresetsModel {
 						setError(
 							failure instanceof Error
 								? failure.message
-								: __( 'Step fill presets could not be loaded.', 'skvn-marine-blocks' )
+								: __( 'Step fill presets could not be loaded.', 'marine-blocks' )
 						);
 						setLoading( false );
 					}
@@ -222,7 +222,7 @@ export async function createStepFillPreset( name: string, fills: string[] ): Pro
 	const listed = presets.some( ( preset ) => preset && preset.slug === savedSlug );
 	if ( ! isSavedPresetSlug( savedSlug ) || ! listed ) {
 		throw new StepFillPresetsError(
-			__( 'The preset could not be added. The Step Slider was not changed.', 'skvn-marine-blocks' )
+			__( 'The preset could not be added. The Step Slider was not changed.', 'marine-blocks' )
 		);
 	}
 	cache = {
@@ -250,9 +250,9 @@ export function StepFillPresetSelect( {
 	const { snapshot, loading } = useStepFillPresets();
 	const options = useMemo(
 		() => [
-			{ label: __( 'Deep Marine', 'skvn-marine-blocks' ), value: DEEP_MARINE_SLUG },
+			{ label: __( 'Deep Marine', 'marine-blocks' ), value: DEEP_MARINE_SLUG },
 			{
-				label: __( 'Process Strip', 'skvn-marine-blocks' ),
+				label: __( 'Process Strip', 'marine-blocks' ),
 				value: PROCESS_STRIP_SLUG,
 			},
 			...( snapshot?.presets ?? [] ).map( ( preset ) => ( {
@@ -271,9 +271,9 @@ export function StepFillPresetSelect( {
 				disabled={ disabled || loading }
 				help={ __(
 					'Every step tab uses this preset, including steps that have an image. The image stays on the slide.',
-					'skvn-marine-blocks'
+					'marine-blocks'
 				) }
-				label={ __( 'Fill preset', 'skvn-marine-blocks' ) }
+				label={ __( 'Fill preset', 'marine-blocks' ) }
 				onChange={ onChange }
 				options={ options }
 				value={ known ? current : DEEP_MARINE_SLUG }
@@ -282,7 +282,7 @@ export function StepFillPresetSelect( {
 				<Notice isDismissible={ false } status="warning">
 					{ __(
 						'The saved preset no longer exists. Steps without an image use Deep Marine until you pick another preset.',
-						'skvn-marine-blocks'
+						'marine-blocks'
 					) }
 				</Notice>
 			) }
@@ -303,7 +303,7 @@ function BuiltInPresetRow( {
 		<div style={ { marginBottom: 16 } }>
 			<div style={ { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 } }>
 				<strong>{ name }</strong>
-				<span>{ __( 'Built-in preset', 'skvn-marine-blocks' ) }</span>
+				<span>{ __( 'Built-in preset', 'marine-blocks' ) }</span>
 			</div>
 			<div style={ { display: 'flex', gap: 6, marginTop: 6 } }>
 				{ fills.map( ( fill, index ) => (
@@ -331,10 +331,10 @@ function DeepMarineRow() {
 	return (
 		<BuiltInPresetRow
 			fills={ STEP_DEFAULT_FILLS }
-			name={ __( 'Deep Marine', 'skvn-marine-blocks' ) }
+			name={ __( 'Deep Marine', 'marine-blocks' ) }
 			note={ __(
 				'It cannot be edited or deleted. Sliders without a preset, with an unknown slug, or a deleted preset use Deep Marine.',
-				'skvn-marine-blocks'
+				'marine-blocks'
 			) }
 		/>
 	);
@@ -344,10 +344,10 @@ function ProcessStripRow() {
 	return (
 		<BuiltInPresetRow
 			fills={ PROCESS_STRIP_FILLS }
-			name={ __( 'Process Strip', 'skvn-marine-blocks' ) }
+			name={ __( 'Process Strip', 'marine-blocks' ) }
 			note={ __(
 				'Flat navy tabs (#0b1219). The active tab uses #232d37 with the progress accent on top, matching the step-bar artifact.',
-				'skvn-marine-blocks'
+				'marine-blocks'
 			) }
 		/>
 	);
@@ -441,7 +441,7 @@ function PresetCard( {
 								width: 48,
 								background: fill || 'transparent',
 							} }
-							title={ fill || __( 'Empty slot', 'skvn-marine-blocks' ) }
+							title={ fill || __( 'Empty slot', 'marine-blocks' ) }
 						/>
 					) ) }
 				</div>
@@ -453,8 +453,8 @@ function PresetCard( {
 		<div style={ { border: '1px solid #ddd', borderRadius: 4, padding: 12, marginBottom: 12 } }>
 			<TextControl
 				disabled={ disabled }
-				help={ __( 'Stable slug, never shown on the page.', 'skvn-marine-blocks' ) }
-				label={ __( 'Preset name', 'skvn-marine-blocks' ) }
+				help={ __( 'Stable slug, never shown on the page.', 'marine-blocks' ) }
+				label={ __( 'Preset name', 'marine-blocks' ) }
 				onChange={ ( name ) => setDraft( ( previous ) => ( { ...previous, name } ) ) }
 				value={ draft.name }
 			/>
@@ -465,10 +465,10 @@ function PresetCard( {
 							disabled={ disabled }
 							help={
 								index === 0
-									? __( 'Hex color or CSS gradient. Leave a slot empty to cycle that step through Deep Marine.', 'skvn-marine-blocks' )
+									? __( 'Hex color or CSS gradient. Leave a slot empty to cycle that step through Deep Marine.', 'marine-blocks' )
 									: undefined
 							}
-							label={ sprintf( /* translators: %d: slot position */ __( 'Slot %d', 'skvn-marine-blocks' ), index + 1 ) }
+							label={ sprintf( /* translators: %d: slot position */ __( 'Slot %d', 'marine-blocks' ), index + 1 ) }
 							onChange={ ( value ) => updateSlot( index, value ) }
 							placeholder="#0f4266"
 							value={ fill }
@@ -485,7 +485,7 @@ function PresetCard( {
 							width: 48,
 							background: fill || 'transparent',
 						} }
-						title={ fill || __( 'Empty slot', 'skvn-marine-blocks' ) }
+						title={ fill || __( 'Empty slot', 'marine-blocks' ) }
 					/>
 					{ draft.fills.length > 1 && (
 						<Button
@@ -495,7 +495,7 @@ function PresetCard( {
 							style={ { marginTop: 24 } }
 							variant="tertiary"
 						>
-							{ __( 'Remove', 'skvn-marine-blocks' ) }
+							{ __( 'Remove', 'marine-blocks' ) }
 						</Button>
 					) }
 				</div>
@@ -505,7 +505,7 @@ function PresetCard( {
 				onClick={ addSlot }
 				variant="secondary"
 			>
-				{ __( 'Add slot', 'skvn-marine-blocks' ) }
+				{ __( 'Add slot', 'marine-blocks' ) }
 			</Button>
 			<div style={ { display: 'flex', gap: 8, marginTop: 12 } }>
 				<Button
@@ -513,28 +513,28 @@ function PresetCard( {
 					onClick={ () => onSave( draft ) }
 					variant="primary"
 				>
-					{ __( 'Save preset', 'skvn-marine-blocks' ) }
+					{ __( 'Save preset', 'marine-blocks' ) }
 				</Button>
 				{ draft.isNew && (
 					<Button onClick={ onCancelNew } variant="tertiary">
-						{ __( 'Cancel', 'skvn-marine-blocks' ) }
+						{ __( 'Cancel', 'marine-blocks' ) }
 					</Button>
 				) }
 				{ ! draft.isNew && ! confirming && (
 					<Button isDestructive onClick={ () => setConfirming( true ) } variant="tertiary">
-						{ __( 'Delete', 'skvn-marine-blocks' ) }
+						{ __( 'Delete', 'marine-blocks' ) }
 					</Button>
 				) }
 				{ ! draft.isNew && confirming && (
 					<>
 						<span style={ { alignSelf: 'center' } }>
-							{ __( 'Delete this preset? Pages using it fall back to Deep Marine.', 'skvn-marine-blocks' ) }
+							{ __( 'Delete this preset? Pages using it fall back to Deep Marine.', 'marine-blocks' ) }
 						</span>
 						<Button isDestructive onClick={ () => onRemove( draft.slug ) } variant="secondary">
-							{ __( 'Delete', 'skvn-marine-blocks' ) }
+							{ __( 'Delete', 'marine-blocks' ) }
 						</Button>
 						<Button onClick={ () => setConfirming( false ) } variant="tertiary">
-							{ __( 'Keep', 'skvn-marine-blocks' ) }
+							{ __( 'Keep', 'marine-blocks' ) }
 						</Button>
 					</>
 				) }
@@ -578,15 +578,15 @@ export function StepFillPresetsLibrary() {
 					setNewDraft( null );
 				}
 			},
-			__( 'Preset saved.', 'skvn-marine-blocks' ),
-			__( 'The preset could not be saved.', 'skvn-marine-blocks' )
+			__( 'Preset saved.', 'marine-blocks' ),
+			__( 'The preset could not be saved.', 'marine-blocks' )
 		);
 
 	const handleRemove = ( slug: string ) =>
 		run(
 			() => remove( slug ),
-			__( 'Preset deleted.', 'skvn-marine-blocks' ),
-			__( 'The preset could not be deleted.', 'skvn-marine-blocks' )
+			__( 'Preset deleted.', 'marine-blocks' ),
+			__( 'The preset could not be deleted.', 'marine-blocks' )
 		);
 
 	const startNew = () => {
@@ -601,18 +601,18 @@ export function StepFillPresetsLibrary() {
 	};
 
 	return (
-		<PanelBody initialOpen={ true } title={ __( 'Step fill presets', 'skvn-marine-blocks' ) }>
+		<PanelBody initialOpen={ true } title={ __( 'Step fill presets', 'marine-blocks' ) }>
 			<p>
 				{ __(
 					'Named fill sequences for Step Slider tabs. Assign a preset to a slider in the Selected block tab. Sliders keep only the preset slug. A step image stays on the slide; its tab still uses the preset.',
-					'skvn-marine-blocks'
+					'marine-blocks'
 				) }
 			</p>
 			{ error && (
 				<Notice isDismissible={ false } status="error">
 					<p>{ error }</p>
 					<Button disabled={ loading } onClick={ reload } variant="secondary">
-						{ __( 'Retry', 'skvn-marine-blocks' ) }
+						{ __( 'Retry', 'marine-blocks' ) }
 					</Button>
 				</Notice>
 			) }
@@ -621,7 +621,7 @@ export function StepFillPresetsLibrary() {
 			{ loading && <Spinner /> }
 			{ canManageOptions && ! newDraft && (
 				<Button onClick={ startNew } variant="secondary">
-					{ __( 'Add preset', 'skvn-marine-blocks' ) }
+					{ __( 'Add preset', 'marine-blocks' ) }
 				</Button>
 			) }
 			{ newDraft && (
@@ -647,7 +647,7 @@ export function StepFillPresetsLibrary() {
 			) ) }
 			{ ! canManageOptions && ! loading && (
 				<p>
-					{ __( 'You can view step fill presets. Only administrators can add, rename, edit or delete presets.', 'skvn-marine-blocks' ) }
+					{ __( 'You can view step fill presets. Only administrators can add, rename, edit or delete presets.', 'marine-blocks' ) }
 				</p>
 			) }
 			{ status && (

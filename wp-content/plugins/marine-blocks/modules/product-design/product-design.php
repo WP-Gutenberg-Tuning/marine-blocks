@@ -2,32 +2,32 @@
 /**
  * Per-product page design meta and resolve getter.
  *
- * @package skvn-marine-blocks
+ * @package marine-blocks
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const SKVN_MARINE_BLOCKS_PRODUCT_DESIGN_META = '_skvn_product_design';
+const MARINE_BLOCKS_PRODUCT_DESIGN_META = '_skvn_product_design';
 
-add_action( 'init', 'skvn_marine_blocks_register_product_design_meta' );
-add_action( 'add_meta_boxes', 'skvn_marine_blocks_product_design_meta_box' );
-add_action( 'save_post_product', 'skvn_marine_blocks_product_design_save_classic', 10, 2 );
+add_action( 'init', 'marine_blocks_register_product_design_meta' );
+add_action( 'add_meta_boxes', 'marine_blocks_product_design_meta_box' );
+add_action( 'save_post_product', 'marine_blocks_product_design_save_classic', 10, 2 );
 
 /**
  * Register product design post meta for the block editor REST API.
  *
  * @return void
  */
-function skvn_marine_blocks_register_product_design_meta() {
+function marine_blocks_register_product_design_meta() {
 	if ( ! post_type_exists( 'product' ) ) {
 		return;
 	}
 
 	register_post_meta(
 		'product',
-		SKVN_MARINE_BLOCKS_PRODUCT_DESIGN_META,
+		MARINE_BLOCKS_PRODUCT_DESIGN_META,
 		array(
 			'type'              => 'object',
 			'single'            => true,
@@ -35,14 +35,14 @@ function skvn_marine_blocks_register_product_design_meta() {
 				'schema' => array(
 					'type'                 => 'object',
 					'additionalProperties' => false,
-					'properties'           => skvn_marine_blocks_product_design_rest_schema_properties(),
+					'properties'           => marine_blocks_product_design_rest_schema_properties(),
 				),
 			),
 			'auth_callback'     => static function ( $allowed, $meta_key, $post_id ) {
 				unset( $allowed, $meta_key );
 				return current_user_can( 'edit_post', $post_id );
 			},
-			'sanitize_callback' => 'skvn_marine_blocks_sanitize_product_design_meta',
+			'sanitize_callback' => 'marine_blocks_sanitize_product_design_meta',
 		)
 	);
 }
@@ -52,7 +52,7 @@ function skvn_marine_blocks_register_product_design_meta() {
  *
  * @return array<string,array<string,mixed>>
  */
-function skvn_marine_blocks_product_design_rest_schema_properties() {
+function marine_blocks_product_design_rest_schema_properties() {
 	$props = array(
 		'override' => array(
 			'type' => 'boolean',
@@ -67,7 +67,7 @@ function skvn_marine_blocks_product_design_rest_schema_properties() {
 		'specs'      => array( 'default', 'compact' ),
 		'ctaStyle'   => array( 'current', 'primary' ),
 	);
-	foreach ( skvn_marine_blocks_get_default_product_design() as $key => $default ) {
+	foreach ( marine_blocks_get_default_product_design() as $key => $default ) {
 		if ( 'override' === $key ) {
 			continue;
 		}
@@ -89,9 +89,9 @@ function skvn_marine_blocks_product_design_rest_schema_properties() {
  * @param int $product_id Product post ID.
  * @return array<string,mixed>
  */
-function skvn_marine_blocks_get_product_design( $product_id ) {
-	$site = skvn_marine_blocks_sanitize_product_design(
-		get_option( SKVN_MARINE_BLOCKS_PRODUCT_DESIGN_OPTION, array() )
+function marine_blocks_get_product_design( $product_id ) {
+	$site = marine_blocks_sanitize_product_design(
+		get_option( MARINE_BLOCKS_PRODUCT_DESIGN_OPTION, array() )
 	);
 
 	$product_id = absint( $product_id );
@@ -99,12 +99,12 @@ function skvn_marine_blocks_get_product_design( $product_id ) {
 		return $site;
 	}
 
-	$meta = get_post_meta( $product_id, SKVN_MARINE_BLOCKS_PRODUCT_DESIGN_META, true );
-	if ( ! is_array( $meta ) || ! skvn_marine_blocks_sanitize_product_design_bool( $meta['override'] ?? false ) ) {
+	$meta = get_post_meta( $product_id, MARINE_BLOCKS_PRODUCT_DESIGN_META, true );
+	if ( ! is_array( $meta ) || ! marine_blocks_sanitize_product_design_bool( $meta['override'] ?? false ) ) {
 		return $site;
 	}
 
-	return skvn_marine_blocks_sanitize_product_design( $meta );
+	return marine_blocks_sanitize_product_design( $meta );
 }
 
 /**
@@ -112,15 +112,15 @@ function skvn_marine_blocks_get_product_design( $product_id ) {
  *
  * @return void
  */
-function skvn_marine_blocks_product_design_meta_box() {
+function marine_blocks_product_design_meta_box() {
 	if ( function_exists( 'use_block_editor_for_post_type' ) && use_block_editor_for_post_type( 'product' ) ) {
 		return;
 	}
 
 	add_meta_box(
 		'skvn-product-design',
-		__( 'Product page', 'skvn-marine-blocks' ),
-		'skvn_marine_blocks_product_design_meta_box_render',
+		__( 'Product page', 'marine-blocks' ),
+		'marine_blocks_product_design_meta_box_render',
 		'product',
 		'side',
 		'default'
@@ -133,14 +133,14 @@ function skvn_marine_blocks_product_design_meta_box() {
  * @param WP_Post $post Product post.
  * @return void
  */
-function skvn_marine_blocks_product_design_meta_box_render( $post ) {
+function marine_blocks_product_design_meta_box_render( $post ) {
 	wp_nonce_field( 'skvn_product_design_nonce', 'skvn_product_design_nonce' );
-	$meta    = get_post_meta( $post->ID, SKVN_MARINE_BLOCKS_PRODUCT_DESIGN_META, true );
+	$meta    = get_post_meta( $post->ID, MARINE_BLOCKS_PRODUCT_DESIGN_META, true );
 	$stored  = is_array( $meta ) ? $meta : array( 'override' => false );
 	$enabled = ! empty( $stored['override'] );
-	$design  = $enabled ? skvn_marine_blocks_sanitize_product_design( $stored ) : skvn_marine_blocks_get_default_product_design();
+	$design  = $enabled ? marine_blocks_sanitize_product_design( $stored ) : marine_blocks_get_default_product_design();
 
-	skvn_marine_blocks_product_design_classic_fields( $design, $enabled, 'skvn_product_design_' );
+	marine_blocks_product_design_classic_fields( $design, $enabled, 'skvn_product_design_' );
 }
 
 /**
@@ -151,21 +151,21 @@ function skvn_marine_blocks_product_design_meta_box_render( $post ) {
  * @param string              $prefix  Field name prefix.
  * @return void
  */
-function skvn_marine_blocks_product_design_classic_fields( array $design, bool $enabled, string $prefix ) {
+function marine_blocks_product_design_classic_fields( array $design, bool $enabled, string $prefix ) {
 	$disabled = $enabled ? '' : ' disabled="disabled"';
 	?>
 	<p>
 		<label>
 			<input type="checkbox" name="<?php echo esc_attr( $prefix ); ?>override" value="1" <?php checked( $enabled ); ?> />
-			<?php esc_html_e( 'Override this product', 'skvn-marine-blocks' ); ?>
+			<?php esc_html_e( 'Override this product', 'marine-blocks' ); ?>
 		</label>
 	</p>
 	<?php if ( ! $enabled ) : ?>
-		<p><?php esc_html_e( 'Using the site default.', 'skvn-marine-blocks' ); ?></p>
+		<p><?php esc_html_e( 'Using the site default.', 'marine-blocks' ); ?></p>
 	<?php endif; ?>
 	<?php
 	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $disabled is a fixed attribute fragment.
-	echo skvn_marine_blocks_product_design_classic_controls_html( $design, $prefix, $disabled );
+	echo marine_blocks_product_design_classic_controls_html( $design, $prefix, $disabled );
 }
 
 /**
@@ -176,57 +176,57 @@ function skvn_marine_blocks_product_design_classic_fields( array $design, bool $
  * @param string              $disabled Disabled attribute fragment.
  * @return string
  */
-function skvn_marine_blocks_product_design_classic_controls_html( array $design, string $prefix, string $disabled ) {
+function marine_blocks_product_design_classic_controls_html( array $design, string $prefix, string $disabled ) {
 	ob_start();
 	$selects = array(
 		'columns'    => array(
-			'label'   => __( 'Columns', 'skvn-marine-blocks' ),
+			'label'   => __( 'Columns', 'marine-blocks' ),
 			'options' => array(
-				'gallery-left'  => __( 'Gallery left', 'skvn-marine-blocks' ),
-				'gallery-right' => __( 'Gallery right', 'skvn-marine-blocks' ),
-				'stacked'       => __( 'Stacked', 'skvn-marine-blocks' ),
+				'gallery-left'  => __( 'Gallery left', 'marine-blocks' ),
+				'gallery-right' => __( 'Gallery right', 'marine-blocks' ),
+				'stacked'       => __( 'Stacked', 'marine-blocks' ),
 			),
 		),
 		'ratio'      => array(
-			'label'   => __( 'Column ratio', 'skvn-marine-blocks' ),
+			'label'   => __( 'Column ratio', 'marine-blocks' ),
 			'options' => array( '1-1' => '1:1', '3-2' => '3:2', '2-3' => '2:3' ),
 		),
 		'width'      => array(
-			'label'   => __( 'Width', 'skvn-marine-blocks' ),
+			'label'   => __( 'Width', 'marine-blocks' ),
 			'options' => array(
-				'wide'    => __( 'Wide', 'skvn-marine-blocks' ),
-				'content' => __( 'Content', 'skvn-marine-blocks' ),
+				'wide'    => __( 'Wide', 'marine-blocks' ),
+				'content' => __( 'Content', 'marine-blocks' ),
 			),
 		),
 		'titleScale' => array(
-			'label'   => __( 'Title size', 'skvn-marine-blocks' ),
+			'label'   => __( 'Title size', 'marine-blocks' ),
 			'options' => array(
-				'current' => __( 'Current', 'skvn-marine-blocks' ),
-				'h2'      => __( 'Heading 2', 'skvn-marine-blocks' ),
-				'h3'      => __( 'Heading 3', 'skvn-marine-blocks' ),
-				'h4'      => __( 'Heading 4', 'skvn-marine-blocks' ),
+				'current' => __( 'Current', 'marine-blocks' ),
+				'h2'      => __( 'Heading 2', 'marine-blocks' ),
+				'h3'      => __( 'Heading 3', 'marine-blocks' ),
+				'h4'      => __( 'Heading 4', 'marine-blocks' ),
 			),
 		),
 		'summaryGap' => array(
-			'label'   => __( 'Column gap', 'skvn-marine-blocks' ),
+			'label'   => __( 'Column gap', 'marine-blocks' ),
 			'options' => array(
-				'current' => __( 'Current', 'skvn-marine-blocks' ),
-				'tight'   => __( 'Tight', 'skvn-marine-blocks' ),
-				'loose'   => __( 'Loose', 'skvn-marine-blocks' ),
+				'current' => __( 'Current', 'marine-blocks' ),
+				'tight'   => __( 'Tight', 'marine-blocks' ),
+				'loose'   => __( 'Loose', 'marine-blocks' ),
 			),
 		),
 		'specs'      => array(
-			'label'   => __( 'Specifications', 'skvn-marine-blocks' ),
+			'label'   => __( 'Specifications', 'marine-blocks' ),
 			'options' => array(
-				'default' => __( 'Default', 'skvn-marine-blocks' ),
-				'compact' => __( 'Compact', 'skvn-marine-blocks' ),
+				'default' => __( 'Default', 'marine-blocks' ),
+				'compact' => __( 'Compact', 'marine-blocks' ),
 			),
 		),
 		'ctaStyle'   => array(
-			'label'   => __( 'Quote button style', 'skvn-marine-blocks' ),
+			'label'   => __( 'Quote button style', 'marine-blocks' ),
 			'options' => array(
-				'current' => __( 'Current', 'skvn-marine-blocks' ),
-				'primary' => __( 'Primary', 'skvn-marine-blocks' ),
+				'current' => __( 'Current', 'marine-blocks' ),
+				'primary' => __( 'Primary', 'marine-blocks' ),
 			),
 		),
 	);
@@ -239,14 +239,14 @@ function skvn_marine_blocks_product_design_classic_controls_html( array $design,
 		echo '</select></p>';
 	}
 	$toggles = array(
-		'showGallery' => __( 'Show gallery', 'skvn-marine-blocks' ),
-		'showPrice'   => __( 'Show price', 'skvn-marine-blocks' ),
-		'showExcerpt' => __( 'Show excerpt', 'skvn-marine-blocks' ),
-		'showMeta'    => __( 'Show product meta', 'skvn-marine-blocks' ),
-		'showTabs'    => __( 'Show tabs', 'skvn-marine-blocks' ),
-		'showTrust'   => __( 'Show trust signals', 'skvn-marine-blocks' ),
-		'showContact' => __( 'Show contact link', 'skvn-marine-blocks' ),
-		'showQuote'   => __( 'Show quote button', 'skvn-marine-blocks' ),
+		'showGallery' => __( 'Show gallery', 'marine-blocks' ),
+		'showPrice'   => __( 'Show price', 'marine-blocks' ),
+		'showExcerpt' => __( 'Show excerpt', 'marine-blocks' ),
+		'showMeta'    => __( 'Show product meta', 'marine-blocks' ),
+		'showTabs'    => __( 'Show tabs', 'marine-blocks' ),
+		'showTrust'   => __( 'Show trust signals', 'marine-blocks' ),
+		'showContact' => __( 'Show contact link', 'marine-blocks' ),
+		'showQuote'   => __( 'Show quote button', 'marine-blocks' ),
 	);
 	foreach ( $toggles as $key => $label ) {
 		$checked = ! empty( $design[ $key ] ) ? ' checked="checked"' : '';
@@ -262,7 +262,7 @@ function skvn_marine_blocks_product_design_classic_controls_html( array $design,
  * @param WP_Post $post    Post object.
  * @return void
  */
-function skvn_marine_blocks_product_design_save_classic( $post_id, $post ) {
+function marine_blocks_product_design_save_classic( $post_id, $post ) {
 	unset( $post );
 	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
 		return;
@@ -277,12 +277,12 @@ function skvn_marine_blocks_product_design_save_classic( $post_id, $post ) {
 	$prefix   = 'skvn_product_design_';
 	$override = isset( $_POST[ $prefix . 'override' ] );
 	if ( ! $override ) {
-		update_post_meta( $post_id, SKVN_MARINE_BLOCKS_PRODUCT_DESIGN_META, array( 'override' => false ) );
+		update_post_meta( $post_id, MARINE_BLOCKS_PRODUCT_DESIGN_META, array( 'override' => false ) );
 		return;
 	}
 
 	$raw = array( 'override' => true );
-	foreach ( array_keys( skvn_marine_blocks_get_default_product_design() ) as $key ) {
+	foreach ( array_keys( marine_blocks_get_default_product_design() ) as $key ) {
 		if ( str_starts_with( $key, 'show' ) ) {
 			$raw[ $key ] = isset( $_POST[ $prefix . $key ] );
 		} elseif ( isset( $_POST[ $prefix . $key ] ) && is_string( $_POST[ $prefix . $key ] ) ) {
@@ -290,5 +290,5 @@ function skvn_marine_blocks_product_design_save_classic( $post_id, $post ) {
 		}
 	}
 
-	update_post_meta( $post_id, SKVN_MARINE_BLOCKS_PRODUCT_DESIGN_META, skvn_marine_blocks_sanitize_product_design_meta( $raw ) );
+	update_post_meta( $post_id, MARINE_BLOCKS_PRODUCT_DESIGN_META, marine_blocks_sanitize_product_design_meta( $raw ) );
 }

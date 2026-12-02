@@ -1,11 +1,11 @@
 <?php
 /**
- * Plugin Name: SKVN Marine Blocks
- * Description: Custom Gutenberg blocks for SKVN Marine.
+ * Plugin Name: Marine Blocks
+ * Description: Custom Gutenberg blocks for Marine Blocks.
  * Version: 1.4.0
  * Requires at least: 6.5
  * Requires PHP: 7.4
- * Text Domain: skvn-marine-blocks
+ * Text Domain: marine-blocks
  * Update URI: false
  */
 
@@ -13,12 +13,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! defined( 'SKVN_MARINE_BLOCKS_PLUGIN_FILE' ) ) {
-	define( 'SKVN_MARINE_BLOCKS_PLUGIN_FILE', __FILE__ );
+if ( ! defined( 'MARINE_BLOCKS_PLUGIN_FILE' ) ) {
+	define( 'MARINE_BLOCKS_PLUGIN_FILE', __FILE__ );
 }
 
-if ( ! defined( 'SKVN_MARINE_BLOCKS_PLUGIN_DIR' ) ) {
-	define( 'SKVN_MARINE_BLOCKS_PLUGIN_DIR', __DIR__ );
+if ( ! defined( 'MARINE_BLOCKS_PLUGIN_DIR' ) ) {
+	define( 'MARINE_BLOCKS_PLUGIN_DIR', __DIR__ );
 }
 
 require_once __DIR__ . '/modules/footer-settings/footer-settings.php';
@@ -37,18 +37,18 @@ require_once __DIR__ . '/modules/core-control/core-control.php';
 require_once __DIR__ . '/modules/sidebar-blog-content/sidebar-blog-content.php';
 require_once __DIR__ . '/modules/preloader-settings/preloader-settings.php';
 
-add_action( 'init', 'skvn_marine_blocks_register_blocks' );
-add_action( 'enqueue_block_editor_assets', 'skvn_marine_blocks_enqueue_editor_script', 1 );
-add_filter( 'block_categories_all', 'skvn_marine_blocks_register_category' );
+add_action( 'init', 'marine_blocks_register_blocks' );
+add_action( 'enqueue_block_editor_assets', 'marine_blocks_enqueue_editor_script', 1 );
+add_filter( 'block_categories_all', 'marine_blocks_register_category' );
 
 /**
  * Enqueue editor bundle with registered dependency order (see index.ts.asset.php).
  *
  * @return void
  */
-function skvn_marine_blocks_enqueue_editor_script() {
-	if ( wp_script_is( 'skvn-marine-blocks-editor', 'registered' ) ) {
-		wp_enqueue_script( 'skvn-marine-blocks-editor' );
+function marine_blocks_enqueue_editor_script() {
+	if ( wp_script_is( 'marine-blocks-editor', 'registered' ) ) {
+		wp_enqueue_script( 'marine-blocks-editor' );
 	}
 }
 
@@ -58,7 +58,7 @@ function skvn_marine_blocks_enqueue_editor_script() {
  * @param array $categories Existing block categories.
  * @return array
  */
-function skvn_marine_blocks_register_category( $categories ) {
+function marine_blocks_register_category( $categories ) {
 	foreach ( $categories as $category ) {
 		if ( isset( $category['slug'] ) && 'skvn-marine' === $category['slug'] ) {
 			return $categories;
@@ -69,7 +69,7 @@ function skvn_marine_blocks_register_category( $categories ) {
 		$categories,
 		array(
 			'slug'  => 'skvn-marine',
-			'title' => __( 'SKVN Marine', 'skvn-marine-blocks' ),
+			'title' => __( 'Marine Blocks', 'marine-blocks' ),
 			'icon'  => 'admin-site-alt3',
 		)
 	);
@@ -84,7 +84,7 @@ function skvn_marine_blocks_register_category( $categories ) {
  *
  * @return string[]
  */
-function skvn_marine_blocks_editor_script_fallback_dependencies() {
+function marine_blocks_editor_script_fallback_dependencies() {
 	return array(
 		'react-jsx-runtime',
 		'wp-api-fetch',
@@ -112,11 +112,11 @@ function skvn_marine_blocks_editor_script_fallback_dependencies() {
  *
  * @return void
  */
-function skvn_marine_blocks_register_blocks() {
+function marine_blocks_register_blocks() {
 	if ( ! function_exists( 'register_block_type' ) ) {
 		return;
 	}
-	$card_style_deps = skvn_marine_blocks_register_product_card_assets() ? array( 'skvn-marine-product-card' ) : array();
+	$card_style_deps = marine_blocks_register_product_card_assets() ? array( 'skvn-marine-product-card' ) : array();
 
 	$editor_script = __DIR__ . '/build/index.ts.js';
 	$editor_asset  = __DIR__ . '/build/index.ts.asset.php';
@@ -130,16 +130,16 @@ function skvn_marine_blocks_register_blocks() {
 		// wp-scripts may omit wp-editor / wp-edit-post; missing file on deploy used to clear deps (DP-20 → React #130).
 		$editor_deps = array_values(
 			array_unique(
-				array_merge( $editor_deps, skvn_marine_blocks_editor_script_fallback_dependencies() )
+				array_merge( $editor_deps, marine_blocks_editor_script_fallback_dependencies() )
 			)
 		);
 	} elseif ( file_exists( $editor_script ) ) {
-		$editor_deps = skvn_marine_blocks_editor_script_fallback_dependencies();
+		$editor_deps = marine_blocks_editor_script_fallback_dependencies();
 	}
 
 	if ( file_exists( $editor_script ) ) {
 		wp_register_script(
-			'skvn-marine-blocks-editor',
+			'marine-blocks-editor',
 			plugins_url( 'build/index.ts.js', __FILE__ ),
 			$editor_deps,
 			$editor_ver,
@@ -152,7 +152,7 @@ function skvn_marine_blocks_register_blocks() {
 
 	if ( file_exists( $editor_style ) ) {
 		wp_register_style(
-			'skvn-marine-blocks-editor',
+			'marine-blocks-editor',
 			plugins_url( 'build/style-index.ts.css', __FILE__ ),
 			$card_style_deps,
 			filemtime( $editor_style )
@@ -239,11 +239,11 @@ function skvn_marine_blocks_register_blocks() {
 		);
 		wp_add_inline_script(
 			'skvn-marine-step-slider-view',
-			skvn_marine_blocks_step_slider_boot_fallback_js(),
+			marine_blocks_step_slider_boot_fallback_js(),
 			'before'
 		);
-		if ( ! has_filter( 'wp_preload_resources', 'skvn_marine_blocks_preload_step_slider_view' ) ) {
-			add_filter( 'wp_preload_resources', 'skvn_marine_blocks_preload_step_slider_view' );
+		if ( ! has_filter( 'wp_preload_resources', 'marine_blocks_preload_step_slider_view' ) ) {
+			add_filter( 'wp_preload_resources', 'marine_blocks_preload_step_slider_view' );
 		}
 	}
 
@@ -279,8 +279,8 @@ function skvn_marine_blocks_register_blocks() {
 		wp_register_style(
 			'skvn-marine-step-slider-editor',
 			plugins_url( 'build/index.ts.css', __FILE__ ),
-			wp_style_is( 'skvn-marine-blocks-editor', 'registered' )
-				? array( 'skvn-marine-blocks-editor' )
+			wp_style_is( 'marine-blocks-editor', 'registered' )
+				? array( 'marine-blocks-editor' )
 				: array(),
 			filemtime( $step_slider_editor_style )
 		);
@@ -299,7 +299,7 @@ function skvn_marine_blocks_register_blocks() {
 
 	if ( file_exists( $motion_script ) ) {
 		wp_register_script(
-			'skvn-marine-blocks-motion-view',
+			'marine-blocks-motion-view',
 			plugins_url( 'build/motion-view.ts.js', __FILE__ ),
 			$motion_deps,
 			$motion_ver,
@@ -311,7 +311,7 @@ function skvn_marine_blocks_register_blocks() {
 
 	if ( file_exists( $motion_style ) ) {
 		wp_register_style(
-			'skvn-marine-blocks-motion',
+			'marine-blocks-motion',
 			plugins_url( 'build/motion-view.ts.css', __FILE__ ),
 			array(),
 			filemtime( $motion_style )
@@ -331,7 +331,7 @@ function skvn_marine_blocks_register_blocks() {
 
 	if ( file_exists( $collection_view_script ) ) {
 		wp_register_script(
-			'skvn-marine-blocks-collection-view',
+			'marine-blocks-collection-view',
 			plugins_url( 'build/collection-view.ts.js', __FILE__ ),
 			$collection_view_deps,
 			$collection_view_ver,
@@ -343,7 +343,7 @@ function skvn_marine_blocks_register_blocks() {
 
 	if ( file_exists( $collection_view_style ) ) {
 		wp_register_style(
-			'skvn-marine-blocks-collection-view',
+			'marine-blocks-collection-view',
 			plugins_url( 'build/collection-view.ts.css', __FILE__ ),
 			$card_style_deps,
 			filemtime( $collection_view_style )
@@ -402,15 +402,15 @@ function skvn_marine_blocks_register_blocks() {
 		if ( file_exists( $block_path . '/block.json' ) ) {
 			$args = array();
 
-			if ( wp_script_is( 'skvn-marine-blocks-editor', 'registered' ) ) {
-				$args['editor_script'] = 'skvn-marine-blocks-editor';
+			if ( wp_script_is( 'marine-blocks-editor', 'registered' ) ) {
+				$args['editor_script'] = 'marine-blocks-editor';
 			}
 
 			if (
 				in_array( $block, array( 'slider', 'slide', 'feature-showcase', 'responsive-spacer' ), true ) &&
-				wp_style_is( 'skvn-marine-blocks-editor', 'registered' )
+				wp_style_is( 'marine-blocks-editor', 'registered' )
 			) {
-				$args['editor_style_handles'] = array( 'skvn-marine-blocks-editor' );
+				$args['editor_style_handles'] = array( 'marine-blocks-editor' );
 			}
 
 			if (
@@ -432,12 +432,12 @@ function skvn_marine_blocks_register_blocks() {
 			}
 
 			if ( 'slider' === $block ) {
-				$args['render_callback']  = 'skvn_marine_blocks_render_slider';
+				$args['render_callback']  = 'marine_blocks_render_slider';
 				$args['skip_inner_blocks'] = true;
 			}
 
 			if ( 'slide' === $block ) {
-				$args['render_callback']  = 'skvn_marine_blocks_render_slide';
+				$args['render_callback']  = 'marine_blocks_render_slide';
 				$args['skip_inner_blocks'] = true;
 			}
 
@@ -450,10 +450,10 @@ function skvn_marine_blocks_register_blocks() {
 
 			if (
 				in_array( $block, array( 'step-slider', 'step-slide' ), true ) &&
-				wp_style_is( 'skvn-marine-blocks-editor', 'registered' ) &&
+				wp_style_is( 'marine-blocks-editor', 'registered' ) &&
 				! isset( $args['editor_style_handles'] )
 			) {
-				$args['editor_style_handles'] = array( 'skvn-marine-blocks-editor' );
+				$args['editor_style_handles'] = array( 'marine-blocks-editor' );
 			}
 
 			if (
@@ -479,56 +479,56 @@ function skvn_marine_blocks_register_blocks() {
 			}
 
 			if ( 'step-slider' === $block ) {
-				$args['render_callback']   = 'skvn_marine_blocks_render_step_slider';
+				$args['render_callback']   = 'marine_blocks_render_step_slider';
 				$args['skip_inner_blocks'] = true;
 			}
 
 			if ( 'step-slide' === $block ) {
-				$args['render_callback']   = 'skvn_marine_blocks_render_step_slide';
+				$args['render_callback']   = 'marine_blocks_render_step_slide';
 				$args['skip_inner_blocks'] = true;
 			}
 
 			if ( 'feature-showcase' === $block ) {
-				$args['render_callback'] = 'skvn_marine_blocks_render_feature_showcase';
+				$args['render_callback'] = 'marine_blocks_render_feature_showcase';
 
-				if ( wp_style_is( 'skvn-marine-blocks-editor', 'registered' ) ) {
-					$args['style_handles'] = array( 'skvn-marine-blocks-editor' );
+				if ( wp_style_is( 'marine-blocks-editor', 'registered' ) ) {
+					$args['style_handles'] = array( 'marine-blocks-editor' );
 				}
 			}
 
 			if (
 				in_array( $block, array( 'post-collection', 'product-collection', 'product-category-grid' ), true ) &&
-				wp_style_is( 'skvn-marine-blocks-editor', 'registered' )
+				wp_style_is( 'marine-blocks-editor', 'registered' )
 			) {
-				$args['editor_style_handles'] = array( 'skvn-marine-blocks-editor' );
-				$args['style_handles']        = array( 'skvn-marine-blocks-editor' );
+				$args['editor_style_handles'] = array( 'marine-blocks-editor' );
+				$args['style_handles']        = array( 'marine-blocks-editor' );
 			}
 
 			if ( 'post-collection' === $block ) {
-				$args['render_callback'] = 'skvn_marine_blocks_render_post_collection';
+				$args['render_callback'] = 'marine_blocks_render_post_collection';
 			}
 
 			if ( 'product-collection' === $block ) {
-				$args['render_callback'] = 'skvn_marine_blocks_render_product_collection';
+				$args['render_callback'] = 'marine_blocks_render_product_collection';
 			}
 
 			if ( 'product-category-grid' === $block ) {
-				$args['render_callback']   = 'skvn_marine_blocks_render_product_category_grid';
+				$args['render_callback']   = 'marine_blocks_render_product_category_grid';
 				$args['skip_inner_blocks'] = true;
 			}
 
 			if (
 				in_array( $block, array( 'accordion', 'card', 'feature-showcase' ), true ) &&
-				wp_script_is( 'skvn-marine-blocks-motion-view', 'registered' )
+				wp_script_is( 'marine-blocks-motion-view', 'registered' )
 			) {
-				$args['view_script_handles'] = array( 'skvn-marine-blocks-motion-view' );
+				$args['view_script_handles'] = array( 'marine-blocks-motion-view' );
 			}
 
 			if (
 				in_array( $block, array( 'accordion', 'card' ), true ) &&
-				wp_style_is( 'skvn-marine-blocks-motion', 'registered' )
+				wp_style_is( 'marine-blocks-motion', 'registered' )
 			) {
-				$args['style_handles'] = array( 'skvn-marine-blocks-motion' );
+				$args['style_handles'] = array( 'marine-blocks-motion' );
 
 				if ( 'accordion' === $block && wp_style_is( 'skvn-marine-accordion', 'registered' ) ) {
 					$args['style_handles'][]           = 'skvn-marine-accordion';
@@ -557,13 +557,13 @@ function skvn_marine_blocks_register_blocks() {
  *
  * @return void
  */
-function skvn_marine_blocks_maybe_enqueue_collection_view() {
-	if ( wp_script_is( 'skvn-marine-blocks-collection-view', 'registered' ) ) {
-		wp_enqueue_script( 'skvn-marine-blocks-collection-view' );
+function marine_blocks_maybe_enqueue_collection_view() {
+	if ( wp_script_is( 'marine-blocks-collection-view', 'registered' ) ) {
+		wp_enqueue_script( 'marine-blocks-collection-view' );
 	}
 
-	if ( wp_style_is( 'skvn-marine-blocks-collection-view', 'registered' ) ) {
-		wp_enqueue_style( 'skvn-marine-blocks-collection-view' );
+	if ( wp_style_is( 'marine-blocks-collection-view', 'registered' ) ) {
+		wp_enqueue_style( 'marine-blocks-collection-view' );
 	}
 }
 
@@ -576,7 +576,7 @@ function skvn_marine_blocks_maybe_enqueue_collection_view() {
  * @param mixed $resources Preload list from wp_preload_resources.
  * @return array
  */
-function skvn_marine_blocks_preload_step_slider_view( $resources ) {
+function marine_blocks_preload_step_slider_view( $resources ) {
 	if ( ! is_array( $resources ) ) {
 		$resources = array();
 	}
@@ -586,7 +586,7 @@ function skvn_marine_blocks_preload_step_slider_view( $resources ) {
 	}
 
 	$post = get_queried_object();
-	if ( ! ( $post instanceof WP_Post ) || ! has_block( 'skvn-marine/step-slider', $post ) ) {
+	if ( ! ( $post instanceof WP_Post ) || ! has_block( 'marine-blocks/step-slider', $post ) ) {
 		return $resources;
 	}
 
@@ -636,3 +636,5 @@ function skvn_marine_blocks_preload_step_slider_view( $resources ) {
 
 	return $resources;
 }
+
+require_once __DIR__ . '/compat/public-functions.php';

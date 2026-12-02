@@ -19,7 +19,7 @@ function firstDescendant( blocks: NativeSlideBlock[], name: string ): NativeSlid
 	for ( const block of blocks ) {
 		if ( block.name === name ) return block;
 		// A nested Slider owns its own content; never label its outer Slide from it.
-		if ( block.name === 'skvn-marine/slider' ) continue;
+		if ( block.name === 'marine-blocks/slider' ) continue;
 		const child = firstDescendant( block.innerBlocks || [], name );
 		if ( child ) return child;
 	}
@@ -36,11 +36,11 @@ export function safeThumbnailUrl( value: unknown ): string {
 
 /** Read-only metadata projection from core tree + existing core-data resolver cache. */
 export function summarizeSlides( blocks: NativeSlideBlock[], preset: string, media: ( id: number ) => MediaThumbnail | null | undefined ): SlideSummary[] {
-	return blocks.filter( ( block ) => block.name === 'skvn-marine/slide' ).map( ( slide, position ) => {
+	return blocks.filter( ( block ) => block.name === 'marine-blocks/slide' ).map( ( slide, position ) => {
 		const heading = firstDescendant( slide.innerBlocks || [], 'core/heading' );
 		const metadata = slide.attributes.metadata as { name?: unknown } | undefined;
 		const customName = typeof metadata?.name === 'string' ? metadata.name.trim() : '';
-		const label = customName || headingText( heading?.attributes.content ) || sprintf( __( 'Slide %d', 'skvn-marine-blocks' ), position + 1 );
+		const label = customName || headingText( heading?.attributes.content ) || sprintf( __( 'Slide %d', 'marine-blocks' ), position + 1 );
 		const usesContentImage = [ 'product-showcase', 'card-carousel' ].includes( preset );
 		const image = usesContentImage ? firstDescendant( slide.innerBlocks || [], 'core/image' ) : undefined;
 		const id = Number( usesContentImage ? image?.attributes.id : slide.attributes.backgroundImageId );

@@ -15,10 +15,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param array $attributes Block attributes.
  * @return string
  */
-function skvn_marine_blocks_render_product_collection( $attributes ) {
+function marine_blocks_render_product_collection( $attributes ) {
 	$heading      = isset( $attributes['heading'] ) ? sanitize_text_field( $attributes['heading'] ) : '';
 	$eyebrow      = isset( $attributes['eyebrow'] ) ? sanitize_text_field( $attributes['eyebrow'] ) : '';
-	$show_heading = skvn_marine_blocks_collection_bool( $attributes, 'showHeading', true );
+	$show_heading = marine_blocks_collection_bool( $attributes, 'showHeading', true );
 	$intro        = isset( $attributes['intro'] ) ? wp_kses_post( $attributes['intro'] ) : '';
 	$layout       = isset( $attributes['layout'] ) ? sanitize_key( $attributes['layout'] ) : 'grid';
 	$preset       = isset( $attributes['responsivePreset'] ) ? sanitize_text_field( $attributes['responsivePreset'] ) : '3-2-1';
@@ -34,8 +34,8 @@ function skvn_marine_blocks_render_product_collection( $attributes ) {
 				'skvn-collection--' . $layout,
 				'skvn-collection--preset-' . $preset,
 				$ratio,
-				skvn_marine_blocks_collection_bool( $attributes, 'equalHeight', true ) ? 'skvn-collection--equal-height' : '',
-				skvn_marine_blocks_collection_width_class( $attributes ),
+				marine_blocks_collection_bool( $attributes, 'equalHeight', true ) ? 'skvn-collection--equal-height' : '',
+				marine_blocks_collection_width_class( $attributes ),
 			)
 		)
 	);
@@ -47,33 +47,33 @@ function skvn_marine_blocks_render_product_collection( $attributes ) {
 	ob_start();
 	?>
 	<section class="<?php echo esc_attr( $classes ); ?>"<?php echo $aria_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-		<?php echo skvn_marine_blocks_render_collection_header( $attributes, 'carousel' === $layout ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+		<?php echo marine_blocks_render_collection_header( $attributes, 'carousel' === $layout ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		<?php if ( ! function_exists( 'wc_get_products' ) ) : ?>
 			<p class="skvn-collection__empty">
-				<?php esc_html_e( 'Product collections require WooCommerce to be active.', 'skvn-marine-blocks' ); ?>
+				<?php esc_html_e( 'Product collections require WooCommerce to be active.', 'marine-blocks' ); ?>
 			</p>
 		<?php else : ?>
 			<?php
-			$products = skvn_marine_blocks_query_collection_products( $attributes );
+			$products = marine_blocks_query_collection_products( $attributes );
 
 			if ( empty( $products ) ) :
 				?>
-				<p class="skvn-collection__empty"><?php esc_html_e( 'No products found.', 'skvn-marine-blocks' ); ?></p>
+				<p class="skvn-collection__empty"><?php esc_html_e( 'No products found.', 'marine-blocks' ); ?></p>
 			<?php elseif ( 'carousel' === $layout ) : ?>
 				<?php
-				skvn_marine_blocks_maybe_enqueue_collection_view();
-				$footer_html = skvn_marine_blocks_render_collection_footer( $attributes, 'carousel' );
-				echo skvn_marine_blocks_render_collection_carousel( $products, $attributes, 'product', $footer_html ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				marine_blocks_maybe_enqueue_collection_view();
+				$footer_html = marine_blocks_render_collection_footer( $attributes, 'carousel' );
+				echo marine_blocks_render_collection_carousel( $products, $attributes, 'product', $footer_html ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				?>
 			<?php else : ?>
 				<div class="skvn-collection__grid">
 					<?php
 					foreach ( $products as $product ) {
-						echo skvn_marine_blocks_render_collection_product_card( $product, $attributes ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+						echo marine_blocks_render_collection_product_card( $product, $attributes ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 					}
 					?>
 				</div>
-				<?php echo skvn_marine_blocks_render_collection_footer( $attributes, 'grid' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php echo marine_blocks_render_collection_footer( $attributes, 'grid' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			<?php endif; ?>
 		<?php endif; ?>
 	</section>

@@ -1,6 +1,6 @@
 /**
  * Editor copy of the four step radial fills.
- * Frontend source: skvn_marine_blocks_get_step_default_fill_gradient()
+ * Frontend source: marine_blocks_get_step_default_fill_gradient()
  * in modules/step-slider-render/step-slider-render.php.
  * Keep these four strings identical to that function. Do not add another copy.
  */

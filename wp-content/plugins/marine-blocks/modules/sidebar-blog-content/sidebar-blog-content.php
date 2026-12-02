@@ -4,37 +4,37 @@
  *
  * Trang admin tạm để đổi nội dung/màu/thứ tự các island ở sidebar single blog
  * post. Milestone đúng (1.4–1.6.x) sẽ refactor thành block-config + drag-drop và
- * bỏ module này. Theme render qua getter skvn_marine_blocks_get_sidebar_content()
+ * bỏ module này. Theme render qua getter marine_blocks_get_sidebar_content()
  * với function_exists() guard → plugin off thì theme fallback default.
  *
  * Phase 1: chỉ global settings + getter. Metabox TOC (Phase 2) và theme render
  * (Phase 3) làm sau.
  *
- * @package skvn-marine-blocks
+ * @package marine-blocks
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const SKVN_MARINE_BLOCKS_SIDEBAR_CONTENT_OPTION = 'skvn_sidebar_content';
+const MARINE_BLOCKS_SIDEBAR_CONTENT_OPTION = 'skvn_sidebar_content';
 
-add_action( 'admin_menu', 'skvn_marine_blocks_sidebar_content_menu' );
-add_action( 'admin_init', 'skvn_marine_blocks_register_sidebar_content' );
+add_action( 'admin_menu', 'marine_blocks_sidebar_content_menu' );
+add_action( 'admin_init', 'marine_blocks_register_sidebar_content' );
 
 /**
  * Register the sidebar content settings submenu.
  *
  * @return void
  */
-function skvn_marine_blocks_sidebar_content_menu() {
+function marine_blocks_sidebar_content_menu() {
 	add_submenu_page(
 		'skvn-marine',
-		esc_html__( 'Single post sidebar content', 'skvn-marine-blocks' ),
-		esc_html__( 'Blog sidebar', 'skvn-marine-blocks' ),
+		esc_html__( 'Single post sidebar content', 'marine-blocks' ),
+		esc_html__( 'Blog sidebar', 'marine-blocks' ),
 		'manage_options',
 		'skvn-marine-blog-sidebar',
-		'skvn_marine_blocks_render_sidebar_content_page'
+		'marine_blocks_render_sidebar_content_page'
 	);
 }
 
@@ -43,14 +43,14 @@ function skvn_marine_blocks_sidebar_content_menu() {
  *
  * @return void
  */
-function skvn_marine_blocks_register_sidebar_content() {
+function marine_blocks_register_sidebar_content() {
 	register_setting(
-		'skvn_marine_blocks_sidebar_content',
-		SKVN_MARINE_BLOCKS_SIDEBAR_CONTENT_OPTION,
+		'marine_blocks_sidebar_content',
+		MARINE_BLOCKS_SIDEBAR_CONTENT_OPTION,
 		array(
 			'type'              => 'array',
-			'sanitize_callback' => 'skvn_marine_blocks_sanitize_sidebar_content',
-			'default'           => skvn_marine_blocks_get_default_sidebar_content(),
+			'sanitize_callback' => 'marine_blocks_sanitize_sidebar_content',
+			'default'           => marine_blocks_get_default_sidebar_content(),
 		)
 	);
 }
@@ -60,13 +60,13 @@ function skvn_marine_blocks_register_sidebar_content() {
  *
  * @return array<string,mixed>
  */
-function skvn_marine_blocks_get_default_sidebar_content() {
+function marine_blocks_get_default_sidebar_content() {
 	return array(
 		'cta'      => array(
-			'eyebrow'     => esc_html__( 'Tư vấn miễn phí', 'skvn-marine-blocks' ),
-			'heading'     => esc_html__( 'Thiết bị cold chain đạt chuẩn xuất khẩu EU', 'skvn-marine-blocks' ),
-			'label'       => esc_html__( 'Yêu cầu báo giá', 'skvn-marine-blocks' ),
-			'note'        => esc_html__( 'Phản hồi trong 24h làm việc', 'skvn-marine-blocks' ),
+			'eyebrow'     => esc_html__( 'Tư vấn miễn phí', 'marine-blocks' ),
+			'heading'     => esc_html__( 'Thiết bị cold chain đạt chuẩn xuất khẩu EU', 'marine-blocks' ),
+			'label'       => esc_html__( 'Yêu cầu báo giá', 'marine-blocks' ),
+			'note'        => esc_html__( 'Phản hồi trong 24h làm việc', 'marine-blocks' ),
 			'url'         => home_url( '/request-a-quote/' ),
 			'bg_type'     => 'gradient',
 			'bg_solid'    => 'skvn-blue-950',
@@ -76,18 +76,18 @@ function skvn_marine_blocks_get_default_sidebar_content() {
 			'btn_text'    => 'skvn-blue-950',
 		),
 		'toc'      => array(
-			'label' => esc_html__( 'Mục lục', 'skvn-marine-blocks' ),
+			'label' => esc_html__( 'Mục lục', 'marine-blocks' ),
 			'order' => 1,
 			'html'  => '',
 		),
 		'category' => array(
-			'label'   => esc_html__( 'Danh mục', 'skvn-marine-blocks' ),
+			'label'   => esc_html__( 'Danh mục', 'marine-blocks' ),
 			'cat_ids' => array(),
 			'enabled' => true,
 			'order'   => 2,
 		),
 		'related'  => array(
-			'label'   => esc_html__( 'Bài viết cùng chủ đề', 'skvn-marine-blocks' ),
+			'label'   => esc_html__( 'Bài viết cùng chủ đề', 'marine-blocks' ),
 			'enabled' => true,
 			'order'   => 3,
 		),
@@ -99,7 +99,7 @@ function skvn_marine_blocks_get_default_sidebar_content() {
  *
  * @return array<string,string>
  */
-function skvn_marine_blocks_sidebar_palette_options() {
+function marine_blocks_sidebar_palette_options() {
 	$palette = wp_get_global_settings( array( 'color', 'palette' ) );
 	$palette = isset( $palette['theme'] ) && is_array( $palette['theme'] ) ? $palette['theme'] : array();
 
@@ -118,7 +118,7 @@ function skvn_marine_blocks_sidebar_palette_options() {
  *
  * @return array<string,string>
  */
-function skvn_marine_blocks_sidebar_gradient_options() {
+function marine_blocks_sidebar_gradient_options() {
 	$gradients = wp_get_global_settings( array( 'color', 'gradients' ) );
 	$gradients = isset( $gradients['theme'] ) && is_array( $gradients['theme'] ) ? $gradients['theme'] : array();
 
@@ -141,11 +141,11 @@ function skvn_marine_blocks_sidebar_gradient_options() {
  * @param mixed $value Raw option value.
  * @return array<string,mixed>
  */
-function skvn_marine_blocks_sanitize_sidebar_content( $value ) {
-	$defaults  = skvn_marine_blocks_get_default_sidebar_content();
+function marine_blocks_sanitize_sidebar_content( $value ) {
+	$defaults  = marine_blocks_get_default_sidebar_content();
 	$value     = is_array( $value ) ? wp_unslash( $value ) : array();
-	$palette   = array_keys( skvn_marine_blocks_sidebar_palette_options() );
-	$gradients = array_keys( skvn_marine_blocks_sidebar_gradient_options() );
+	$palette   = array_keys( marine_blocks_sidebar_palette_options() );
+	$gradients = array_keys( marine_blocks_sidebar_gradient_options() );
 
 	$cta_in  = isset( $value['cta'] ) && is_array( $value['cta'] ) ? $value['cta'] : array();
 	$cat_in  = isset( $value['category'] ) && is_array( $value['category'] ) ? $value['category'] : array();
@@ -211,9 +211,9 @@ function skvn_marine_blocks_sanitize_sidebar_content( $value ) {
  *
  * @return array<string,mixed>
  */
-function skvn_marine_blocks_get_sidebar_content() {
-	return skvn_marine_blocks_sanitize_sidebar_content(
-		get_option( SKVN_MARINE_BLOCKS_SIDEBAR_CONTENT_OPTION, skvn_marine_blocks_get_default_sidebar_content() )
+function marine_blocks_get_sidebar_content() {
+	return marine_blocks_sanitize_sidebar_content(
+		get_option( MARINE_BLOCKS_SIDEBAR_CONTENT_OPTION, marine_blocks_get_default_sidebar_content() )
 	);
 }
 
@@ -221,21 +221,21 @@ function skvn_marine_blocks_get_sidebar_content() {
 // TOC per-post metabox (Phase 2)
 // ---------------------------------------------------------------------------
 
-const SKVN_MARINE_BLOCKS_TOC_META_KEY = '_skvn_toc_blocks';
+const MARINE_BLOCKS_TOC_META_KEY = '_skvn_toc_blocks';
 
-add_action( 'add_meta_boxes', 'skvn_marine_blocks_sidebar_toc_metabox' );
-add_action( 'save_post', 'skvn_marine_blocks_sidebar_save_toc', 10, 2 );
+add_action( 'add_meta_boxes', 'marine_blocks_sidebar_toc_metabox' );
+add_action( 'save_post', 'marine_blocks_sidebar_save_toc', 10, 2 );
 
 /**
  * Register the TOC metabox on the post editor.
  *
  * @return void
  */
-function skvn_marine_blocks_sidebar_toc_metabox() {
+function marine_blocks_sidebar_toc_metabox() {
 	add_meta_box(
 		'skvn-toc-blocks',
-		esc_html__( 'Sidebar TOC (mục lục)', 'skvn-marine-blocks' ),
-		'skvn_marine_blocks_render_toc_metabox',
+		esc_html__( 'Sidebar TOC (mục lục)', 'marine-blocks' ),
+		'marine_blocks_render_toc_metabox',
 		'post',
 		'normal',
 		'default'
@@ -248,12 +248,12 @@ function skvn_marine_blocks_sidebar_toc_metabox() {
  * @param WP_Post $post Current post.
  * @return void
  */
-function skvn_marine_blocks_render_toc_metabox( $post ) {
-	wp_nonce_field( 'skvn_marine_blocks_save_toc', 'skvn_marine_blocks_toc_nonce' );
-	$value = get_post_meta( $post->ID, SKVN_MARINE_BLOCKS_TOC_META_KEY, true );
+function marine_blocks_render_toc_metabox( $post ) {
+	wp_nonce_field( 'marine_blocks_save_toc', 'marine_blocks_toc_nonce' );
+	$value = get_post_meta( $post->ID, MARINE_BLOCKS_TOC_META_KEY, true );
 	?>
 	<p class="description">
-		<?php esc_html_e( 'Dán block HTML / shortcode của mục lục. Để trống → island TOC không hiện cho bài này.', 'skvn-marine-blocks' ); ?>
+		<?php esc_html_e( 'Dán block HTML / shortcode của mục lục. Để trống → island TOC không hiện cho bài này.', 'marine-blocks' ); ?>
 	</p>
 	<textarea name="skvn_toc_blocks" rows="8" class="large-text code" style="font-family:monospace;"><?php echo esc_textarea( (string) $value ); ?></textarea>
 	<?php
@@ -270,11 +270,11 @@ function skvn_marine_blocks_render_toc_metabox( $post ) {
  * @param WP_Post $post    Post object.
  * @return void
  */
-function skvn_marine_blocks_sidebar_save_toc( $post_id, $post ) {
-	if ( ! isset( $_POST['skvn_marine_blocks_toc_nonce'] ) ) {
+function marine_blocks_sidebar_save_toc( $post_id, $post ) {
+	if ( ! isset( $_POST['marine_blocks_toc_nonce'] ) ) {
 		return;
 	}
-	if ( ! wp_verify_nonce( sanitize_key( $_POST['skvn_marine_blocks_toc_nonce'] ), 'skvn_marine_blocks_save_toc' ) ) {
+	if ( ! wp_verify_nonce( sanitize_key( $_POST['marine_blocks_toc_nonce'] ), 'marine_blocks_save_toc' ) ) {
 		return;
 	}
 	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
@@ -287,11 +287,11 @@ function skvn_marine_blocks_sidebar_save_toc( $post_id, $post ) {
 	$raw = isset( $_POST['skvn_toc_blocks'] ) ? wp_unslash( $_POST['skvn_toc_blocks'] ) : '';
 
 	if ( '' === trim( $raw ) ) {
-		delete_post_meta( $post_id, SKVN_MARINE_BLOCKS_TOC_META_KEY );
+		delete_post_meta( $post_id, MARINE_BLOCKS_TOC_META_KEY );
 		return;
 	}
 
-	update_post_meta( $post_id, SKVN_MARINE_BLOCKS_TOC_META_KEY, $raw );
+	update_post_meta( $post_id, MARINE_BLOCKS_TOC_META_KEY, $raw );
 }
 
 /**
@@ -302,8 +302,8 @@ function skvn_marine_blocks_sidebar_save_toc( $post_id, $post ) {
  * @param int $post_id Post ID.
  * @return string
  */
-function skvn_marine_blocks_get_post_toc( $post_id ) {
-	$value = get_post_meta( (int) $post_id, SKVN_MARINE_BLOCKS_TOC_META_KEY, true );
+function marine_blocks_get_post_toc( $post_id ) {
+	$value = get_post_meta( (int) $post_id, MARINE_BLOCKS_TOC_META_KEY, true );
 	return is_string( $value ) ? $value : '';
 }
 
@@ -314,7 +314,7 @@ function skvn_marine_blocks_get_post_toc( $post_id ) {
  * @param string $value Current value.
  * @return void
  */
-function skvn_marine_blocks_sidebar_text_field( $name, $value ) {
+function marine_blocks_sidebar_text_field( $name, $value ) {
 	printf(
 		'<input type="text" class="regular-text" name="%1$s" value="%2$s">',
 		esc_attr( $name ),
@@ -330,7 +330,7 @@ function skvn_marine_blocks_sidebar_text_field( $name, $value ) {
  * @param array<string,string> $options Slug => label.
  * @return void
  */
-function skvn_marine_blocks_sidebar_select_field( $name, $current, $options ) {
+function marine_blocks_sidebar_select_field( $name, $current, $options ) {
 	?>
 	<select name="<?php echo esc_attr( $name ); ?>">
 		<?php foreach ( $options as $slug => $label ) : ?>
@@ -347,117 +347,117 @@ function skvn_marine_blocks_sidebar_select_field( $name, $current, $options ) {
  *
  * @return void
  */
-function skvn_marine_blocks_render_sidebar_content_page() {
+function marine_blocks_render_sidebar_content_page() {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		return;
 	}
 
-	$settings = skvn_marine_blocks_get_sidebar_content();
-	$opt      = SKVN_MARINE_BLOCKS_SIDEBAR_CONTENT_OPTION;
-	$palette  = skvn_marine_blocks_sidebar_palette_options();
-	$gradient = skvn_marine_blocks_sidebar_gradient_options();
+	$settings = marine_blocks_get_sidebar_content();
+	$opt      = MARINE_BLOCKS_SIDEBAR_CONTENT_OPTION;
+	$palette  = marine_blocks_sidebar_palette_options();
+	$gradient = marine_blocks_sidebar_gradient_options();
 	$cats     = get_categories( array( 'hide_empty' => false, 'parent' => 0 ) );
 	?>
 	<div class="wrap">
-		<h1><?php esc_html_e( 'Single post sidebar content', 'skvn-marine-blocks' ); ?></h1>
+		<h1><?php esc_html_e( 'Single post sidebar content', 'marine-blocks' ); ?></h1>
 		<p class="description">
-			<?php esc_html_e( 'Bản tạm — quản nội dung sidebar của single blog post. Thứ tự: số nhỏ hiện trên (CTA luôn cố định trên cùng). Trùng số sẽ tự đẩy sang số trống khi render.', 'skvn-marine-blocks' ); ?>
+			<?php esc_html_e( 'Bản tạm — quản nội dung sidebar của single blog post. Thứ tự: số nhỏ hiện trên (CTA luôn cố định trên cùng). Trùng số sẽ tự đẩy sang số trống khi render.', 'marine-blocks' ); ?>
 		</p>
 		<form action="<?php echo esc_url( admin_url( 'options.php' ) ); ?>" method="post">
-			<?php settings_fields( 'skvn_marine_blocks_sidebar_content' ); ?>
+			<?php settings_fields( 'marine_blocks_sidebar_content' ); ?>
 
-			<h2><?php esc_html_e( 'CTA island (luôn trên cùng)', 'skvn-marine-blocks' ); ?></h2>
+			<h2><?php esc_html_e( 'CTA island (luôn trên cùng)', 'marine-blocks' ); ?></h2>
 			<table class="form-table" role="presentation">
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Eyebrow', 'skvn-marine-blocks' ); ?></th>
-					<td><?php skvn_marine_blocks_sidebar_text_field( "{$opt}[cta][eyebrow]", $settings['cta']['eyebrow'] ); ?></td>
+					<th scope="row"><?php esc_html_e( 'Eyebrow', 'marine-blocks' ); ?></th>
+					<td><?php marine_blocks_sidebar_text_field( "{$opt}[cta][eyebrow]", $settings['cta']['eyebrow'] ); ?></td>
 				</tr>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Heading', 'skvn-marine-blocks' ); ?></th>
-					<td><?php skvn_marine_blocks_sidebar_text_field( "{$opt}[cta][heading]", $settings['cta']['heading'] ); ?></td>
+					<th scope="row"><?php esc_html_e( 'Heading', 'marine-blocks' ); ?></th>
+					<td><?php marine_blocks_sidebar_text_field( "{$opt}[cta][heading]", $settings['cta']['heading'] ); ?></td>
 				</tr>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Button label', 'skvn-marine-blocks' ); ?></th>
-					<td><?php skvn_marine_blocks_sidebar_text_field( "{$opt}[cta][label]", $settings['cta']['label'] ); ?></td>
+					<th scope="row"><?php esc_html_e( 'Button label', 'marine-blocks' ); ?></th>
+					<td><?php marine_blocks_sidebar_text_field( "{$opt}[cta][label]", $settings['cta']['label'] ); ?></td>
 				</tr>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Note', 'skvn-marine-blocks' ); ?></th>
-					<td><?php skvn_marine_blocks_sidebar_text_field( "{$opt}[cta][note]", $settings['cta']['note'] ); ?></td>
+					<th scope="row"><?php esc_html_e( 'Note', 'marine-blocks' ); ?></th>
+					<td><?php marine_blocks_sidebar_text_field( "{$opt}[cta][note]", $settings['cta']['note'] ); ?></td>
 				</tr>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Button URL', 'skvn-marine-blocks' ); ?></th>
-					<td><?php skvn_marine_blocks_sidebar_text_field( "{$opt}[cta][url]", $settings['cta']['url'] ); ?></td>
+					<th scope="row"><?php esc_html_e( 'Button URL', 'marine-blocks' ); ?></th>
+					<td><?php marine_blocks_sidebar_text_field( "{$opt}[cta][url]", $settings['cta']['url'] ); ?></td>
 				</tr>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Background type', 'skvn-marine-blocks' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Background type', 'marine-blocks' ); ?></th>
 					<td>
 						<?php
-						skvn_marine_blocks_sidebar_select_field(
+						marine_blocks_sidebar_select_field(
 							"{$opt}[cta][bg_type]",
 							$settings['cta']['bg_type'],
 							array(
-								'solid'    => esc_html__( 'Solid', 'skvn-marine-blocks' ),
-								'gradient' => esc_html__( 'Gradient', 'skvn-marine-blocks' ),
+								'solid'    => esc_html__( 'Solid', 'marine-blocks' ),
+								'gradient' => esc_html__( 'Gradient', 'marine-blocks' ),
 							)
 						);
 						?>
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Background solid', 'skvn-marine-blocks' ); ?></th>
-					<td><?php skvn_marine_blocks_sidebar_select_field( "{$opt}[cta][bg_solid]", $settings['cta']['bg_solid'], $palette ); ?></td>
+					<th scope="row"><?php esc_html_e( 'Background solid', 'marine-blocks' ); ?></th>
+					<td><?php marine_blocks_sidebar_select_field( "{$opt}[cta][bg_solid]", $settings['cta']['bg_solid'], $palette ); ?></td>
 				</tr>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Background gradient', 'skvn-marine-blocks' ); ?></th>
-					<td><?php skvn_marine_blocks_sidebar_select_field( "{$opt}[cta][bg_gradient]", $settings['cta']['bg_gradient'], $gradient ); ?></td>
+					<th scope="row"><?php esc_html_e( 'Background gradient', 'marine-blocks' ); ?></th>
+					<td><?php marine_blocks_sidebar_select_field( "{$opt}[cta][bg_gradient]", $settings['cta']['bg_gradient'], $gradient ); ?></td>
 				</tr>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Text color', 'skvn-marine-blocks' ); ?></th>
-					<td><?php skvn_marine_blocks_sidebar_select_field( "{$opt}[cta][text_color]", $settings['cta']['text_color'], $palette ); ?></td>
+					<th scope="row"><?php esc_html_e( 'Text color', 'marine-blocks' ); ?></th>
+					<td><?php marine_blocks_sidebar_select_field( "{$opt}[cta][text_color]", $settings['cta']['text_color'], $palette ); ?></td>
 				</tr>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Button base color', 'skvn-marine-blocks' ); ?></th>
-					<td><?php skvn_marine_blocks_sidebar_select_field( "{$opt}[cta][btn_base]", $settings['cta']['btn_base'], $palette ); ?></td>
+					<th scope="row"><?php esc_html_e( 'Button base color', 'marine-blocks' ); ?></th>
+					<td><?php marine_blocks_sidebar_select_field( "{$opt}[cta][btn_base]", $settings['cta']['btn_base'], $palette ); ?></td>
 				</tr>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Button text color', 'skvn-marine-blocks' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Button text color', 'marine-blocks' ); ?></th>
 					<td>
-						<?php skvn_marine_blocks_sidebar_select_field( "{$opt}[cta][btn_text]", $settings['cta']['btn_text'], $palette ); ?>
-						<p class="description"><?php esc_html_e( 'Hover tự derive từ 2 màu button — không chỉnh riêng.', 'skvn-marine-blocks' ); ?></p>
+						<?php marine_blocks_sidebar_select_field( "{$opt}[cta][btn_text]", $settings['cta']['btn_text'], $palette ); ?>
+						<p class="description"><?php esc_html_e( 'Hover tự derive từ 2 màu button — không chỉnh riêng.', 'marine-blocks' ); ?></p>
 					</td>
 				</tr>
 			</table>
 
-			<h2><?php esc_html_e( 'TOC island (mục lục)', 'skvn-marine-blocks' ); ?></h2>
+			<h2><?php esc_html_e( 'TOC island (mục lục)', 'marine-blocks' ); ?></h2>
 			<table class="form-table" role="presentation">
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Label', 'skvn-marine-blocks' ); ?></th>
-					<td><?php skvn_marine_blocks_sidebar_text_field( "{$opt}[toc][label]", $settings['toc']['label'] ); ?></td>
+					<th scope="row"><?php esc_html_e( 'Label', 'marine-blocks' ); ?></th>
+					<td><?php marine_blocks_sidebar_text_field( "{$opt}[toc][label]", $settings['toc']['label'] ); ?></td>
 					</tr>
 					<tr>
-						<th scope="row"><?php esc_html_e( 'TOC HTML / shortcode', 'skvn-marine-blocks' ); ?></th>
+						<th scope="row"><?php esc_html_e( 'TOC HTML / shortcode', 'marine-blocks' ); ?></th>
 						<td>
 							<textarea name="<?php echo esc_attr( "{$opt}[toc][html]" ); ?>" rows="6" class="large-text code" style="font-family:monospace;"><?php echo esc_textarea( (string) $settings['toc']['html'] ); ?></textarea>
-							<p class="description"><?php esc_html_e( 'Dán HTML/shortcode/block mục lục (sinh từ plugin TOC khác). Trống → ưu tiên metabox per-post nếu có; không có cả hai → ẩn island.', 'skvn-marine-blocks' ); ?></p>
+							<p class="description"><?php esc_html_e( 'Dán HTML/shortcode/block mục lục (sinh từ plugin TOC khác). Trống → ưu tiên metabox per-post nếu có; không có cả hai → ẩn island.', 'marine-blocks' ); ?></p>
 						</td>
 				</tr>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Order', 'skvn-marine-blocks' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Order', 'marine-blocks' ); ?></th>
 					<td><input type="number" min="1" name="<?php echo esc_attr( "{$opt}[toc][order]" ); ?>" value="<?php echo esc_attr( (string) $settings['toc']['order'] ); ?>" class="small-text"></td>
 				</tr>
 			</table>
 
-			<h2><?php esc_html_e( 'Category island', 'skvn-marine-blocks' ); ?></h2>
+			<h2><?php esc_html_e( 'Category island', 'marine-blocks' ); ?></h2>
 			<table class="form-table" role="presentation">
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Label', 'skvn-marine-blocks' ); ?></th>
-					<td><?php skvn_marine_blocks_sidebar_text_field( "{$opt}[category][label]", $settings['category']['label'] ); ?></td>
+					<th scope="row"><?php esc_html_e( 'Label', 'marine-blocks' ); ?></th>
+					<td><?php marine_blocks_sidebar_text_field( "{$opt}[category][label]", $settings['category']['label'] ); ?></td>
 				</tr>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Categories (no children)', 'skvn-marine-blocks' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Categories (no children)', 'marine-blocks' ); ?></th>
 					<td>
 						<?php if ( empty( $cats ) ) : ?>
-							<p class="description"><?php esc_html_e( 'Chưa có category top-level.', 'skvn-marine-blocks' ); ?></p>
+							<p class="description"><?php esc_html_e( 'Chưa có category top-level.', 'marine-blocks' ); ?></p>
 						<?php else : ?>
 							<fieldset>
 								<?php foreach ( $cats as $cat ) : ?>
@@ -467,32 +467,32 @@ function skvn_marine_blocks_render_sidebar_content_page() {
 									</label>
 								<?php endforeach; ?>
 							</fieldset>
-							<p class="description"><?php esc_html_e( 'Không chọn → fallback về primary category của bài.', 'skvn-marine-blocks' ); ?></p>
+							<p class="description"><?php esc_html_e( 'Không chọn → fallback về primary category của bài.', 'marine-blocks' ); ?></p>
 						<?php endif; ?>
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Enabled', 'skvn-marine-blocks' ); ?></th>
-					<td><label><input type="checkbox" name="<?php echo esc_attr( "{$opt}[category][enabled]" ); ?>" value="1" <?php checked( $settings['category']['enabled'] ); ?>> <?php esc_html_e( 'Hiện island', 'skvn-marine-blocks' ); ?></label></td>
+					<th scope="row"><?php esc_html_e( 'Enabled', 'marine-blocks' ); ?></th>
+					<td><label><input type="checkbox" name="<?php echo esc_attr( "{$opt}[category][enabled]" ); ?>" value="1" <?php checked( $settings['category']['enabled'] ); ?>> <?php esc_html_e( 'Hiện island', 'marine-blocks' ); ?></label></td>
 				</tr>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Order', 'skvn-marine-blocks' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Order', 'marine-blocks' ); ?></th>
 					<td><input type="number" min="1" name="<?php echo esc_attr( "{$opt}[category][order]" ); ?>" value="<?php echo esc_attr( (string) $settings['category']['order'] ); ?>" class="small-text"></td>
 				</tr>
 			</table>
 
-			<h2><?php esc_html_e( 'Related posts island', 'skvn-marine-blocks' ); ?></h2>
+			<h2><?php esc_html_e( 'Related posts island', 'marine-blocks' ); ?></h2>
 			<table class="form-table" role="presentation">
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Label', 'skvn-marine-blocks' ); ?></th>
-					<td><?php skvn_marine_blocks_sidebar_text_field( "{$opt}[related][label]", $settings['related']['label'] ); ?></td>
+					<th scope="row"><?php esc_html_e( 'Label', 'marine-blocks' ); ?></th>
+					<td><?php marine_blocks_sidebar_text_field( "{$opt}[related][label]", $settings['related']['label'] ); ?></td>
 				</tr>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Enabled', 'skvn-marine-blocks' ); ?></th>
-					<td><label><input type="checkbox" name="<?php echo esc_attr( "{$opt}[related][enabled]" ); ?>" value="1" <?php checked( $settings['related']['enabled'] ); ?>> <?php esc_html_e( 'Hiện island', 'skvn-marine-blocks' ); ?></label></td>
+					<th scope="row"><?php esc_html_e( 'Enabled', 'marine-blocks' ); ?></th>
+					<td><label><input type="checkbox" name="<?php echo esc_attr( "{$opt}[related][enabled]" ); ?>" value="1" <?php checked( $settings['related']['enabled'] ); ?>> <?php esc_html_e( 'Hiện island', 'marine-blocks' ); ?></label></td>
 				</tr>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Order', 'skvn-marine-blocks' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Order', 'marine-blocks' ); ?></th>
 					<td><input type="number" min="1" name="<?php echo esc_attr( "{$opt}[related][order]" ); ?>" value="<?php echo esc_attr( (string) $settings['related']['order'] ); ?>" class="small-text"></td>
 				</tr>
 			</table>

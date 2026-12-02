@@ -18,8 +18,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Inserter Carousel variations deliberately do NOT pre-write the attribute,
  * so no content is force-saved.
  */
-if ( ! defined( 'SKVN_MARINE_BLOCKS_SPEC_VALUES_LIMIT_DEFAULT' ) ) {
-	define( 'SKVN_MARINE_BLOCKS_SPEC_VALUES_LIMIT_DEFAULT', 3 );
+if ( ! defined( 'MARINE_BLOCKS_SPEC_VALUES_LIMIT_DEFAULT' ) ) {
+	define( 'MARINE_BLOCKS_SPEC_VALUES_LIMIT_DEFAULT', 3 );
 }
 
 /**
@@ -28,19 +28,19 @@ if ( ! defined( 'SKVN_MARINE_BLOCKS_SPEC_VALUES_LIMIT_DEFAULT' ) ) {
  * @param WP_Post $post Post object.
  * @return string
  */
-function skvn_marine_blocks_render_collection_post_card( $post, $attributes = array() ) {
+function marine_blocks_render_collection_post_card( $post, $attributes = array() ) {
 	$title          = get_the_title( $post );
 	$url            = get_permalink( $post );
 	$action_mode    = isset( $attributes['postActionMode'] ) ? sanitize_key( $attributes['postActionMode'] ) : 'read';
 	$custom_url     = isset( $attributes['customActionUrl'] ) ? esc_url_raw( $attributes['customActionUrl'] ) : '';
 	$action_url     = 'custom' === $action_mode && '' !== $custom_url ? $custom_url : $url;
-	$show_image     = skvn_marine_blocks_collection_bool( $attributes, 'showImage', true );
-	$show_date      = skvn_marine_blocks_collection_bool( $attributes, 'showDate', true );
-	$show_author    = skvn_marine_blocks_collection_bool( $attributes, 'showAuthor', false );
-	$show_excerpt   = skvn_marine_blocks_collection_bool( $attributes, 'showExcerpt', true );
+	$show_image     = marine_blocks_collection_bool( $attributes, 'showImage', true );
+	$show_date      = marine_blocks_collection_bool( $attributes, 'showDate', true );
+	$show_author    = marine_blocks_collection_bool( $attributes, 'showAuthor', false );
+	$show_excerpt   = marine_blocks_collection_bool( $attributes, 'showExcerpt', true );
 	$read_more = isset( $attributes['readMoreLabel'] ) && '' !== $attributes['readMoreLabel']
 		? sanitize_text_field( $attributes['readMoreLabel'] )
-		: __( 'Read more →', 'skvn-marine-blocks' );
+		: __( 'Read more →', 'marine-blocks' );
 
 	// Style panel: typography & màu theo vai trò (S4/S5). Post cũng dùng chung
 	// bộ token/allowlist với Product; không bulk migrate giá trị cũ.
@@ -49,43 +49,43 @@ function skvn_marine_blocks_render_collection_post_card( $post, $attributes = ar
 		'skvn-gold-300', 'skvn-teal-600', 'skvn-sky-50', 'skvn-slate-700',
 		'skvn-slate-900', 'skvn-white', '',
 	);
-	$title_font_family = skvn_marine_blocks_collection_allowlist(
+	$title_font_family = marine_blocks_collection_allowlist(
 		isset( $attributes['titleFontFamily'] ) ? $attributes['titleFontFamily'] : '',
 		array( 'skvn-system', 'skvn-heading', 'skvn-ui', '' )
 	);
-	$title_font_size = skvn_marine_blocks_collection_allowlist(
+	$title_font_size = marine_blocks_collection_allowlist(
 		isset( $attributes['titleFontSize'] ) ? $attributes['titleFontSize'] : '',
 		array( 'base', 'lg', 'xl', '2xl', '' )
 	);
-	$title_color = skvn_marine_blocks_collection_allowlist(
+	$title_color = marine_blocks_collection_allowlist(
 		isset( $attributes['titleColor'] ) ? $attributes['titleColor'] : '',
 		$color_allowed
 	);
-	$details_font_family = skvn_marine_blocks_collection_allowlist(
+	$details_font_family = marine_blocks_collection_allowlist(
 		isset( $attributes['detailsFontFamily'] ) ? $attributes['detailsFontFamily'] : '',
 		array( 'skvn-system', 'skvn-heading', 'skvn-ui', '' )
 	);
-	$details_font_size = skvn_marine_blocks_collection_allowlist(
+	$details_font_size = marine_blocks_collection_allowlist(
 		isset( $attributes['detailsFontSize'] ) ? $attributes['detailsFontSize'] : '',
 		array( 'sm', 'base', 'lg', '' )
 	);
-	$details_color = skvn_marine_blocks_collection_allowlist(
+	$details_color = marine_blocks_collection_allowlist(
 		isset( $attributes['detailsColor'] ) ? $attributes['detailsColor'] : '',
 		$color_allowed
 	);
-	$action_font_family = skvn_marine_blocks_collection_allowlist(
+	$action_font_family = marine_blocks_collection_allowlist(
 		isset( $attributes['actionFontFamily'] ) ? $attributes['actionFontFamily'] : '',
 		array( 'skvn-system', 'skvn-heading', 'skvn-ui', '' )
 	);
-	$action_font_size = skvn_marine_blocks_collection_allowlist(
+	$action_font_size = marine_blocks_collection_allowlist(
 		isset( $attributes['actionFontSize'] ) ? $attributes['actionFontSize'] : '',
 		array( 'base', 'lg', 'xl', '2xl', '' )
 	);
-	$action_bg_color = skvn_marine_blocks_collection_allowlist(
+	$action_bg_color = marine_blocks_collection_allowlist(
 		isset( $attributes['actionBackgroundColor'] ) ? $attributes['actionBackgroundColor'] : '',
 		$color_allowed
 	);
-	$action_text_color = skvn_marine_blocks_collection_allowlist(
+	$action_text_color = marine_blocks_collection_allowlist(
 		isset( $attributes['actionTextColor'] ) ? $attributes['actionTextColor'] : '',
 		$color_allowed
 	);
@@ -126,7 +126,7 @@ function skvn_marine_blocks_render_collection_post_card( $post, $attributes = ar
 		$action_classes .= ' skvn-collection-card__cta--text-' . $action_text_color;
 	}
 
-	$action_hover_text = skvn_marine_blocks_collection_allowlist(
+	$action_hover_text = marine_blocks_collection_allowlist(
 		isset( $attributes['actionHoverTextColor'] ) ? $attributes['actionHoverTextColor'] : '', $color_allowed
 	);
 	if ( '' !== $action_hover_text ) {
@@ -143,7 +143,7 @@ function skvn_marine_blocks_render_collection_post_card( $post, $attributes = ar
 				<?php else : ?>
 					<span class="skvn-collection-card__fallback" aria-hidden="true"></span>
 				<?php endif; ?>
-				<?php echo skvn_marine_blocks_render_collection_term_badges( $post->ID, 'category', $attributes, 'showPostCategories' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php echo marine_blocks_render_collection_term_badges( $post->ID, 'category', $attributes, 'showPostCategories' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</a>
 		<?php endif; ?>
 		<div class="skvn-collection-card__body">
@@ -178,8 +178,8 @@ function skvn_marine_blocks_render_collection_post_card( $post, $attributes = ar
  * @param array      $attributes Block attributes.
  * @return string
  */
-function skvn_marine_blocks_render_collection_product_card( $product, $attributes = array() ) {
-	return skvn_marine_blocks_render_product_card( $product, $attributes, skvn_marine_blocks_collection_layout( $attributes ) );
+function marine_blocks_render_collection_product_card( $product, $attributes = array() ) {
+	return marine_blocks_render_product_card( $product, $attributes, marine_blocks_collection_layout( $attributes ) );
 }
 
 /**
@@ -191,7 +191,7 @@ function skvn_marine_blocks_render_collection_product_card( $product, $attribute
  * @param string $context archive|carousel|grid|related.
  * @return string Escaped card markup; no list item or carousel container.
  */
-function skvn_marine_blocks_render_product_card( $product, $attributes = array(), $context = 'grid' ) {
+function marine_blocks_render_product_card( $product, $attributes = array(), $context = 'grid' ) {
 	if ( ! $product instanceof WC_Product ) {
 		return '';
 	}
@@ -199,7 +199,7 @@ function skvn_marine_blocks_render_product_card( $product, $attributes = array()
 	$is_related = 'related' === $context;
 	$archive_data = array();
 	if ( $is_archive ) {
-		$archive_data = skvn_marine_blocks_archive_card_data( $product );
+		$archive_data = marine_blocks_archive_card_data( $product );
 		$attributes = array( 'productActionMode' => 'quote', 'showImage' => true, 'showProductTags' => true, 'mediaLayout' => 'flush', 'cardContext' => 'archive' );
 	}
 	if ( $is_related ) {
@@ -213,14 +213,14 @@ function skvn_marine_blocks_render_product_card( $product, $attributes = array()
 	$url         = get_permalink( $product_id );
 	$action_mode = isset( $attributes['productActionMode'] ) ? sanitize_key( $attributes['productActionMode'] ) : 'quote';
 	$custom_url  = isset( $attributes['customActionUrl'] ) ? esc_url_raw( $attributes['customActionUrl'] ) : '';
-	$show_image  = skvn_marine_blocks_collection_bool( $attributes, 'showImage', true );
+	$show_image  = marine_blocks_collection_bool( $attributes, 'showImage', true );
 	$chip_style  = isset( $attributes['chipStyle'] ) ? sanitize_key( $attributes['chipStyle'] ) : 'tag';
 	$chip_color  = isset( $attributes['chipColorScheme'] ) ? sanitize_key( $attributes['chipColorScheme'] ) : '';
 
 	// Media layout presets (S6 / P4, Product only). Missing/legacy resolves to
 	// 'flush' so old output is byte-identical. New blocks default to flush
 	// (square/contain) unless the editor picks padded/floating.
-	$media_layout = skvn_marine_blocks_collection_allowlist(
+	$media_layout = marine_blocks_collection_allowlist(
 		isset( $attributes['mediaLayout'] ) ? $attributes['mediaLayout'] : '',
 		array( 'flush', 'padded', 'floating', '' )
 	);
@@ -240,7 +240,7 @@ function skvn_marine_blocks_render_product_card( $product, $attributes = array()
 	$media_offset = min( 0, max( -60, $media_offset ) );
 
 	// Shadow (floating only, independent of card shadow).
-	$media_shadow_toggle = skvn_marine_blocks_collection_bool(
+	$media_shadow_toggle = marine_blocks_collection_bool(
 		$attributes,
 		'mediaShadowToggle',
 		false
@@ -253,7 +253,7 @@ function skvn_marine_blocks_render_product_card( $product, $attributes = array()
 		? intval( $attributes['mediaShadowOffsetY'] )
 		: 0;
 	$media_shadow_y = min( 30, max( -30, $media_shadow_y ) );
-	$media_shadow_unit = skvn_marine_blocks_collection_allowlist(
+	$media_shadow_unit = marine_blocks_collection_allowlist(
 		isset( $attributes['mediaShadowUnit'] ) ? $attributes['mediaShadowUnit'] : '',
 		array( 'px', 'rem', '' )
 	);
@@ -300,7 +300,7 @@ function skvn_marine_blocks_render_product_card( $product, $attributes = array()
 			? absint( $attributes['mediaPadding'] )
 			: 8;
 		$media_padding = min( 40, max( 0, $media_padding ) );
-		$media_padding_unit = skvn_marine_blocks_collection_allowlist(
+		$media_padding_unit = marine_blocks_collection_allowlist(
 			isset( $attributes['mediaPaddingUnit'] ) ? $attributes['mediaPaddingUnit'] : '',
 			array( 'px', 'rem', '' )
 		);
@@ -348,43 +348,43 @@ function skvn_marine_blocks_render_product_card( $product, $attributes = array()
 		'skvn-gold-300', 'skvn-teal-600', 'skvn-sky-50', 'skvn-slate-700',
 		'skvn-slate-900', 'skvn-white', '',
 	);
-	$title_font_family = skvn_marine_blocks_collection_allowlist(
+	$title_font_family = marine_blocks_collection_allowlist(
 		isset( $attributes['titleFontFamily'] ) ? $attributes['titleFontFamily'] : '',
 		array( 'skvn-system', 'skvn-heading', 'skvn-ui', '' )
 	);
-	$title_font_size = skvn_marine_blocks_collection_allowlist(
+	$title_font_size = marine_blocks_collection_allowlist(
 		isset( $attributes['titleFontSize'] ) ? $attributes['titleFontSize'] : '',
 		array( 'base', 'lg', 'xl', '2xl', '' )
 	);
-	$title_color = skvn_marine_blocks_collection_allowlist(
+	$title_color = marine_blocks_collection_allowlist(
 		isset( $attributes['titleColor'] ) ? $attributes['titleColor'] : '',
 		$color_allowed
 	);
-	$details_font_family = skvn_marine_blocks_collection_allowlist(
+	$details_font_family = marine_blocks_collection_allowlist(
 		isset( $attributes['detailsFontFamily'] ) ? $attributes['detailsFontFamily'] : '',
 		array( 'skvn-system', 'skvn-heading', 'skvn-ui', '' )
 	);
-	$details_font_size = skvn_marine_blocks_collection_allowlist(
+	$details_font_size = marine_blocks_collection_allowlist(
 		isset( $attributes['detailsFontSize'] ) ? $attributes['detailsFontSize'] : '',
 		array( 'sm', 'base', 'lg', '' )
 	);
-	$details_color = skvn_marine_blocks_collection_allowlist(
+	$details_color = marine_blocks_collection_allowlist(
 		isset( $attributes['detailsColor'] ) ? $attributes['detailsColor'] : '',
 		$color_allowed
 	);
-	$action_font_family = skvn_marine_blocks_collection_allowlist(
+	$action_font_family = marine_blocks_collection_allowlist(
 		isset( $attributes['actionFontFamily'] ) ? $attributes['actionFontFamily'] : '',
 		array( 'skvn-system', 'skvn-heading', 'skvn-ui', '' )
 	);
-	$action_font_size = skvn_marine_blocks_collection_allowlist(
+	$action_font_size = marine_blocks_collection_allowlist(
 		isset( $attributes['actionFontSize'] ) ? $attributes['actionFontSize'] : '',
 		array( 'base', 'lg', 'xl', '2xl', '' )
 	);
-	$action_bg_color = skvn_marine_blocks_collection_allowlist(
+	$action_bg_color = marine_blocks_collection_allowlist(
 		isset( $attributes['actionBackgroundColor'] ) ? $attributes['actionBackgroundColor'] : '',
 		$color_allowed
 	);
-	$action_text_color = skvn_marine_blocks_collection_allowlist(
+	$action_text_color = marine_blocks_collection_allowlist(
 		isset( $attributes['actionTextColor'] ) ? $attributes['actionTextColor'] : '',
 		$color_allowed
 	);
@@ -424,11 +424,11 @@ function skvn_marine_blocks_render_product_card( $product, $attributes = array()
 	if ( '' !== $action_text_color ) {
 		$action_classes .= ' skvn-collection-card__cta--text-' . $action_text_color;
 	}
-	$action_hover_bg_color = skvn_marine_blocks_collection_allowlist(
+	$action_hover_bg_color = marine_blocks_collection_allowlist(
 		isset( $attributes['actionHoverBackgroundColor'] ) ? $attributes['actionHoverBackgroundColor'] : '',
 		$color_allowed
 	);
-	$action_hover_text_color = skvn_marine_blocks_collection_allowlist(
+	$action_hover_text_color = marine_blocks_collection_allowlist(
 		isset( $attributes['actionHoverTextColor'] ) ? $attributes['actionHoverTextColor'] : '',
 		$color_allowed
 	);
@@ -441,17 +441,17 @@ function skvn_marine_blocks_render_product_card( $product, $attributes = array()
 
 	// Placeholder meta — render if present, hide if empty.
 	// MOQ / lead time / certs accept comma-separated text (human 2026-10-07).
-	$certs     = skvn_marine_blocks_parse_csv_meta( get_post_meta( $product_id, '_skvn_certifications', true ) );
-	$moq       = skvn_marine_blocks_parse_csv_meta( get_post_meta( $product_id, '_skvn_moq', true ) );
-	$lead_time = skvn_marine_blocks_parse_csv_meta( get_post_meta( $product_id, '_skvn_lead_time', true ) );
+	$certs     = marine_blocks_parse_csv_meta( get_post_meta( $product_id, '_skvn_certifications', true ) );
+	$moq       = marine_blocks_parse_csv_meta( get_post_meta( $product_id, '_skvn_moq', true ) );
+	$lead_time = marine_blocks_parse_csv_meta( get_post_meta( $product_id, '_skvn_lead_time', true ) );
 	$pdf_raw   = get_post_meta( $product_id, '_skvn_spec_sheet_url', true );
 	$pdf_url   = is_string( $pdf_raw ) ? esc_url_raw( $pdf_raw ) : '';
 	if ( $is_archive ) {
 		$moq = $archive_data['moq'];
 		// Catalogue claims are opt-in after site data verification, not inferred from tags.
-		$verified = (bool) apply_filters( 'skvn_marine_blocks_archive_verified_catalog_meta', false, $product );
-		$certs = $verified ? skvn_marine_blocks_archive_meta_values( get_post_meta( $product_id, '_skvn_certifications', true ) ) : array();
-		$lead_time = $verified ? skvn_marine_blocks_archive_meta_values( get_post_meta( $product_id, '_skvn_lead_time', true ) ) : array();
+		$verified = (bool) apply_filters( 'marine_blocks_archive_verified_catalog_meta', false, $product );
+		$certs = $verified ? marine_blocks_archive_meta_values( get_post_meta( $product_id, '_skvn_certifications', true ) ) : array();
+		$lead_time = $verified ? marine_blocks_archive_meta_values( get_post_meta( $product_id, '_skvn_lead_time', true ) ) : array();
 		$pdf_url = '';
 	}
 
@@ -461,17 +461,17 @@ function skvn_marine_blocks_render_product_card( $product, $attributes = array()
 		<?php if ( $show_image ) : ?>
 			<?php if ( $is_archive ) : ?><div class="skvn-collection-card__media-wrap"><?php endif; ?>
 			<a class="skvn-collection-card__media" href="<?php echo esc_url( $url ); ?>"<?php echo $media_wrapper_style ? ' style="' . esc_attr( $media_wrapper_style ) . '"' : ''; ?>>
-				<?php echo skvn_marine_blocks_get_product_image_html( $product, $media_img_style ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php echo marine_blocks_get_product_image_html( $product, $media_img_style ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				<?php
 				// Badge overlay: product_tag (Wild Caught, Farmed) — always on image.
 				// Related uses body term chips (two-layer allowlist), not overlay.
 					if ( ! $is_archive && ! $is_related ) {
-						echo skvn_marine_blocks_render_collection_term_badges( $product_id, 'product_tag', $attributes, 'showProductTags' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+						echo marine_blocks_render_collection_term_badges( $product_id, 'product_tag', $attributes, 'showProductTags' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 					}
 				?>
 			</a>
 			<?php if ( $is_archive ) : ?>
-				<?php echo skvn_marine_blocks_render_collection_term_badges( $product_id, 'product_tag', $attributes, 'showProductTags' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php echo marine_blocks_render_collection_term_badges( $product_id, 'product_tag', $attributes, 'showProductTags' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</div>
 			<?php endif; ?>
 		<?php endif; ?>
@@ -479,28 +479,28 @@ function skvn_marine_blocks_render_product_card( $product, $attributes = array()
 			<h3 class="skvn-collection-card__title<?php echo esc_attr( $title_classes ); ?>">
 				<a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $title ); ?></a>
 			</h3>
-			<?php if ( skvn_marine_blocks_collection_bool( $attributes, 'showSpecChips', true ) ) : ?>
+			<?php if ( marine_blocks_collection_bool( $attributes, 'showSpecChips', true ) ) : ?>
 				<?php
 				// B1: grouped summary on Product Carousel and related cards.
 				// Product Grid keeps the existing flat chip behavior.
-				if ( $is_archive || $is_related || 'carousel' === skvn_marine_blocks_collection_layout( $attributes ) ) {
-					$spec_groups = $is_archive ? $archive_data['groups'] : skvn_marine_blocks_collection_spec_groups(
+				if ( $is_archive || $is_related || 'carousel' === marine_blocks_collection_layout( $attributes ) ) {
+					$spec_groups = $is_archive ? $archive_data['groups'] : marine_blocks_collection_spec_groups(
 						$product,
-						skvn_marine_blocks_collection_spec_values_limit( $attributes )
+						marine_blocks_collection_spec_values_limit( $attributes )
 					);
 					if ( $spec_groups ) {
 						echo '<div class="skvn-collection-card__details' . esc_attr( $details_classes ) . '">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-						echo skvn_marine_blocks_render_collection_spec_groups( $spec_groups ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+						echo marine_blocks_render_collection_spec_groups( $spec_groups ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 						echo '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 					}
 					if ( ( $is_archive || $is_related ) && ! $spec_groups ) {
-						echo '<p class="skvn-collection-card__empty-specs">' . esc_html__( 'Specifications available on request', 'skvn-marine-blocks' ) . '</p>';
+						echo '<p class="skvn-collection-card__empty-specs">' . esc_html__( 'Specifications available on request', 'marine-blocks' ) . '</p>';
 					}
 				} else {
-					$chip_values = skvn_marine_blocks_collection_flat_spec_values( $product );
+					$chip_values = marine_blocks_collection_flat_spec_values( $product );
 					if ( $chip_values ) {
 						echo '<div class="skvn-collection-card__details' . esc_attr( $details_classes ) . '">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-						echo skvn_marine_blocks_render_collection_flat_specs( $chip_values ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+						echo marine_blocks_render_collection_flat_specs( $chip_values ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 						echo '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 					}
 				}
@@ -508,7 +508,7 @@ function skvn_marine_blocks_render_product_card( $product, $attributes = array()
 			<?php endif; ?>
 			<?php
 			if ( $is_related ) {
-				echo skvn_marine_blocks_render_related_term_chips( $product_id, $attributes ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo marine_blocks_render_related_term_chips( $product_id, $attributes ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			}
 			?>
 			<?php // Catalog slot — owned by woo-catalog (1.5.0). Move this div + CSS to woo-catalog plugin when ready. See docs/decisions/woo-catalog-css-migration-1.5.0.md ?>
@@ -524,7 +524,7 @@ function skvn_marine_blocks_render_product_card( $product, $attributes = array()
 				<div class="skvn-collection-card__stats">
 					<?php if ( ! empty( $moq ) ) : ?>
 						<div>
-							<span class="skvn-collection-card__stat-label"><?php esc_html_e( 'MOQ', 'skvn-marine-blocks' ); ?></span>
+							<span class="skvn-collection-card__stat-label"><?php esc_html_e( 'MOQ', 'marine-blocks' ); ?></span>
 							<?php foreach ( $moq as $moq_value ) : ?>
 								<span class="skvn-collection-card__stat-value"><?php echo esc_html( $moq_value ); ?></span>
 							<?php endforeach; ?>
@@ -532,7 +532,7 @@ function skvn_marine_blocks_render_product_card( $product, $attributes = array()
 					<?php endif; ?>
 					<?php if ( ! empty( $lead_time ) ) : ?>
 						<div>
-							<span class="skvn-collection-card__stat-label"><?php esc_html_e( 'Lead time', 'skvn-marine-blocks' ); ?></span>
+							<span class="skvn-collection-card__stat-label"><?php esc_html_e( 'Lead time', 'marine-blocks' ); ?></span>
 							<?php foreach ( $lead_time as $lead_time_value ) : ?>
 								<span class="skvn-collection-card__stat-value"><?php echo esc_html( $lead_time_value ); ?></span>
 							<?php endforeach; ?>
@@ -542,25 +542,25 @@ function skvn_marine_blocks_render_product_card( $product, $attributes = array()
 			<?php endif; ?>
 				<?php if ( '' !== $pdf_url ) : ?>
 					<a class="skvn-collection-card__pdf" href="<?php echo esc_url( $pdf_url ); ?>" target="_blank" rel="noopener noreferrer">
-						<?php esc_html_e( 'Download spec sheet (PDF)', 'skvn-marine-blocks' ); ?>
+						<?php esc_html_e( 'Download spec sheet (PDF)', 'marine-blocks' ); ?>
 					</a>
 				<?php endif; ?>
 			</div>
 			<?php if ( in_array( $action_mode, array( 'quote', 'both' ), true ) ) : ?>
-				<a class="skvn-collection-card__cta<?php echo esc_attr( $action_classes ); ?>" href="<?php echo esc_url( skvn_marine_blocks_get_product_quote_url( $product ) ); ?>">
-					<?php esc_html_e( 'Request quote', 'skvn-marine-blocks' ); ?>
+				<a class="skvn-collection-card__cta<?php echo esc_attr( $action_classes ); ?>" href="<?php echo esc_url( marine_blocks_get_product_quote_url( $product ) ); ?>">
+					<?php esc_html_e( 'Request quote', 'marine-blocks' ); ?>
 				</a>
 			<?php elseif ( 'view' === $action_mode ) : ?>
 				<a class="skvn-collection-card__cta<?php echo esc_attr( $action_classes ); ?>" href="<?php echo esc_url( $url ); ?>">
-					<?php esc_html_e( 'View product', 'skvn-marine-blocks' ); ?>
+					<?php esc_html_e( 'View product', 'marine-blocks' ); ?>
 				</a>
 			<?php elseif ( 'custom' === $action_mode && '' !== $custom_url ) : ?>
-				<a class="skvn-collection-card__cta<?php echo esc_attr( $action_classes ); ?>" href="<?php echo esc_url( skvn_marine_blocks_maybe_append_product_context( $custom_url, $product, $attributes ) ); ?>">
-					<?php esc_html_e( 'Learn more', 'skvn-marine-blocks' ); ?>
+				<a class="skvn-collection-card__cta<?php echo esc_attr( $action_classes ); ?>" href="<?php echo esc_url( marine_blocks_maybe_append_product_context( $custom_url, $product, $attributes ) ); ?>">
+					<?php esc_html_e( 'Learn more', 'marine-blocks' ); ?>
 				</a>
 			<?php endif; ?>
 			<?php if ( $is_archive ) : ?>
-				<a class="skvn-collection-card__details-link" href="<?php echo esc_url( $url ); ?>"><?php esc_html_e( 'View details', 'skvn-marine-blocks' ); ?><span class="skvn-collection-card__visually-hidden">: <?php echo esc_html( $title ); ?></span></a>
+				<a class="skvn-collection-card__details-link" href="<?php echo esc_url( $url ); ?>"><?php esc_html_e( 'View details', 'marine-blocks' ); ?><span class="skvn-collection-card__visually-hidden">: <?php echo esc_html( $title ); ?></span></a>
 			<?php endif; ?>
 		</div>
 	</article>
@@ -570,14 +570,14 @@ function skvn_marine_blocks_render_product_card( $product, $attributes = array()
 }
 
 /** Archive metadata keeps all scalar values, including "0". No sample defaults. */
-function skvn_marine_blocks_archive_meta_values( $raw ): array {
+function marine_blocks_archive_meta_values( $raw ): array {
 	$options = is_array( $raw ) ? $raw : ( is_scalar( $raw ) ? explode( ',', (string) $raw ) : array() );
-	return skvn_marine_blocks_collection_clean_spec_values( array_values( array_filter( $options, 'is_scalar' ) ) );
+	return marine_blocks_collection_clean_spec_values( array_values( array_filter( $options, 'is_scalar' ) ) );
 }
 
 /** Full values are the safe default until the site's detail-page route is verified. */
-function skvn_marine_blocks_archive_card_data( $product ): array {
-	$groups = skvn_marine_blocks_collection_spec_groups( $product, PHP_INT_MAX );
+function marine_blocks_archive_card_data( $product ): array {
+	$groups = marine_blocks_collection_spec_groups( $product, PHP_INT_MAX );
 	$moq = array();
 	$ordered = array();
 	$priority = array( 'form', 'product-form', 'size', 'freezing', 'packaging', 'pack', 'packing' );
@@ -594,36 +594,36 @@ function skvn_marine_blocks_archive_card_data( $product ): array {
 		return ( $a['rank'] <=> $b['rank'] ) ?: ( $a['index'] <=> $b['index'] );
 	} );
 	$groups = array_column( $ordered, 'group' );
-	$full_details = (bool) apply_filters( 'skvn_marine_blocks_archive_full_specs_available', false, $product );
+	$full_details = (bool) apply_filters( 'marine_blocks_archive_full_specs_available', false, $product );
 	if ( $full_details ) {
 		foreach ( $groups as &$group ) {
-			$group['remaining'] = max( 0, count( $group['values'] ) - SKVN_MARINE_BLOCKS_SPEC_VALUES_LIMIT_DEFAULT );
-			$group['values'] = array_slice( $group['values'], 0, SKVN_MARINE_BLOCKS_SPEC_VALUES_LIMIT_DEFAULT );
+			$group['remaining'] = max( 0, count( $group['values'] ) - MARINE_BLOCKS_SPEC_VALUES_LIMIT_DEFAULT );
+			$group['values'] = array_slice( $group['values'], 0, MARINE_BLOCKS_SPEC_VALUES_LIMIT_DEFAULT );
 		}
 		unset( $group );
 	}
 	if ( ! $moq ) {
-		$moq = skvn_marine_blocks_archive_meta_values( get_post_meta( $product->get_id(), '_skvn_moq', true ) );
+		$moq = marine_blocks_archive_meta_values( get_post_meta( $product->get_id(), '_skvn_moq', true ) );
 	}
 	return array( 'groups' => $groups, 'moq' => $moq );
 }
 
 /** Register one shared handle for Collection/editor dependencies and native archives. */
-function skvn_marine_blocks_register_product_card_assets(): bool {
+function marine_blocks_register_product_card_assets(): bool {
 	$root = dirname( __DIR__, 2 );
 	$path = $root . '/assets/css/product-card.css';
 	if ( ! is_readable( $path ) ) {
 		return false;
 	}
 	if ( ! wp_style_is( 'skvn-marine-product-card', 'registered' ) ) {
-		wp_register_style( 'skvn-marine-product-card', plugins_url( 'assets/css/product-card.css', $root . '/skvn-marine-blocks.php' ), array(), filemtime( $path ) );
+		wp_register_style( 'skvn-marine-product-card', plugins_url( 'assets/css/product-card.css', $root . '/marine-blocks.php' ), array(), filemtime( $path ) );
 	}
 	return true;
 }
 
 /** Card-only asset: no block editor or Swiper dependency. False enables fallback. */
-function skvn_marine_blocks_enqueue_product_card_assets(): bool {
-	if ( ! skvn_marine_blocks_register_product_card_assets() ) {
+function marine_blocks_enqueue_product_card_assets(): bool {
+	if ( ! marine_blocks_register_product_card_assets() ) {
 		return false;
 	}
 	wp_enqueue_style( 'skvn-marine-product-card' );
@@ -639,8 +639,8 @@ function skvn_marine_blocks_enqueue_product_card_assets(): bool {
  * @param string $visibility_key Visibility attribute key.
  * @return string
  */
-function skvn_marine_blocks_render_collection_term_badges( $object_id, $taxonomy, $attributes, $visibility_key ) {
-	if ( ! skvn_marine_blocks_collection_bool( $attributes, $visibility_key, true ) ) {
+function marine_blocks_render_collection_term_badges( $object_id, $taxonomy, $attributes, $visibility_key ) {
+	if ( ! marine_blocks_collection_bool( $attributes, $visibility_key, true ) ) {
 		return '';
 	}
 
@@ -687,14 +687,14 @@ function skvn_marine_blocks_render_collection_term_badges( $object_id, $taxonomy
  * @param array $attributes Resolved related profile attrs.
  * @return string
  */
-function skvn_marine_blocks_render_related_term_chips( $product_id, $attributes ) {
+function marine_blocks_render_related_term_chips( $product_id, $attributes ) {
 	$taxonomies = array();
-	if ( skvn_marine_blocks_collection_bool( $attributes, 'showProductTags', true )
-		&& skvn_marine_blocks_collection_bool( $attributes, 'chipAllowTags', true ) ) {
+	if ( marine_blocks_collection_bool( $attributes, 'showProductTags', true )
+		&& marine_blocks_collection_bool( $attributes, 'chipAllowTags', true ) ) {
 		$taxonomies[] = 'product_tag';
 	}
-	if ( skvn_marine_blocks_collection_bool( $attributes, 'showProductCategories', false )
-		&& skvn_marine_blocks_collection_bool( $attributes, 'chipAllowCategories', false ) ) {
+	if ( marine_blocks_collection_bool( $attributes, 'showProductCategories', false )
+		&& marine_blocks_collection_bool( $attributes, 'chipAllowCategories', false ) ) {
 		$taxonomies[] = 'product_cat';
 	}
 	if ( ! $taxonomies ) {
@@ -745,7 +745,7 @@ function skvn_marine_blocks_render_related_term_chips( $product_id, $attributes 
 					echo esc_html(
 						sprintf(
 							/* translators: %d: number of hidden term chips. */
-							__( '%d more terms', 'skvn-marine-blocks' ),
+							__( '%d more terms', 'marine-blocks' ),
 							$remaining
 						)
 					);
@@ -766,17 +766,17 @@ function skvn_marine_blocks_render_related_term_chips( $product_id, $attributes 
  * @param string $context    'carousel' | 'grid'.
  * @return string
  */
-function skvn_marine_blocks_render_collection_footer( $attributes, $context = 'grid' ) {
-	$show_pagination  = skvn_marine_blocks_collection_bool( $attributes, 'showPagination', true );
-	$show_catalog_cta = skvn_marine_blocks_collection_bool( $attributes, 'showCatalogCta', false );
+function marine_blocks_render_collection_footer( $attributes, $context = 'grid' ) {
+	$show_pagination  = marine_blocks_collection_bool( $attributes, 'showPagination', true );
+	$show_catalog_cta = marine_blocks_collection_bool( $attributes, 'showCatalogCta', false );
 	$catalog_cta_url  = isset( $attributes['catalogCtaUrl'] ) ? esc_url_raw( $attributes['catalogCtaUrl'] ) : '';
 	$catalog_cta_label = isset( $attributes['catalogCtaLabel'] ) && '' !== $attributes['catalogCtaLabel']
 		? sanitize_text_field( $attributes['catalogCtaLabel'] )
-		: __( 'Download catalog', 'skvn-marine-blocks' );
+		: __( 'Download catalog', 'marine-blocks' );
 	$archive_url      = isset( $attributes['archiveUrl'] ) ? esc_url_raw( $attributes['archiveUrl'] ) : '';
 	$archive_label    = isset( $attributes['archiveLabel'] ) && '' !== $attributes['archiveLabel']
 		? sanitize_text_field( $attributes['archiveLabel'] )
-		: __( 'View all', 'skvn-marine-blocks' );
+		: __( 'View all', 'marine-blocks' );
 
 	$has_left  = 'carousel' === $context && $show_pagination;
 	$has_right = ( $show_catalog_cta && '' !== $catalog_cta_url ) || '' !== $archive_url;
@@ -790,7 +790,7 @@ function skvn_marine_blocks_render_collection_footer( $attributes, $context = 'g
 	<div class="skvn-collection__footer">
 		<div class="skvn-collection__footer-left">
 			<?php if ( $has_left ) : ?>
-				<div class="skvn-collection__pagination" role="group" aria-label="<?php esc_attr_e( 'Slides', 'skvn-marine-blocks' ); ?>"></div>
+				<div class="skvn-collection__pagination" role="group" aria-label="<?php esc_attr_e( 'Slides', 'marine-blocks' ); ?>"></div>
 			<?php endif; ?>
 		</div>
 		<div class="skvn-collection__footer-right">
@@ -822,12 +822,12 @@ function skvn_marine_blocks_render_collection_footer( $attributes, $context = 'g
  * @param bool  $is_carousel Whether to include nav arrows.
  * @return string
  */
-function skvn_marine_blocks_render_collection_header( array $attributes, bool $is_carousel = false ): string {
+function marine_blocks_render_collection_header( array $attributes, bool $is_carousel = false ): string {
 	$eyebrow      = isset( $attributes['eyebrow'] ) ? sanitize_text_field( $attributes['eyebrow'] ) : '';
-	$show_heading = skvn_marine_blocks_collection_bool( $attributes, 'showHeading', true );
+	$show_heading = marine_blocks_collection_bool( $attributes, 'showHeading', true );
 	$heading      = isset( $attributes['heading'] ) ? sanitize_text_field( $attributes['heading'] ) : '';
 	$intro        = isset( $attributes['intro'] ) ? wp_kses_post( $attributes['intro'] ) : '';
-	$show_arrows  = $is_carousel && skvn_marine_blocks_collection_bool( $attributes, 'showArrows', true );
+	$show_arrows  = $is_carousel && marine_blocks_collection_bool( $attributes, 'showArrows', true );
 
 	$has_text = ( '' !== $eyebrow ) || ( $show_heading && '' !== $heading ) || ( '' !== $intro );
 
@@ -853,8 +853,8 @@ function skvn_marine_blocks_render_collection_header( array $attributes, bool $i
 		<?php endif; ?>
 		<?php if ( $show_arrows ) : ?>
 		<div class="skvn-collection__header-nav">
-			<button class="skvn-collection__arrow skvn-collection__arrow--prev" aria-label="<?php esc_attr_e( 'Previous', 'skvn-marine-blocks' ); ?>"><svg class="skvn-collection__arrow-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 6 9 12 15 18" /></svg></button>
-			<button class="skvn-collection__arrow skvn-collection__arrow--next" aria-label="<?php esc_attr_e( 'Next', 'skvn-marine-blocks' ); ?>"><svg class="skvn-collection__arrow-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6 15 12 9 18" /></svg></button>
+			<button class="skvn-collection__arrow skvn-collection__arrow--prev" aria-label="<?php esc_attr_e( 'Previous', 'marine-blocks' ); ?>"><svg class="skvn-collection__arrow-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 6 9 12 15 18" /></svg></button>
+			<button class="skvn-collection__arrow skvn-collection__arrow--next" aria-label="<?php esc_attr_e( 'Next', 'marine-blocks' ); ?>"><svg class="skvn-collection__arrow-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6 15 12 9 18" /></svg></button>
 		</div>
 		<?php endif; ?>
 	</div>
@@ -867,7 +867,7 @@ function skvn_marine_blocks_render_collection_header( array $attributes, bool $i
  * Render the carousel wrapper (swiper container + slides + controls).
  *
  * Arrows are NOT rendered here — they live in the section header produced by
- * skvn_marine_blocks_render_collection_header(). JS locates them by walking
+ * marine_blocks_render_collection_header(). JS locates them by walking
  * up to the nearest .skvn-collection ancestor.
  *
  * @param array  $items       WP_Post[] or WC_Product[] array.
@@ -876,17 +876,17 @@ function skvn_marine_blocks_render_collection_header( array $attributes, bool $i
  * @param string $footer_html  Pre-rendered footer HTML from render_collection_footer().
  * @return string
  */
-function skvn_marine_blocks_render_collection_carousel( $items, $attributes, $content_type, $footer_html = '' ) {
+function marine_blocks_render_collection_carousel( $items, $attributes, $content_type, $footer_html = '' ) {
 	$preset = isset( $attributes['responsivePreset'] ) ? sanitize_text_field( $attributes['responsivePreset'] ) : '3-2-1';
 	$parts  = explode( '-', $preset, 3 );
 	$desktop = isset( $parts[0] ) ? absint( $parts[0] ) : 3;
 	$tablet  = isset( $parts[1] ) ? absint( $parts[1] ) : 2;
 	$mobile  = isset( $parts[2] ) ? absint( $parts[2] ) : 1;
 
-	$show_arrows     = skvn_marine_blocks_collection_bool( $attributes, 'showArrows', true );
-	$show_pagination = skvn_marine_blocks_collection_bool( $attributes, 'showPagination', true );
+	$show_arrows     = marine_blocks_collection_bool( $attributes, 'showArrows', true );
+	$show_pagination = marine_blocks_collection_bool( $attributes, 'showPagination', true );
 	// Product carousels are manual-only, including legacy saved autoplay=true.
-	$autoplay        = 'product' !== $content_type && skvn_marine_blocks_collection_bool( $attributes, 'autoplay', false );
+	$autoplay        = 'product' !== $content_type && marine_blocks_collection_bool( $attributes, 'autoplay', false );
 	$autoplay_delay  = isset( $attributes['autoplayDelay'] ) ? absint( $attributes['autoplayDelay'] ) : 5000;
 	$autoplay_delay  = min( 10000, max( 3000, $autoplay_delay ) );
 
@@ -901,10 +901,10 @@ function skvn_marine_blocks_render_collection_carousel( $items, $attributes, $co
 		// Single source for the gap: JS passes it to Swiper (spaceBetween) and the
 		// pre-init CSS reads the same value from the custom property below, so the
 		// two geometry paths cannot drift apart.
-		'spaceBetween'         => skvn_marine_blocks_collection_carousel_gap(),
+		'spaceBetween'         => marine_blocks_collection_carousel_gap(),
 	);
 
-	$carousel_gap = skvn_marine_blocks_collection_carousel_gap();
+	$carousel_gap = marine_blocks_collection_carousel_gap();
 
 	ob_start();
 	?>
@@ -915,9 +915,9 @@ function skvn_marine_blocks_render_collection_carousel( $items, $attributes, $co
 					<div class="swiper-slide">
 						<?php
 						if ( 'post' === $content_type ) {
-							echo skvn_marine_blocks_render_collection_post_card( $item, $attributes ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+							echo marine_blocks_render_collection_post_card( $item, $attributes ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 						} else {
-							echo skvn_marine_blocks_render_collection_product_card( $item, $attributes ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+							echo marine_blocks_render_collection_product_card( $item, $attributes ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 						}
 						?>
 					</div>
@@ -953,10 +953,10 @@ function skvn_marine_blocks_render_collection_carousel( $items, $attributes, $co
 			<?php if ( $autoplay ) : ?>
 				<button
 					class="skvn-collection__pause-btn"
-					aria-label="<?php esc_attr_e( 'Pause slideshow', 'skvn-marine-blocks' ); ?>"
+					aria-label="<?php esc_attr_e( 'Pause slideshow', 'marine-blocks' ); ?>"
 					aria-pressed="true"
 					aria-live="polite"
-				><?php esc_html_e( 'Pause', 'skvn-marine-blocks' ); ?></button>
+				><?php esc_html_e( 'Pause', 'marine-blocks' ); ?></button>
 			<?php endif; ?>
 		</div>
 		<?php echo $footer_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
@@ -974,7 +974,7 @@ function skvn_marine_blocks_render_collection_carousel( $items, $attributes, $co
  * @param bool   $default Default value.
  * @return bool
  */
-function skvn_marine_blocks_collection_bool( $attributes, $key, $default ) {
+function marine_blocks_collection_bool( $attributes, $key, $default ) {
 	return array_key_exists( $key, $attributes ) ? (bool) $attributes[ $key ] : $default;
 }
 
@@ -986,7 +986,7 @@ function skvn_marine_blocks_collection_bool( $attributes, $key, $default ) {
  * @param array  $allowed Mảng các slug cho phép.
  * @return string
  */
-function skvn_marine_blocks_collection_allowlist( $value, array $allowed ) {
+function marine_blocks_collection_allowlist( $value, array $allowed ) {
 	$v = isset( $value ) ? sanitize_key( (string) $value ) : '';
 	return in_array( $v, $allowed, true ) ? $v : '';
 }
@@ -1002,7 +1002,7 @@ function skvn_marine_blocks_collection_allowlist( $value, array $allowed ) {
  * @param array $attributes Block attributes.
  * @return string
  */
-function skvn_marine_blocks_collection_width_class( $attributes ) {
+function marine_blocks_collection_width_class( $attributes ) {
 	$width = isset( $attributes['contentWidth'] ) ? sanitize_key( $attributes['contentWidth'] ) : '';
 	if ( 'wide' === $width ) {
 		return 'alignwide';
@@ -1019,7 +1019,7 @@ function skvn_marine_blocks_collection_width_class( $attributes ) {
  * @param array $attributes Block attributes.
  * @return string
  */
-function skvn_marine_blocks_collection_layout( $attributes ) {
+function marine_blocks_collection_layout( $attributes ) {
 	return isset( $attributes['layout'] ) ? sanitize_key( $attributes['layout'] ) : '';
 }
 
@@ -1031,9 +1031,9 @@ function skvn_marine_blocks_collection_layout( $attributes ) {
  *
  * @return int
  */
-function skvn_marine_blocks_collection_carousel_gap() {
-	if ( defined( 'SKVN_MARINE_BLOCKS_CAROUSEL_GAP' ) ) {
-		return (int) SKVN_MARINE_BLOCKS_CAROUSEL_GAP;
+function marine_blocks_collection_carousel_gap() {
+	if ( defined( 'MARINE_BLOCKS_CAROUSEL_GAP' ) ) {
+		return (int) MARINE_BLOCKS_CAROUSEL_GAP;
 	}
 	return 16;
 }
@@ -1043,16 +1043,16 @@ function skvn_marine_blocks_collection_carousel_gap() {
  *
  * Allowlist only 2/3/4. Anything missing or invalid (including legacy blocks
  * without the attribute) falls back to
- * SKVN_MARINE_BLOCKS_SPEC_VALUES_LIMIT_DEFAULT so the card never renders an
+ * MARINE_BLOCKS_SPEC_VALUES_LIMIT_DEFAULT so the card never renders an
  * unbounded list. TypeScript mirrors this rule in src/collection/constants.ts.
  *
  * @param array $attributes Block attributes.
  * @return int
  */
-function skvn_marine_blocks_collection_spec_values_limit( $attributes ) {
+function marine_blocks_collection_spec_values_limit( $attributes ) {
 	$limit = isset( $attributes['specValuesLimit'] ) ? absint( $attributes['specValuesLimit'] ) : 0;
 	if ( ! in_array( $limit, array( 2, 3, 4 ), true ) ) {
-		$limit = (int) SKVN_MARINE_BLOCKS_SPEC_VALUES_LIMIT_DEFAULT;
+		$limit = (int) MARINE_BLOCKS_SPEC_VALUES_LIMIT_DEFAULT;
 	}
 	return $limit;
 }
@@ -1067,7 +1067,7 @@ function skvn_marine_blocks_collection_spec_values_limit( $attributes ) {
  * @param mixed $values Raw values.
  * @return string[]
  */
-function skvn_marine_blocks_collection_clean_spec_values( $values ) {
+function marine_blocks_collection_clean_spec_values( $values ) {
 	$clean = array();
 	foreach ( (array) $values as $value ) {
 		if ( ! is_scalar( $value ) ) {
@@ -1094,7 +1094,7 @@ function skvn_marine_blocks_collection_clean_spec_values( $values ) {
  * @param int        $limit Visible values per group.
  * @return array[] List of array{label:string,values:string[],remaining:int}.
  */
-function skvn_marine_blocks_collection_spec_groups( $product, $limit ) {
+function marine_blocks_collection_spec_groups( $product, $limit ) {
 	if ( ! $product instanceof WC_Product ) {
 		return array();
 	}
@@ -1116,7 +1116,7 @@ function skvn_marine_blocks_collection_spec_groups( $product, $limit ) {
 				$label = wc_attribute_label( $attribute->get_name(), $product );
 			}
 			if ( ! is_string( $label ) || '' === trim( $label ) || $label === $attribute->get_name() ) {
-				$label = skvn_marine_blocks_collection_attribute_label_fallback( $attribute->get_name() );
+				$label = marine_blocks_collection_attribute_label_fallback( $attribute->get_name() );
 			}
 
 			$terms = $attribute->get_terms();
@@ -1134,7 +1134,7 @@ function skvn_marine_blocks_collection_spec_groups( $product, $limit ) {
 		}
 
 		$label = trim( wp_strip_all_tags( (string) $label ) );
-		$values = skvn_marine_blocks_collection_clean_spec_values( $values );
+		$values = marine_blocks_collection_clean_spec_values( $values );
 
 		if ( '' === $label || empty( $values ) ) {
 			continue;
@@ -1158,7 +1158,7 @@ function skvn_marine_blocks_collection_spec_groups( $product, $limit ) {
  * @param string $attribute_name Attribute name, e.g. pa_freezing.
  * @return string
  */
-function skvn_marine_blocks_collection_attribute_label_fallback( $attribute_name ) {
+function marine_blocks_collection_attribute_label_fallback( $attribute_name ) {
 	$name = preg_replace( '/^pa_/', '', (string) $attribute_name );
 	$name = str_replace( array( '-', '_' ), ' ', (string) $name );
 	return ucwords( trim( $name ) );
@@ -1170,7 +1170,7 @@ function skvn_marine_blocks_collection_attribute_label_fallback( $attribute_name
  * @param WC_Product $product Product object.
  * @return string[]
  */
-function skvn_marine_blocks_collection_flat_spec_values( $product ) {
+function marine_blocks_collection_flat_spec_values( $product ) {
 	$chip_values = array();
 	foreach ( $product->get_attributes() as $attr ) {
 		if ( ! $attr->get_visible() ) {
@@ -1198,7 +1198,7 @@ function skvn_marine_blocks_collection_flat_spec_values( $product ) {
  * @param string[] $chip_values Chip values.
  * @return string
  */
-function skvn_marine_blocks_render_collection_flat_specs( $chip_values ) {
+function marine_blocks_render_collection_flat_specs( $chip_values ) {
 	ob_start();
 	?>
 	<div class="skvn-collection-card__specs">
@@ -1218,10 +1218,10 @@ function skvn_marine_blocks_render_collection_flat_specs( $chip_values ) {
  * (no expand, tooltip, modal, or link) and is rendered only when values were
  * actually shortened, with translated screen-reader text for the same fact.
  *
- * @param array[] $groups Group data from skvn_marine_blocks_collection_spec_groups().
+ * @param array[] $groups Group data from marine_blocks_collection_spec_groups().
  * @return string
  */
-function skvn_marine_blocks_render_collection_spec_groups( $groups ) {
+function marine_blocks_render_collection_spec_groups( $groups ) {
 	ob_start();
 	?>
 	<div class="skvn-collection-card__specs skvn-collection-card__specs--grouped">
@@ -1240,7 +1240,7 @@ function skvn_marine_blocks_render_collection_spec_groups( $groups ) {
 								echo esc_html(
 									sprintf(
 										/* translators: %d: number of hidden attribute values. */
-										__( '%d more values', 'skvn-marine-blocks' ),
+										__( '%d more values', 'marine-blocks' ),
 										(int) $group['remaining']
 									)
 								);
@@ -1268,7 +1268,7 @@ function skvn_marine_blocks_render_collection_spec_groups( $groups ) {
  * @param int   $cap Maximum number of values.
  * @return string[]
  */
-function skvn_marine_blocks_parse_csv_meta( $raw, $cap = 3 ) {
+function marine_blocks_parse_csv_meta( $raw, $cap = 3 ) {
 	$values = is_array( $raw ) ? $raw : explode( ',', (string) $raw );
 	$values = array_map(
 		static function ( $value ) {
@@ -1287,7 +1287,7 @@ function skvn_marine_blocks_parse_csv_meta( $raw, $cap = 3 ) {
  * @param WC_Product $product Product object.
  * @return string
  */
-function skvn_marine_blocks_get_product_image_html( $product, $style = '' ) {
+function marine_blocks_get_product_image_html( $product, $style = '' ) {
 	$image_id = $product->get_image_id();
 	$attr = array( 'class' => 'skvn-collection-card__image' );
 	if ( '' !== $style ) {
@@ -1311,8 +1311,8 @@ function skvn_marine_blocks_get_product_image_html( $product, $style = '' ) {
  * @param WC_Product $product Product object.
  * @return string
  */
-function skvn_marine_blocks_get_product_quote_url( $product ) {
-	return skvn_marine_blocks_maybe_append_product_context( home_url( '/request-a-quote/' ), $product, array( 'appendQuoteContext' => true ) );
+function marine_blocks_get_product_quote_url( $product ) {
+	return marine_blocks_maybe_append_product_context( home_url( '/request-a-quote/' ), $product, array( 'appendQuoteContext' => true ) );
 }
 
 /**
@@ -1323,8 +1323,8 @@ function skvn_marine_blocks_get_product_quote_url( $product ) {
  * @param array      $attributes Block attributes.
  * @return string
  */
-function skvn_marine_blocks_maybe_append_product_context( $url, $product, $attributes ) {
-	if ( ! skvn_marine_blocks_collection_bool( $attributes, 'appendQuoteContext', true ) ) {
+function marine_blocks_maybe_append_product_context( $url, $product, $attributes ) {
+	if ( ! marine_blocks_collection_bool( $attributes, 'appendQuoteContext', true ) ) {
 		return $url;
 	}
 
@@ -1336,7 +1336,7 @@ function skvn_marine_blocks_maybe_append_product_context( $url, $product, $attri
 			'product_sku'  => rawurlencode( (string) $product->get_sku() ),
 			'product_name' => rawurlencode( $product->get_name() ),
 			'product_url'  => rawurlencode( $product_url ),
-			'source_url'   => rawurlencode( skvn_marine_blocks_get_current_source_url() ),
+			'source_url'   => rawurlencode( marine_blocks_get_current_source_url() ),
 		),
 		$url
 	);
@@ -1351,7 +1351,7 @@ function skvn_marine_blocks_maybe_append_product_context( $url, $product, $attri
  *
  * @return string
  */
-function skvn_marine_blocks_get_current_source_url() {
+function marine_blocks_get_current_source_url() {
 	if ( is_singular() ) {
 		$permalink = get_permalink();
 

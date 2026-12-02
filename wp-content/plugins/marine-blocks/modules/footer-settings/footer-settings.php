@@ -7,34 +7,34 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const SKVN_MARINE_BLOCKS_FOOTER_PAGE_OPTION = 'skvn_footer_page_id';
-const SKVN_MARINE_BLOCKS_FOOTER_BACKGROUND_OPTION = 'skvn_footer_background_preset';
+const MARINE_BLOCKS_FOOTER_PAGE_OPTION = 'skvn_footer_page_id';
+const MARINE_BLOCKS_FOOTER_BACKGROUND_OPTION = 'skvn_footer_background_preset';
 
-add_action( 'admin_menu', 'skvn_marine_blocks_footer_settings_menu' );
-add_action( 'admin_init', 'skvn_marine_blocks_register_footer_settings' );
+add_action( 'admin_menu', 'marine_blocks_footer_settings_menu' );
+add_action( 'admin_init', 'marine_blocks_register_footer_settings' );
 
 /**
  * Register the footer settings admin page.
  *
  * @return void
  */
-function skvn_marine_blocks_footer_settings_menu() {
+function marine_blocks_footer_settings_menu() {
 	add_menu_page(
-		esc_html__( 'SKVN Marine', 'skvn-marine-blocks' ),
-		esc_html__( 'SKVN Marine', 'skvn-marine-blocks' ),
+		esc_html__( 'Marine Blocks', 'marine-blocks' ),
+		esc_html__( 'Marine Blocks', 'marine-blocks' ),
 		'manage_options',
 		'skvn-marine',
-		'skvn_marine_blocks_render_footer_settings_page',
+		'marine_blocks_render_footer_settings_page',
 		'dashicons-admin-site-alt3'
 	);
 
 	add_submenu_page(
 		'skvn-marine',
-		esc_html__( 'SKVN Footer Settings', 'skvn-marine-blocks' ),
-		esc_html__( 'Footer', 'skvn-marine-blocks' ),
+		esc_html__( 'SKVN Footer Settings', 'marine-blocks' ),
+		esc_html__( 'Footer', 'marine-blocks' ),
 		'manage_options',
 		'skvn-marine',
-		'skvn_marine_blocks_render_footer_settings_page'
+		'marine_blocks_render_footer_settings_page'
 	);
 }
 
@@ -43,48 +43,48 @@ function skvn_marine_blocks_footer_settings_menu() {
  *
  * @return void
  */
-function skvn_marine_blocks_register_footer_settings() {
+function marine_blocks_register_footer_settings() {
 	register_setting(
-		'skvn_marine_blocks_footer_settings',
-		SKVN_MARINE_BLOCKS_FOOTER_PAGE_OPTION,
+		'marine_blocks_footer_settings',
+		MARINE_BLOCKS_FOOTER_PAGE_OPTION,
 		array(
 			'type'              => 'integer',
-			'sanitize_callback' => 'skvn_marine_blocks_sanitize_footer_page_id',
+			'sanitize_callback' => 'marine_blocks_sanitize_footer_page_id',
 			'default'           => 0,
 		)
 	);
 
 	register_setting(
-		'skvn_marine_blocks_footer_settings',
-		SKVN_MARINE_BLOCKS_FOOTER_BACKGROUND_OPTION,
+		'marine_blocks_footer_settings',
+		MARINE_BLOCKS_FOOTER_BACKGROUND_OPTION,
 		array(
 			'type'              => 'string',
-			'sanitize_callback' => 'skvn_marine_blocks_sanitize_footer_background_preset',
+			'sanitize_callback' => 'marine_blocks_sanitize_footer_background_preset',
 			'default'           => 'default',
 		)
 	);
 
 	add_settings_section(
-		'skvn_marine_blocks_footer_settings_main',
-		esc_html__( 'Reusable Footer', 'skvn-marine-blocks' ),
-		'skvn_marine_blocks_render_footer_settings_section',
+		'marine_blocks_footer_settings_main',
+		esc_html__( 'Reusable Footer', 'marine-blocks' ),
+		'marine_blocks_render_footer_settings_section',
 		'skvn-marine-footer-settings'
 	);
 
 	add_settings_field(
-		SKVN_MARINE_BLOCKS_FOOTER_PAGE_OPTION,
-		esc_html__( 'Footer page', 'skvn-marine-blocks' ),
-		'skvn_marine_blocks_render_footer_page_field',
+		MARINE_BLOCKS_FOOTER_PAGE_OPTION,
+		esc_html__( 'Footer page', 'marine-blocks' ),
+		'marine_blocks_render_footer_page_field',
 		'skvn-marine-footer-settings',
-		'skvn_marine_blocks_footer_settings_main'
+		'marine_blocks_footer_settings_main'
 	);
 
 	add_settings_field(
-		SKVN_MARINE_BLOCKS_FOOTER_BACKGROUND_OPTION,
-		esc_html__( 'Footer background', 'skvn-marine-blocks' ),
-		'skvn_marine_blocks_render_footer_background_field',
+		MARINE_BLOCKS_FOOTER_BACKGROUND_OPTION,
+		esc_html__( 'Footer background', 'marine-blocks' ),
+		'marine_blocks_render_footer_background_field',
 		'skvn-marine-footer-settings',
-		'skvn_marine_blocks_footer_settings_main'
+		'marine_blocks_footer_settings_main'
 	);
 }
 
@@ -94,7 +94,7 @@ function skvn_marine_blocks_register_footer_settings() {
  * @param mixed $value Raw option value.
  * @return int
  */
-function skvn_marine_blocks_sanitize_footer_page_id( $value ) {
+function marine_blocks_sanitize_footer_page_id( $value ) {
 	$page_id = absint( $value );
 
 	if ( 0 === $page_id ) {
@@ -115,13 +115,13 @@ function skvn_marine_blocks_sanitize_footer_page_id( $value ) {
  *
  * @return array<string,string>
  */
-function skvn_marine_blocks_get_footer_background_presets() {
+function marine_blocks_get_footer_background_presets() {
 	return array(
-		'default'    => esc_html__( 'Default', 'skvn-marine-blocks' ),
-		'deep-navy'  => esc_html__( 'Deep navy', 'skvn-marine-blocks' ),
-		'trust-blue' => esc_html__( 'Trust blue', 'skvn-marine-blocks' ),
-		'white'      => esc_html__( 'White', 'skvn-marine-blocks' ),
-		'fresh-sky'  => esc_html__( 'Fresh sky', 'skvn-marine-blocks' ),
+		'default'    => esc_html__( 'Default', 'marine-blocks' ),
+		'deep-navy'  => esc_html__( 'Deep navy', 'marine-blocks' ),
+		'trust-blue' => esc_html__( 'Trust blue', 'marine-blocks' ),
+		'white'      => esc_html__( 'White', 'marine-blocks' ),
+		'fresh-sky'  => esc_html__( 'Fresh sky', 'marine-blocks' ),
 	);
 }
 
@@ -130,7 +130,7 @@ function skvn_marine_blocks_get_footer_background_presets() {
  *
  * @return array<string,array{background:string,color:string,border:string}>
  */
-function skvn_marine_blocks_get_footer_background_preview_styles() {
+function marine_blocks_get_footer_background_preview_styles() {
 	return array(
 		'default'    => array(
 			'background' => '#073b5a',
@@ -166,9 +166,9 @@ function skvn_marine_blocks_get_footer_background_preview_styles() {
  * @param mixed $value Raw option value.
  * @return string
  */
-function skvn_marine_blocks_sanitize_footer_background_preset( $value ) {
+function marine_blocks_sanitize_footer_background_preset( $value ) {
 	$preset  = sanitize_key( wp_unslash( (string) $value ) );
-	$allowed = skvn_marine_blocks_get_footer_background_presets();
+	$allowed = marine_blocks_get_footer_background_presets();
 
 	if ( ! isset( $allowed[ $preset ] ) ) {
 		return 'default';
@@ -182,8 +182,8 @@ function skvn_marine_blocks_sanitize_footer_background_preset( $value ) {
  *
  * @return void
  */
-function skvn_marine_blocks_render_footer_settings_section() {
-	echo '<p>' . esc_html__( 'Choose a published WordPress page to render as the site footer. Leave empty to use the default GeneratePress footer.', 'skvn-marine-blocks' ) . '</p>';
+function marine_blocks_render_footer_settings_section() {
+	echo '<p>' . esc_html__( 'Choose a published WordPress page to render as the site footer. Leave empty to use the default GeneratePress footer.', 'marine-blocks' ) . '</p>';
 }
 
 /**
@@ -191,16 +191,16 @@ function skvn_marine_blocks_render_footer_settings_section() {
  *
  * @return void
  */
-function skvn_marine_blocks_render_footer_page_field() {
-	$selected_page_id = skvn_marine_blocks_get_footer_page_id();
+function marine_blocks_render_footer_page_field() {
+	$selected_page_id = marine_blocks_get_footer_page_id();
 
 	wp_dropdown_pages(
 		array(
-			'name'              => esc_attr( SKVN_MARINE_BLOCKS_FOOTER_PAGE_OPTION ),
-			'id'                => esc_attr( SKVN_MARINE_BLOCKS_FOOTER_PAGE_OPTION ),
+			'name'              => esc_attr( MARINE_BLOCKS_FOOTER_PAGE_OPTION ),
+			'id'                => esc_attr( MARINE_BLOCKS_FOOTER_PAGE_OPTION ),
 			'selected'          => $selected_page_id,
 			'post_status'       => 'publish',
-			'show_option_none'  => esc_html__( 'Use default GeneratePress footer', 'skvn-marine-blocks' ),
+			'show_option_none'  => esc_html__( 'Use default GeneratePress footer', 'marine-blocks' ),
 			'option_none_value' => '0',
 		)
 	);
@@ -211,14 +211,14 @@ function skvn_marine_blocks_render_footer_page_field() {
  *
  * @return void
  */
-function skvn_marine_blocks_render_footer_background_field() {
-	$selected_preset = skvn_marine_blocks_get_footer_background_preset();
-	$presets         = skvn_marine_blocks_get_footer_background_presets();
-	$preview_styles  = skvn_marine_blocks_get_footer_background_preview_styles();
+function marine_blocks_render_footer_background_field() {
+	$selected_preset = marine_blocks_get_footer_background_preset();
+	$presets         = marine_blocks_get_footer_background_presets();
+	$preview_styles  = marine_blocks_get_footer_background_preview_styles();
 	?>
 	<select
-		name="<?php echo esc_attr( SKVN_MARINE_BLOCKS_FOOTER_BACKGROUND_OPTION ); ?>"
-		id="<?php echo esc_attr( SKVN_MARINE_BLOCKS_FOOTER_BACKGROUND_OPTION ); ?>"
+		name="<?php echo esc_attr( MARINE_BLOCKS_FOOTER_BACKGROUND_OPTION ); ?>"
+		id="<?php echo esc_attr( MARINE_BLOCKS_FOOTER_BACKGROUND_OPTION ); ?>"
 	>
 		<?php foreach ( $presets as $value => $label ) : ?>
 			<option value="<?php echo esc_attr( $value ); ?>" <?php selected( $selected_preset, $value ); ?>>
@@ -229,7 +229,7 @@ function skvn_marine_blocks_render_footer_background_field() {
 	<div
 		class="skvn-footer-background-previews"
 		style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:12px;max-width:760px;"
-		aria-label="<?php echo esc_attr__( 'Footer background preset previews', 'skvn-marine-blocks' ); ?>"
+		aria-label="<?php echo esc_attr__( 'Footer background preset previews', 'marine-blocks' ); ?>"
 	>
 		<?php foreach ( $presets as $value => $label ) : ?>
 			<?php
@@ -243,7 +243,7 @@ function skvn_marine_blocks_render_footer_background_field() {
 			>
 				<span><?php echo esc_html( $label ); ?></span>
 				<?php if ( $is_selected ) : ?>
-					<strong style="font-size:11px;text-transform:uppercase;letter-spacing:.04em;"><?php echo esc_html__( 'Selected', 'skvn-marine-blocks' ); ?></strong>
+					<strong style="font-size:11px;text-transform:uppercase;letter-spacing:.04em;"><?php echo esc_html__( 'Selected', 'marine-blocks' ); ?></strong>
 				<?php endif; ?>
 			</div>
 		<?php endforeach; ?>
@@ -256,16 +256,16 @@ function skvn_marine_blocks_render_footer_background_field() {
  *
  * @return void
  */
-function skvn_marine_blocks_render_footer_settings_page() {
+function marine_blocks_render_footer_settings_page() {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		return;
 	}
 	?>
 	<div class="wrap">
-		<h1><?php echo esc_html__( 'SKVN Marine Footer', 'skvn-marine-blocks' ); ?></h1>
+		<h1><?php echo esc_html__( 'SKVN Marine Footer', 'marine-blocks' ); ?></h1>
 		<form action="<?php echo esc_url( admin_url( 'options.php' ) ); ?>" method="post">
 			<?php
-			settings_fields( 'skvn_marine_blocks_footer_settings' );
+			settings_fields( 'marine_blocks_footer_settings' );
 			do_settings_sections( 'skvn-marine-footer-settings' );
 			submit_button();
 			?>
@@ -279,9 +279,9 @@ function skvn_marine_blocks_render_footer_settings_page() {
  *
  * @return int
  */
-function skvn_marine_blocks_get_footer_page_id() {
-	return skvn_marine_blocks_sanitize_footer_page_id(
-		get_option( SKVN_MARINE_BLOCKS_FOOTER_PAGE_OPTION, 0 )
+function marine_blocks_get_footer_page_id() {
+	return marine_blocks_sanitize_footer_page_id(
+		get_option( MARINE_BLOCKS_FOOTER_PAGE_OPTION, 0 )
 	);
 }
 
@@ -290,8 +290,8 @@ function skvn_marine_blocks_get_footer_page_id() {
  *
  * @return string
  */
-function skvn_marine_blocks_get_footer_background_preset() {
-	return skvn_marine_blocks_sanitize_footer_background_preset(
-		get_option( SKVN_MARINE_BLOCKS_FOOTER_BACKGROUND_OPTION, 'default' )
+function marine_blocks_get_footer_background_preset() {
+	return marine_blocks_sanitize_footer_background_preset(
+		get_option( MARINE_BLOCKS_FOOTER_BACKGROUND_OPTION, 'default' )
 	);
 }

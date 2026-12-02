@@ -1,6 +1,6 @@
 /**
  * Editor copy of the Process Strip flat fills (artifact step tab bar).
- * Frontend source: skvn_marine_blocks_get_process_strip_fill()
+ * Frontend source: marine_blocks_get_process_strip_fill()
  * in modules/step-slider-render/step-slider-render.php.
  * Keep these four strings identical to that function.
  */

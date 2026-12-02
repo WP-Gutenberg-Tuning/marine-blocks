@@ -7,24 +7,24 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const SKVN_MARINE_BLOCKS_HEADER_ACTIONS_OPTION = 'skvn_header_actions';
+const MARINE_BLOCKS_HEADER_ACTIONS_OPTION = 'skvn_header_actions';
 
-add_action( 'admin_menu', 'skvn_marine_blocks_header_settings_menu' );
-add_action( 'admin_init', 'skvn_marine_blocks_register_header_settings' );
+add_action( 'admin_menu', 'marine_blocks_header_settings_menu' );
+add_action( 'admin_init', 'marine_blocks_register_header_settings' );
 
 /**
  * Register the header settings admin page.
  *
  * @return void
  */
-function skvn_marine_blocks_header_settings_menu() {
+function marine_blocks_header_settings_menu() {
 	add_submenu_page(
 		'skvn-marine',
-		esc_html__( 'SKVN Header Settings', 'skvn-marine-blocks' ),
-		esc_html__( 'Header', 'skvn-marine-blocks' ),
+		esc_html__( 'SKVN Header Settings', 'marine-blocks' ),
+		esc_html__( 'Header', 'marine-blocks' ),
 		'manage_options',
 		'skvn-marine-header',
-		'skvn_marine_blocks_render_header_settings_page'
+		'marine_blocks_render_header_settings_page'
 	);
 }
 
@@ -33,45 +33,45 @@ function skvn_marine_blocks_header_settings_menu() {
  *
  * @return void
  */
-function skvn_marine_blocks_register_header_settings() {
+function marine_blocks_register_header_settings() {
 	register_setting(
-		'skvn_marine_blocks_header_settings',
-		SKVN_MARINE_BLOCKS_HEADER_ACTIONS_OPTION,
+		'marine_blocks_header_settings',
+		MARINE_BLOCKS_HEADER_ACTIONS_OPTION,
 		array(
 			'type'              => 'array',
-			'sanitize_callback' => 'skvn_marine_blocks_sanitize_header_actions',
-			'default'           => skvn_marine_blocks_get_default_header_actions(),
+			'sanitize_callback' => 'marine_blocks_sanitize_header_actions',
+			'default'           => marine_blocks_get_default_header_actions(),
 		)
 	);
 
 	add_settings_section(
-		'skvn_marine_blocks_header_settings_main',
-		esc_html__( 'Header Actions', 'skvn-marine-blocks' ),
-		'skvn_marine_blocks_render_header_settings_section',
+		'marine_blocks_header_settings_main',
+		esc_html__( 'Header Actions', 'marine-blocks' ),
+		'marine_blocks_render_header_settings_section',
 		'skvn-marine-header-settings'
 	);
 
 	$fields = array(
-		'enabled'                => esc_html__( 'Header actions enabled', 'skvn-marine-blocks' ),
-		'product_search_enabled' => esc_html__( 'Product search enabled', 'skvn-marine-blocks' ),
-		'post_search_enabled'    => esc_html__( 'Post/site search enabled', 'skvn-marine-blocks' ),
-		'default_search_target'  => esc_html__( 'Default search target', 'skvn-marine-blocks' ),
-		'contact_enabled'        => esc_html__( 'Contact button enabled', 'skvn-marine-blocks' ),
-		'contact_label'          => esc_html__( 'Contact button label', 'skvn-marine-blocks' ),
-		'contact_url'            => esc_html__( 'Contact button URL', 'skvn-marine-blocks' ),
-		'quote_enabled'          => esc_html__( 'Request Quote button enabled', 'skvn-marine-blocks' ),
-		'quote_label'            => esc_html__( 'Request Quote label', 'skvn-marine-blocks' ),
-		'quote_url'              => esc_html__( 'Request Quote URL', 'skvn-marine-blocks' ),
-		'layout'                 => esc_html__( 'Header action layout', 'skvn-marine-blocks' ),
+		'enabled'                => esc_html__( 'Header actions enabled', 'marine-blocks' ),
+		'product_search_enabled' => esc_html__( 'Product search enabled', 'marine-blocks' ),
+		'post_search_enabled'    => esc_html__( 'Post/site search enabled', 'marine-blocks' ),
+		'default_search_target'  => esc_html__( 'Default search target', 'marine-blocks' ),
+		'contact_enabled'        => esc_html__( 'Contact button enabled', 'marine-blocks' ),
+		'contact_label'          => esc_html__( 'Contact button label', 'marine-blocks' ),
+		'contact_url'            => esc_html__( 'Contact button URL', 'marine-blocks' ),
+		'quote_enabled'          => esc_html__( 'Request Quote button enabled', 'marine-blocks' ),
+		'quote_label'            => esc_html__( 'Request Quote label', 'marine-blocks' ),
+		'quote_url'              => esc_html__( 'Request Quote URL', 'marine-blocks' ),
+		'layout'                 => esc_html__( 'Header action layout', 'marine-blocks' ),
 	);
 
 	foreach ( $fields as $field => $label ) {
 		add_settings_field(
 			$field,
 			$label,
-			'skvn_marine_blocks_render_header_action_field',
+			'marine_blocks_render_header_action_field',
 			'skvn-marine-header-settings',
-			'skvn_marine_blocks_header_settings_main',
+			'marine_blocks_header_settings_main',
 			array(
 				'field' => $field,
 			)
@@ -84,17 +84,17 @@ function skvn_marine_blocks_register_header_settings() {
  *
  * @return array<string,mixed>
  */
-function skvn_marine_blocks_get_default_header_actions() {
+function marine_blocks_get_default_header_actions() {
 	return array(
 		'enabled'                => false,
 		'product_search_enabled' => false,
 		'post_search_enabled'    => false,
 		'default_search_target'  => 'products',
 		'contact_enabled'        => false,
-		'contact_label'          => esc_html__( 'Contact', 'skvn-marine-blocks' ),
+		'contact_label'          => esc_html__( 'Contact', 'marine-blocks' ),
 		'contact_url'            => home_url( '/contact/' ),
 		'quote_enabled'          => false,
-		'quote_label'            => esc_html__( 'Request Quote', 'skvn-marine-blocks' ),
+		'quote_label'            => esc_html__( 'Request Quote', 'marine-blocks' ),
 		'quote_url'              => home_url( '/request-a-quote/' ),
 		'layout'                 => 'compact',
 	);
@@ -106,8 +106,8 @@ function skvn_marine_blocks_get_default_header_actions() {
  * @param mixed $value Raw option value.
  * @return array<string,mixed>
  */
-function skvn_marine_blocks_sanitize_header_actions( $value ) {
-	$defaults = skvn_marine_blocks_get_default_header_actions();
+function marine_blocks_sanitize_header_actions( $value ) {
+	$defaults = marine_blocks_get_default_header_actions();
 	$value    = is_array( $value ) ? wp_unslash( $value ) : array();
 
 	$settings = array(
@@ -149,9 +149,9 @@ function skvn_marine_blocks_sanitize_header_actions( $value ) {
  *
  * @return array<string,mixed>
  */
-function skvn_marine_blocks_get_header_actions() {
-	return skvn_marine_blocks_sanitize_header_actions(
-		get_option( SKVN_MARINE_BLOCKS_HEADER_ACTIONS_OPTION, skvn_marine_blocks_get_default_header_actions() )
+function marine_blocks_get_header_actions() {
+	return marine_blocks_sanitize_header_actions(
+		get_option( MARINE_BLOCKS_HEADER_ACTIONS_OPTION, marine_blocks_get_default_header_actions() )
 	);
 }
 
@@ -160,8 +160,8 @@ function skvn_marine_blocks_get_header_actions() {
  *
  * @return void
  */
-function skvn_marine_blocks_render_header_settings_section() {
-	echo '<p>' . esc_html__( 'Configure governed header actions without replacing the GeneratePress header shell.', 'skvn-marine-blocks' ) . '</p>';
+function marine_blocks_render_header_settings_section() {
+	echo '<p>' . esc_html__( 'Configure governed header actions without replacing the GeneratePress header shell.', 'marine-blocks' ) . '</p>';
 }
 
 /**
@@ -170,10 +170,10 @@ function skvn_marine_blocks_render_header_settings_section() {
  * @param array<string,string> $args Field args.
  * @return void
  */
-function skvn_marine_blocks_render_header_action_field( $args ) {
+function marine_blocks_render_header_action_field( $args ) {
 	$field    = isset( $args['field'] ) ? sanitize_key( $args['field'] ) : '';
-	$settings = skvn_marine_blocks_get_header_actions();
-	$name     = SKVN_MARINE_BLOCKS_HEADER_ACTIONS_OPTION . '[' . $field . ']';
+	$settings = marine_blocks_get_header_actions();
+	$name     = MARINE_BLOCKS_HEADER_ACTIONS_OPTION . '[' . $field . ']';
 	$value    = isset( $settings[ $field ] ) ? $settings[ $field ] : '';
 
 	if ( in_array( $field, array( 'enabled', 'product_search_enabled', 'post_search_enabled', 'contact_enabled', 'quote_enabled' ), true ) ) {
@@ -181,31 +181,31 @@ function skvn_marine_blocks_render_header_action_field( $args ) {
 			'<label><input type="checkbox" name="%1$s" value="1" %2$s> %3$s</label>',
 			esc_attr( $name ),
 			checked( ! empty( $value ), true, false ),
-			esc_html__( 'Enabled', 'skvn-marine-blocks' )
+			esc_html__( 'Enabled', 'marine-blocks' )
 		);
 		return;
 	}
 
 	if ( 'default_search_target' === $field ) {
-		skvn_marine_blocks_render_select_field(
+		marine_blocks_render_select_field(
 			$name,
 			(string) $value,
 			array(
-				'products' => esc_html__( 'Products', 'skvn-marine-blocks' ),
-				'articles' => esc_html__( 'Articles', 'skvn-marine-blocks' ),
-				'all'      => esc_html__( 'All site', 'skvn-marine-blocks' ),
+				'products' => esc_html__( 'Products', 'marine-blocks' ),
+				'articles' => esc_html__( 'Articles', 'marine-blocks' ),
+				'all'      => esc_html__( 'All site', 'marine-blocks' ),
 			)
 		);
 		return;
 	}
 
 	if ( 'layout' === $field ) {
-		skvn_marine_blocks_render_select_field(
+		marine_blocks_render_select_field(
 			$name,
 			(string) $value,
 			array(
-				'compact' => esc_html__( 'Compact', 'skvn-marine-blocks' ),
-				'full'    => esc_html__( 'Full', 'skvn-marine-blocks' ),
+				'compact' => esc_html__( 'Compact', 'marine-blocks' ),
+				'full'    => esc_html__( 'Full', 'marine-blocks' ),
 			)
 		);
 		return;
@@ -226,7 +226,7 @@ function skvn_marine_blocks_render_header_action_field( $args ) {
  * @param array<string,string> $options Select options.
  * @return void
  */
-function skvn_marine_blocks_render_select_field( $name, $current, $options ) {
+function marine_blocks_render_select_field( $name, $current, $options ) {
 	?>
 	<select name="<?php echo esc_attr( $name ); ?>">
 		<?php foreach ( $options as $value => $label ) : ?>
@@ -243,16 +243,16 @@ function skvn_marine_blocks_render_select_field( $name, $current, $options ) {
  *
  * @return void
  */
-function skvn_marine_blocks_render_header_settings_page() {
+function marine_blocks_render_header_settings_page() {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		return;
 	}
 	?>
 	<div class="wrap">
-		<h1><?php echo esc_html__( 'SKVN Marine Header', 'skvn-marine-blocks' ); ?></h1>
+		<h1><?php echo esc_html__( 'SKVN Marine Header', 'marine-blocks' ); ?></h1>
 		<form action="<?php echo esc_url( admin_url( 'options.php' ) ); ?>" method="post">
 			<?php
-			settings_fields( 'skvn_marine_blocks_header_settings' );
+			settings_fields( 'marine_blocks_header_settings' );
 			do_settings_sections( 'skvn-marine-header-settings' );
 			submit_button();
 			?>

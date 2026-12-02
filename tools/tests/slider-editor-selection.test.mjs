@@ -6,7 +6,7 @@ import { stripTypeScriptTypes } from 'node:module';
 import vm from 'node:vm';
 import test from 'node:test';
 
-const path = new URL( '../../wp-content/plugins/skvn-marine-blocks/src/slider/editor/selection.ts', import.meta.url );
+const path = new URL( '../../wp-content/plugins/marine-blocks/src/slider/editor/selection.ts', import.meta.url );
 const source = stripTypeScriptTypes( readFileSync( path, 'utf8' ) ).replace( /^export\s/gm, '' );
 const { readSlideSelection, resolveActiveSlide, selectEditingSlide: selectProofSlide, appendNativeSlide, slideInsertionReason } = vm.runInNewContext(
 	source + '\n({ readSlideSelection, resolveActiveSlide, selectEditingSlide, appendNativeSlide, slideInsertionReason })'
@@ -18,7 +18,7 @@ function fixture() {
 		canInsert: true, editLocks: {}, editingModes: {}, controlled: {}, templateLock: false };
 	const editor = {
 		getBlockOrder: id => id === 'slider' ? state.order : [],
-		getBlockName: id => state.names[ id ] || ( id === 'slider' ? 'skvn-marine/slider' : 'skvn-marine/slide' ),
+		getBlockName: id => state.names[ id ] || ( id === 'slider' ? 'marine-blocks/slider' : 'marine-blocks/slide' ),
 		getBlockParents: id => state.parents[ id ] || [],
 		getBlockRootClientId: id => state.order.includes( id ) ? 'slider' : null,
 		getBlockMode: id => state.modes[ id ] || 'visual',

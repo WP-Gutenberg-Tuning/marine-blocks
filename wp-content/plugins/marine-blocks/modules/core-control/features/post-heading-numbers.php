@@ -13,15 +13,15 @@
  * "1.0.1" — inherent CSS-counter limit, accepted for now; proper fix = JS tree
  * numbering when this becomes a standalone plugin. See decision doc.
  *
- * @package skvn-marine-blocks
+ * @package marine-blocks
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-add_action( 'wp_enqueue_scripts', 'skvn_marine_blocks_heading_number_frontend', 20 );
-add_action( 'enqueue_block_editor_assets', 'skvn_marine_blocks_heading_number_editor' );
+add_action( 'wp_enqueue_scripts', 'marine_blocks_heading_number_frontend', 20 );
+add_action( 'enqueue_block_editor_assets', 'marine_blocks_heading_number_editor' );
 
 /**
  * Build the heading-numbering CSS for a given scope selector.
@@ -30,7 +30,7 @@ add_action( 'enqueue_block_editor_assets', 'skvn_marine_blocks_heading_number_ed
  * @param array{depth:string,style:string} $cfg    Sanitized config.
  * @return string
  */
-function skvn_marine_blocks_heading_number_css( string $selector, array $cfg ): string {
+function marine_blocks_heading_number_css( string $selector, array $cfg ): string {
 	$levels    = array( 'h2', 'h3', 'h4', 'h5' );
 	$mixed_fmt = array( 'upper-roman', 'decimal', 'lower-alpha', 'lower-roman' );
 	$depth_map = array(
@@ -81,14 +81,14 @@ function skvn_marine_blocks_heading_number_css( string $selector, array $cfg ): 
  *
  * @return void
  */
-function skvn_marine_blocks_heading_number_frontend(): void {
+function marine_blocks_heading_number_frontend(): void {
 	if ( ! is_singular( 'post' ) ) {
 		return;
 	}
 
-	$css = skvn_marine_blocks_heading_number_css(
+	$css = marine_blocks_heading_number_css(
 		'.single-post .entry-content',
-		skvn_marine_blocks_get_heading_number()
+		marine_blocks_get_heading_number()
 	);
 
 	wp_register_style( 'skvn-heading-number', false, array(), null );
@@ -101,16 +101,16 @@ function skvn_marine_blocks_heading_number_frontend(): void {
  *
  * @return void
  */
-function skvn_marine_blocks_heading_number_editor(): void {
+function marine_blocks_heading_number_editor(): void {
 	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
 
 	if ( ! $screen || 'post' !== $screen->post_type ) {
 		return;
 	}
 
-	$css = skvn_marine_blocks_heading_number_css(
+	$css = marine_blocks_heading_number_css(
 		'.editor-styles-wrapper',
-		skvn_marine_blocks_get_heading_number()
+		marine_blocks_get_heading_number()
 	);
 
 	wp_register_style( 'skvn-heading-number-editor', false );

@@ -62,7 +62,7 @@ function replaceSelectedStepSlider(
 	}
 
 	const slides = document.slides.map( ( slide ) =>
-		createBlock( 'skvn-marine/step-slide', slide.attributes, slide.innerBlocks )
+		createBlock( 'marine-blocks/step-slide', slide.attributes, slide.innerBlocks )
 	);
 	const attributes: Record< string, unknown > = { ...document.slider };
 	if ( fillPreset ) {
@@ -73,7 +73,7 @@ function replaceSelectedStepSlider(
 	if ( Object.prototype.hasOwnProperty.call( attributes, 'tabHeight' ) ) {
 		attributes.tabHeight = clampTabHeight( attributes.tabHeight );
 	}
-	const next = createBlock( 'skvn-marine/step-slider', attributes, slides );
+	const next = createBlock( 'marine-blocks/step-slider', attributes, slides );
 	dispatch( 'core/block-editor' ).replaceBlocks( clientId, [ next ] );
 	dispatch( 'core/block-editor' ).selectBlock( next.clientId );
 	return true;
@@ -82,23 +82,23 @@ function replaceSelectedStepSlider(
 function noticeForReadError( error: ReadStepSliderExportError ): string {
 	switch ( error ) {
 		case 'invalid-json':
-			return __( 'The box does not contain JSON. The Step Slider was not changed.', 'skvn-marine-blocks' );
+			return __( 'The box does not contain JSON. The Step Slider was not changed.', 'marine-blocks' );
 		case 'too-long':
-			return __( 'The JSON is too long. The Step Slider was not changed.', 'skvn-marine-blocks' );
+			return __( 'The JSON is too long. The Step Slider was not changed.', 'marine-blocks' );
 		case 'unsupported-version':
-			return __( 'This JSON uses an unsupported version. The Step Slider was not changed.', 'skvn-marine-blocks' );
+			return __( 'This JSON uses an unsupported version. The Step Slider was not changed.', 'marine-blocks' );
 		case 'invalid-schema':
-			return __( 'This JSON is not a Step Slider export. The Step Slider was not changed.', 'skvn-marine-blocks' );
+			return __( 'This JSON is not a Step Slider export. The Step Slider was not changed.', 'marine-blocks' );
 		case 'invalid-slider':
-			return __( 'A Step Slider setting in the JSON is not valid. The Step Slider was not changed.', 'skvn-marine-blocks' );
+			return __( 'A Step Slider setting in the JSON is not valid. The Step Slider was not changed.', 'marine-blocks' );
 		case 'invalid-slides':
-			return __( 'The steps in the JSON are not valid. The Step Slider was not changed.', 'skvn-marine-blocks' );
+			return __( 'The steps in the JSON are not valid. The Step Slider was not changed.', 'marine-blocks' );
 		case 'invalid-preset':
-			return __( 'The fill preset in the JSON is not valid. The Step Slider was not changed.', 'skvn-marine-blocks' );
+			return __( 'The fill preset in the JSON is not valid. The Step Slider was not changed.', 'marine-blocks' );
 		case 'invalid-inner-content':
-			return __( 'Step content in the JSON is not valid. The Step Slider was not changed.', 'skvn-marine-blocks' );
+			return __( 'Step content in the JSON is not valid. The Step Slider was not changed.', 'marine-blocks' );
 		default:
-			return __( 'The JSON could not be imported. The Step Slider was not changed.', 'skvn-marine-blocks' );
+			return __( 'The JSON could not be imported. The Step Slider was not changed.', 'marine-blocks' );
 	}
 }
 
@@ -135,7 +135,7 @@ export function StepSliderTransferPanel( {
 		if ( ! selectionStillTargetsSlider( selectedClientId, sliderClientId ) ) {
 			setNotice( {
 				status: 'error',
-				message: __( 'Select the Step Slider again, then export.', 'skvn-marine-blocks' ),
+				message: __( 'Select the Step Slider again, then export.', 'marine-blocks' ),
 			} );
 			return;
 		}
@@ -145,20 +145,20 @@ export function StepSliderTransferPanel( {
 			if ( result.error === 'library-loading' ) {
 				setNotice( {
 					status: 'error',
-					message: __( 'The preset library is still loading. Export again when it finishes.', 'skvn-marine-blocks' ),
+					message: __( 'The preset library is still loading. Export again when it finishes.', 'marine-blocks' ),
 				} );
 				return;
 			}
 			if ( result.error === 'no-slides' ) {
 				setNotice( {
 					status: 'error',
-					message: __( 'This Step Slider needs between 1 and 8 steps to export.', 'skvn-marine-blocks' ),
+					message: __( 'This Step Slider needs between 1 and 8 steps to export.', 'marine-blocks' ),
 				} );
 				return;
 			}
 			setNotice( {
 				status: 'error',
-				message: __( 'Select the Step Slider again, then export.', 'skvn-marine-blocks' ),
+				message: __( 'Select the Step Slider again, then export.', 'marine-blocks' ),
 			} );
 			return;
 		}
@@ -166,7 +166,7 @@ export function StepSliderTransferPanel( {
 		setConfirming( false );
 		setNotice( {
 			status: 'success',
-			message: __( 'Copied this Step Slider into the box.', 'skvn-marine-blocks' ),
+			message: __( 'Copied this Step Slider into the box.', 'marine-blocks' ),
 		} );
 	};
 
@@ -181,7 +181,7 @@ export function StepSliderTransferPanel( {
 			if ( ! selectionStillTargetsSlider( selectedClientId, sliderClientId ) ) {
 				setNotice( {
 					status: 'error',
-					message: __( 'Select the Step Slider again, then import.', 'skvn-marine-blocks' ),
+					message: __( 'Select the Step Slider again, then import.', 'marine-blocks' ),
 				} );
 				return;
 			}
@@ -208,7 +208,7 @@ export function StepSliderTransferPanel( {
 				} catch ( failure ) {
 					const message = failure instanceof Error && failure.message
 						? failure.message
-						: __( 'The preset could not be added. The Step Slider was not changed.', 'skvn-marine-blocks' );
+						: __( 'The preset could not be added. The Step Slider was not changed.', 'marine-blocks' );
 					setNotice( { status: 'error', message } );
 					return;
 				}
@@ -218,8 +218,8 @@ export function StepSliderTransferPanel( {
 				setNotice( {
 					status: added ? 'warning' : 'error',
 					message: added
-						? __( 'The fill preset was added to the library, but the Step Slider was not replaced. Select the Step Slider again, then import.', 'skvn-marine-blocks' )
-						: __( 'Select the Step Slider again, then import.', 'skvn-marine-blocks' ),
+						? __( 'The fill preset was added to the library, but the Step Slider was not replaced. Select the Step Slider again, then import.', 'marine-blocks' )
+						: __( 'Select the Step Slider again, then import.', 'marine-blocks' ),
 				} );
 				return;
 			}
@@ -229,8 +229,8 @@ export function StepSliderTransferPanel( {
 				setNotice( {
 					status: added ? 'warning' : 'error',
 					message: added
-						? __( 'The fill preset was added to the library, but the Step Slider was not replaced. Select the Step Slider again, then import.', 'skvn-marine-blocks' )
-						: __( 'Select the Step Slider again, then import.', 'skvn-marine-blocks' ),
+						? __( 'The fill preset was added to the library, but the Step Slider was not replaced. Select the Step Slider again, then import.', 'marine-blocks' )
+						: __( 'Select the Step Slider again, then import.', 'marine-blocks' ),
 				} );
 				return;
 			}
@@ -239,22 +239,22 @@ export function StepSliderTransferPanel( {
 			if ( added ) {
 				setNotice( {
 					status: 'success',
-					message: __( 'Step Slider replaced. The fill preset was added to the library.', 'skvn-marine-blocks' ),
+					message: __( 'Step Slider replaced. The fill preset was added to the library.', 'marine-blocks' ),
 				} );
 			} else if ( skippedPermission ) {
 				setNotice( {
 					status: 'warning',
-					message: __( 'Step Slider replaced. The fill preset was not added. Only administrators can add presets. This slider keeps the slug from the file. If this site does not have that slug, the background uses Deep Marine.', 'skvn-marine-blocks' ),
+					message: __( 'Step Slider replaced. The fill preset was not added. Only administrators can add presets. This slider keeps the slug from the file. If this site does not have that slug, the background uses Deep Marine.', 'marine-blocks' ),
 				} );
 			} else if ( ! hasPreset && fileSlug !== '' && ! reserved && snapshot !== null && ! loading && ! slugKnown ) {
 				setNotice( {
 					status: 'warning',
-					message: __( 'Step Slider replaced. This site does not have that fill preset, so the background uses Deep Marine.', 'skvn-marine-blocks' ),
+					message: __( 'Step Slider replaced. This site does not have that fill preset, so the background uses Deep Marine.', 'marine-blocks' ),
 				} );
 			} else {
 				setNotice( {
 					status: 'success',
-					message: __( 'Step Slider replaced.', 'skvn-marine-blocks' ),
+					message: __( 'Step Slider replaced.', 'marine-blocks' ),
 				} );
 			}
 		} catch {
@@ -264,8 +264,8 @@ export function StepSliderTransferPanel( {
 			setNotice( {
 				status: 'error',
 				message: added
-					? __( 'The fill preset was added to the library, but the Step Slider was not replaced. Select the Step Slider again, then import.', 'skvn-marine-blocks' )
-					: __( 'The Step Slider was not changed.', 'skvn-marine-blocks' ),
+					? __( 'The fill preset was added to the library, but the Step Slider was not replaced. Select the Step Slider again, then import.', 'marine-blocks' )
+					: __( 'The Step Slider was not changed.', 'marine-blocks' ),
 			} );
 		} finally {
 			running.current = false;
@@ -277,9 +277,9 @@ export function StepSliderTransferPanel( {
 	};
 
 	return (
-		<PanelBody initialOpen={ true } title={ __( 'Export and import', 'skvn-marine-blocks' ) }>
+		<PanelBody initialOpen={ true } title={ __( 'Export and import', 'marine-blocks' ) }>
 			<p>
-				{ __( 'Export copies this Step Slider into the box. Import replaces this Step Slider with the JSON in the box. Image IDs and URLs stay until you choose new media. A guest fill preset is added to the shared library. Undo restores the block and does not remove that preset.', 'skvn-marine-blocks' ) }
+				{ __( 'Export copies this Step Slider into the box. Import replaces this Step Slider with the JSON in the box. Image IDs and URLs stay until you choose new media. A guest fill preset is added to the shared library. Undo restores the block and does not remove that preset.', 'marine-blocks' ) }
 			</p>
 			{ notice && (
 				<Notice isDismissible={ false } status={ notice.status }>
@@ -288,14 +288,14 @@ export function StepSliderTransferPanel( {
 			) }
 			<TextareaControl
 				disabled={ busy }
-				label={ __( 'Step Slider JSON', 'skvn-marine-blocks' ) }
+				label={ __( 'Step Slider JSON', 'marine-blocks' ) }
 				onChange={ setText }
 				rows={ 10 }
 				value={ text }
 			/>
 			<div style={ { display: 'flex', gap: 8 } }>
 				<Button disabled={ busy || confirming } onClick={ onExport } variant="secondary">
-					{ __( 'Export', 'skvn-marine-blocks' ) }
+					{ __( 'Export', 'marine-blocks' ) }
 				</Button>
 				{ ! confirming && (
 					<Button
@@ -306,21 +306,21 @@ export function StepSliderTransferPanel( {
 						} }
 						variant="secondary"
 					>
-						{ __( 'Import', 'skvn-marine-blocks' ) }
+						{ __( 'Import', 'marine-blocks' ) }
 					</Button>
 				) }
 			</div>
 			{ confirming && (
 				<div>
 					<p>
-						{ __( 'Replace this Step Slider with the JSON in the box? Undo restores the block. A preset added to the library stays until you delete it in the Plugin tab.', 'skvn-marine-blocks' ) }
+						{ __( 'Replace this Step Slider with the JSON in the box? Undo restores the block. A preset added to the library stays until you delete it in the Plugin tab.', 'marine-blocks' ) }
 					</p>
 					<div style={ { display: 'flex', gap: 8 } }>
 						<Button disabled={ busy } onClick={ onReplace } variant="primary">
-							{ __( 'Replace', 'skvn-marine-blocks' ) }
+							{ __( 'Replace', 'marine-blocks' ) }
 						</Button>
 						<Button disabled={ busy } onClick={ () => setConfirming( false ) } variant="tertiary">
-							{ __( 'Keep', 'skvn-marine-blocks' ) }
+							{ __( 'Keep', 'marine-blocks' ) }
 						</Button>
 					</div>
 				</div>

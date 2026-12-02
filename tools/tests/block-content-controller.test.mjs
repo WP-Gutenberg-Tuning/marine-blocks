@@ -6,7 +6,7 @@ import { createRequire, stripTypeScriptTypes } from 'node:module';
 import vm from 'node:vm';
 import test from 'node:test';
 
-const root = new URL( '../../wp-content/plugins/skvn-marine-blocks/', import.meta.url );
+const root = new URL( '../../wp-content/plugins/marine-blocks/', import.meta.url );
 const { JSDOM } = createRequire( new URL( 'package.json', root ) )( 'jsdom' );
 const dom = new JSDOM( '' );
 const files = [ 'types', 'inline-html', 'fields', 'validation', 'plan', 'transport', 'editor-guard', 'controller' ];
@@ -19,7 +19,7 @@ function executable( name ) {
 const source = files.map( executable ).join( '\n' );
 const clone = value => JSON.parse( JSON.stringify( value ) );
 const paragraph = ( content, clientId = 'p' ) => ( { name: 'core/paragraph', clientId, attributes: { content }, innerBlocks: [] } );
-const slide = ( children = [ paragraph( 'Old' ) ] ) => ( { name: 'skvn-marine/slide', clientId: 's', attributes: {}, innerBlocks: children } );
+const slide = ( children = [ paragraph( 'Old' ) ] ) => ( { name: 'marine-blocks/slide', clientId: 's', attributes: {}, innerBlocks: children } );
 const textFor = tree => '<!-- wp:fixture -->' + JSON.stringify( tree );
 class RichTextData {
 	constructor( html ) { this.html = html; }

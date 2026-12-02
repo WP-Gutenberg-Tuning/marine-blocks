@@ -11,11 +11,11 @@ import { resolveSelect } from '@wordpress/data';
 export function collectionTaxonomies(
 	blockName: string
 ): { categories: string; tags: string } | null {
-	if ( blockName === 'skvn-marine/product-collection' ) {
+	if ( blockName === 'marine-blocks/product-collection' ) {
 		return { categories: 'product_cat', tags: 'product_tag' };
 	}
 
-	if ( blockName === 'skvn-marine/post-collection' ) {
+	if ( blockName === 'marine-blocks/post-collection' ) {
 		return { categories: 'category', tags: 'post_tag' };
 	}
 

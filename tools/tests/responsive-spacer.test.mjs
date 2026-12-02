@@ -5,7 +5,7 @@ import { stripTypeScriptTypes } from 'node:module';
 import vm from 'node:vm';
 import test from 'node:test';
 
-const root = new URL('../../wp-content/plugins/skvn-marine-blocks/', import.meta.url);
+const root = new URL('../../wp-content/plugins/marine-blocks/', import.meta.url);
 function executable(path) {
   return stripTypeScriptTypes(readFileSync(new URL(path, root), 'utf8').replace(/^import .*;\r?\n/gm, '').replace(/export /g, ''));
 }

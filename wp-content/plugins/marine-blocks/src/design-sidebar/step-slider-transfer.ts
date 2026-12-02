@@ -12,7 +12,7 @@ import {
 	PROCESS_STRIP_SLUG,
 } from '../step-slide/fill-preset';
 
-export const STEP_SLIDER_EXPORT_SCHEMA = 'skvn-marine/step-slider-export';
+export const STEP_SLIDER_EXPORT_SCHEMA = 'marine-blocks/step-slider-export';
 
 const SCHEMA_VERSION = 1;
 const MAX_SLIDES = 8;
@@ -387,7 +387,7 @@ export function buildStepSliderExport(
 	slider: TransferBlock | null | undefined,
 	library: StepSliderExportLibrary
 ): BuildStepSliderExportResult {
-	if ( ! slider || slider.name !== 'skvn-marine/step-slider' ) {
+	if ( ! slider || slider.name !== 'marine-blocks/step-slider' ) {
 		return { ok: false, error: 'not-step-slider' };
 	}
 
@@ -402,7 +402,7 @@ export function buildStepSliderExport(
 	const slides: StepSliderExportSlide[] = [];
 	const inner = Array.isArray( slider.innerBlocks ) ? slider.innerBlocks : [];
 	for ( const block of inner ) {
-		if ( ! block || block.name !== 'skvn-marine/step-slide' ) {
+		if ( ! block || block.name !== 'marine-blocks/step-slide' ) {
 			continue;
 		}
 		const rawSlide = isRecord( block.attributes ) ? block.attributes : {};

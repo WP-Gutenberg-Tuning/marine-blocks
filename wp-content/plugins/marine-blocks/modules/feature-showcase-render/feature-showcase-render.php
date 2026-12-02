@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param string $default Default value.
  * @return string
  */
-function skvn_marine_blocks_normalize_feature_showcase_choice( $value, $allowed, $default ) {
+function marine_blocks_normalize_feature_showcase_choice( $value, $allowed, $default ) {
 	$value = is_string( $value ) ? $value : '';
 
 	return in_array( $value, $allowed, true ) ? $value : $default;
@@ -29,7 +29,7 @@ function skvn_marine_blocks_normalize_feature_showcase_choice( $value, $allowed,
  * @param mixed $item Raw item attributes.
  * @return array<string,mixed>|null
  */
-function skvn_marine_blocks_normalize_feature_showcase_item( $item ) {
+function marine_blocks_normalize_feature_showcase_item( $item ) {
 	if ( ! is_array( $item ) ) {
 		return null;
 	}
@@ -54,13 +54,13 @@ function skvn_marine_blocks_normalize_feature_showcase_item( $item ) {
  * @param array $attributes Raw block attributes.
  * @return array<string,mixed>
  */
-function skvn_marine_blocks_get_feature_showcase_attributes( $attributes ) {
+function marine_blocks_get_feature_showcase_attributes( $attributes ) {
 	$attributes = is_array( $attributes ) ? $attributes : array();
 	$items      = array();
 
 	if ( isset( $attributes['items'] ) && is_array( $attributes['items'] ) ) {
 		foreach ( $attributes['items'] as $item ) {
-			$normalized = skvn_marine_blocks_normalize_feature_showcase_item( $item );
+			$normalized = marine_blocks_normalize_feature_showcase_item( $item );
 
 			if ( null !== $normalized ) {
 				$items[] = $normalized;
@@ -77,33 +77,33 @@ function skvn_marine_blocks_get_feature_showcase_attributes( $attributes ) {
 	}
 
 	return array(
-		'desktopLayout'   => skvn_marine_blocks_normalize_feature_showcase_choice(
+		'desktopLayout'   => marine_blocks_normalize_feature_showcase_choice(
 			$attributes['desktopLayout'] ?? 'horizontal',
 			array( 'horizontal', 'vertical' ),
 			'horizontal'
 		),
-		'mobileBehavior'  => skvn_marine_blocks_normalize_feature_showcase_choice(
+		'mobileBehavior'  => marine_blocks_normalize_feature_showcase_choice(
 			$attributes['mobileBehavior'] ?? 'accordion',
 			array( 'accordion', 'hidden' ),
 			'accordion'
 		),
-		'defaultOpen'     => skvn_marine_blocks_normalize_feature_showcase_choice(
+		'defaultOpen'     => marine_blocks_normalize_feature_showcase_choice(
 			$attributes['defaultOpen'] ?? 'last',
 			array( 'first', 'last', 'none' ),
 			'last'
 		),
-		'gradientPreset'  => skvn_marine_blocks_normalize_feature_showcase_choice(
+		'gradientPreset'  => marine_blocks_normalize_feature_showcase_choice(
 			$attributes['gradientPreset'] ?? '',
 			array( '', 'deep-navy', 'marine-teal', 'fresh-sky' ),
 			''
 		),
-		'labelRotation'   => skvn_marine_blocks_normalize_feature_showcase_choice(
+		'labelRotation'   => marine_blocks_normalize_feature_showcase_choice(
 			$attributes['labelRotation'] ?? 'default',
 			array( 'default', '180' ),
 			'default'
 		),
 		'outerRadius'     => $outer_radius,
-		'interactionMode' => skvn_marine_blocks_normalize_feature_showcase_choice(
+		'interactionMode' => marine_blocks_normalize_feature_showcase_choice(
 			$attributes['interactionMode'] ?? 'hover',
 			array( 'hover', 'autoplay' ),
 			'hover'
@@ -119,7 +119,7 @@ function skvn_marine_blocks_get_feature_showcase_attributes( $attributes ) {
  * @param array<string,mixed> $attributes Normalized attributes.
  * @return string
  */
-function skvn_marine_blocks_get_feature_showcase_class_name( $attributes ) {
+function marine_blocks_get_feature_showcase_class_name( $attributes ) {
 	$classes = array(
 		'skvn-feature-showcase',
 		'skvn-feature-showcase--' . $attributes['desktopLayout'],
@@ -145,7 +145,7 @@ function skvn_marine_blocks_get_feature_showcase_class_name( $attributes ) {
  * @param string $default_open Default open mode.
  * @return bool
  */
-function skvn_marine_blocks_feature_showcase_is_initially_open( $index, $item_count, $default_open ) {
+function marine_blocks_feature_showcase_is_initially_open( $index, $item_count, $default_open ) {
 	if ( 'first' === $default_open ) {
 		return 0 === $index;
 	}
@@ -163,7 +163,7 @@ function skvn_marine_blocks_feature_showcase_is_initially_open( $index, $item_co
  * @param array<string,mixed> $item Normalized panel item.
  * @return string
  */
-function skvn_marine_blocks_render_feature_showcase_image( $item ) {
+function marine_blocks_render_feature_showcase_image( $item ) {
 	$image_id = absint( $item['imageId'] );
 
 	if ( 0 === $image_id ) {
@@ -194,15 +194,15 @@ function skvn_marine_blocks_render_feature_showcase_image( $item ) {
  * @param string $content    Saved block content (unused for dynamic render).
  * @return string
  */
-function skvn_marine_blocks_render_feature_showcase( $attributes, $content ) {
+function marine_blocks_render_feature_showcase( $attributes, $content ) {
 	unset( $content );
 
-	$attributes = skvn_marine_blocks_get_feature_showcase_attributes( $attributes );
+	$attributes = marine_blocks_get_feature_showcase_attributes( $attributes );
 	$items      = $attributes['items'];
 	$item_count = count( $items );
 
 	$wrapper_attributes = array(
-		'class'                  => skvn_marine_blocks_get_feature_showcase_class_name( $attributes ),
+		'class'                  => marine_blocks_get_feature_showcase_class_name( $attributes ),
 		'data-skvn-autoplay-delay' => (string) $attributes['autoplayDelay'],
 		'data-skvn-interaction'  => $attributes['interactionMode'],
 	);
@@ -218,7 +218,7 @@ function skvn_marine_blocks_render_feature_showcase( $attributes, $content ) {
 			<?php foreach ( $items as $index => $item ) : ?>
 				<details
 					class="skvn-feature-showcase__item"
-					<?php echo skvn_marine_blocks_feature_showcase_is_initially_open( $index, $item_count, $attributes['defaultOpen'] ) ? 'open' : ''; ?>
+					<?php echo marine_blocks_feature_showcase_is_initially_open( $index, $item_count, $attributes['defaultOpen'] ) ? 'open' : ''; ?>
 				>
 					<summary class="skvn-feature-showcase__summary">
 						<span class="skvn-feature-showcase__index"><?php echo esc_html( str_pad( (string) ( $index + 1 ), 2, '0', STR_PAD_LEFT ) ); ?></span>
@@ -226,7 +226,7 @@ function skvn_marine_blocks_render_feature_showcase( $attributes, $content ) {
 					</summary>
 					<div class="skvn-feature-showcase__body">
 						<?php
-						$image_html = skvn_marine_blocks_render_feature_showcase_image( $item );
+						$image_html = marine_blocks_render_feature_showcase_image( $item );
 						if ( '' !== $image_html ) {
 							echo $image_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_get_attachment_image()
 						}
@@ -243,7 +243,7 @@ function skvn_marine_blocks_render_feature_showcase( $attributes, $content ) {
 								>
 									<?php echo esc_html( $item['linkText'] ); ?>
 									<?php if ( '_blank' === $item['linkTarget'] ) : ?>
-										<span class="screen-reader-text"><?php echo esc_html__( ' (opens in a new tab)', 'skvn-marine-blocks' ); ?></span>
+										<span class="screen-reader-text"><?php echo esc_html__( ' (opens in a new tab)', 'marine-blocks' ); ?></span>
 									<?php endif; ?>
 								</a>
 							<?php endif; ?>

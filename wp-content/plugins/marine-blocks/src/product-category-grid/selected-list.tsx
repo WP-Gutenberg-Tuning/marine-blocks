@@ -57,10 +57,10 @@ export function SelectedCategoryList( {
 		return (
 			<div className="skvn-category-selection">
 				<p className="skvn-category-selection__empty">
-					{ __( 'No categories selected yet.', 'skvn-marine-blocks' ) }
+					{ __( 'No categories selected yet.', 'marine-blocks' ) }
 				</p>
 				<Button onClick={ onPickerOpen } variant="primary">
-					{ __( 'Add categories', 'skvn-marine-blocks' ) }
+					{ __( 'Add categories', 'marine-blocks' ) }
 				</Button>
 			</div>
 		);
@@ -75,7 +75,7 @@ export function SelectedCategoryList( {
 						? record.name
 						: sprintf(
 								/* translators: %d: category term ID. */
-								__( 'Category #%d', 'skvn-marine-blocks' ),
+								__( 'Category #%d', 'marine-blocks' ),
 								item.termId
 						  );
 					const expanded = expandedTermId === item.termId;
@@ -103,7 +103,7 @@ export function SelectedCategoryList( {
 								<span
 									aria-label={ __(
 										'Reorder category: drag, or press the up and down arrow keys',
-										'skvn-marine-blocks'
+										'marine-blocks'
 									) }
 									className="skvn-category-selection__handle"
 									draggable
@@ -126,7 +126,7 @@ export function SelectedCategoryList( {
 									} }
 									role="button"
 									tabIndex={ 0 }
-									title={ __( 'Drag to reorder', 'skvn-marine-blocks' ) }
+									title={ __( 'Drag to reorder', 'marine-blocks' ) }
 								>
 									⠿
 								</span>
@@ -142,19 +142,19 @@ export function SelectedCategoryList( {
 									) }
 									{ record && record.count < 1 && (
 										<span className="skvn-category-selection__badge">
-											{ __( 'Hidden — no products', 'skvn-marine-blocks' ) }
+											{ __( 'Hidden — no products', 'marine-blocks' ) }
 										</span>
 									) }
 									{ ! record && (
 										<span className="skvn-category-selection__badge">
-											{ __( 'Missing category', 'skvn-marine-blocks' ) }
+											{ __( 'Missing category', 'marine-blocks' ) }
 										</span>
 									) }
 								</span>
 
 								<span className="skvn-category-selection__tools">
 									<Button
-										aria-label={ __( 'Move up', 'skvn-marine-blocks' ) }
+										aria-label={ __( 'Move up', 'marine-blocks' ) }
 										disabled={ index === 0 }
 										onClick={ () => move( index, index - 1 ) }
 										size="small"
@@ -163,7 +163,7 @@ export function SelectedCategoryList( {
 										↑
 									</Button>
 									<Button
-										aria-label={ __( 'Move down', 'skvn-marine-blocks' ) }
+										aria-label={ __( 'Move down', 'marine-blocks' ) }
 										disabled={ index === items.length - 1 }
 										onClick={ () => move( index, index + 1 ) }
 										size="small"
@@ -180,7 +180,7 @@ export function SelectedCategoryList( {
 									size="small"
 									variant="link"
 								>
-									{ __( 'Category details', 'skvn-marine-blocks' ) }
+									{ __( 'Category details', 'marine-blocks' ) }
 								</Button>
 								<Button
 									onClick={ () =>
@@ -190,22 +190,22 @@ export function SelectedCategoryList( {
 									variant="link"
 								>
 									{ expanded
-										? __( 'Hide link', 'skvn-marine-blocks' )
-										: __( 'Link', 'skvn-marine-blocks' ) }
+										? __( 'Hide link', 'marine-blocks' )
+										: __( 'Link', 'marine-blocks' ) }
 								</Button>
 								<Button
 									onClick={ () => removeItem( item.termId ) }
 									size="small"
 									variant="link"
 								>
-									{ __( 'Remove', 'skvn-marine-blocks' ) }
+									{ __( 'Remove', 'marine-blocks' ) }
 								</Button>
 							</div>
 
 							{ expanded && (
 								<div className="skvn-category-selection__link">
 									<SelectControl
-										label={ __( 'Destination', 'skvn-marine-blocks' ) }
+										label={ __( 'Destination', 'marine-blocks' ) }
 										onChange={ ( destination ) =>
 											updateItem( item.termId, {
 												destination: destination === 'custom' ? 'custom' : 'archive',
@@ -218,9 +218,9 @@ export function SelectedCategoryList( {
 										<TextControl
 											help={ __(
 												'Custom links still respect the hide-empty rule: a category without catalog products stays hidden.',
-												'skvn-marine-blocks'
+												'marine-blocks'
 											) }
-											label={ __( 'Custom URL', 'skvn-marine-blocks' ) }
+											label={ __( 'Custom URL', 'marine-blocks' ) }
 											onChange={ ( customUrl ) =>
 												updateItem( item.termId, { customUrl } )
 											}
@@ -236,7 +236,7 @@ export function SelectedCategoryList( {
 			</ol>
 
 			<Button onClick={ onPickerOpen } variant="secondary">
-				{ __( 'Add categories', 'skvn-marine-blocks' ) }
+				{ __( 'Add categories', 'marine-blocks' ) }
 			</Button>
 		</div>
 	);

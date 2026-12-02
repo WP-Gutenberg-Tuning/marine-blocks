@@ -8,7 +8,7 @@ import vm from 'node:vm';
 import test from 'node:test';
 
 const pluginSrc = new URL(
-	'../../wp-content/plugins/skvn-marine-blocks/src/step-slide/',
+	'../../wp-content/plugins/marine-blocks/src/step-slide/',
 	import.meta.url,
 );
 const presetSource = stripTypeScriptTypes(

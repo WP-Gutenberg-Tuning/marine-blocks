@@ -2,7 +2,7 @@
 /**
  * Loading screen renderer (preloader / splash / brand bar).
  *
- * Đọc cấu hình từ plugin getter skvn_marine_blocks_get_preloader() (bọc
+ * Đọc cấu hình từ plugin getter marine_blocks_get_preloader() (bọc
  * function_exists → plugin off thì dùng default theme). Màu lấy từ theme.json
  * palette/gradient, resolve sang giá trị literal để inline CSS không phụ thuộc
  * thứ tự load của global styles.
@@ -37,8 +37,8 @@ function skvn_marine_preloader_config() {
 		return $resolved;
 	}
 
-	$cfg = function_exists( 'skvn_marine_blocks_get_preloader' )
-		? skvn_marine_blocks_get_preloader()
+	$cfg = function_exists( 'marine_blocks_get_preloader' )
+		? marine_blocks_get_preloader()
 		: array(
 			'type'               => 'preloader',
 			'scope'              => 'front',
@@ -118,8 +118,8 @@ function skvn_marine_preloader_is_sensitive_route() {
  * @return bool
  */
 function skvn_marine_preloader_transition_eligible() {
-	$raw = function_exists( 'skvn_marine_blocks_get_preloader' )
-		? skvn_marine_blocks_get_preloader()
+	$raw = function_exists( 'marine_blocks_get_preloader' )
+		? marine_blocks_get_preloader()
 		: array( 'page_transition' => 'none' );
 
 	if ( 'fade' !== ( $raw['page_transition'] ?? 'none' ) ) {
@@ -205,8 +205,8 @@ function skvn_marine_preloader_transition_head() {
 		return;
 	}
 
-	$raw = function_exists( 'skvn_marine_blocks_get_preloader' )
-		? skvn_marine_blocks_get_preloader()
+	$raw = function_exists( 'marine_blocks_get_preloader' )
+		? marine_blocks_get_preloader()
 		: array();
 	$duration = (int) ( $raw['page_transition_duration'] ?? 180 );
 	$duration = max( 100, min( 400, $duration ) );
@@ -628,8 +628,8 @@ function skvn_marine_preloader_bootstrap_js( $cfg, $hasOverlay, $transitionEligi
  * @return void
  */
 function skvn_marine_preloader_markup() {
-	$raw = function_exists( 'skvn_marine_blocks_get_preloader' )
-		? skvn_marine_blocks_get_preloader()
+	$raw = function_exists( 'marine_blocks_get_preloader' )
+		? marine_blocks_get_preloader()
 		: array( 'page_transition' => 'none', 'smooth_initial_loading' => false );
 	$cfg = skvn_marine_preloader_config(); // false or resolved config
 	$transitionEligible = skvn_marine_preloader_transition_eligible();

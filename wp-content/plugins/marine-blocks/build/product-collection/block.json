@@ -1,13 +1,13 @@
 {
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
-  "name": "skvn-marine/product-collection",
+  "name": "marine-blocks/product-collection",
   "version": "1.4.0",
   "title": "SKVN Product Collection",
   "category": "skvn-marine",
   "icon": "products",
   "description": "Dynamic SKVN product grid or carousel collection.",
-  "textdomain": "skvn-marine-blocks",
+  "textdomain": "marine-blocks",
   "attributes": {
     "layout": {
       "type": "string",

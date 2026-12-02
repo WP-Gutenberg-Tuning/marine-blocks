@@ -54,10 +54,10 @@ function colorOptions() {
 
 /** Icon options for the description alignment control (plan 061 §3.2). */
 const DESCRIPTION_ALIGNMENT_OPTIONS = [
-	{ value: 'left', label: __( 'Left', 'skvn-marine-blocks' ), icon: alignLeft },
-	{ value: 'center', label: __( 'Center', 'skvn-marine-blocks' ), icon: alignCenter },
-	{ value: 'right', label: __( 'Right', 'skvn-marine-blocks' ), icon: alignRight },
-	{ value: 'justify', label: __( 'Justify', 'skvn-marine-blocks' ), icon: alignJustify },
+	{ value: 'left', label: __( 'Left', 'marine-blocks' ), icon: alignLeft },
+	{ value: 'center', label: __( 'Center', 'marine-blocks' ), icon: alignCenter },
+	{ value: 'right', label: __( 'Right', 'marine-blocks' ), icon: alignRight },
+	{ value: 'justify', label: __( 'Justify', 'marine-blocks' ), icon: alignJustify },
 ] as const;
 
 /**
@@ -132,15 +132,15 @@ export function CategoryDesignControls( {
 				<>
 					<ToggleControl
 						checked={ attributes.showImage !== false }
-						label={ __( 'Show category image', 'skvn-marine-blocks' ) }
+						label={ __( 'Show category image', 'marine-blocks' ) }
 						onChange={ ( showImage ) => setAttributes( { showImage } ) }
 					/>
 					<SelectControl
 						help={ __(
 							'The 1:1 frame keeps every card the same height. Contain never crops; Cover fills the frame.',
-							'skvn-marine-blocks'
+							'marine-blocks'
 						) }
-						label={ __( 'Image fit', 'skvn-marine-blocks' ) }
+						label={ __( 'Image fit', 'marine-blocks' ) }
 						onChange={ ( mediaFit ) =>
 							setAttributes( {
 								mediaFit: mediaFit === 'cover' ? 'cover' : 'contain',
@@ -150,7 +150,7 @@ export function CategoryDesignControls( {
 						value={ attributes.mediaFit || 'contain' }
 					/>
 					<SelectControl
-						label={ __( 'Card background', 'skvn-marine-blocks' ) }
+						label={ __( 'Card background', 'marine-blocks' ) }
 						onChange={ ( cardBackground ) => setAttributes( { cardBackground } ) }
 						options={ colorOptions().filter(
 							( option ) =>
@@ -160,7 +160,7 @@ export function CategoryDesignControls( {
 						value={ attributes.cardBackground || '' }
 					/>
 					<SelectControl
-						label={ __( 'Card corner radius', 'skvn-marine-blocks' ) }
+						label={ __( 'Card corner radius', 'marine-blocks' ) }
 						onChange={ ( cardRadius ) =>
 							setAttributes( {
 								cardRadius: cardRadius as CategoryGridAttributes['cardRadius'],
@@ -170,7 +170,7 @@ export function CategoryDesignControls( {
 						value={ attributes.cardRadius || 'md' }
 					/>
 					<SelectControl
-						label={ __( 'Card padding', 'skvn-marine-blocks' ) }
+						label={ __( 'Card padding', 'marine-blocks' ) }
 						onChange={ ( cardPadding ) =>
 							setAttributes( {
 								cardPadding: cardPadding as CategoryGridAttributes['cardPadding'],
@@ -180,7 +180,7 @@ export function CategoryDesignControls( {
 						value={ attributes.cardPadding || 'md' }
 					/>
 					<SelectControl
-						label={ __( 'Card shadow', 'skvn-marine-blocks' ) }
+						label={ __( 'Card shadow', 'marine-blocks' ) }
 						onChange={ ( cardShadow ) =>
 							setAttributes( {
 								cardShadow: cardShadow as CategoryGridAttributes['cardShadow'],
@@ -196,23 +196,23 @@ export function CategoryDesignControls( {
 				<>
 					<ToggleControl
 						checked={ attributes.showName !== false }
-						label={ __( 'Show category name', 'skvn-marine-blocks' ) }
+						label={ __( 'Show category name', 'marine-blocks' ) }
 						onChange={ ( showName ) => setAttributes( { showName } ) }
 					/>
 					<SelectControl
-						label={ __( 'Name color', 'skvn-marine-blocks' ) }
+						label={ __( 'Name color', 'marine-blocks' ) }
 						onChange={ ( nameColor ) => setAttributes( { nameColor } ) }
 						options={ colorOptions() }
 						value={ attributes.nameColor || '' }
 					/>
 					<SelectControl
-						label={ __( 'Name font family', 'skvn-marine-blocks' ) }
+						label={ __( 'Name font family', 'marine-blocks' ) }
 						onChange={ ( nameFontFamily ) => setAttributes( { nameFontFamily } ) }
 						options={ FONT_FAMILY_OPTIONS }
 						value={ attributes.nameFontFamily || '' }
 					/>
 					<SelectControl
-						label={ __( 'Name size', 'skvn-marine-blocks' ) }
+						label={ __( 'Name size', 'marine-blocks' ) }
 						onChange={ ( nameFontSize ) => setAttributes( { nameFontSize } ) }
 						options={ NAME_SIZE_OPTIONS }
 						value={ attributes.nameFontSize || '' }
@@ -224,21 +224,21 @@ export function CategoryDesignControls( {
 				<>
 					<ToggleControl
 						checked={ attributes.showDescription === true }
-						label={ __( 'Show description', 'skvn-marine-blocks' ) }
+						label={ __( 'Show description', 'marine-blocks' ) }
 						onChange={ ( showDescription ) => setAttributes( { showDescription } ) }
 					/>
 					<ToggleControl
 						checked={ attributes.showCount === true }
-						label={ __( 'Show product count', 'skvn-marine-blocks' ) }
+						label={ __( 'Show product count', 'marine-blocks' ) }
 						onChange={ ( showCount ) => setAttributes( { showCount } ) }
 					/>
 					<ToggleControl
 						checked={ attributes.showPath === true }
 						help={ __(
 							'Shows the parent categories above the name, which helps distinguish categories with the same name.',
-							'skvn-marine-blocks'
+							'marine-blocks'
 						) }
-						label={ __( 'Show parent path', 'skvn-marine-blocks' ) }
+						label={ __( 'Show parent path', 'marine-blocks' ) }
 						onChange={ ( showPath ) => setAttributes( { showPath } ) }
 					/>
 					<BaseControl
@@ -247,10 +247,10 @@ export function CategoryDesignControls( {
 								? undefined
 								: __(
 									'Enable the description to adjust its alignment.',
-									'skvn-marine-blocks'
+									'marine-blocks'
 								)
 						}
-						label={ __( 'Description alignment', 'skvn-marine-blocks' ) }
+						label={ __( 'Description alignment', 'marine-blocks' ) }
 					>
 						<ButtonGroup>
 							{ DESCRIPTION_ALIGNMENT_OPTIONS.map( ( option ) => (
@@ -273,13 +273,13 @@ export function CategoryDesignControls( {
 						</ButtonGroup>
 					</BaseControl>
 					<SelectControl
-						label={ __( 'Details color', 'skvn-marine-blocks' ) }
+						label={ __( 'Details color', 'marine-blocks' ) }
 						onChange={ ( detailsColor ) => setAttributes( { detailsColor } ) }
 						options={ colorOptions() }
 						value={ attributes.detailsColor || '' }
 					/>
 					<SelectControl
-						label={ __( 'Details size', 'skvn-marine-blocks' ) }
+						label={ __( 'Details size', 'marine-blocks' ) }
 						onChange={ ( detailsFontSize ) => setAttributes( { detailsFontSize } ) }
 						options={ DETAILS_SIZE_OPTIONS }
 						value={ attributes.detailsFontSize || '' }
@@ -293,15 +293,15 @@ export function CategoryDesignControls( {
 						checked={ showCta }
 						help={ __(
 							'The card is one link: the label shares the card destination and tab stop.',
-							'skvn-marine-blocks'
+							'marine-blocks'
 						) }
-						label={ __( 'Show call to action', 'skvn-marine-blocks' ) }
+						label={ __( 'Show call to action', 'marine-blocks' ) }
 						onChange={ ( nextShowCta ) => setAttributes( { showCta: nextShowCta } ) }
 					/>
 					{ showCta && (
 						<>
 							<SelectControl
-								label={ __( 'Button width', 'skvn-marine-blocks' ) }
+								label={ __( 'Button width', 'marine-blocks' ) }
 								onChange={ ( next ) => {
 									if ( next === 'custom' && attributes.actionWidthPercent === undefined ) {
 										// First switch to Custom seeds the percent input (plan 061 §3.3).
@@ -320,7 +320,7 @@ export function CategoryDesignControls( {
 							/>
 							{ widthMode === 'custom' && (
 								<BoundedNumberControl
-									label={ __( 'Width', 'skvn-marine-blocks' ) }
+									label={ __( 'Width', 'marine-blocks' ) }
 									max={ 100 }
 									min={ 1 }
 									onChange={ ( actionWidthPercent ) =>
@@ -340,11 +340,11 @@ export function CategoryDesignControls( {
 									widthMode === 'full'
 										? __(
 											'Full-width buttons fill the content area.',
-											'skvn-marine-blocks'
+											'marine-blocks'
 										)
 										: undefined
 								}
-								label={ __( 'Button alignment', 'skvn-marine-blocks' ) }
+								label={ __( 'Button alignment', 'marine-blocks' ) }
 								onChange={ ( next ) =>
 									setAttributes( { actionAlign: resolveActionAlign( next ) } )
 								}
@@ -352,7 +352,7 @@ export function CategoryDesignControls( {
 								value={ actionAlign }
 							/>
 							<SelectControl
-								label={ __( 'Button corners', 'skvn-marine-blocks' ) }
+								label={ __( 'Button corners', 'marine-blocks' ) }
 								onChange={ ( next ) => {
 									if ( next === 'custom' && attributes.actionRadiusPx === undefined ) {
 										// First switch to Custom seeds the radius input (plan 061 §3.3).
@@ -371,7 +371,7 @@ export function CategoryDesignControls( {
 							/>
 							{ radiusMode === 'custom' && (
 								<BoundedNumberControl
-									label={ __( 'Corner radius', 'skvn-marine-blocks' ) }
+									label={ __( 'Corner radius', 'marine-blocks' ) }
 									max={ 100 }
 									min={ 0 }
 									onChange={ ( actionRadiusPx ) =>
@@ -388,9 +388,9 @@ export function CategoryDesignControls( {
 							<SelectControl
 								help={ __(
 									'Follow content keeps the button right after the text; Align to bottom pushes it to the bottom edge of the card.',
-									'skvn-marine-blocks'
+									'marine-blocks'
 								) }
-								label={ __( 'Button placement', 'skvn-marine-blocks' ) }
+								label={ __( 'Button placement', 'marine-blocks' ) }
 								onChange={ ( next ) =>
 									setAttributes( {
 										actionPlacement: resolveActionPlacement( next ),
@@ -400,7 +400,7 @@ export function CategoryDesignControls( {
 								value={ placement }
 							/>
 							<SelectControl
-								label={ __( 'Spacing above button', 'skvn-marine-blocks' ) }
+								label={ __( 'Spacing above button', 'marine-blocks' ) }
 								onChange={ ( next ) => {
 									if ( next === 'custom' ) {
 										// First switch to Custom seeds the gap input (plan 061 §3.3).
@@ -419,7 +419,7 @@ export function CategoryDesignControls( {
 							/>
 							{ gapCustom && (
 								<BoundedNumberControl
-									label={ __( 'Spacing', 'skvn-marine-blocks' ) }
+									label={ __( 'Spacing', 'marine-blocks' ) }
 									max={ 128 }
 									min={ 0 }
 									onChange={ ( actionGapPx ) => setAttributes( { actionGapPx } ) }
@@ -427,7 +427,7 @@ export function CategoryDesignControls( {
 								/>
 							) }
 							<SelectControl
-								label={ __( 'Button background', 'skvn-marine-blocks' ) }
+								label={ __( 'Button background', 'marine-blocks' ) }
 								onChange={ ( actionBackgroundColor ) =>
 									setAttributes( { actionBackgroundColor } )
 								}
@@ -435,13 +435,13 @@ export function CategoryDesignControls( {
 								value={ attributes.actionBackgroundColor || '' }
 							/>
 							<SelectControl
-								label={ __( 'Button text color', 'skvn-marine-blocks' ) }
+								label={ __( 'Button text color', 'marine-blocks' ) }
 								onChange={ ( actionTextColor ) => setAttributes( { actionTextColor } ) }
 								options={ colorOptions() }
 								value={ attributes.actionTextColor || '' }
 							/>
 							<SelectControl
-								label={ __( 'Button hover background', 'skvn-marine-blocks' ) }
+								label={ __( 'Button hover background', 'marine-blocks' ) }
 								onChange={ ( actionHoverBackgroundColor ) =>
 									setAttributes( { actionHoverBackgroundColor } )
 								}
@@ -449,7 +449,7 @@ export function CategoryDesignControls( {
 								value={ attributes.actionHoverBackgroundColor || '' }
 							/>
 							<SelectControl
-								label={ __( 'Button hover text', 'skvn-marine-blocks' ) }
+								label={ __( 'Button hover text', 'marine-blocks' ) }
 								onChange={ ( actionHoverTextColor ) =>
 									setAttributes( { actionHoverTextColor } )
 								}

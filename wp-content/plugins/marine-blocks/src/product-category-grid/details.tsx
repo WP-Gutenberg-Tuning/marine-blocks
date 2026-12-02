@@ -95,9 +95,9 @@ export function CategoryDetailsPanel( {
 		return (
 			<div className="skvn-category-details">
 				<Button onClick={ onClose } variant="link">
-					{ __( '← Back to selection', 'skvn-marine-blocks' ) }
+					{ __( '← Back to selection', 'marine-blocks' ) }
 				</Button>
-				<p>{ __( 'Loading category details…', 'skvn-marine-blocks' ) }</p>
+				<p>{ __( 'Loading category details…', 'marine-blocks' ) }</p>
 			</div>
 		);
 	}
@@ -146,7 +146,7 @@ export function CategoryDetailsPanel( {
 		const url = linkUrl.trim();
 
 		if ( ! url ) {
-			notify( __( 'Enter a URL for the link.', 'skvn-marine-blocks' ), 'warning' );
+			notify( __( 'Enter a URL for the link.', 'marine-blocks' ), 'warning' );
 			return;
 		}
 
@@ -169,10 +169,10 @@ export function CategoryDetailsPanel( {
 		<div className="skvn-category-details" ref={ containerRef }>
 			<div className="skvn-category-details__head">
 				<Button onClick={ onClose } variant="link">
-					{ __( '← Back to selection', 'skvn-marine-blocks' ) }
+					{ __( '← Back to selection', 'marine-blocks' ) }
 				</Button>
 				<h3 className="skvn-category-details__title">
-					{ record?.name || sprintf( __( 'Category #%d', 'skvn-marine-blocks' ), termId ) }
+					{ record?.name || sprintf( __( 'Category #%d', 'marine-blocks' ), termId ) }
 				</h3>
 				{ record && record.path.length > 1 && (
 					<p className="skvn-category-details__path">
@@ -184,7 +184,7 @@ export function CategoryDetailsPanel( {
 			<p className="skvn-category-details__scope">
 				{ __(
 					'These details belong to the category itself and are shared by every block that uses it.',
-					'skvn-marine-blocks'
+					'marine-blocks'
 				) }
 			</p>
 
@@ -192,21 +192,21 @@ export function CategoryDetailsPanel( {
 				<Notice isDismissible={ false } status="warning">
 					{ __(
 						'You can view this category, but your role is not allowed to edit its shared details.',
-						'skvn-marine-blocks'
+						'marine-blocks'
 					) }
 				</Notice>
 			) }
 
 			<div className="skvn-category-details__field">
 				<span className="skvn-category-details__label">
-					{ __( 'Thumbnail', 'skvn-marine-blocks' ) }
+					{ __( 'Thumbnail', 'marine-blocks' ) }
 				</span>
 				<div className="skvn-category-details__thumb">
 					{ imageSrc ? (
 						<img alt="" src={ imageSrc } />
 					) : (
 						<span className="skvn-category-details__thumb-empty">
-							{ __( 'WooCommerce placeholder', 'skvn-marine-blocks' ) }
+							{ __( 'WooCommerce placeholder', 'marine-blocks' ) }
 						</span>
 					) }
 				</div>
@@ -222,8 +222,8 @@ export function CategoryDetailsPanel( {
 							render={ ( { open } ) => (
 								<Button disabled={ ! draft.canEdit } onClick={ open } variant="secondary">
 									{ draft.thumbnailId
-										? __( 'Replace image', 'skvn-marine-blocks' )
-										: __( 'Select image', 'skvn-marine-blocks' ) }
+										? __( 'Replace image', 'marine-blocks' )
+										: __( 'Select image', 'marine-blocks' ) }
 								</Button>
 							) }
 							value={ draft.thumbnailId || undefined }
@@ -235,7 +235,7 @@ export function CategoryDetailsPanel( {
 							onClick={ () => setDraftThumbnail( termId, 0 ) }
 							variant="tertiary"
 						>
-							{ __( 'Remove image', 'skvn-marine-blocks' ) }
+							{ __( 'Remove image', 'marine-blocks' ) }
 						</Button>
 					) }
 				</div>
@@ -243,7 +243,7 @@ export function CategoryDetailsPanel( {
 
 			<div className="skvn-category-details__field">
 				<span className="skvn-category-details__label">
-					{ __( 'Description', 'skvn-marine-blocks' ) }
+					{ __( 'Description', 'marine-blocks' ) }
 				</span>
 				<div className="skvn-category-details__toolbar" role="toolbar">
 					<Button
@@ -252,7 +252,7 @@ export function CategoryDetailsPanel( {
 						size="small"
 						variant="tertiary"
 					>
-						{ __( 'Bold', 'skvn-marine-blocks' ) }
+						{ __( 'Bold', 'marine-blocks' ) }
 					</Button>
 					<Button
 						disabled={ ! draft.canEdit }
@@ -260,7 +260,7 @@ export function CategoryDetailsPanel( {
 						size="small"
 						variant="tertiary"
 					>
-						{ __( 'Italic', 'skvn-marine-blocks' ) }
+						{ __( 'Italic', 'marine-blocks' ) }
 					</Button>
 					<Button
 						disabled={ ! draft.canEdit }
@@ -268,25 +268,25 @@ export function CategoryDetailsPanel( {
 						size="small"
 						variant="tertiary"
 					>
-						{ __( 'Link', 'skvn-marine-blocks' ) }
+						{ __( 'Link', 'marine-blocks' ) }
 					</Button>
 				</div>
 
 				{ linkOpen && (
 					<div className="skvn-category-details__link">
 						<TextControl
-							label={ __( 'Link text', 'skvn-marine-blocks' ) }
+							label={ __( 'Link text', 'marine-blocks' ) }
 							onChange={ setLinkText }
 							value={ linkText }
 						/>
 						<TextControl
-							label={ __( 'Link URL', 'skvn-marine-blocks' ) }
+							label={ __( 'Link URL', 'marine-blocks' ) }
 							onChange={ setLinkUrl }
 							type="url"
 							value={ linkUrl }
 						/>
 						<Button onClick={ applyLink } variant="secondary">
-							{ __( 'Add link', 'skvn-marine-blocks' ) }
+							{ __( 'Add link', 'marine-blocks' ) }
 						</Button>
 					</div>
 				) }
@@ -295,10 +295,10 @@ export function CategoryDetailsPanel( {
 					disabled={ ! draft.canEdit }
 					help={ __(
 						'WordPress keeps bold, italic and links in category descriptions. Paragraphs, headings and lists are not stored.',
-						'skvn-marine-blocks'
+						'marine-blocks'
 					) }
 					hideLabelFromVision
-					label={ __( 'Category description', 'skvn-marine-blocks' ) }
+					label={ __( 'Category description', 'marine-blocks' ) }
 					onChange={ ( value ) => setDraftDescription( termId, value ) }
 					rows={ 6 }
 					value={ draft.description }
@@ -307,7 +307,7 @@ export function CategoryDetailsPanel( {
 				<p className="skvn-category-details__cards-note">
 					{ __(
 						"The saved description itself is not trimmed or stripped. Cards using this category show an excerpt or the full plain text, depending on each block's display settings.",
-						'skvn-marine-blocks'
+						'marine-blocks'
 					) }
 				</p>
 			</div>
@@ -317,14 +317,14 @@ export function CategoryDetailsPanel( {
 					<p>
 						{ __(
 							'This category was changed elsewhere while you were editing. Your draft is kept.',
-							'skvn-marine-blocks'
+							'marine-blocks'
 						) }
 					</p>
 					<Button onClick={ () => reloadConflictValue( termId ) } variant="secondary">
-						{ __( 'Reload current value', 'skvn-marine-blocks' ) }
+						{ __( 'Reload current value', 'marine-blocks' ) }
 					</Button>
 					<Button onClick={ () => keepDraftOverConflict( termId ) } variant="tertiary">
-						{ __( 'Keep my draft', 'skvn-marine-blocks' ) }
+						{ __( 'Keep my draft', 'marine-blocks' ) }
 					</Button>
 				</div>
 			) }
@@ -338,24 +338,24 @@ export function CategoryDetailsPanel( {
 			<div className="skvn-category-details__footer">
 				<span aria-live="polite" className="skvn-category-details__status">
 					{ draft.status === 'saving' || saving
-						? __( 'Saving…', 'skvn-marine-blocks' )
+						? __( 'Saving…', 'marine-blocks' )
 						: hasDirty
-						? __( 'Unsaved changes', 'skvn-marine-blocks' )
-						: __( 'No unsaved changes', 'skvn-marine-blocks' ) }
+						? __( 'Unsaved changes', 'marine-blocks' )
+						: __( 'No unsaved changes', 'marine-blocks' ) }
 				</span>
 				<Button
 					disabled={ ! draft.canEdit || ! hasDirty || saving }
 					onClick={ handleSave }
 					variant="primary"
 				>
-					{ __( 'Save category', 'skvn-marine-blocks' ) }
+					{ __( 'Save category', 'marine-blocks' ) }
 				</Button>
 				<Button
 					disabled={ ! hasDirty || saving }
 					onClick={ () => discardDraft( termId ) }
 					variant="tertiary"
 				>
-					{ __( 'Discard', 'skvn-marine-blocks' ) }
+					{ __( 'Discard', 'marine-blocks' ) }
 				</Button>
 			</div>
 		</div>

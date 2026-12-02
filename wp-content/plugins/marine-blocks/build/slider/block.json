@@ -1,13 +1,13 @@
 {
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
-  "name": "skvn-marine/slider",
+  "name": "marine-blocks/slider",
   "version": "1.4.0",
   "title": "SKVN Slider",
   "category": "skvn-marine",
   "icon": "images-alt2",
   "description": "Slider with native slide editing, a slide list and static navigation previews.",
-  "textdomain": "skvn-marine-blocks",
+  "textdomain": "marine-blocks",
   "attributes": {
     "autoplay": {
       "type": "boolean",
@@ -138,10 +138,10 @@
     }
   },
   "allowedBlocks": [
-    "skvn-marine/slide"
+    "marine-blocks/slide"
   ],
   "providesContext": {
-    "skvn-marine/sliderPreset": "preset"
+    "marine-blocks/sliderPreset": "preset"
   },
   "supports": {
     "html": false,

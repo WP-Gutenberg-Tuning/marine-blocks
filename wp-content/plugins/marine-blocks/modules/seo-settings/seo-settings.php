@@ -5,23 +5,23 @@
  * Option skvn_image_upload_seo (autoload off): enabled 0|1, prefix string.
  * A missing option reads as enabled 1 and prefix ''.
  *
- * @package skvn_marine_blocks
+ * @package marine_blocks
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const SKVN_MARINE_BLOCKS_IMAGE_UPLOAD_SEO_OPTION     = 'skvn_image_upload_seo';
-const SKVN_MARINE_BLOCKS_IMAGE_UPLOAD_SEO_PREFIX_MAX = 80;
-const SKVN_MARINE_BLOCKS_IMAGE_UPLOAD_SEO_PENDING    = '_skvn_image_upload_seo_pending';
+const MARINE_BLOCKS_IMAGE_UPLOAD_SEO_OPTION     = 'skvn_image_upload_seo';
+const MARINE_BLOCKS_IMAGE_UPLOAD_SEO_PREFIX_MAX = 80;
+const MARINE_BLOCKS_IMAGE_UPLOAD_SEO_PENDING    = '_skvn_image_upload_seo_pending';
 
-add_action( 'admin_menu', 'skvn_marine_blocks_seo_settings_menu' );
-add_action( 'admin_init', 'skvn_marine_blocks_register_seo_settings' );
-add_action( 'after_setup_theme', 'skvn_marine_blocks_remove_legacy_image_alt_action' );
-add_filter( 'wp_insert_attachment_data', 'skvn_marine_blocks_filter_image_upload_attachment_data', 10, 4 );
-add_action( 'add_attachment', 'skvn_marine_blocks_mark_image_upload_seo_pending' );
-add_filter( 'wp_generate_attachment_metadata', 'skvn_marine_blocks_apply_image_upload_seo_alt', 10, 2 );
+add_action( 'admin_menu', 'marine_blocks_seo_settings_menu' );
+add_action( 'admin_init', 'marine_blocks_register_seo_settings' );
+add_action( 'after_setup_theme', 'marine_blocks_remove_legacy_image_alt_action' );
+add_filter( 'wp_insert_attachment_data', 'marine_blocks_filter_image_upload_attachment_data', 10, 4 );
+add_action( 'add_attachment', 'marine_blocks_mark_image_upload_seo_pending' );
+add_filter( 'wp_generate_attachment_metadata', 'marine_blocks_apply_image_upload_seo_alt', 10, 2 );
 
 /**
  * Remove the theme alt callback when an older theme still registers it.
@@ -31,7 +31,7 @@ add_filter( 'wp_generate_attachment_metadata', 'skvn_marine_blocks_apply_image_u
  *
  * @return void
  */
-function skvn_marine_blocks_remove_legacy_image_alt_action() {
+function marine_blocks_remove_legacy_image_alt_action() {
 	if ( function_exists( 'skvn_marine_auto_set_image_alt_from_title' ) ) {
 		remove_action( 'add_attachment', 'skvn_marine_auto_set_image_alt_from_title' );
 	}
@@ -44,7 +44,7 @@ function skvn_marine_blocks_remove_legacy_image_alt_action() {
  *
  * @return array{enabled: int, prefix: string}
  */
-function skvn_marine_blocks_default_image_upload_seo() {
+function marine_blocks_default_image_upload_seo() {
 	return array(
 		'enabled' => 1,
 		'prefix'  => '',
@@ -56,14 +56,14 @@ function skvn_marine_blocks_default_image_upload_seo() {
  *
  * @return void
  */
-function skvn_marine_blocks_seo_settings_menu() {
+function marine_blocks_seo_settings_menu() {
 	add_submenu_page(
 		'skvn-marine',
-		esc_html__( 'SEO', 'skvn-marine-blocks' ),
-		esc_html__( 'SEO', 'skvn-marine-blocks' ),
+		esc_html__( 'SEO', 'marine-blocks' ),
+		esc_html__( 'SEO', 'marine-blocks' ),
 		'manage_options',
 		'skvn-marine-seo',
-		'skvn_marine_blocks_render_seo_settings_page'
+		'marine_blocks_render_seo_settings_page'
 	);
 }
 
@@ -76,31 +76,31 @@ function skvn_marine_blocks_seo_settings_menu() {
  *
  * @return void
  */
-function skvn_marine_blocks_register_seo_settings() {
+function marine_blocks_register_seo_settings() {
 	register_setting(
-		'skvn_marine_blocks_seo_settings',
-		SKVN_MARINE_BLOCKS_IMAGE_UPLOAD_SEO_OPTION,
+		'marine_blocks_seo_settings',
+		MARINE_BLOCKS_IMAGE_UPLOAD_SEO_OPTION,
 		array(
 			'type'              => 'array',
-			'sanitize_callback' => 'skvn_marine_blocks_sanitize_image_upload_seo',
-			'default'           => skvn_marine_blocks_default_image_upload_seo(),
+			'sanitize_callback' => 'marine_blocks_sanitize_image_upload_seo',
+			'default'           => marine_blocks_default_image_upload_seo(),
 			'show_in_rest'      => false,
 		)
 	);
 
 	add_settings_section(
-		'skvn_marine_blocks_image_upload_seo',
-		esc_html__( 'Uploaded images', 'skvn-marine-blocks' ),
+		'marine_blocks_image_upload_seo',
+		esc_html__( 'Uploaded images', 'marine-blocks' ),
 		'__return_empty_string',
 		'skvn-marine-seo-settings'
 	);
 
 	add_settings_field(
 		'enabled',
-		esc_html__( 'Fill image title and alt on upload', 'skvn-marine-blocks' ),
-		'skvn_marine_blocks_render_image_upload_seo_enabled_field',
+		esc_html__( 'Fill image title and alt on upload', 'marine-blocks' ),
+		'marine_blocks_render_image_upload_seo_enabled_field',
 		'skvn-marine-seo-settings',
-		'skvn_marine_blocks_image_upload_seo',
+		'marine_blocks_image_upload_seo',
 		array(
 			'label_for' => 'skvn-image-upload-seo-enabled',
 		)
@@ -108,10 +108,10 @@ function skvn_marine_blocks_register_seo_settings() {
 
 	add_settings_field(
 		'prefix',
-		esc_html__( 'Prefix', 'skvn-marine-blocks' ),
-		'skvn_marine_blocks_render_image_upload_seo_prefix_field',
+		esc_html__( 'Prefix', 'marine-blocks' ),
+		'marine_blocks_render_image_upload_seo_prefix_field',
 		'skvn-marine-seo-settings',
-		'skvn_marine_blocks_image_upload_seo',
+		'marine_blocks_image_upload_seo',
 		array(
 			'label_for' => 'skvn-image-upload-seo-prefix',
 		)
@@ -122,7 +122,7 @@ function skvn_marine_blocks_register_seo_settings() {
  * @param mixed $prefix Raw prefix.
  * @return string
  */
-function skvn_marine_blocks_sanitize_image_upload_prefix( $prefix ) {
+function marine_blocks_sanitize_image_upload_prefix( $prefix ) {
 	if ( ! is_string( $prefix ) ) {
 		return '';
 	}
@@ -136,7 +136,7 @@ function skvn_marine_blocks_sanitize_image_upload_prefix( $prefix ) {
  * @param string $prefix Sanitized prefix.
  * @return int
  */
-function skvn_marine_blocks_image_upload_prefix_length( $prefix ) {
+function marine_blocks_image_upload_prefix_length( $prefix ) {
 	if ( function_exists( 'mb_strlen' ) ) {
 		$length = mb_strlen( $prefix, 'UTF-8' );
 		if ( false !== $length ) {
@@ -153,7 +153,7 @@ function skvn_marine_blocks_image_upload_prefix_length( $prefix ) {
  * @param mixed $flag Raw enabled flag.
  * @return int
  */
-function skvn_marine_blocks_image_upload_seo_enabled_flag( $flag ) {
+function marine_blocks_image_upload_seo_enabled_flag( $flag ) {
 	if ( true === $flag || 1 === $flag || '1' === $flag ) {
 		return 1;
 	}
@@ -169,16 +169,16 @@ function skvn_marine_blocks_image_upload_seo_enabled_flag( $flag ) {
  *
  * @return array{enabled: int, prefix: string}
  */
-function skvn_marine_blocks_get_image_upload_seo() {
-	$stored = get_option( SKVN_MARINE_BLOCKS_IMAGE_UPLOAD_SEO_OPTION, null );
+function marine_blocks_get_image_upload_seo() {
+	$stored = get_option( MARINE_BLOCKS_IMAGE_UPLOAD_SEO_OPTION, null );
 	if ( ! is_array( $stored ) ) {
-		return skvn_marine_blocks_default_image_upload_seo();
+		return marine_blocks_default_image_upload_seo();
 	}
 
-	$prefix = isset( $stored['prefix'] ) ? skvn_marine_blocks_sanitize_image_upload_prefix( $stored['prefix'] ) : '';
+	$prefix = isset( $stored['prefix'] ) ? marine_blocks_sanitize_image_upload_prefix( $stored['prefix'] ) : '';
 
 	return array(
-		'enabled' => skvn_marine_blocks_image_upload_seo_enabled_flag( isset( $stored['enabled'] ) ? $stored['enabled'] : 0 ),
+		'enabled' => marine_blocks_image_upload_seo_enabled_flag( isset( $stored['enabled'] ) ? $stored['enabled'] : 0 ),
 		'prefix'  => $prefix,
 	);
 }
@@ -189,9 +189,9 @@ function skvn_marine_blocks_get_image_upload_seo() {
  * @param string $prefix Stored prefix, already sanitized.
  * @return string
  */
-function skvn_marine_blocks_image_upload_prefix_for_use( $prefix ) {
-	$prefix = skvn_marine_blocks_sanitize_image_upload_prefix( wp_unslash( $prefix ) );
-	if ( skvn_marine_blocks_image_upload_prefix_length( $prefix ) > SKVN_MARINE_BLOCKS_IMAGE_UPLOAD_SEO_PREFIX_MAX ) {
+function marine_blocks_image_upload_prefix_for_use( $prefix ) {
+	$prefix = marine_blocks_sanitize_image_upload_prefix( wp_unslash( $prefix ) );
+	if ( marine_blocks_image_upload_prefix_length( $prefix ) > MARINE_BLOCKS_IMAGE_UPLOAD_SEO_PREFIX_MAX ) {
 		return '';
 	}
 
@@ -205,7 +205,7 @@ function skvn_marine_blocks_image_upload_prefix_for_use( $prefix ) {
  * @param string $prefix Unslashed prefix.
  * @return bool
  */
-function skvn_marine_blocks_image_upload_text_has_prefix( $text, $prefix ) {
+function marine_blocks_image_upload_text_has_prefix( $text, $prefix ) {
 	if ( '' === $prefix ) {
 		return false;
 	}
@@ -223,8 +223,8 @@ function skvn_marine_blocks_image_upload_text_has_prefix( $text, $prefix ) {
  * @param string $prefix Prefix that may already be on the title.
  * @return string
  */
-function skvn_marine_blocks_image_upload_title_before_prefix( $title, $prefix ) {
-	if ( ! skvn_marine_blocks_image_upload_text_has_prefix( $title, $prefix ) ) {
+function marine_blocks_image_upload_title_before_prefix( $title, $prefix ) {
+	if ( ! marine_blocks_image_upload_text_has_prefix( $title, $prefix ) ) {
 		return $title;
 	}
 
@@ -240,24 +240,24 @@ function skvn_marine_blocks_image_upload_title_before_prefix( $title, $prefix ) 
  * @param mixed $value Raw option value.
  * @return array{enabled: int, prefix: string}
  */
-function skvn_marine_blocks_sanitize_image_upload_seo( $value ) {
+function marine_blocks_sanitize_image_upload_seo( $value ) {
 	static $writing = false;
 
 	if ( $writing ) {
-		return is_array( $value ) ? $value : skvn_marine_blocks_default_image_upload_seo();
+		return is_array( $value ) ? $value : marine_blocks_default_image_upload_seo();
 	}
 
-	$previous = skvn_marine_blocks_get_image_upload_seo();
+	$previous = marine_blocks_get_image_upload_seo();
 	$value    = is_array( $value ) ? wp_unslash( $value ) : array();
 
-	$enabled = skvn_marine_blocks_image_upload_seo_enabled_flag( isset( $value['enabled'] ) ? $value['enabled'] : 0 );
-	$prefix  = skvn_marine_blocks_sanitize_image_upload_prefix( isset( $value['prefix'] ) && is_string( $value['prefix'] ) ? $value['prefix'] : '' );
+	$enabled = marine_blocks_image_upload_seo_enabled_flag( isset( $value['enabled'] ) ? $value['enabled'] : 0 );
+	$prefix  = marine_blocks_sanitize_image_upload_prefix( isset( $value['prefix'] ) && is_string( $value['prefix'] ) ? $value['prefix'] : '' );
 
-	if ( skvn_marine_blocks_image_upload_prefix_length( $prefix ) > SKVN_MARINE_BLOCKS_IMAGE_UPLOAD_SEO_PREFIX_MAX ) {
+	if ( marine_blocks_image_upload_prefix_length( $prefix ) > MARINE_BLOCKS_IMAGE_UPLOAD_SEO_PREFIX_MAX ) {
 		add_settings_error(
 			'skvn_image_upload_seo_prefix',
 			'skvn_image_upload_seo_prefix_length',
-			esc_html__( 'Prefix must be 80 characters or fewer. The previous prefix was kept.', 'skvn-marine-blocks' ),
+			esc_html__( 'Prefix must be 80 characters or fewer. The previous prefix was kept.', 'marine-blocks' ),
 			'error'
 		);
 		$prefix = $previous['prefix'];
@@ -270,7 +270,7 @@ function skvn_marine_blocks_sanitize_image_upload_seo( $value ) {
 
 	$writing = true;
 	try {
-		update_option( SKVN_MARINE_BLOCKS_IMAGE_UPLOAD_SEO_OPTION, $settings, false );
+		update_option( MARINE_BLOCKS_IMAGE_UPLOAD_SEO_OPTION, $settings, false );
 	} finally {
 		$writing = false;
 	}
@@ -281,12 +281,12 @@ function skvn_marine_blocks_sanitize_image_upload_seo( $value ) {
 /**
  * @return void
  */
-function skvn_marine_blocks_render_image_upload_seo_enabled_field() {
-	$settings = skvn_marine_blocks_get_image_upload_seo();
-	$name     = SKVN_MARINE_BLOCKS_IMAGE_UPLOAD_SEO_OPTION . '[enabled]';
+function marine_blocks_render_image_upload_seo_enabled_field() {
+	$settings = marine_blocks_get_image_upload_seo();
+	$name     = MARINE_BLOCKS_IMAGE_UPLOAD_SEO_OPTION . '[enabled]';
 	?>
 	<input type="checkbox" id="skvn-image-upload-seo-enabled" name="<?php echo esc_attr( $name ); ?>" value="1" <?php checked( 1, (int) $settings['enabled'] ); ?>>
-	<p class="description"><?php echo esc_html__( 'New image uploads use these rules. Images already in the Media Library stay as they are.', 'skvn-marine-blocks' ); ?></p>
+	<p class="description"><?php echo esc_html__( 'New image uploads use these rules. Images already in the Media Library stay as they are.', 'marine-blocks' ); ?></p>
 	<?php
 }
 
@@ -296,7 +296,7 @@ function skvn_marine_blocks_render_image_upload_seo_enabled_field() {
  * @param string $prefix Stored prefix.
  * @return string
  */
-function skvn_marine_blocks_image_upload_seo_example_title( $prefix ) {
+function marine_blocks_image_upload_seo_example_title( $prefix ) {
 	$base = 'valve-dn50';
 	if ( '' === $prefix ) {
 		return $base;
@@ -308,20 +308,20 @@ function skvn_marine_blocks_image_upload_seo_example_title( $prefix ) {
 /**
  * @return void
  */
-function skvn_marine_blocks_render_image_upload_seo_prefix_field() {
-	$settings = skvn_marine_blocks_get_image_upload_seo();
+function marine_blocks_render_image_upload_seo_prefix_field() {
+	$settings = marine_blocks_get_image_upload_seo();
 	$prefix   = $settings['prefix'];
-	$name     = SKVN_MARINE_BLOCKS_IMAGE_UPLOAD_SEO_OPTION . '[prefix]';
-	$example  = skvn_marine_blocks_image_upload_seo_example_title( $prefix );
+	$name     = MARINE_BLOCKS_IMAGE_UPLOAD_SEO_OPTION . '[prefix]';
+	$example  = marine_blocks_image_upload_seo_example_title( $prefix );
 	?>
 	<input type="text" class="regular-text" id="skvn-image-upload-seo-prefix" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $prefix ); ?>">
-	<p class="description"><?php echo esc_html__( 'Added once to the start of the attachment title and alt text, followed by a space. Leave empty to keep the title and fill only an empty alt from the title.', 'skvn-marine-blocks' ); ?></p>
+	<p class="description"><?php echo esc_html__( 'Added once to the start of the attachment title and alt text, followed by a space. Leave empty to keep the title and fill only an empty alt from the title.', 'marine-blocks' ); ?></p>
 	<p class="description">
 		<?php
 		echo esc_html(
 			sprintf(
 				/* translators: 1: sample file name, 2: attachment title produced from the stored prefix */
-				__( 'Example: %1$s becomes the title "%2$s".', 'skvn-marine-blocks' ),
+				__( 'Example: %1$s becomes the title "%2$s".', 'marine-blocks' ),
 				'valve-dn50.jpg',
 				$example
 			)
@@ -335,17 +335,17 @@ function skvn_marine_blocks_render_image_upload_seo_prefix_field() {
 /**
  * @return void
  */
-function skvn_marine_blocks_render_seo_settings_page() {
+function marine_blocks_render_seo_settings_page() {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		return;
 	}
 	?>
 	<div class="wrap">
-		<h1><?php echo esc_html__( 'SEO', 'skvn-marine-blocks' ); ?></h1>
+		<h1><?php echo esc_html__( 'SEO', 'marine-blocks' ); ?></h1>
 		<?php settings_errors( 'general' ); ?>
 		<form action="<?php echo esc_url( admin_url( 'options.php' ) ); ?>" method="post">
 			<?php
-			settings_fields( 'skvn_marine_blocks_seo_settings' );
+			settings_fields( 'marine_blocks_seo_settings' );
 			do_settings_sections( 'skvn-marine-seo-settings' );
 			submit_button();
 			?>
@@ -366,7 +366,7 @@ function skvn_marine_blocks_render_seo_settings_page() {
  * @param bool  $update              True when updating an existing attachment.
  * @return array
  */
-function skvn_marine_blocks_filter_image_upload_attachment_data( $data, $postarr, $unsanitized_postarr, $update ) {
+function marine_blocks_filter_image_upload_attachment_data( $data, $postarr, $unsanitized_postarr, $update ) {
 	unset( $postarr, $unsanitized_postarr );
 
 	if ( false !== $update || ! is_array( $data ) ) {
@@ -378,18 +378,18 @@ function skvn_marine_blocks_filter_image_upload_attachment_data( $data, $postarr
 		return $data;
 	}
 
-	$settings = skvn_marine_blocks_get_image_upload_seo();
+	$settings = marine_blocks_get_image_upload_seo();
 	if ( 1 !== (int) $settings['enabled'] ) {
 		return $data;
 	}
 
-	$prefix = skvn_marine_blocks_image_upload_prefix_for_use( $settings['prefix'] );
+	$prefix = marine_blocks_image_upload_prefix_for_use( $settings['prefix'] );
 	if ( '' === $prefix ) {
 		return $data;
 	}
 
 	$title = isset( $data['post_title'] ) && is_string( $data['post_title'] ) ? wp_unslash( $data['post_title'] ) : '';
-	if ( '' === $title || skvn_marine_blocks_image_upload_text_has_prefix( $title, $prefix ) ) {
+	if ( '' === $title || marine_blocks_image_upload_text_has_prefix( $title, $prefix ) ) {
 		return $data;
 	}
 
@@ -406,7 +406,7 @@ function skvn_marine_blocks_filter_image_upload_attachment_data( $data, $postarr
  * @param int $attachment_id Attachment ID.
  * @return void
  */
-function skvn_marine_blocks_mark_image_upload_seo_pending( $attachment_id ) {
+function marine_blocks_mark_image_upload_seo_pending( $attachment_id ) {
 	$attachment_id = (int) $attachment_id;
 	if ( $attachment_id <= 0 ) {
 		return;
@@ -417,7 +417,7 @@ function skvn_marine_blocks_mark_image_upload_seo_pending( $attachment_id ) {
 		return;
 	}
 
-	update_post_meta( $attachment_id, SKVN_MARINE_BLOCKS_IMAGE_UPLOAD_SEO_PENDING, '1' );
+	update_post_meta( $attachment_id, MARINE_BLOCKS_IMAGE_UPLOAD_SEO_PENDING, '1' );
 }
 
 /**
@@ -430,25 +430,25 @@ function skvn_marine_blocks_mark_image_upload_seo_pending( $attachment_id ) {
  * @param int   $attachment_id Attachment ID.
  * @return mixed
  */
-function skvn_marine_blocks_apply_image_upload_seo_alt( $metadata, $attachment_id ) {
+function marine_blocks_apply_image_upload_seo_alt( $metadata, $attachment_id ) {
 	$attachment_id = (int) $attachment_id;
 	if ( $attachment_id <= 0 ) {
 		return $metadata;
 	}
 
-	$pending = get_post_meta( $attachment_id, SKVN_MARINE_BLOCKS_IMAGE_UPLOAD_SEO_PENDING, true );
+	$pending = get_post_meta( $attachment_id, MARINE_BLOCKS_IMAGE_UPLOAD_SEO_PENDING, true );
 	if ( '1' !== (string) $pending ) {
 		return $metadata;
 	}
 
-	$settings = skvn_marine_blocks_get_image_upload_seo();
+	$settings = marine_blocks_get_image_upload_seo();
 	if ( 1 !== (int) $settings['enabled'] ) {
-		delete_post_meta( $attachment_id, SKVN_MARINE_BLOCKS_IMAGE_UPLOAD_SEO_PENDING );
+		delete_post_meta( $attachment_id, MARINE_BLOCKS_IMAGE_UPLOAD_SEO_PENDING );
 		return $metadata;
 	}
 
-	skvn_marine_blocks_write_image_upload_alt( $attachment_id, $settings['prefix'] );
-	delete_post_meta( $attachment_id, SKVN_MARINE_BLOCKS_IMAGE_UPLOAD_SEO_PENDING );
+	marine_blocks_write_image_upload_alt( $attachment_id, $settings['prefix'] );
+	delete_post_meta( $attachment_id, MARINE_BLOCKS_IMAGE_UPLOAD_SEO_PENDING );
 
 	return $metadata;
 }
@@ -462,8 +462,8 @@ function skvn_marine_blocks_apply_image_upload_seo_alt( $metadata, $attachment_i
  * @param string $prefix        Stored prefix.
  * @return void
  */
-function skvn_marine_blocks_write_image_upload_alt( $attachment_id, $prefix ) {
-	$prefix = skvn_marine_blocks_image_upload_prefix_for_use( $prefix );
+function marine_blocks_write_image_upload_alt( $attachment_id, $prefix ) {
+	$prefix = marine_blocks_image_upload_prefix_for_use( $prefix );
 	$post   = get_post( $attachment_id );
 	$title  = ( $post instanceof WP_Post && is_string( $post->post_title ) ) ? wp_unslash( $post->post_title ) : '';
 
@@ -479,12 +479,12 @@ function skvn_marine_blocks_write_image_upload_alt( $attachment_id, $prefix ) {
 	}
 
 	if ( '' === $existing ) {
-		$original_title = skvn_marine_blocks_image_upload_title_before_prefix( $title, $prefix );
+		$original_title = marine_blocks_image_upload_title_before_prefix( $title, $prefix );
 		if ( '' === $original_title ) {
 			return;
 		}
 		$next = $prefix . ' ' . $original_title;
-	} elseif ( skvn_marine_blocks_image_upload_text_has_prefix( $existing, $prefix ) ) {
+	} elseif ( marine_blocks_image_upload_text_has_prefix( $existing, $prefix ) ) {
 		return;
 	} else {
 		$next = $prefix . ' ' . $existing;

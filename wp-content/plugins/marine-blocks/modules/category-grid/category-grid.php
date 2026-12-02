@@ -13,12 +13,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! defined( 'SKVN_MARINE_BLOCKS_CATEGORY_GRID_TAXONOMY' ) ) {
-	define( 'SKVN_MARINE_BLOCKS_CATEGORY_GRID_TAXONOMY', 'product_cat' );
+if ( ! defined( 'MARINE_BLOCKS_CATEGORY_GRID_TAXONOMY' ) ) {
+	define( 'MARINE_BLOCKS_CATEGORY_GRID_TAXONOMY', 'product_cat' );
 }
 
-if ( ! defined( 'SKVN_MARINE_BLOCKS_CATEGORY_GRID_MAX_TERMS' ) ) {
-	define( 'SKVN_MARINE_BLOCKS_CATEGORY_GRID_MAX_TERMS', 60 );
+if ( ! defined( 'MARINE_BLOCKS_CATEGORY_GRID_MAX_TERMS' ) ) {
+	define( 'MARINE_BLOCKS_CATEGORY_GRID_MAX_TERMS', 60 );
 }
 
 require_once __DIR__ . '/resolver.php';

@@ -74,7 +74,7 @@ class RelatedAttribute {
 	public function get_visible() { return $this->visible; }
 	public function is_taxonomy() { return false; }
 }
-require __DIR__ . '/../../wp-content/plugins/skvn-marine-blocks/modules/collection-render/cards.php';
+require __DIR__ . '/../../wp-content/plugins/marine-blocks/modules/collection-render/cards.php';
 $checks = 0;
 function check( $condition, $message ) {
 	global $checks;
@@ -110,7 +110,7 @@ $attrs = array(
 	'displayTagLimit'       => 3,
 	'relatedCount'          => 4,
 );
-$html = skvn_marine_blocks_render_product_card( $product, $attrs, 'related' );
+$html = marine_blocks_render_product_card( $product, $attrs, 'related' );
 check( strpos( $html, 'skvn-collection-card--related' ) !== false, 'Related context class on card' );
 check( strpos( $html, 'skvn-collection--ratio-4-3' ) !== false, 'Ratio class lives on the related card wrapper' );
 check( strpos( $html, 'specs--grouped' ) !== false && strpos( $html, '+2' ) !== false, 'Related uses grouped specs 3/+N' );
@@ -118,16 +118,16 @@ check( strpos( $html, 'SECRET' ) === false, 'Hidden attributes stay out of relat
 check( strpos( $html, 'skvn-collection-card__term-chips' ) !== false, 'Related renders the term-chip row' );
 check( strpos( $html, 'Wild' ) !== false && strpos( $html, 'Block' ) === false, 'Tag chips cap at displayTagLimit; surplus is not listed' );
 check( strpos( $html, 'skvn-collection-card__badges' ) === false, 'Related does not overlay badges on the image link' );
-$all_terms = skvn_marine_blocks_render_product_card( $product, array_merge( $attrs, array( 'displayTagLimit' => 0 ) ), 'related' );
+$all_terms = marine_blocks_render_product_card( $product, array_merge( $attrs, array( 'displayTagLimit' => 0 ) ), 'related' );
 check( strpos( $all_terms, 'White fish' ) !== false && strpos( $all_terms, 'Block' ) !== false, 'product_cat chip only in related branch; 0 limit shows all terms' );
-$custom = skvn_marine_blocks_render_product_card( $product, array_merge( $attrs, array( 'productActionMode' => 'custom' ) ), 'related' );
+$custom = marine_blocks_render_product_card( $product, array_merge( $attrs, array( 'productActionMode' => 'custom' ) ), 'related' );
 check( strpos( $custom, 'https://example.test/learn' ) !== false && strpos( $custom, 'https://example.test/learn?' ) === false, 'Custom related URL does not append quote context' );
-$grid = skvn_marine_blocks_render_product_card( $product, array( 'layout' => 'grid', 'showProductCategories' => true, 'chipAllowCategories' => true ), 'grid' );
+$grid = marine_blocks_render_product_card( $product, array( 'layout' => 'grid', 'showProductCategories' => true, 'chipAllowCategories' => true ), 'grid' );
 check( strpos( $grid, 'White fish' ) === false && strpos( $grid, 'specs--grouped' ) === false, 'Grid keeps flat chips and no related category chips' );
-$off = skvn_marine_blocks_render_product_card( $product, array_merge( $attrs, array( 'showProductCategories' => false ) ), 'related' );
+$off = marine_blocks_render_product_card( $product, array_merge( $attrs, array( 'showProductCategories' => false ) ), 'related' );
 check( strpos( $off, 'White fish' ) === false, 'Category chip omitted when showProductCategories is off' );
-$allow_off = skvn_marine_blocks_render_product_card( $product, array_merge( $attrs, array( 'chipAllowTags' => false, 'showProductCategories' => false ) ), 'related' );
+$allow_off = marine_blocks_render_product_card( $product, array_merge( $attrs, array( 'chipAllowTags' => false, 'showProductCategories' => false ) ), 'related' );
 check( strpos( $allow_off, 'skvn-collection-card__term-chips' ) === false, 'Allowlist off removes the chip row' );
-$empty = skvn_marine_blocks_render_product_card( new WC_Product( array() ), $attrs, 'related' );
+$empty = marine_blocks_render_product_card( new WC_Product( array() ), $attrs, 'related' );
 check( strpos( $empty, 'Specifications available on request' ) !== false, 'Related empty specs use the neutral line' );
 echo $checks . ' related presenter checks passed (mocked only).' . PHP_EOL;

@@ -148,25 +148,25 @@ export function CategoryPicker( {
 			className="skvn-category-picker"
 			onRequestClose={ onClose }
 			size="large"
-			title={ __( 'Choose product categories', 'skvn-marine-blocks' ) }
+			title={ __( 'Choose product categories', 'marine-blocks' ) }
 		>
 			<p className="skvn-category-picker__hint">
 				{ __(
 					'Select individually. Choosing a parent does not select its children.',
-					'skvn-marine-blocks'
+					'marine-blocks'
 				) }
 			</p>
 
 			<SearchControl
-				label={ __( 'Search categories', 'skvn-marine-blocks' ) }
+				label={ __( 'Search categories', 'marine-blocks' ) }
 				onChange={ setSearch }
-				placeholder={ __( 'Search by name or parent…', 'skvn-marine-blocks' ) }
+				placeholder={ __( 'Search by name or parent…', 'marine-blocks' ) }
 				value={ search }
 			/>
 
 			<CheckboxControl
 				checked={ onlyWithProducts }
-				label={ __( 'Only categories with products', 'skvn-marine-blocks' ) }
+				label={ __( 'Only categories with products', 'marine-blocks' ) }
 				onChange={ setOnlyWithProducts }
 			/>
 
@@ -180,7 +180,7 @@ export function CategoryPicker( {
 				aria-busy={ loading }
 				className="skvn-category-picker__results"
 				role="group"
-				aria-label={ __( 'Category results', 'skvn-marine-blocks' ) }
+				aria-label={ __( 'Category results', 'marine-blocks' ) }
 			>
 				{ items.map( ( item ) => {
 					const parents = item.path.slice( 0, -1 );
@@ -200,10 +200,10 @@ export function CategoryPicker( {
 									{ item.count > 0
 										? sprintf(
 												/* translators: %d: number of catalog products. */
-												__( '%d products', 'skvn-marine-blocks' ),
+												__( '%d products', 'marine-blocks' ),
 												item.count
 										  )
-										: __( 'No catalog products', 'skvn-marine-blocks' ) }
+										: __( 'No catalog products', 'marine-blocks' ) }
 								</span>
 							</div>
 						</div>
@@ -212,21 +212,21 @@ export function CategoryPicker( {
 
 				{ ! loading && items.length === 0 && ! error && (
 					<p className="skvn-category-picker__empty">
-						{ __( 'No categories match this search.', 'skvn-marine-blocks' ) }
+						{ __( 'No categories match this search.', 'marine-blocks' ) }
 					</p>
 				) }
 
 				{ loading && (
 					<p className="skvn-category-picker__loading">
 						<Spinner />
-						{ __( 'Loading categories…', 'skvn-marine-blocks' ) }
+						{ __( 'Loading categories…', 'marine-blocks' ) }
 					</p>
 				) }
 			</div>
 
 			{ hasMore && ! loading && (
 				<Button onClick={ loadMore } variant="secondary">
-					{ __( 'Load more', 'skvn-marine-blocks' ) }
+					{ __( 'Load more', 'marine-blocks' ) }
 				</Button>
 			) }
 
@@ -234,7 +234,7 @@ export function CategoryPicker( {
 				<p className="skvn-category-picker__total">
 					{ sprintf(
 						/* translators: 1: number of categories shown, 2: total matching categories. */
-						__( '%1$d of %2$d categories', 'skvn-marine-blocks' ),
+						__( '%1$d of %2$d categories', 'marine-blocks' ),
 						items.length,
 						total
 					) }
@@ -245,15 +245,15 @@ export function CategoryPicker( {
 				<span className="skvn-category-picker__count">
 					{ sprintf(
 						/* translators: %d: number of categories selected in the dialog. */
-						__( '%d selected', 'skvn-marine-blocks' ),
+						__( '%d selected', 'marine-blocks' ),
 						pending.length
 					) }
 				</span>
 				<Button onClick={ onClose } variant="tertiary">
-					{ __( 'Cancel', 'skvn-marine-blocks' ) }
+					{ __( 'Cancel', 'marine-blocks' ) }
 				</Button>
 				<Button onClick={ applySelection } variant="primary">
-					{ __( 'Apply selection', 'skvn-marine-blocks' ) }
+					{ __( 'Apply selection', 'marine-blocks' ) }
 				</Button>
 			</div>
 		</Modal>

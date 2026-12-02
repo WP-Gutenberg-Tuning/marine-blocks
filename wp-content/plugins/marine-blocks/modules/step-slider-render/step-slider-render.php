@@ -2,7 +2,7 @@
 /**
  * Step Slider blocks — dynamic render (Phase 1, manual).
  *
- * @package skvn_marine_blocks
+ * @package marine_blocks
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Default progress bar color (readable on dark tab strip).
  */
-function skvn_marine_blocks_step_slider_default_progress_color() {
+function marine_blocks_step_slider_default_progress_color() {
 	return '#7ec8e3';
 }
 
@@ -21,7 +21,7 @@ function skvn_marine_blocks_step_slider_default_progress_color() {
  *
  * @return string[]
  */
-function skvn_marine_blocks_step_slider_palette_slugs() {
+function marine_blocks_step_slider_palette_slugs() {
 	if ( ! function_exists( 'wp_get_global_settings' ) ) {
 		return array();
 	}
@@ -75,8 +75,8 @@ function skvn_marine_blocks_step_slider_palette_slugs() {
  * @param mixed $value Raw attribute.
  * @return string Slug or hex.
  */
-function skvn_marine_blocks_sanitize_step_progress_color( $value ) {
-	$default = skvn_marine_blocks_step_slider_default_progress_color();
+function marine_blocks_sanitize_step_progress_color( $value ) {
+	$default = marine_blocks_step_slider_default_progress_color();
 
 	if ( ! is_string( $value ) ) {
 		return $default;
@@ -96,7 +96,7 @@ function skvn_marine_blocks_sanitize_step_progress_color( $value ) {
 		return $default;
 	}
 
-	if ( ! in_array( $value, skvn_marine_blocks_step_slider_palette_slugs(), true ) ) {
+	if ( ! in_array( $value, marine_blocks_step_slider_palette_slugs(), true ) ) {
 		return $default;
 	}
 
@@ -111,9 +111,9 @@ function skvn_marine_blocks_sanitize_step_progress_color( $value ) {
  * @param mixed $value Raw attribute.
  * @return string
  */
-function skvn_marine_blocks_step_slider_progress_color_css( $value ) {
-	$default   = skvn_marine_blocks_step_slider_default_progress_color();
-	$sanitized = skvn_marine_blocks_sanitize_step_progress_color( $value );
+function marine_blocks_step_slider_progress_color_css( $value ) {
+	$default   = marine_blocks_step_slider_default_progress_color();
+	$sanitized = marine_blocks_sanitize_step_progress_color( $value );
 
 	if ( '' !== $sanitized && '#' === $sanitized[0] ) {
 		return $sanitized;
@@ -131,7 +131,7 @@ function skvn_marine_blocks_step_slider_progress_color_css( $value ) {
  * @param mixed $value Raw attribute.
  * @return string slide|rise
  */
-function skvn_marine_blocks_normalize_step_text_animation( $value ) {
+function marine_blocks_normalize_step_text_animation( $value ) {
 	return ( is_string( $value ) && 'rise' === $value ) ? 'rise' : 'slide';
 }
 
@@ -141,7 +141,7 @@ function skvn_marine_blocks_normalize_step_text_animation( $value ) {
  * @param mixed $value Raw attribute.
  * @return string viewport|tall|content
  */
-function skvn_marine_blocks_normalize_step_height_mode( $value ) {
+function marine_blocks_normalize_step_height_mode( $value ) {
 	if ( 'content' === $value ) {
 		return 'content';
 	}
@@ -160,7 +160,7 @@ function skvn_marine_blocks_normalize_step_height_mode( $value ) {
  * @param mixed $value Raw attribute.
  * @return string fullscreen|contained
  */
-function skvn_marine_blocks_normalize_step_text_column( $value ) {
+function marine_blocks_normalize_step_text_column( $value ) {
 	return ( is_string( $value ) && 'contained' === $value ) ? 'contained' : 'fullscreen';
 }
 
@@ -172,7 +172,7 @@ function skvn_marine_blocks_normalize_step_text_column( $value ) {
  * @param mixed $value Raw attribute.
  * @return int 40–120, default 54.
  */
-function skvn_marine_blocks_normalize_step_tab_height( $value ) {
+function marine_blocks_normalize_step_tab_height( $value ) {
 	$default = 54;
 	$min     = 40;
 	$max     = 120;
@@ -203,7 +203,7 @@ function skvn_marine_blocks_normalize_step_tab_height( $value ) {
  * @param int $index Zero-based step index.
  * @return string CSS background value.
  */
-function skvn_marine_blocks_get_step_default_fill_gradient( $index ) {
+function marine_blocks_get_step_default_fill_gradient( $index ) {
 	$gradients = array(
 		'radial-gradient(110% 80% at 18% 8%,  #2a7f9e 0%, #0f4266 42%, #071c33 100%)',
 		'radial-gradient(110% 80% at 82% 12%, #2f8f83 0%, #14524b 46%, #0a2422 100%)',
@@ -223,7 +223,7 @@ function skvn_marine_blocks_get_step_default_fill_gradient( $index ) {
  * @param int $index Zero-based step index.
  * @return string CSS background value.
  */
-function skvn_marine_blocks_get_process_strip_fill( $index ) {
+function marine_blocks_get_process_strip_fill( $index ) {
 	$fills = array( '#0b1219', '#0b1219', '#0b1219', '#0b1219' );
 	$slot  = ( (int) $index ) % count( $fills );
 
@@ -243,26 +243,26 @@ function skvn_marine_blocks_get_process_strip_fill( $index ) {
  * @param int   $index       Zero-based step index.
  * @return string CSS background value.
  */
-function skvn_marine_blocks_resolve_step_fill_preset_fill( $preset_slug, $index ) {
+function marine_blocks_resolve_step_fill_preset_fill( $preset_slug, $index ) {
 	$index = max( 0, (int) $index );
 	$slug  = is_string( $preset_slug ) ? sanitize_title( trim( $preset_slug ) ) : '';
 
 	if ( 'process-strip' === $slug ) {
-		return skvn_marine_blocks_get_process_strip_fill( $index );
+		return marine_blocks_get_process_strip_fill( $index );
 	}
 
 	if ( '' !== $slug && 'deep-marine' !== $slug ) {
-		$preset = skvn_marine_blocks_get_step_fill_preset_by_slug( $slug );
+		$preset = marine_blocks_get_step_fill_preset_by_slug( $slug );
 		if ( is_array( $preset ) && ! empty( $preset['fills'] ) ) {
 			$count = count( $preset['fills'] );
 			$slot  = $preset['fills'][ $index % $count ];
 			if ( is_string( $slot ) && '' !== $slot ) {
-				return $slot; // Already sanitized on read (skvn_marine_blocks_sanitize_slide_fill_background).
+				return $slot; // Already sanitized on read (marine_blocks_sanitize_slide_fill_background).
 			}
 		}
 	}
 
-	return skvn_marine_blocks_get_step_default_fill_gradient( $index );
+	return marine_blocks_get_step_default_fill_gradient( $index );
 }
 
 /**
@@ -278,19 +278,19 @@ function skvn_marine_blocks_resolve_step_fill_preset_fill( $preset_slug, $index 
  * @param string $fill_preset Fill preset slug from the parent slider (default deep-marine).
  * @return string CSS background value, or empty when the step fill is transparent.
  */
-function skvn_marine_blocks_step_tab_fill_background( $attributes, $index, $fill_preset = 'deep-marine' ) {
+function marine_blocks_step_tab_fill_background( $attributes, $index, $fill_preset = 'deep-marine' ) {
 	$attributes = is_array( $attributes ) ? $attributes : array();
-	$fill_mode  = skvn_marine_blocks_normalize_slide_fill_mode( $attributes['backgroundFillMode'] ?? '' );
+	$fill_mode  = marine_blocks_normalize_slide_fill_mode( $attributes['backgroundFillMode'] ?? '' );
 
 	if ( 'transparent' === $fill_mode ) {
 		return '';
 	}
 
 	if ( 'custom' === $fill_mode ) {
-		return skvn_marine_blocks_resolve_slide_fill_background( $attributes );
+		return marine_blocks_resolve_slide_fill_background( $attributes );
 	}
 
-	return skvn_marine_blocks_resolve_step_fill_preset_fill( $fill_preset, $index );
+	return marine_blocks_resolve_step_fill_preset_fill( $fill_preset, $index );
 }
 
 /**
@@ -299,7 +299,7 @@ function skvn_marine_blocks_step_tab_fill_background( $attributes, $index, $fill
  * @param mixed $value Raw attribute value.
  * @return string
  */
-function skvn_marine_blocks_normalize_step_overlay_preset( $value ) {
+function marine_blocks_normalize_step_overlay_preset( $value ) {
 	$value = is_string( $value ) ? $value : 'medium';
 
 	return in_array( $value, array( 'light', 'medium', 'strong' ), true ) ? $value : 'medium';
@@ -312,7 +312,7 @@ function skvn_marine_blocks_normalize_step_overlay_preset( $value ) {
  * @param mixed $value Raw attribute value.
  * @return string
  */
-function skvn_marine_blocks_normalize_step_overlay_color( $value ) {
+function marine_blocks_normalize_step_overlay_color( $value ) {
 	if ( is_string( $value ) ) {
 		$value = trim( $value );
 		if ( 1 === preg_match( '/\A#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})\z/', $value ) ) {
@@ -331,7 +331,7 @@ function skvn_marine_blocks_normalize_step_overlay_color( $value ) {
  * @param mixed $attributes Block attributes.
  * @return string
  */
-function skvn_marine_blocks_step_overlay_ink( $attributes ) {
+function marine_blocks_step_overlay_ink( $attributes ) {
 	$attributes = is_array( $attributes ) ? $attributes : array();
 	$hex        = '/\A#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})\z/';
 
@@ -368,9 +368,9 @@ function skvn_marine_blocks_step_overlay_ink( $attributes ) {
  * @param mixed $attributes Block attributes.
  * @return array{color:string,text:int,far:int,style?:string}
  */
-function skvn_marine_blocks_resolve_step_overlay( $attributes ) {
+function marine_blocks_resolve_step_overlay( $attributes ) {
 	$attributes = is_array( $attributes ) ? $attributes : array();
-	$color      = skvn_marine_blocks_step_overlay_ink( $attributes );
+	$color      = marine_blocks_step_overlay_ink( $attributes );
 
 	$saved_stop = static function ( $value, $fallback ) {
 		if ( is_int( $value ) ) {
@@ -446,7 +446,7 @@ function skvn_marine_blocks_resolve_step_overlay( $attributes ) {
  * @param mixed $value Raw attribute value.
  * @return string
  */
-function skvn_marine_blocks_normalize_step_text_position( $value ) {
+function marine_blocks_normalize_step_text_position( $value ) {
 	$value = is_string( $value ) ? $value : 'left';
 
 	return in_array( $value, array( 'left', 'center', 'right' ), true ) ? $value : 'left';
@@ -458,10 +458,10 @@ function skvn_marine_blocks_normalize_step_text_position( $value ) {
  * @param mixed $value Raw attribute value.
  * @return string
  */
-function skvn_marine_blocks_normalize_step_tab_label( $value ) {
+function marine_blocks_normalize_step_tab_label( $value ) {
 	$label = is_string( $value ) ? sanitize_text_field( $value ) : '';
 
-	return '' !== $label ? $label : __( 'Step', 'skvn-marine-blocks' );
+	return '' !== $label ? $label : __( 'Step', 'marine-blocks' );
 }
 
 /**
@@ -470,7 +470,7 @@ function skvn_marine_blocks_normalize_step_tab_label( $value ) {
  * @param string $direction prev|next
  * @return string
  */
-function skvn_marine_blocks_step_slider_arrow_icon( $direction ) {
+function marine_blocks_step_slider_arrow_icon( $direction ) {
 	$points = 'next' === $direction ? '9 18 15 12 9 6' : '15 18 9 12 15 6';
 
 	return sprintf(
@@ -485,7 +485,7 @@ function skvn_marine_blocks_step_slider_arrow_icon( $direction ) {
  * @param WP_Block $block Parent block.
  * @return string
  */
-function skvn_marine_blocks_render_step_slider_slides( $block ) {
+function marine_blocks_render_step_slider_slides( $block ) {
 	if ( ! $block instanceof WP_Block ) {
 		return '';
 	}
@@ -494,12 +494,12 @@ function skvn_marine_blocks_render_step_slider_slides( $block ) {
 	$index   = 0;
 
 	foreach ( $block->inner_blocks as $inner_block ) {
-		$GLOBALS['skvn_marine_blocks_step_slide_index'] = $index;
+		$GLOBALS['marine_blocks_step_slide_index'] = $index;
 		$content                                       .= $inner_block->render();
 		++$index;
 	}
 
-	unset( $GLOBALS['skvn_marine_blocks_step_slide_index'] );
+	unset( $GLOBALS['marine_blocks_step_slide_index'] );
 
 	return $content;
 }
@@ -512,16 +512,16 @@ function skvn_marine_blocks_render_step_slider_slides( $block ) {
  * @param WP_Block $block      Block instance.
  * @return string
  */
-function skvn_marine_blocks_render_step_slide( $attributes, $content, $block ) {
+function marine_blocks_render_step_slide( $attributes, $content, $block ) {
 	unset( $content );
 
 	$attributes  = is_array( $attributes ) ? $attributes : array();
-	$step_index  = isset( $GLOBALS['skvn_marine_blocks_step_slide_index'] )
-		? (int) $GLOBALS['skvn_marine_blocks_step_slide_index']
+	$step_index  = isset( $GLOBALS['marine_blocks_step_slide_index'] )
+		? (int) $GLOBALS['marine_blocks_step_slide_index']
 		: 0;
 	$fill_preset = 'deep-marine';
-	if ( $block instanceof WP_Block && isset( $block->context['skvn-marine/stepFillPreset'] ) && is_string( $block->context['skvn-marine/stepFillPreset'] ) ) {
-		$fill_preset = $block->context['skvn-marine/stepFillPreset'];
+	if ( $block instanceof WP_Block && isset( $block->context['marine-blocks/stepFillPreset'] ) && is_string( $block->context['marine-blocks/stepFillPreset'] ) ) {
+		$fill_preset = $block->context['marine-blocks/stepFillPreset'];
 	}
 	$image_id   = isset( $attributes['backgroundImageId'] ) ? absint( $attributes['backgroundImageId'] ) : 0;
 	$legacy_url = isset( $attributes['backgroundImageUrl'] ) && is_string( $attributes['backgroundImageUrl'] )
@@ -572,9 +572,9 @@ function skvn_marine_blocks_render_step_slide( $attributes, $content, $block ) {
 	}
 	$has_image = '' !== $image_html;
 
-	$text_position   = skvn_marine_blocks_normalize_step_text_position( $attributes['textPosition'] ?? 'left' );
+	$text_position   = marine_blocks_normalize_step_text_position( $attributes['textPosition'] ?? 'left' );
 	$text_surface    = ! empty( $attributes['textSurface'] );
-	$fill_mode       = skvn_marine_blocks_normalize_slide_fill_mode( $attributes['backgroundFillMode'] ?? '' );
+	$fill_mode       = marine_blocks_normalize_slide_fill_mode( $attributes['backgroundFillMode'] ?? '' );
 
 	$class_name    = 'skvn-step-slide swiper-slide';
 	$wrapper_style = '';
@@ -582,7 +582,7 @@ function skvn_marine_blocks_render_step_slide( $attributes, $content, $block ) {
 	if ( $has_image ) {
 		$class_name .= ' skvn-step-slide--has-background';
 
-		$focal   = skvn_marine_blocks_normalize_slide_background_focal_point(
+		$focal   = marine_blocks_normalize_slide_background_focal_point(
 			$attributes['backgroundImageFocalPoint'] ?? null
 		);
 		$pos_x   = number_format( $focal['x'] * 100, 2, '.', '' ) . '%';
@@ -591,13 +591,13 @@ function skvn_marine_blocks_render_step_slide( $attributes, $content, $block ) {
 	} elseif ( 'transparent' === $fill_mode ) {
 		$class_name .= ' skvn-step-slide--fill-transparent';
 	} elseif ( 'custom' === $fill_mode ) {
-		$fill_background = skvn_marine_blocks_resolve_slide_fill_background( $attributes );
+		$fill_background = marine_blocks_resolve_slide_fill_background( $attributes );
 		if ( '' !== $fill_background ) {
 			$class_name   .= ' skvn-step-slide--fill-custom';
 			$wrapper_style = 'background:' . $fill_background . ';';
 		}
 	} else {
-		$wrapper_style = 'background:' . skvn_marine_blocks_resolve_step_fill_preset_fill( $fill_preset, $step_index ) . ';';
+		$wrapper_style = 'background:' . marine_blocks_resolve_step_fill_preset_fill( $fill_preset, $step_index ) . ';';
 	}
 
 	$content_class = 'skvn-step-slide__content is-position-' . $text_position;
@@ -611,7 +611,7 @@ function skvn_marine_blocks_render_step_slide( $attributes, $content, $block ) {
 	}
 
 	$wrapper_attributes = get_block_wrapper_attributes( $wrapper_attrs );
-	$inner_content      = skvn_marine_blocks_render_slider_inner_blocks( $block );
+	$inner_content      = marine_blocks_render_slider_inner_blocks( $block );
 
 	$output  = '<div ' . $wrapper_attributes . '>';
 	$output .= '<div class="skvn-step-slide__media">';
@@ -620,7 +620,7 @@ function skvn_marine_blocks_render_step_slide( $attributes, $content, $block ) {
 		$output .= $image_html;
 	}
 
-	$overlay = skvn_marine_blocks_resolve_step_overlay( $attributes );
+	$overlay = marine_blocks_resolve_step_overlay( $attributes );
 	if ( isset( $overlay['style'] ) ) {
 		$output .= sprintf(
 			'<span aria-hidden="true" class="skvn-step-slide__overlay" style="%s"></span>',
@@ -643,7 +643,7 @@ function skvn_marine_blocks_render_step_slide( $attributes, $content, $block ) {
  * @param WP_Block $block      Block instance.
  * @return string
  */
-function skvn_marine_blocks_render_step_slider( $attributes, $content, $block ) {
+function marine_blocks_render_step_slider( $attributes, $content, $block ) {
 	unset( $content );
 
 	$attributes = is_array( $attributes ) ? $attributes : array();
@@ -658,11 +658,11 @@ function skvn_marine_blocks_render_step_slider( $attributes, $content, $block ) 
 		: '8';
 	$dwell_preset = in_array( $dwell_preset, array( '5', '8', '10' ), true ) ? $dwell_preset : '8';
 
-	$height_mode     = skvn_marine_blocks_normalize_step_height_mode( $attributes['heightMode'] ?? '' );
-	$text_column     = skvn_marine_blocks_normalize_step_text_column( $attributes['textColumn'] ?? '' );
-	$tab_height      = skvn_marine_blocks_normalize_step_tab_height( $attributes['tabHeight'] ?? null );
-	$progress_color  = skvn_marine_blocks_step_slider_progress_color_css( $attributes['progressColor'] ?? '' );
-	$text_animation  = skvn_marine_blocks_normalize_step_text_animation( $attributes['textAnimation'] ?? '' );
+	$height_mode     = marine_blocks_normalize_step_height_mode( $attributes['heightMode'] ?? '' );
+	$text_column     = marine_blocks_normalize_step_text_column( $attributes['textColumn'] ?? '' );
+	$tab_height      = marine_blocks_normalize_step_tab_height( $attributes['tabHeight'] ?? null );
+	$progress_color  = marine_blocks_step_slider_progress_color_css( $attributes['progressColor'] ?? '' );
+	$text_animation  = marine_blocks_normalize_step_text_animation( $attributes['textAnimation'] ?? '' );
 	$fill_preset     = isset( $attributes['fillPreset'] ) && is_string( $attributes['fillPreset'] )
 		? $attributes['fillPreset']
 		: 'deep-marine';
@@ -676,12 +676,12 @@ function skvn_marine_blocks_render_step_slider( $attributes, $content, $block ) 
 				? $inner_block->parsed_block
 				: array();
 			$attrs       = isset( $parsed['attrs'] ) && is_array( $parsed['attrs'] ) ? $parsed['attrs'] : array();
-			$labels[]    = skvn_marine_blocks_normalize_step_tab_label( $attrs['tabLabel'] ?? '' );
-			$tab_fills[] = skvn_marine_blocks_step_tab_fill_background( $attrs, count( $labels ) - 1, $fill_preset );
+			$labels[]    = marine_blocks_normalize_step_tab_label( $attrs['tabLabel'] ?? '' );
+			$tab_fills[] = marine_blocks_step_tab_fill_background( $attrs, count( $labels ) - 1, $fill_preset );
 		}
 	}
 
-	$slides = $block instanceof WP_Block ? skvn_marine_blocks_render_step_slider_slides( $block ) : '';
+	$slides = $block instanceof WP_Block ? marine_blocks_render_step_slider_slides( $block ) : '';
 
 	$class_name = 'skvn-step-slider';
 	if ( 'content' === $height_mode ) {
@@ -715,7 +715,7 @@ function skvn_marine_blocks_render_step_slider( $attributes, $content, $block ) 
 	$output .= '<div class="swiper-wrapper">' . $slides . '</div>';
 	$output .= '</div>';
 
-	$output .= '<div class="skvn-step-slider__tabs" tabindex="0" aria-label="' . esc_attr__( 'Steps', 'skvn-marine-blocks' ) . '">';
+	$output .= '<div class="skvn-step-slider__tabs" tabindex="0" aria-label="' . esc_attr__( 'Steps', 'marine-blocks' ) . '">';
 	foreach ( $labels as $index => $label ) {
 		$number = str_pad( (string) ( $index + 1 ), 2, '0', STR_PAD_LEFT );
 		$fill   = isset( $tab_fills[ $index ] ) ? $tab_fills[ $index ] : '';
@@ -731,13 +731,13 @@ function skvn_marine_blocks_render_step_slider( $attributes, $content, $block ) 
 	}
 	$output .= '</div>';
 
-	$output .= '<button type="button" class="skvn-step-slider__arrow skvn-step-slider__arrow--prev" data-skvn-step-dir="prev" aria-label="' . esc_attr__( 'Previous step', 'skvn-marine-blocks' ) . '">' . skvn_marine_blocks_step_slider_arrow_icon( 'prev' ) . '</button>';
-	$output .= '<button type="button" class="skvn-step-slider__arrow skvn-step-slider__arrow--next" data-skvn-step-dir="next" aria-label="' . esc_attr__( 'Next step', 'skvn-marine-blocks' ) . '">' . skvn_marine_blocks_step_slider_arrow_icon( 'next' ) . '</button>';
+	$output .= '<button type="button" class="skvn-step-slider__arrow skvn-step-slider__arrow--prev" data-skvn-step-dir="prev" aria-label="' . esc_attr__( 'Previous step', 'marine-blocks' ) . '">' . marine_blocks_step_slider_arrow_icon( 'prev' ) . '</button>';
+	$output .= '<button type="button" class="skvn-step-slider__arrow skvn-step-slider__arrow--next" data-skvn-step-dir="next" aria-label="' . esc_attr__( 'Next step', 'marine-blocks' ) . '">' . marine_blocks_step_slider_arrow_icon( 'next' ) . '</button>';
 	if ( $show_play ) {
-		$output .= '<button type="button" class="skvn-step-slider__play" hidden>' . esc_html__( 'Play', 'skvn-marine-blocks' ) . '</button>';
+		$output .= '<button type="button" class="skvn-step-slider__play" hidden>' . esc_html__( 'Play', 'marine-blocks' ) . '</button>';
 	}
 	$output .= '</div>';
-	$output .= skvn_marine_blocks_step_slider_noscript_fallback();
+	$output .= marine_blocks_step_slider_noscript_fallback();
 
 	return $output;
 }
@@ -746,15 +746,15 @@ function skvn_marine_blocks_render_step_slider( $attributes, $content, $block ) 
  * Boot-fallback wait. One place. Longer than the theme preloader cap (4s).
  * Slow 3G must pass before this number is treated as final.
  */
-const SKVN_MARINE_BLOCKS_STEP_SLIDER_BOOT_MS = 8000;
+const MARINE_BLOCKS_STEP_SLIDER_BOOT_MS = 8000;
 
 /**
  * Inline script printed before the view file. A blocked src does not skip it.
  *
  * @return string
  */
-function skvn_marine_blocks_step_slider_boot_fallback_js() {
-	$ms = (int) SKVN_MARINE_BLOCKS_STEP_SLIDER_BOOT_MS;
+function marine_blocks_step_slider_boot_fallback_js() {
+	$ms = (int) MARINE_BLOCKS_STEP_SLIDER_BOOT_MS;
 
 	return 'window.setTimeout(function(){var n=document.querySelectorAll(".skvn-step-slider");for(var i=0;i<n.length;i++){if(!n[i].classList.contains("is-ready")){n[i].classList.add("is-failed");}}},' . $ms . ');';
 }
@@ -765,7 +765,7 @@ function skvn_marine_blocks_step_slider_boot_fallback_js() {
  *
  * @return string
  */
-function skvn_marine_blocks_step_slider_noscript_fallback() {
+function marine_blocks_step_slider_noscript_fallback() {
 	static $done = false;
 
 	if ( $done || is_admin() || wp_is_json_request() ) {

@@ -24,37 +24,37 @@ import {
 import { selectControlValue } from '../shared/select-value';
 
 const SLIDER_TRANSITION_OPTIONS = [
-	{ label: __('Directional wipe', 'skvn-marine-blocks'), value: 'directional-wipe' },
-	{ label: __('Fade', 'skvn-marine-blocks'), value: 'fade' },
-	{ label: __('Zoom out', 'skvn-marine-blocks'), value: 'zoom-out' },
+	{ label: __('Directional wipe', 'marine-blocks'), value: 'directional-wipe' },
+	{ label: __('Fade', 'marine-blocks'), value: 'fade' },
+	{ label: __('Zoom out', 'marine-blocks'), value: 'zoom-out' },
 ] as const;
 
 const SLIDER_CONTENT_MOTION_OPTIONS = [
-	{ label: __('Off', 'skvn-marine-blocks'), value: 'off' },
-	{ label: __('Stagger', 'skvn-marine-blocks'), value: 'stagger' },
-	{ label: __('Fade', 'skvn-marine-blocks'), value: 'fade' },
+	{ label: __('Off', 'marine-blocks'), value: 'off' },
+	{ label: __('Stagger', 'marine-blocks'), value: 'stagger' },
+	{ label: __('Fade', 'marine-blocks'), value: 'fade' },
 ] as const;
 
 const SLIDER_HEIGHT_PRESET_OPTIONS = [
-	{ label: __('Default', 'skvn-marine-blocks'), value: 'default' },
-	{ label: __('Content height', 'skvn-marine-blocks'), value: 'content' },
-	{ label: __('Medium', 'skvn-marine-blocks'), value: 'medium' },
-	{ label: __('Tall', 'skvn-marine-blocks'), value: 'tall' },
+	{ label: __('Default', 'marine-blocks'), value: 'default' },
+	{ label: __('Content height', 'marine-blocks'), value: 'content' },
+	{ label: __('Medium', 'marine-blocks'), value: 'medium' },
+	{ label: __('Tall', 'marine-blocks'), value: 'tall' },
 	{
-		label: __('Viewport below header', 'skvn-marine-blocks'),
+		label: __('Viewport below header', 'marine-blocks'),
 		value: 'viewport-below-header',
 	},
 ] as const;
 
 const SLIDER_PARALLAX_DEPTH_OPTIONS = [
-	{ label: __('Both (translate + scale)', 'skvn-marine-blocks'), value: 'both' },
-	{ label: __('Translate only', 'skvn-marine-blocks'), value: 'translate' },
-	{ label: __('Scale only', 'skvn-marine-blocks'), value: 'scale' },
+	{ label: __('Both (translate + scale)', 'marine-blocks'), value: 'both' },
+	{ label: __('Translate only', 'marine-blocks'), value: 'translate' },
+	{ label: __('Scale only', 'marine-blocks'), value: 'scale' },
 ] as const;
 
 const SLIDER_PARALLAX_DIRECTION_OPTIONS = [
-	{ label: __('Horizontal', 'skvn-marine-blocks'), value: 'horizontal' },
-	{ label: __('Vertical', 'skvn-marine-blocks'), value: 'vertical' },
+	{ label: __('Horizontal', 'marine-blocks'), value: 'horizontal' },
+	{ label: __('Vertical', 'marine-blocks'), value: 'vertical' },
 ] as const;
 
 export type SliderAttributes = {
@@ -123,18 +123,18 @@ export function Edit({ attributes, clientId, setAttributes }: SliderEditProps) {
 	return (
 		<div {...blockProps}>
 			<InspectorControls>
-				<PanelBody title={__('Playback', 'skvn-marine-blocks')}>
+				<PanelBody title={__('Playback', 'marine-blocks')}>
 					<ToggleControl
 						checked={attributes.autoplay}
-						label={__('Autoplay', 'skvn-marine-blocks')}
+						label={__('Autoplay', 'marine-blocks')}
 						onChange={(autoplay) => setAttributes({ autoplay })}
 					/>
 					<GovernedTimeControl
 						config={ SLIDER_AUTOPLAY_TIME }
-						label={__('Autoplay duration', 'skvn-marine-blocks')}
+						label={__('Autoplay duration', 'marine-blocks')}
 						help={__(
 							'One duration applies to every slide.',
-							'skvn-marine-blocks'
+							'marine-blocks'
 						)}
 						onChange={(autoplayDelay) =>
 							setAttributes({
@@ -145,23 +145,23 @@ export function Edit({ attributes, clientId, setAttributes }: SliderEditProps) {
 					/>
 					<ToggleControl
 						checked={attributes.loop}
-						label={__('Loop', 'skvn-marine-blocks')}
+						label={__('Loop', 'marine-blocks')}
 						onChange={(loop) => setAttributes({ loop })}
 					/>
 				</PanelBody>
 				<PanelBody
 					initialOpen={false}
-					title={__('Navigation', 'skvn-marine-blocks')}
+					title={__('Navigation', 'marine-blocks')}
 				>
 					<ToggleControl
 						checked={attributes.showArrows}
-						label={__('Show arrows', 'skvn-marine-blocks')}
+						label={__('Show arrows', 'marine-blocks')}
 						onChange={(showArrows) => setAttributes({ showArrows })}
 					/>
 					{attributes.showArrows && (
 						<>
 							<SelectControl
-								label={__('Arrow style', 'skvn-marine-blocks')}
+								label={__('Arrow style', 'marine-blocks')}
 								onChange={(arrowStyle) =>
 									setAttributes({
 										arrowStyle:
@@ -180,11 +180,11 @@ export function Edit({ attributes, clientId, setAttributes }: SliderEditProps) {
 									attributes.arrowStyle === 'pill'
 										? __(
 												'Pill navigation is a bottom control and cannot use Side center.',
-												'skvn-marine-blocks'
+												'marine-blocks'
 										  )
 										: undefined
 								}
-								label={__('Arrow position', 'skvn-marine-blocks')}
+								label={__('Arrow position', 'marine-blocks')}
 								onChange={(arrowPosition) =>
 									setAttributes({
 										arrowPosition:
@@ -203,11 +203,11 @@ export function Edit({ attributes, clientId, setAttributes }: SliderEditProps) {
 				</PanelBody>
 				<PanelBody
 					initialOpen={false}
-					title={__('Pagination', 'skvn-marine-blocks')}
+					title={__('Pagination', 'marine-blocks')}
 				>
 					<ToggleControl
 						checked={attributes.showPagination}
-						label={__('Show pagination', 'skvn-marine-blocks')}
+						label={__('Show pagination', 'marine-blocks')}
 						onChange={(showPagination) =>
 							setAttributes({ showPagination })
 						}
@@ -215,7 +215,7 @@ export function Edit({ attributes, clientId, setAttributes }: SliderEditProps) {
 					{attributes.showPagination && (
 						<>
 							<SelectControl
-								label={__('Pagination style', 'skvn-marine-blocks')}
+								label={__('Pagination style', 'marine-blocks')}
 								onChange={(paginationStyle) =>
 									setAttributes({
 										paginationStyle:
@@ -230,7 +230,7 @@ export function Edit({ attributes, clientId, setAttributes }: SliderEditProps) {
 								)}
 							/>
 							<SelectControl
-								label={__('Pagination position', 'skvn-marine-blocks')}
+								label={__('Pagination position', 'marine-blocks')}
 								onChange={(paginationPosition) =>
 									setAttributes({
 										paginationPosition:
@@ -249,25 +249,25 @@ export function Edit({ attributes, clientId, setAttributes }: SliderEditProps) {
 				</PanelBody>
 				<PanelBody
 					initialOpen={false}
-					title={__('Presentation', 'skvn-marine-blocks')}
+					title={__('Presentation', 'marine-blocks')}
 				>
 					<p>
 						{__(
 							'How the slider presents itself.',
-							'skvn-marine-blocks'
+							'marine-blocks'
 						)}
 					</p>
 					{hasMultiViewTransition ? (
 						<Notice isDismissible={false} status="info">
 							{__(
 								'Multi-view Sliders use standard directional movement. Directional wipe, Fade, and Zoom out are available when one Slide is shown at a time.',
-								'skvn-marine-blocks'
+								'marine-blocks'
 							)}
 						</Notice>
 					) : (
 						<>
 							<SelectControl
-								label={__('Transition', 'skvn-marine-blocks')}
+								label={__('Transition', 'marine-blocks')}
 								onChange={(transitionStyle) =>
 									setAttributes({
 										transitionStyle:
@@ -283,7 +283,7 @@ export function Edit({ attributes, clientId, setAttributes }: SliderEditProps) {
 							/>
 							<GovernedTimeControl
 								config={ SLIDER_TRANSITION_TIME }
-								label={__('Transition duration', 'skvn-marine-blocks')}
+								label={__('Transition duration', 'marine-blocks')}
 								onChange={(transitionDuration) =>
 									setAttributes({
 										transitionDuration,
@@ -296,14 +296,14 @@ export function Edit({ attributes, clientId, setAttributes }: SliderEditProps) {
 									attributes.contentMotion === 'fade'
 										? __(
 												'Each block in order, 0.2s apart, from the side the slide is moving. Applies to blocks placed directly in the slide. Has no effect in the editor.',
-												'skvn-marine-blocks'
+												'marine-blocks'
 										  )
 										: __(
 												'Heading, then the paragraph, then the buttons. Applies to blocks placed directly in the slide. Has no effect in the editor.',
-												'skvn-marine-blocks'
+												'marine-blocks'
 										  )
 								}
-								label={__('Text motion', 'skvn-marine-blocks')}
+								label={__('Text motion', 'marine-blocks')}
 								onChange={(contentMotion) =>
 									setAttributes({
 										contentMotion:
@@ -320,18 +320,18 @@ export function Edit({ attributes, clientId, setAttributes }: SliderEditProps) {
 						</>
 					)}
 					<SelectControl
-						label={__('Slider height', 'skvn-marine-blocks')}
+						label={__('Slider height', 'marine-blocks')}
 						help={
 							attributes.heightPreset ===
 							'viewport-below-header'
 								? __(
 										'Fills the visible viewport below the site header.',
-										'skvn-marine-blocks'
+										'marine-blocks'
 								  )
 								: attributes.heightPreset === 'content'
 								? __(
 										'Uses the slide content and padding to determine height.',
-										'skvn-marine-blocks'
+										'marine-blocks'
 								  )
 								: undefined
 						}
@@ -350,7 +350,7 @@ export function Edit({ attributes, clientId, setAttributes }: SliderEditProps) {
 					/>
 					{!hasGovernedSlidesPerView && (
 						<RangeControl
-							label={__('Slides per view', 'skvn-marine-blocks')}
+							label={__('Slides per view', 'marine-blocks')}
 							max={4}
 							min={1}
 							onChange={(slidesPerView) =>
@@ -365,24 +365,24 @@ export function Edit({ attributes, clientId, setAttributes }: SliderEditProps) {
 				</PanelBody>
 				<PanelBody
 					initialOpen={false}
-					title={__('Motion', 'skvn-marine-blocks')}
+					title={__('Motion', 'marine-blocks')}
 				>
 					<ToggleControl
 						checked={attributes.enableParallax}
 						help={__(
 							'While the slide changes, the background moves at a different speed. The still image stays the same size. Has no effect in the editor.',
-							'skvn-marine-blocks'
+							'marine-blocks'
 						)}
-						label={__('Enable parallax', 'skvn-marine-blocks')}
+						label={__('Enable parallax', 'marine-blocks')}
 						onChange={(enableParallax) => setAttributes({ enableParallax })}
 					/>
 					{ attributes.enableParallax && ! attributes.parallaxAdvanced && (
 						<BaseControl
 							help={__(
 								'How far the background travels while the slide changes. The still image does not zoom.',
-								'skvn-marine-blocks'
+								'marine-blocks'
 							)}
-							label={__('Intensity', 'skvn-marine-blocks')}
+							label={__('Intensity', 'marine-blocks')}
 						>
 							<ButtonGroup>
 								{ ( [ 'subtle', 'medium', 'strong' ] as const ).map( ( value ) => (
@@ -393,10 +393,10 @@ export function Edit({ attributes, clientId, setAttributes }: SliderEditProps) {
 										variant="secondary"
 									>
 										{ value === 'subtle'
-											? __( 'Subtle', 'skvn-marine-blocks' )
+											? __( 'Subtle', 'marine-blocks' )
 											: value === 'medium'
-											? __( 'Medium', 'skvn-marine-blocks' )
-											: __( 'Strong', 'skvn-marine-blocks' ) }
+											? __( 'Medium', 'marine-blocks' )
+											: __( 'Strong', 'marine-blocks' ) }
 									</Button>
 								) ) }
 							</ButtonGroup>
@@ -407,9 +407,9 @@ export function Edit({ attributes, clientId, setAttributes }: SliderEditProps) {
 							checked={attributes.parallaxAdvanced}
 							help={__(
 								'Reveal manual depth controls. When on, these override the intensity preset.',
-								'skvn-marine-blocks'
+								'marine-blocks'
 							)}
-							label={__('Advanced', 'skvn-marine-blocks')}
+							label={__('Advanced', 'marine-blocks')}
 							onChange={(parallaxAdvanced) =>
 								setAttributes({ parallaxAdvanced })
 							}
@@ -421,9 +421,9 @@ export function Edit({ attributes, clientId, setAttributes }: SliderEditProps) {
 						<RangeControl
 							help={__(
 								'Blurs a still copy of the image behind the one that moves, so the gap is not a flat color. 0 turns this off. The still image stays the same size. Has no effect in the editor.',
-								'skvn-marine-blocks'
+								'marine-blocks'
 							)}
-							label={__('Edge blur', 'skvn-marine-blocks')}
+							label={__('Edge blur', 'marine-blocks')}
 							max={48}
 							min={0}
 							onChange={(parallaxBlur) =>
@@ -438,10 +438,10 @@ export function Edit({ attributes, clientId, setAttributes }: SliderEditProps) {
 					{ attributes.enableParallax && attributes.parallaxAdvanced && (
 						<>
 							<SelectControl
-								label={__('Depth mechanism', 'skvn-marine-blocks')}
+								label={__('Depth mechanism', 'marine-blocks')}
 								help={__(
 									'Both moves and zooms the background. Translate only moves it and can show the slide fill at the edge. Scale only zooms.',
-									'skvn-marine-blocks'
+									'marine-blocks'
 								)}
 								onChange={(parallaxDepth) =>
 									setAttributes({
@@ -459,7 +459,7 @@ export function Edit({ attributes, clientId, setAttributes }: SliderEditProps) {
 							{ attributes.parallaxDepth !== 'scale' && (
 								<>
 									<SelectControl
-										label={__('Direction', 'skvn-marine-blocks')}
+										label={__('Direction', 'marine-blocks')}
 										onChange={(parallaxDirection) =>
 											setAttributes({
 												parallaxDirection:
@@ -474,16 +474,16 @@ export function Edit({ attributes, clientId, setAttributes }: SliderEditProps) {
 										)}
 									/>
 									<RangeControl
-										label={__('Translate', 'skvn-marine-blocks')}
+										label={__('Translate', 'marine-blocks')}
 										help={
 											attributes.parallaxDepth === 'translate'
 												? __(
 														'How far the background travels, in percent. Translate only does not zoom. The slide fill can show along the edge while the slide changes.',
-														'skvn-marine-blocks'
+														'marine-blocks'
 												  )
 												: __(
 														'How far the background travels, in percent. During the change the slider also zooms enough to keep the edge covered.',
-														'skvn-marine-blocks'
+														'marine-blocks'
 												  )
 										}
 										max={80}
@@ -500,16 +500,16 @@ export function Edit({ attributes, clientId, setAttributes }: SliderEditProps) {
 							) }
 							{ attributes.parallaxDepth !== 'translate' && (
 								<RangeControl
-									label={__('Scale', 'skvn-marine-blocks')}
+									label={__('Scale', 'marine-blocks')}
 									help={
 										attributes.parallaxDepth === 'both'
 											? __(
 													'Zoom while the slide changes. If this is lower than the translate needs to hide the edge, the slider raises it.',
-													'skvn-marine-blocks'
+													'marine-blocks'
 											  )
 											: __(
 													'Zoom while the slide changes. The still image stays the same size.',
-													'skvn-marine-blocks'
+													'marine-blocks'
 											  )
 									}
 									max={2}

@@ -12,14 +12,14 @@ export function canUseDesignSidebar() {
 }
 
 export const designGroups = [
-	{ value: 'image', label: __( 'Image', 'skvn-marine-blocks' ) },
-	{ value: 'title', label: __( 'Title', 'skvn-marine-blocks' ) },
-	{ value: 'details', label: __( 'Details', 'skvn-marine-blocks' ) },
-	{ value: 'action', label: __( 'Call to action', 'skvn-marine-blocks' ) },
+	{ value: 'image', label: __( 'Image', 'marine-blocks' ) },
+	{ value: 'title', label: __( 'Title', 'marine-blocks' ) },
+	{ value: 'details', label: __( 'Details', 'marine-blocks' ) },
+	{ value: 'action', label: __( 'Call to action', 'marine-blocks' ) },
 ];
 
 export function resetDesign( name: string, group: DesignGroup, update: ( attrs: Record< string, unknown > ) => void ) {
-	const category = name === 'skvn-marine/product-category-grid';
+	const category = name === 'marine-blocks/product-category-grid';
 	// Optional attrs (actionWidthPercent, actionRadiusPx, actionGapPx) have no
 	// block.json default: reset yields undefined, which removes the attr and
 	// returns the card to the Default gap (plan 061 §4/§8 — reset về absent).
@@ -41,14 +41,14 @@ export function resetDesign( name: string, group: DesignGroup, update: ( attrs: 
 export function DesignFallback( { name, update, imageDisabled = false, children }: { name: string; update: ( attrs: Record< string, unknown > ) => void; imageDisabled?: boolean; children: ( group: DesignGroup ) => ReactNode } ) {
 	const [ group, setGroup ] = useState< DesignGroup >( 'title' );
 	return <>
-		<SelectControl label={ __( 'Design component', 'skvn-marine-blocks' ) } options={ designGroups } value={ group } onChange={ ( next ) => setGroup( next as DesignGroup ) } />
+		<SelectControl label={ __( 'Design component', 'marine-blocks' ) } options={ designGroups } value={ group } onChange={ ( next ) => setGroup( next as DesignGroup ) } />
 		{ children( group ) }
-		<Button variant="secondary" disabled={ group === 'image' && imageDisabled } onClick={ () => resetDesign( name, group, update ) }>{ __( 'Reset this component', 'skvn-marine-blocks' ) }</Button>
+		<Button variant="secondary" disabled={ group === 'image' && imageDisabled } onClick={ () => resetDesign( name, group, update ) }>{ __( 'Reset this component', 'marine-blocks' ) }</Button>
 	</>;
 }
 
 // Session UI only. Block attributes remain in core/block-editor.
-export const designStore = createReduxStore( 'skvn-marine/design-sidebar', {
+export const designStore = createReduxStore( 'marine-blocks/design-sidebar', {
 	reducer( state = { tab: 'selected', group: 'title', request: 0 }, action ) {
 		if ( action.type === 'OPEN' ) return { tab: 'selected', group: action.group, request: state.request + 1 };
 		if ( action.type === 'TAB' ) return { ...state, tab: action.tab };
@@ -74,8 +74,8 @@ export function openDesign( clientId: string, group: DesignGroup = 'title' ) {
 export function DesignShortcut( { clientId }: { clientId: string } ) {
 	if ( ! canUseDesignSidebar() ) return null;
 	return <>
-		<Button variant="secondary" onClick={ () => openDesign( clientId ) }>{ __( 'Open design settings', 'skvn-marine-blocks' ) }</Button>
-		<Button variant="tertiary" onClick={ () => openDesign( clientId, 'action' ) }>{ __( 'Edit button style', 'skvn-marine-blocks' ) }</Button>
-		<p>{ __( 'Image, Title, Details and Call to action styles apply to this block. Save them with the page.', 'skvn-marine-blocks' ) }</p>
+		<Button variant="secondary" onClick={ () => openDesign( clientId ) }>{ __( 'Open design settings', 'marine-blocks' ) }</Button>
+		<Button variant="tertiary" onClick={ () => openDesign( clientId, 'action' ) }>{ __( 'Edit button style', 'marine-blocks' ) }</Button>
+		<p>{ __( 'Image, Title, Details and Call to action styles apply to this block. Save them with the page.', 'marine-blocks' ) }</p>
 	</>;
 }

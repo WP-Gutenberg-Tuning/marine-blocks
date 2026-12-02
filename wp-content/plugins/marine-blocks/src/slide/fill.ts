@@ -17,7 +17,7 @@ export function normalizeFillMode(
 }
 
 /**
- * Mirror `skvn_marine_blocks_sanitize_slide_fill_background()`.
+ * Mirror `marine_blocks_sanitize_slide_fill_background()`.
  * Hex is 3 or 6 digits. Other values must match the same prefixes PHP allows.
  */
 export function sanitizeSlideFillBackground( value?: string ): string {

@@ -1,13 +1,13 @@
 {
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
-  "name": "skvn-marine/feature-showcase",
+  "name": "marine-blocks/feature-showcase",
   "version": "1.4.0",
   "title": "SKVN Feature Showcase",
   "category": "skvn-marine",
   "icon": "excerpt-view",
   "description": "Configurable image panels with horizontal or vertical desktop layouts and mobile disclosure.",
-  "textdomain": "skvn-marine-blocks",
+  "textdomain": "marine-blocks",
   "attributes": {
     "desktopLayout": {
       "type": "string",

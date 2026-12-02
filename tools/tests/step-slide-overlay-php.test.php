@@ -3,11 +3,11 @@
  * Step Slide overlay PHP read path (plan 099, mocked — no WordPress boot).
  * Run: php tools/tests/step-slide-overlay-php.test.php
  *
- * Calls only the pure helpers. Does not call skvn_marine_blocks_render_step_slide().
+ * Calls only the pure helpers. Does not call marine_blocks_render_step_slide().
  */
 define( 'ABSPATH', __DIR__ );
 
-require __DIR__ . '/../../wp-content/plugins/skvn-marine-blocks/modules/step-slider-render/step-slider-render.php';
+require __DIR__ . '/../../wp-content/plugins/marine-blocks/modules/step-slider-render/step-slider-render.php';
 
 $checks = 0;
 
@@ -29,7 +29,7 @@ function check( $condition, $message ) {
  * @return array{color:string,text:int,far:int,style?:string}
  */
 function resolved( $attributes ) {
-	return skvn_marine_blocks_resolve_step_overlay( $attributes );
+	return marine_blocks_resolve_step_overlay( $attributes );
 }
 
 $full = resolved( array( 'overlayOpacity' => 100 ) );
@@ -90,10 +90,10 @@ $both_zero = resolved(
 );
 check( 0 === $both_zero['text'] && 0 === $both_zero['far'] && ! array_key_exists( 'style', $both_zero ), 'both stops 0 → no style' );
 
-check( '#040c14' === skvn_marine_blocks_normalize_step_overlay_color( 'red' ), 'color red → #040c14' );
-check( '#040c14' === skvn_marine_blocks_normalize_step_overlay_color( '#gg0000' ), 'color #gg0000 → #040c14' );
-check( '#040c14' === skvn_marine_blocks_normalize_step_overlay_color( '' ), 'empty color → #040c14' );
-check( '#abc' === skvn_marine_blocks_normalize_step_overlay_color( '#ABC' ), '#ABC → #abc' );
+check( '#040c14' === marine_blocks_normalize_step_overlay_color( 'red' ), 'color red → #040c14' );
+check( '#040c14' === marine_blocks_normalize_step_overlay_color( '#gg0000' ), 'color #gg0000 → #040c14' );
+check( '#040c14' === marine_blocks_normalize_step_overlay_color( '' ), 'empty color → #040c14' );
+check( '#abc' === marine_blocks_normalize_step_overlay_color( '#ABC' ), '#ABC → #abc' );
 
 $bad_color = resolved(
 	array(

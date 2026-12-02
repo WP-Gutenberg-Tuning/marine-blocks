@@ -1,13 +1,13 @@
 {
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
-  "name": "skvn-marine/post-collection",
+  "name": "marine-blocks/post-collection",
   "version": "1.4.0",
   "title": "SKVN Post Collection",
   "category": "skvn-marine",
   "icon": "welcome-write-blog",
   "description": "Dynamic SKVN post grid or carousel collection.",
-  "textdomain": "skvn-marine-blocks",
+  "textdomain": "marine-blocks",
   "attributes": {
     "layout": {
       "type": "string",

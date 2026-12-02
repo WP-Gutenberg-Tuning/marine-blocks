@@ -1,18 +1,18 @@
 {
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
-  "name": "skvn-marine/step-slider",
+  "name": "marine-blocks/step-slider",
   "version": "1.4.0",
   "title": "Step Slider",
   "category": "skvn-marine",
   "icon": "images-alt2",
   "description": "Fullscreen step slider with manual navigation, fade, wipe, and text animation.",
-  "textdomain": "skvn-marine-blocks",
+  "textdomain": "marine-blocks",
   "allowedBlocks": [
-    "skvn-marine/step-slide"
+    "marine-blocks/step-slide"
   ],
   "providesContext": {
-    "skvn-marine/stepFillPreset": "fillPreset"
+    "marine-blocks/stepFillPreset": "fillPreset"
   },
   "attributes": {
     "align": {

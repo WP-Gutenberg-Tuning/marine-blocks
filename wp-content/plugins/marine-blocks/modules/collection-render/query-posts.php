@@ -15,11 +15,11 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param array $attributes Block attributes.
  * @return WP_Post[]
  */
-function skvn_marine_blocks_query_collection_posts( $attributes ) {
+function marine_blocks_query_collection_posts( $attributes ) {
 	$limit      = isset( $attributes['itemsToShow'] ) ? absint( $attributes['itemsToShow'] ) : 3;
 	$limit      = min( 10, max( 1, $limit ) );
 	$order_mode = isset( $attributes['orderMode'] ) ? sanitize_key( $attributes['orderMode'] ) : 'newest';
-	$tax_query  = skvn_marine_blocks_build_collection_tax_query(
+	$tax_query  = marine_blocks_build_collection_tax_query(
 		$attributes,
 		array(
 			'category' => 'category',
@@ -54,7 +54,7 @@ function skvn_marine_blocks_query_collection_posts( $attributes ) {
 			$args['order']   = 'DESC';
 		}
 	} elseif ( 'shuffle-balanced' === $order_mode ) {
-		return skvn_marine_blocks_query_collection_posts_shuffle( $attributes, $limit, $tax_query );
+		return marine_blocks_query_collection_posts_shuffle( $attributes, $limit, $tax_query );
 	} else {
 		$args['orderby'] = 'date';
 		$args['order']   = 'DESC';
@@ -72,12 +72,12 @@ function skvn_marine_blocks_query_collection_posts( $attributes ) {
  * @param array $taxonomies Supported taxonomy map.
  * @return array
  */
-function skvn_marine_blocks_build_collection_tax_query( $attributes, $taxonomies ) {
+function marine_blocks_build_collection_tax_query( $attributes, $taxonomies ) {
 	$relation = isset( $attributes['relation'] ) && 'AND' === strtoupper( (string) $attributes['relation'] ) ? 'AND' : 'OR';
 	$queries  = array();
 
-	$category_slugs = skvn_marine_blocks_sanitize_slug_list( isset( $attributes['categories'] ) ? $attributes['categories'] : array() );
-	$tag_slugs      = skvn_marine_blocks_sanitize_slug_list( isset( $attributes['tags'] ) ? $attributes['tags'] : array() );
+	$category_slugs = marine_blocks_sanitize_slug_list( isset( $attributes['categories'] ) ? $attributes['categories'] : array() );
+	$tag_slugs      = marine_blocks_sanitize_slug_list( isset( $attributes['tags'] ) ? $attributes['tags'] : array() );
 
 	if ( ! empty( $category_slugs ) && ! empty( $taxonomies['category'] ) ) {
 		$queries[] = array(
@@ -110,7 +110,7 @@ function skvn_marine_blocks_build_collection_tax_query( $attributes, $taxonomies
  * @param mixed $values Raw values.
  * @return string[]
  */
-function skvn_marine_blocks_sanitize_slug_list( $values ) {
+function marine_blocks_sanitize_slug_list( $values ) {
 	if ( ! is_array( $values ) ) {
 		return array();
 	}
@@ -135,7 +135,7 @@ function skvn_marine_blocks_sanitize_slug_list( $values ) {
  * @param array $tax_query  Prepared taxonomy query.
  * @return WP_Post[]
  */
-function skvn_marine_blocks_query_collection_posts_shuffle( $attributes, $limit, $tax_query ) {
+function marine_blocks_query_collection_posts_shuffle( $attributes, $limit, $tax_query ) {
 	$base_args = array(
 		'post_type'              => 'post',
 		'post_status'            => 'publish',
@@ -160,10 +160,10 @@ function skvn_marine_blocks_query_collection_posts_shuffle( $attributes, $limit,
 		$ids = $count_query->posts;
 	} else {
 		$ids = array_merge(
-			skvn_marine_blocks_query_collection_post_ids( $base_args, 15, 'title', 'ASC' ),
-			skvn_marine_blocks_query_collection_post_ids( $base_args, 15, 'title', 'DESC' ),
-			skvn_marine_blocks_query_collection_post_ids( $base_args, 15, 'date', 'DESC' ),
-			skvn_marine_blocks_query_collection_post_ids( $base_args, 15, 'date', 'ASC' )
+			marine_blocks_query_collection_post_ids( $base_args, 15, 'title', 'ASC' ),
+			marine_blocks_query_collection_post_ids( $base_args, 15, 'title', 'DESC' ),
+			marine_blocks_query_collection_post_ids( $base_args, 15, 'date', 'DESC' ),
+			marine_blocks_query_collection_post_ids( $base_args, 15, 'date', 'ASC' )
 		);
 	}
 
@@ -195,7 +195,7 @@ function skvn_marine_blocks_query_collection_posts_shuffle( $attributes, $limit,
  * @param string $order     Order direction.
  * @return int[]
  */
-function skvn_marine_blocks_query_collection_post_ids( $base_args, $limit, $orderby, $order ) {
+function marine_blocks_query_collection_post_ids( $base_args, $limit, $orderby, $order ) {
 	$args                   = $base_args;
 	$args['posts_per_page'] = $limit;
 	$args['orderby']        = $orderby;

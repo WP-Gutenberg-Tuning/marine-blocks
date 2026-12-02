@@ -7,7 +7,7 @@ import { stripTypeScriptTypes, createRequire } from 'node:module';
 import vm from 'node:vm';
 import test from 'node:test';
 
-const root = new URL( '../../wp-content/plugins/skvn-marine-blocks/', import.meta.url );
+const root = new URL( '../../wp-content/plugins/marine-blocks/', import.meta.url );
 const require = createRequire( new URL( 'package.json', root ) );
 const { JSDOM } = require( 'jsdom' );
 const { DOMParser } = new JSDOM( '' ).window;
@@ -46,7 +46,7 @@ function block( name, attributes = {}, innerBlocks = [] ) {
 // Schema defaults for the attributes used by these fixtures (source of truth:
 // the plugin block.json files and WP core block.json).
 const DEFAULTS = {
-	'skvn-marine/product-collection': {
+	'marine-blocks/product-collection': {
 		layout: 'grid',
 		contentWidth: 'normal',
 		eyebrow: '',
@@ -68,7 +68,7 @@ const DEFAULTS = {
 		showCatalogCta: false,
 		catalogCtaLabel: 'Download catalog',
 	},
-	'skvn-marine/post-collection': {
+	'marine-blocks/post-collection': {
 		layout: 'grid',
 		eyebrow: '',
 		heading: 'Latest articles',
@@ -89,8 +89,8 @@ const DEFAULTS = {
 		catalogCtaLabel: '',
 		readMoreLabel: '',
 	},
-	'skvn-marine/slider': { autoplay: true, effect: 'slide', preset: 'hero', loop: true },
-	'skvn-marine/slide': {
+	'marine-blocks/slider': { autoplay: true, effect: 'slide', preset: 'hero', loop: true },
+	'marine-blocks/slide': {
 		backgroundImageId: 0,
 		backgroundImageUrl: '',
 		backgroundImageAlt: '',
@@ -131,7 +131,7 @@ const buttons = ( text, url = 'https://example.test/quote' ) =>
 	block( 'core/buttons', {}, [ block( 'core/button', { text, url } ) ] );
 const slide = ( title, extra = [] ) =>
 	block(
-		'skvn-marine/slide',
+		'marine-blocks/slide',
 		{
 			backgroundImageId: 12,
 			backgroundImageUrl: 'https://example.test/slide.jpg',
@@ -141,7 +141,7 @@ const slide = ( title, extra = [] ) =>
 		[ heading( title ), paragraph( 'Body copy' ), ...extra ]
 	);
 const slider = ( slides ) =>
-	block( 'skvn-marine/slider', { autoplay: true, effect: 'fade', preset: 'hero' }, slides );
+	block( 'marine-blocks/slider', { autoplay: true, effect: 'fade', preset: 'hero' }, slides );
 
 function applyPatches( dest, patches ) {
 	const copy = plain( dest );
@@ -160,7 +160,7 @@ function applyPatches( dest, patches ) {
 }
 
 test( 'product projection keeps the allowlist and never leaks style or layout', () => {
-	const source = block( 'skvn-marine/product-collection', {
+	const source = block( 'marine-blocks/product-collection', {
 		layout: 'carousel',
 		contentWidth: 'wide',
 		heading: 'Marine gear',
@@ -241,7 +241,7 @@ test( 'slider and structural wrappers carry no presentation attributes', () => {
 } );
 
 test( 'empty source values overwrite the destination instead of being skipped', () => {
-	const source = block( 'skvn-marine/product-collection', {
+	const source = block( 'marine-blocks/product-collection', {
 		eyebrow: '',
 		heading: '',
 		intro: '',
@@ -250,7 +250,7 @@ test( 'empty source values overwrite the destination instead of being skipped', 
 		archiveUrl: '',
 		catalogCtaLabel: '',
 	} );
-	const dest = block( 'skvn-marine/product-collection', {
+	const dest = block( 'marine-blocks/product-collection', {
 		eyebrow: 'Old eyebrow',
 		heading: 'Old heading',
 		intro: '<strong>Old</strong> intro',
@@ -276,13 +276,13 @@ test( 'empty source values overwrite the destination instead of being skipped', 
 } );
 
 test( 'identical content produces no patches, so no history entry', () => {
-	const source = block( 'skvn-marine/post-collection', {
+	const source = block( 'marine-blocks/post-collection', {
 		heading: 'News',
 		intro: '<em>Latest</em>',
 		categories: [ 'company' ],
 		orderMode: 'newest',
 	} );
-	const dest = block( 'skvn-marine/post-collection', {
+	const dest = block( 'marine-blocks/post-collection', {
 		heading: 'News',
 		intro: '<em>Latest</em>',
 		categories: [ 'company' ],
@@ -302,13 +302,13 @@ test( 'style-only destination differences produce no patches and keep the signat
 		categories: [ 'pumps' ],
 		itemsToShow: 6,
 	};
-	const source = block( 'skvn-marine/product-collection', {
+	const source = block( 'marine-blocks/product-collection', {
 		...content,
 		layout: 'grid',
 		titleColor: '#ff0000',
 		mediaWidthPercent: 70,
 	} );
-	const dest = block( 'skvn-marine/product-collection', {
+	const dest = block( 'marine-blocks/product-collection', {
 		...content,
 		layout: 'carousel',
 		showArrows: false,
@@ -328,19 +328,19 @@ test( 'style-only destination differences produce no patches and keep the signat
 } );
 
 test( 'grid and carousel of the same collection are compatible and keep the destination layout', () => {
-	const source = block( 'skvn-marine/product-collection', {
+	const source = block( 'marine-blocks/product-collection', {
 		layout: 'carousel',
 		heading: 'Copied heading',
 		categories: [ 'pumps' ],
 		relation: 'AND',
 		itemsToShow: 4,
 	} );
-	const gridDest = block( 'skvn-marine/product-collection', {
+	const gridDest = block( 'marine-blocks/product-collection', {
 		layout: 'grid',
 		heading: 'Old',
 		categories: [],
 	} );
-	const carouselDest = block( 'skvn-marine/product-collection', {
+	const carouselDest = block( 'marine-blocks/product-collection', {
 		layout: 'carousel',
 		heading: 'Old',
 		categories: [],
@@ -363,8 +363,8 @@ test( 'grid and carousel of the same collection are compatible and keep the dest
 } );
 
 test( 'a different root block type is rejected', () => {
-	const product = block( 'skvn-marine/product-collection', { heading: 'A' } );
-	const post = block( 'skvn-marine/post-collection', { heading: 'B' } );
+	const product = block( 'marine-blocks/product-collection', { heading: 'A' } );
+	const post = block( 'marine-blocks/post-collection', { heading: 'B' } );
 
 	const plan = api.buildPatches( product, post, defaultsFor );
 
@@ -382,7 +382,7 @@ test( 'child count, child order or child name mismatch rejects the whole paste',
 	assert.equal( count.code, 'shape' );
 
 	const swapped = slider( [
-		block( 'skvn-marine/slide', {}, [ paragraph( 'One' ), heading( 'Two' ) ] ),
+		block( 'marine-blocks/slide', {}, [ paragraph( 'One' ), heading( 'Two' ) ] ),
 	] );
 	const expected = slider( [ slide( 'One' ) ] );
 	const order = api.buildPatches( swapped, expected, defaultsFor );
@@ -392,7 +392,7 @@ test( 'child count, child order or child name mismatch rejects the whole paste',
 	const nested = slider( [
 		slide( 'One', [ buttons( 'Quote' ) ] ),
 	] );
-	const withoutNested = slider( [ block( 'skvn-marine/slide', {}, [ heading( 'One' ) ] ) ] );
+	const withoutNested = slider( [ block( 'marine-blocks/slide', {}, [ heading( 'One' ) ] ) ] );
 	const nestedMismatch = api.buildPatches( nested, withoutNested, defaultsFor );
 	assert.equal( nestedMismatch.ok, false );
 	assert.equal( nestedMismatch.code, 'shape' );
@@ -400,7 +400,7 @@ test( 'child count, child order or child name mismatch rejects the whole paste',
 
 test( 'unsupported descendants reject the projection instead of being dropped', () => {
 	const withQuote = slider( [
-		block( 'skvn-marine/slide', {}, [ heading( 'One' ), block( 'core/quote', {} ) ] ),
+		block( 'marine-blocks/slide', {}, [ heading( 'One' ), block( 'core/quote', {} ) ] ),
 	] );
 
 	const projection = api.buildProjection( withQuote, defaultsFor );
@@ -408,8 +408,8 @@ test( 'unsupported descendants reject the projection instead of being dropped', 
 	assert.equal( projection.ok, false );
 	assert.equal( projection.code, 'unsupported-node' );
 	assert.equal( projection.detail, 'core/quote' );
-	assert.equal( api.isAllowedChild( 'skvn-marine/slider', 'core/paragraph' ), false );
-	assert.equal( api.isAllowedChild( 'skvn-marine/slider', 'skvn-marine/slide' ), true );
+	assert.equal( api.isAllowedChild( 'marine-blocks/slider', 'core/paragraph' ), false );
+	assert.equal( api.isAllowedChild( 'marine-blocks/slider', 'marine-blocks/slide' ), true );
 } );
 
 test( 'rich text keeps semantic inline tags and removes inline presentation', () => {
@@ -446,22 +446,22 @@ test( 'rich text unwraps presentation spans but rejects meaningful unsupported m
 } );
 
 test( 'Paste rejects bindings before they can be stripped from source content', () => {
-	const source = slider( [ block( 'skvn-marine/slide', {}, [
+	const source = slider( [ block( 'marine-blocks/slide', {}, [
 		paragraph( 'Bound' ),
 	] ) ] );
 	source.innerBlocks[ 0 ].innerBlocks[ 0 ].attributes.metadata = {
 		bindings: { content: { source: 'core/post-meta', args: { key: 'example' } } },
 	};
-	const dest = slider( [ block( 'skvn-marine/slide', {}, [ paragraph( 'Target' ) ] ) ] );
+	const dest = slider( [ block( 'marine-blocks/slide', {}, [ paragraph( 'Target' ) ] ) ] );
 	assert.equal( api.buildPatches( source, dest, defaultsFor ).ok, false );
 } );
 
 test( 'Paste applies the same node/depth limits as Copy', () => {
-	const wide = block( 'skvn-marine/slide', {}, Array.from( { length: 201 }, () => paragraph( 'Text' ) ) );
+	const wide = block( 'marine-blocks/slide', {}, Array.from( { length: 201 }, () => paragraph( 'Text' ) ) );
 	assert.equal( api.buildPatches( wide, wide, defaultsFor ).code, 'limit' );
 	let nested = paragraph( 'Deep' );
 	for ( let i = 0; i < 20; i++ ) nested = block( 'core/group', {}, [ nested ] );
-	const deep = block( 'skvn-marine/slide', {}, [ nested ] );
+	const deep = block( 'marine-blocks/slide', {}, [ nested ] );
 	assert.equal( api.buildPatches( deep, deep, defaultsFor ).code, 'limit' );
 } );
 
@@ -482,7 +482,7 @@ test( 'link URLs are checked before any write', () => {
 
 	const badButtonUrl = api.buildProjection(
 		slider( [
-			block( 'skvn-marine/slide', {}, [
+			block( 'marine-blocks/slide', {}, [
 				block( 'core/buttons', {}, [
 					block( 'core/button', { text: 'Go', url: 'javascript:alert(1)' } ),
 				] ),
@@ -495,23 +495,23 @@ test( 'link URLs are checked before any write', () => {
 } );
 
 test( 'itemsToShow is validated against the destination layout limit without clamping', () => {
-	assert.equal( api.itemLimit( 'skvn-marine/product-collection', {} ), 20 );
-	assert.equal( api.itemLimit( 'skvn-marine/post-collection', { layout: 'grid' } ), 9 );
-	assert.equal( api.itemLimit( 'skvn-marine/post-collection', { layout: 'carousel' } ), 10 );
+	assert.equal( api.itemLimit( 'marine-blocks/product-collection', {} ), 20 );
+	assert.equal( api.itemLimit( 'marine-blocks/post-collection', { layout: 'grid' } ), 9 );
+	assert.equal( api.itemLimit( 'marine-blocks/post-collection', { layout: 'carousel' } ), 10 );
 
-	const productTwenty = block( 'skvn-marine/product-collection', { itemsToShow: 20 } );
+	const productTwenty = block( 'marine-blocks/product-collection', { itemsToShow: 20 } );
 	assert.equal( api.buildProjection( productTwenty, defaultsFor ).ok, true );
 	assert.equal(
 		api.buildProjection(
-			block( 'skvn-marine/product-collection', { itemsToShow: 21 } ),
+			block( 'marine-blocks/product-collection', { itemsToShow: 21 } ),
 			defaultsFor
 		).code,
 		'field-range'
 	);
 
-	const tenPosts = block( 'skvn-marine/post-collection', { itemsToShow: 10 } );
-	const postGrid = block( 'skvn-marine/post-collection', { layout: 'grid' } );
-	const postCarousel = block( 'skvn-marine/post-collection', { layout: 'carousel' } );
+	const tenPosts = block( 'marine-blocks/post-collection', { itemsToShow: 10 } );
+	const postGrid = block( 'marine-blocks/post-collection', { layout: 'grid' } );
+	const postCarousel = block( 'marine-blocks/post-collection', { layout: 'carousel' } );
 
 	assert.equal( api.buildPatches( tenPosts, postCarousel, defaultsFor ).ok, true );
 
@@ -519,7 +519,7 @@ test( 'itemsToShow is validated against the destination layout limit without cla
 	assert.equal( gridPlan.ok, false );
 	assert.equal( gridPlan.code, 'field-range' );
 
-	const elevenPosts = block( 'skvn-marine/post-collection', { itemsToShow: 11 } );
+	const elevenPosts = block( 'marine-blocks/post-collection', { itemsToShow: 11 } );
 	assert.equal(
 		api.buildPatches( elevenPosts, postCarousel, defaultsFor ).code,
 		'field-range'
@@ -527,7 +527,7 @@ test( 'itemsToShow is validated against the destination layout limit without cla
 } );
 
 test( 'headings are flattened because the frontend escapes that attribute', () => {
-	const source = block( 'skvn-marine/post-collection', {
+	const source = block( 'marine-blocks/post-collection', {
 		heading: 'News <strong>and</strong> <em>notes</em>',
 	} );
 
@@ -539,10 +539,10 @@ test( 'headings are flattened because the frontend escapes that attribute', () =
 } );
 
 test( 'content signature tracks content changes but ignores style changes', () => {
-	const base = block( 'skvn-marine/slider', { preset: 'hero' }, [ slide( 'One' ) ] );
-	const restyled = block( 'skvn-marine/slider', { preset: 'showcase', effect: 'fade' }, [
+	const base = block( 'marine-blocks/slider', { preset: 'hero' }, [ slide( 'One' ) ] );
+	const restyled = block( 'marine-blocks/slider', { preset: 'showcase', effect: 'fade' }, [
 		block(
-			'skvn-marine/slide',
+			'marine-blocks/slide',
 			{
 				backgroundImageId: 12,
 				backgroundImageUrl: 'https://example.test/slide.jpg',
@@ -552,9 +552,9 @@ test( 'content signature tracks content changes but ignores style changes', () =
 			[ heading( 'One' ), paragraph( 'Body copy' ) ]
 		),
 	] );
-	const edited = block( 'skvn-marine/slider', {}, [
+	const edited = block( 'marine-blocks/slider', {}, [
 		block(
-			'skvn-marine/slide',
+			'marine-blocks/slide',
 			{
 				backgroundImageId: 12,
 				backgroundImageUrl: 'https://example.test/slide.jpg',
@@ -596,7 +596,7 @@ test( 'node and depth limits reject oversized trees', () => {
 		for ( let index = 0; index < depth; index++ ) {
 			node = block( 'core/group', {}, [ node ] );
 		}
-		return slider( [ block( 'skvn-marine/slide', {}, [ node ] ) ] );
+		return slider( [ block( 'marine-blocks/slide', {}, [ node ] ) ] );
 	};
 
 	// slider + slide + groups + paragraph

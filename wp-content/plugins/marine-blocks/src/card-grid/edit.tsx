@@ -19,36 +19,36 @@ type CardGridEditProps = {
 };
 
 const TEMPLATE = [
-	['skvn-marine/card'],
-	['skvn-marine/card'],
-	['skvn-marine/card'],
+	['marine-blocks/card'],
+	['marine-blocks/card'],
+	['marine-blocks/card'],
 ];
 
 const GAP_OPTIONS = [
-	{ label: __('Small', 'skvn-marine-blocks'), value: 'sm' },
-	{ label: __('Medium', 'skvn-marine-blocks'), value: 'md' },
-	{ label: __('Large', 'skvn-marine-blocks'), value: 'lg' },
+	{ label: __('Small', 'marine-blocks'), value: 'sm' },
+	{ label: __('Medium', 'marine-blocks'), value: 'md' },
+	{ label: __('Large', 'marine-blocks'), value: 'lg' },
 ];
 
 const CARD_STYLE_OPTIONS = [
-	{ label: __('Default', 'skvn-marine-blocks'), value: 'default' },
-	{ label: __('Elevated', 'skvn-marine-blocks'), value: 'elevated' },
-	{ label: __('Bordered', 'skvn-marine-blocks'), value: 'bordered' },
-	{ label: __('Featured', 'skvn-marine-blocks'), value: 'featured' },
+	{ label: __('Default', 'marine-blocks'), value: 'default' },
+	{ label: __('Elevated', 'marine-blocks'), value: 'elevated' },
+	{ label: __('Bordered', 'marine-blocks'), value: 'bordered' },
+	{ label: __('Featured', 'marine-blocks'), value: 'featured' },
 ];
 
 const INSET_OPTIONS = [
-	{ label: __('None', 'skvn-marine-blocks'), value: 'none' },
-	{ label: __('Small', 'skvn-marine-blocks'), value: 'sm' },
-	{ label: __('Medium', 'skvn-marine-blocks'), value: 'md' },
-	{ label: __('Large', 'skvn-marine-blocks'), value: 'lg' },
+	{ label: __('None', 'marine-blocks'), value: 'none' },
+	{ label: __('Small', 'marine-blocks'), value: 'sm' },
+	{ label: __('Medium', 'marine-blocks'), value: 'md' },
+	{ label: __('Large', 'marine-blocks'), value: 'lg' },
 ];
 
 const ALIGN_OPTIONS = [
-	{ label: __('Left', 'skvn-marine-blocks'), value: 'left' },
-	{ label: __('Center', 'skvn-marine-blocks'), value: 'center' },
-	{ label: __('Right', 'skvn-marine-blocks'), value: 'right' },
-	{ label: __('Justify copy', 'skvn-marine-blocks'), value: 'justify' },
+	{ label: __('Left', 'marine-blocks'), value: 'left' },
+	{ label: __('Center', 'marine-blocks'), value: 'center' },
+	{ label: __('Right', 'marine-blocks'), value: 'right' },
+	{ label: __('Justify copy', 'marine-blocks'), value: 'justify' },
 ];
 
 function getCardGridClassName({
@@ -82,55 +82,55 @@ export function Edit({ attributes, setAttributes }: CardGridEditProps) {
 	return (
 		<div {...blockProps}>
 			<InspectorControls>
-				<PanelBody title={__('Layout', 'skvn-marine-blocks')}>
+				<PanelBody title={__('Layout', 'marine-blocks')}>
 					<RangeControl
-						label={__('Desktop columns', 'skvn-marine-blocks')}
+						label={__('Desktop columns', 'marine-blocks')}
 						max={5}
 						min={2}
 						onChange={(columns) => setAttributes({ columns: columns || 3 })}
 						value={attributes.columns}
 					/>
 					<RangeControl
-						label={__('Mobile columns', 'skvn-marine-blocks')}
+						label={__('Mobile columns', 'marine-blocks')}
 						max={2}
 						min={1}
 						onChange={(mobileColumns) => setAttributes({ mobileColumns: mobileColumns || 1 })}
 						value={attributes.mobileColumns}
 					/>
 					<SelectControl
-						label={__('Gap', 'skvn-marine-blocks')}
+						label={__('Gap', 'marine-blocks')}
 						onChange={(gap) => setAttributes({ gap })}
 						options={GAP_OPTIONS}
 						value={selectControlValue(attributes.gap, GAP_OPTIONS, 'md')}
 					/>
 					<SelectControl
-						label={__('Inset', 'skvn-marine-blocks')}
+						label={__('Inset', 'marine-blocks')}
 						onChange={(inset) => setAttributes({ inset })}
 						options={INSET_OPTIONS}
 						value={selectControlValue(attributes.inset, INSET_OPTIONS, 'md')}
 					/>
 					<ToggleControl
 						checked={attributes.equalHeights}
-						label={__('Equal height cards', 'skvn-marine-blocks')}
+						label={__('Equal height cards', 'marine-blocks')}
 						onChange={(equalHeights) => setAttributes({ equalHeights })}
 					/>
 				</PanelBody>
-				<PanelBody title={__('Style', 'skvn-marine-blocks')}>
+				<PanelBody title={__('Style', 'marine-blocks')}>
 					<SelectControl
-						label={__('Card style', 'skvn-marine-blocks')}
+						label={__('Card style', 'marine-blocks')}
 						onChange={(cardStyle) => setAttributes({ cardStyle })}
 						options={CARD_STYLE_OPTIONS}
 						value={selectControlValue(attributes.cardStyle, CARD_STYLE_OPTIONS, 'default')}
 					/>
 					<SelectControl
-						label={__('Content alignment', 'skvn-marine-blocks')}
+						label={__('Content alignment', 'marine-blocks')}
 						onChange={(contentAlign) => setAttributes({ contentAlign })}
 						options={ALIGN_OPTIONS}
 						value={selectControlValue(attributes.contentAlign, ALIGN_OPTIONS, 'left')}
 					/>
 				</PanelBody>
 			</InspectorControls>
-			<InnerBlocks allowedBlocks={['skvn-marine/card', 'core/group']} template={TEMPLATE} />
+			<InnerBlocks allowedBlocks={['marine-blocks/card', 'core/group']} template={TEMPLATE} />
 		</div>
 	);
 }

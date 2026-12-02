@@ -31,7 +31,7 @@ export function readSlideSelection(
 		return { slideIds: [], selectedSlideId: null, multiSelection: false, supported: false };
 	}
 	const order = editor.getBlockOrder( rootClientId );
-	const slideIds = order.filter( ( id ) => editor.getBlockName( id ) === 'skvn-marine/slide' );
+	const slideIds = order.filter( ( id ) => editor.getBlockName( id ) === 'marine-blocks/slide' );
 	const start = editor.getBlockSelectionStart();
 	const end = editor.getBlockSelectionEnd();
 	const ancestry = start ? [ start, ...editor.getBlockParents( start ) ] : [];
@@ -96,12 +96,12 @@ export function slideInsertionReason( editor: SlideInsertionReader, root: string
 	const required = [ 'canInsertBlockType', 'canEditBlock', 'getBlockEditingMode', 'getTemplateLock', 'areInnerBlocksControlled' ] as const;
 	if ( required.some( ( key ) => typeof editor[ key ] !== 'function' ) ||
 		! readSlideSelection( editor, root ).supported ) return 'unavailable';
-	if ( editor.getBlockName( root ) !== 'skvn-marine/slider' ) return 'unavailable';
+	if ( editor.getBlockName( root ) !== 'marine-blocks/slider' ) return 'unavailable';
 	if ( hasSlideLimit( preset ) && editor.getBlockOrder( root ).length >= 5 ) return 'limit';
 	const owners = [ root, ...editor.getBlockParents( root ) ];
 	if ( owners.some( ( id ) => ! editor.canEditBlock( id ) ||
 		editor.getBlockEditingMode( id ) !== 'default' || editor.areInnerBlocksControlled( id ) ) ||
-		editor.getTemplateLock( root ) || ! editor.canInsertBlockType( 'skvn-marine/slide', root ) ) return 'locked';
+		editor.getTemplateLock( root ) || ! editor.canInsertBlockType( 'marine-blocks/slide', root ) ) return 'locked';
 	return '';
 }
 

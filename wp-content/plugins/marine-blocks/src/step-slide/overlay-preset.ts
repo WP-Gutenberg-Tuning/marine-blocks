@@ -74,7 +74,7 @@ function expandHex( value: string ): string {
  * Ink for `--skvn-step-overlay-color`.
  * Valid custom hex, then a legacy hex still stored on `overlayColor`,
  * then a palette slug as `var(--wp--preset--color--{slug})`, else #040c14.
- * PHP `skvn_marine_blocks_step_overlay_ink()` uses the same order.
+ * PHP `marine_blocks_step_overlay_ink()` uses the same order.
  */
 export function resolveOverlayInk(
 	attributes: {

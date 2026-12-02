@@ -6,7 +6,7 @@ import { stripTypeScriptTypes } from 'node:module';
 import vm from 'node:vm';
 import test from 'node:test';
 
-const source = readFileSync(new URL('../../wp-content/plugins/skvn-marine-blocks/src/shared/editor-preview-frame.ts', import.meta.url), 'utf8');
+const source = readFileSync(new URL('../../wp-content/plugins/marine-blocks/src/shared/editor-preview-frame.ts', import.meta.url), 'utf8');
 const executable = stripTypeScriptTypes(source.replace(/^import .*;\r?\n/gm, '').replace('export function', 'function')) + '\nglobalThis.hook = useEditorPreviewFrame;';
 
 function fixture({ gap = 0, previousMargin = 0, baseline = 0, collapsed = false, sideBySide = false, original = '' } = {}) {

@@ -51,7 +51,7 @@ function roleClasses( attributes: CategoryGridAttributes ) {
 function countLabel( count: number ): string {
 	return sprintf(
 		/* translators: %s: number of products in the category. */
-		_n( '%s product', '%s products', count, 'skvn-marine-blocks' ),
+		_n( '%s product', '%s products', count, 'marine-blocks' ),
 		String( count )
 	);
 }
@@ -159,12 +159,12 @@ function PreviewCard( {
 					) }
 					{ attributes.showCta && (
 						<span className={ classes.action }>
-							{ attributes.ctaLabel || __( 'Explore category', 'skvn-marine-blocks' ) }
+							{ attributes.ctaLabel || __( 'Explore category', 'marine-blocks' ) }
 						</span>
 					) }
 					{ hidden && (
 						<span className="skvn-category-grid__status">
-							{ __( 'Hidden on the front end — no catalog products', 'skvn-marine-blocks' ) }
+							{ __( 'Hidden on the front end — no catalog products', 'marine-blocks' ) }
 						</span>
 					) }
 				</div>
@@ -181,12 +181,12 @@ function MissingCard( { termId }: { termId: number } ) {
 					<p className="skvn-category-grid__description">
 						{ sprintf(
 							/* translators: %d: category term ID. */
-							__( 'Category #%d no longer exists.', 'skvn-marine-blocks' ),
+							__( 'Category #%d no longer exists.', 'marine-blocks' ),
 							termId
 						) }
 					</p>
 					<span className="skvn-category-grid__status">
-						{ __( 'Remove it from the selection', 'skvn-marine-blocks' ) }
+						{ __( 'Remove it from the selection', 'marine-blocks' ) }
 					</span>
 				</div>
 			</div>
@@ -220,7 +220,7 @@ export function CategoryGridPreview( {
 				<div className="skvn-category-grid__notice">
 					{ __(
 						'No categories selected yet. Add categories to build this grid.',
-						'skvn-marine-blocks'
+						'marine-blocks'
 					) }
 				</div>
 			</div>
@@ -233,7 +233,7 @@ export function CategoryGridPreview( {
 				<div className="skvn-category-grid__notice skvn-category-grid__notice--error">
 					{ __(
 						'WooCommerce product categories are not available. Your selection is kept, and the block renders nothing on the front end until WooCommerce is active.',
-						'skvn-marine-blocks'
+						'marine-blocks'
 					) }
 				</div>
 			</div>
@@ -244,7 +244,7 @@ export function CategoryGridPreview( {
 		return (
 			<div className={ wrapperClass }>
 				<div className="skvn-category-grid__notice">
-					{ __( 'Loading categories…', 'skvn-marine-blocks' ) }
+					{ __( 'Loading categories…', 'marine-blocks' ) }
 				</div>
 			</div>
 		);
@@ -269,7 +269,7 @@ export function CategoryGridPreview( {
 				<div className="skvn-category-grid__notice">
 					{ __(
 						'None of the selected categories has catalog products right now, so this section is hidden on the front end. The selection is kept.',
-						'skvn-marine-blocks'
+						'marine-blocks'
 					) }
 				</div>
 			) }

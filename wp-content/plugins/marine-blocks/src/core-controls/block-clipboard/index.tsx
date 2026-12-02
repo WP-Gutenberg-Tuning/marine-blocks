@@ -34,7 +34,7 @@ function BlockClipboardMenuItems() {
 				'success',
 				__(
 					'Selected block content copied.',
-					'skvn-marine-blocks'
+					'marine-blocks'
 				),
 				{ type: 'snackbar' }
 			);
@@ -43,7 +43,7 @@ function BlockClipboardMenuItems() {
 				'error',
 				__(
 					'Clipboard access was blocked by the browser.',
-					'skvn-marine-blocks'
+					'marine-blocks'
 				),
 				{ type: 'snackbar' }
 			);
@@ -59,7 +59,7 @@ function BlockClipboardMenuItems() {
 					'warning',
 					__(
 						'The clipboard does not contain Gutenberg block markup.',
-						'skvn-marine-blocks'
+						'marine-blocks'
 					),
 					{ type: 'snackbar' }
 				);
@@ -73,7 +73,7 @@ function BlockClipboardMenuItems() {
 					'warning',
 					__(
 						'No valid Gutenberg blocks were found.',
-						'skvn-marine-blocks'
+						'marine-blocks'
 					),
 					{ type: 'snackbar' }
 				);
@@ -96,7 +96,7 @@ function BlockClipboardMenuItems() {
 					'warning',
 					__(
 						'These blocks cannot be inserted in the current editor.',
-						'skvn-marine-blocks'
+						'marine-blocks'
 					),
 					{ type: 'snackbar' }
 				);
@@ -113,7 +113,7 @@ function BlockClipboardMenuItems() {
 			insertBlocks( blocks, index, rootClientId, true );
 			createNotice(
 				'success',
-				__( 'Block content pasted.', 'skvn-marine-blocks' ),
+				__( 'Block content pasted.', 'marine-blocks' ),
 				{ type: 'snackbar' }
 			);
 		} catch {
@@ -121,7 +121,7 @@ function BlockClipboardMenuItems() {
 				'error',
 				__(
 					'Clipboard access was blocked or the block markup is invalid.',
-					'skvn-marine-blocks'
+					'marine-blocks'
 				),
 				{ type: 'snackbar' }
 			);
@@ -135,10 +135,10 @@ function BlockClipboardMenuItems() {
 				icon="clipboard"
 				onClick={ copyBlocks }
 			>
-				{ __( 'Copy selected block(s)', 'skvn-marine-blocks' ) }
+				{ __( 'Copy selected block(s)', 'marine-blocks' ) }
 			</PluginMoreMenuItem>
 			<PluginMoreMenuItem icon="editor-paste-text" onClick={ pasteBlocks }>
-				{ __( 'Paste block(s)', 'skvn-marine-blocks' ) }
+				{ __( 'Paste block(s)', 'marine-blocks' ) }
 			</PluginMoreMenuItem>
 		</>
 	);

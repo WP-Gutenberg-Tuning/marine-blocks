@@ -1,7 +1,7 @@
 /**
  * Pure resolver for step fill presets (SS-SET-07).
  *
- * Same rule as skvn_marine_blocks_resolve_step_fill_preset_fill() in
+ * Same rule as marine_blocks_resolve_step_fill_preset_fill() in
  * modules/step-slider-render/step-slider-render.php:
  * L = stored slot count (1–8); the slide at zero-based index takes slot
  * index % L. An empty slot falls back to Deep Marine at index % 4 — never the

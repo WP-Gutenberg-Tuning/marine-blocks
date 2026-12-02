@@ -140,9 +140,9 @@ export function Edit( { attributes, setAttributes }: FeatureShowcaseEditProps ) 
 	return (
 		<section { ...blockProps }>
 			<InspectorControls>
-				<PanelBody title={ __( 'Layout', 'skvn-marine-blocks' ) }>
+				<PanelBody title={ __( 'Layout', 'marine-blocks' ) }>
 					<SelectControl
-						label={ __( 'Desktop direction', 'skvn-marine-blocks' ) }
+						label={ __( 'Desktop direction', 'marine-blocks' ) }
 						onChange={ ( desktopLayout ) =>
 							setAttributes( {
 								desktopLayout:
@@ -151,18 +151,18 @@ export function Edit( { attributes, setAttributes }: FeatureShowcaseEditProps ) 
 						}
 						options={ [
 							{
-								label: __( 'Horizontal panels', 'skvn-marine-blocks' ),
+								label: __( 'Horizontal panels', 'marine-blocks' ),
 								value: 'horizontal',
 							},
 							{
-								label: __( 'Vertical panels', 'skvn-marine-blocks' ),
+								label: __( 'Vertical panels', 'marine-blocks' ),
 								value: 'vertical',
 							},
 						] }
 						value={ attributes.desktopLayout }
 					/>
 					<SelectControl
-						label={ __( 'Mobile behavior', 'skvn-marine-blocks' ) }
+						label={ __( 'Mobile behavior', 'marine-blocks' ) }
 						onChange={ ( mobileBehavior ) =>
 							setAttributes( {
 								mobileBehavior:
@@ -171,18 +171,18 @@ export function Edit( { attributes, setAttributes }: FeatureShowcaseEditProps ) 
 						}
 						options={ [
 							{
-								label: __( 'Tap to reveal', 'skvn-marine-blocks' ),
+								label: __( 'Tap to reveal', 'marine-blocks' ),
 								value: 'accordion',
 							},
 							{
-								label: __( 'Hide on mobile', 'skvn-marine-blocks' ),
+								label: __( 'Hide on mobile', 'marine-blocks' ),
 								value: 'hidden',
 							},
 						] }
 						value={ attributes.mobileBehavior }
 					/>
 					<SelectControl
-						label={ __( 'Initially open panel', 'skvn-marine-blocks' ) }
+						label={ __( 'Initially open panel', 'marine-blocks' ) }
 						onChange={ ( defaultOpen ) =>
 							setAttributes( {
 								defaultOpen:
@@ -191,15 +191,15 @@ export function Edit( { attributes, setAttributes }: FeatureShowcaseEditProps ) 
 						}
 						options={ [
 							{
-								label: __( 'Last panel', 'skvn-marine-blocks' ),
+								label: __( 'Last panel', 'marine-blocks' ),
 								value: 'last',
 							},
 							{
-								label: __( 'First panel', 'skvn-marine-blocks' ),
+								label: __( 'First panel', 'marine-blocks' ),
 								value: 'first',
 							},
 							{
-								label: __( 'No panel', 'skvn-marine-blocks' ),
+								label: __( 'No panel', 'marine-blocks' ),
 								value: 'none',
 							},
 						] }
@@ -208,10 +208,10 @@ export function Edit( { attributes, setAttributes }: FeatureShowcaseEditProps ) 
 				</PanelBody>
 				<PanelBody
 					initialOpen={ false }
-					title={ __( 'Interaction', 'skvn-marine-blocks' ) }
+					title={ __( 'Interaction', 'marine-blocks' ) }
 				>
 					<SelectControl
-						label={ __( 'Interaction mode', 'skvn-marine-blocks' ) }
+						label={ __( 'Interaction mode', 'marine-blocks' ) }
 						onChange={ ( interactionMode ) =>
 							setAttributes( {
 								interactionMode:
@@ -220,11 +220,11 @@ export function Edit( { attributes, setAttributes }: FeatureShowcaseEditProps ) 
 						}
 						options={ [
 							{
-								label: __( 'Hover', 'skvn-marine-blocks' ),
+								label: __( 'Hover', 'marine-blocks' ),
 								value: 'hover',
 							},
 							{
-								label: __( 'Autoplay', 'skvn-marine-blocks' ),
+								label: __( 'Autoplay', 'marine-blocks' ),
 								value: 'autoplay',
 							},
 						] }
@@ -235,11 +235,11 @@ export function Edit( { attributes, setAttributes }: FeatureShowcaseEditProps ) 
 							config={ FEATURE_SHOWCASE_AUTOPLAY_TIME }
 							help={ __(
 								'Autoplay runs only on the frontend and pauses for pointer, keyboard focus, hidden tabs, and reduced motion.',
-								'skvn-marine-blocks'
+								'marine-blocks'
 							) }
 							label={ __(
 								'Autoplay duration',
-								'skvn-marine-blocks'
+								'marine-blocks'
 							) }
 							onChange={ ( autoplayDelay ) =>
 								setAttributes( {
@@ -250,9 +250,9 @@ export function Edit( { attributes, setAttributes }: FeatureShowcaseEditProps ) 
 						/>
 					) }
 				</PanelBody>
-				<PanelBody title={ __( 'Style', 'skvn-marine-blocks' ) }>
+				<PanelBody title={ __( 'Style', 'marine-blocks' ) }>
 					<SelectControl
-						label={ __( 'Gradient background', 'skvn-marine-blocks' ) }
+						label={ __( 'Gradient background', 'marine-blocks' ) }
 						onChange={ ( gradientPreset ) =>
 							setAttributes( {
 								gradientPreset:
@@ -261,19 +261,19 @@ export function Edit( { attributes, setAttributes }: FeatureShowcaseEditProps ) 
 						}
 						options={ [
 							{
-								label: __( 'Ocean', 'skvn-marine-blocks' ),
+								label: __( 'Ocean', 'marine-blocks' ),
 								value: '',
 							},
 							{
-								label: __( 'Deep navy', 'skvn-marine-blocks' ),
+								label: __( 'Deep navy', 'marine-blocks' ),
 								value: 'deep-navy',
 							},
 							{
-								label: __( 'Marine teal', 'skvn-marine-blocks' ),
+								label: __( 'Marine teal', 'marine-blocks' ),
 								value: 'marine-teal',
 							},
 							{
-								label: __( 'Fresh sky', 'skvn-marine-blocks' ),
+								label: __( 'Fresh sky', 'marine-blocks' ),
 								value: 'fresh-sky',
 							},
 						] }
@@ -285,9 +285,9 @@ export function Edit( { attributes, setAttributes }: FeatureShowcaseEditProps ) 
 							attributes.desktopLayout === 'vertical'
 								? 'Available only for horizontal desktop panels.'
 								: 'Applies to vertical labels on horizontal desktop panels.',
-							'skvn-marine-blocks'
+							'marine-blocks'
 						) }
-						label={ __( 'Label direction', 'skvn-marine-blocks' ) }
+						label={ __( 'Label direction', 'marine-blocks' ) }
 						onChange={ ( labelRotation ) =>
 							setAttributes( {
 								labelRotation:
@@ -296,11 +296,11 @@ export function Edit( { attributes, setAttributes }: FeatureShowcaseEditProps ) 
 						}
 						options={ [
 							{
-								label: __( 'As shown', 'skvn-marine-blocks' ),
+								label: __( 'As shown', 'marine-blocks' ),
 								value: 'default',
 							},
 							{
-								label: __( 'Rotate 180°', 'skvn-marine-blocks' ),
+								label: __( 'Rotate 180°', 'marine-blocks' ),
 								value: '180',
 							},
 						] }
@@ -309,9 +309,9 @@ export function Edit( { attributes, setAttributes }: FeatureShowcaseEditProps ) 
 					<RangeControl
 						help={ __(
 							'Rounds the outside corners of the complete showcase.',
-							'skvn-marine-blocks'
+							'marine-blocks'
 						) }
-						label={ __( 'Outer corner radius', 'skvn-marine-blocks' ) }
+						label={ __( 'Outer corner radius', 'marine-blocks' ) }
 						max={ 50 }
 						min={ 0 }
 						onChange={ ( outerRadius = 0 ) =>
@@ -369,7 +369,7 @@ export function Edit( { attributes, setAttributes }: FeatureShowcaseEditProps ) 
 								<TextControl
 									label={ __(
 										'Link text',
-										'skvn-marine-blocks'
+										'marine-blocks'
 									) }
 									onChange={ ( linkText ) =>
 										setItem( index, { linkText } )
@@ -390,11 +390,11 @@ export function Edit( { attributes, setAttributes }: FeatureShowcaseEditProps ) 
 										{ item.linkUrl
 											? __(
 													'Edit destination',
-													'skvn-marine-blocks'
+													'marine-blocks'
 											  )
 											: __(
 													'Choose destination',
-													'skvn-marine-blocks'
+													'marine-blocks'
 											  ) }
 									</Button>
 									{ linkPanelIndex === index && (
@@ -419,7 +419,7 @@ export function Edit( { attributes, setAttributes }: FeatureShowcaseEditProps ) 
 															( value.url
 																? __(
 																		'Learn more',
-																		'skvn-marine-blocks'
+																		'marine-blocks'
 																  )
 																: '' ),
 														linkUrl:
@@ -431,7 +431,7 @@ export function Edit( { attributes, setAttributes }: FeatureShowcaseEditProps ) 
 														id: 'opensInNewTab',
 														title: __(
 															'Open in new tab',
-															'skvn-marine-blocks'
+															'marine-blocks'
 														),
 													},
 												] }
@@ -457,7 +457,7 @@ export function Edit( { attributes, setAttributes }: FeatureShowcaseEditProps ) 
 										>
 											{ __(
 												'Remove destination',
-												'skvn-marine-blocks'
+												'marine-blocks'
 											) }
 										</Button>
 									) }
@@ -479,11 +479,11 @@ export function Edit( { attributes, setAttributes }: FeatureShowcaseEditProps ) 
 												{ item.imageId
 													? __(
 															'Replace image',
-															'skvn-marine-blocks'
+															'marine-blocks'
 													  )
 													: __(
 															'Choose image',
-															'skvn-marine-blocks'
+															'marine-blocks'
 													  ) }
 											</Button>
 										) }
@@ -495,7 +495,7 @@ export function Edit( { attributes, setAttributes }: FeatureShowcaseEditProps ) 
 										<TextControl
 											label={ __(
 												'Image alt text',
-												'skvn-marine-blocks'
+												'marine-blocks'
 											) }
 											onChange={ ( imageAlt ) =>
 												setItem( index, { imageAlt } )
@@ -514,7 +514,7 @@ export function Edit( { attributes, setAttributes }: FeatureShowcaseEditProps ) 
 										>
 											{ __(
 												'Remove image',
-												'skvn-marine-blocks'
+												'marine-blocks'
 											) }
 										</Button>
 									</>
@@ -525,14 +525,14 @@ export function Edit( { attributes, setAttributes }: FeatureShowcaseEditProps ) 
 										onClick={ () => moveItem( index, -1 ) }
 										variant="secondary"
 									>
-										{ __( 'Move earlier', 'skvn-marine-blocks' ) }
+										{ __( 'Move earlier', 'marine-blocks' ) }
 									</Button>
 									<Button
 										disabled={ index === items.length - 1 }
 										onClick={ () => moveItem( index, 1 ) }
 										variant="secondary"
 									>
-										{ __( 'Move later', 'skvn-marine-blocks' ) }
+										{ __( 'Move later', 'marine-blocks' ) }
 									</Button>
 									<Button
 										disabled={ items.length === 1 }
@@ -546,7 +546,7 @@ export function Edit( { attributes, setAttributes }: FeatureShowcaseEditProps ) 
 										}
 										variant="link"
 									>
-										{ __( 'Remove panel', 'skvn-marine-blocks' ) }
+										{ __( 'Remove panel', 'marine-blocks' ) }
 									</Button>
 								</div>
 							</div>
@@ -562,7 +562,7 @@ export function Edit( { attributes, setAttributes }: FeatureShowcaseEditProps ) 
 				}
 				variant="primary"
 			>
-				{ __( 'Add panel', 'skvn-marine-blocks' ) }
+				{ __( 'Add panel', 'marine-blocks' ) }
 			</Button>
 		</section>
 	);

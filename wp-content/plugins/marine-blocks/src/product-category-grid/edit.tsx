@@ -150,7 +150,7 @@ export function Edit( { attributes, setAttributes, clientId }: EditProps ) {
 			<InspectorControls>
 				<PanelBody
 					initialOpen
-					title={ __( 'Categories', 'skvn-marine-blocks' ) }
+					title={ __( 'Categories', 'marine-blocks' ) }
 				>
 					{ detailsTermId !== null ? (
 						<CategoryDetailsPanel
@@ -173,25 +173,25 @@ export function Edit( { attributes, setAttributes, clientId }: EditProps ) {
 
 				<PanelBody
 					initialOpen={ false }
-					title={ __( 'Layout', 'skvn-marine-blocks' ) }
+					title={ __( 'Layout', 'marine-blocks' ) }
 				>
 					<SelectControl
-						label={ __( 'Content width', 'skvn-marine-blocks' ) }
+						label={ __( 'Content width', 'marine-blocks' ) }
 						value={ attributes.align ?? 'wide' }
 						options={ [
-							{ label: __( 'Normal', 'skvn-marine-blocks' ), value: '' },
-							{ label: __( 'Wide', 'skvn-marine-blocks' ), value: 'wide' },
-							{ label: __( 'Full width', 'skvn-marine-blocks' ), value: 'full' },
+							{ label: __( 'Normal', 'marine-blocks' ), value: '' },
+							{ label: __( 'Wide', 'marine-blocks' ), value: 'wide' },
+							{ label: __( 'Full width', 'marine-blocks' ), value: 'full' },
 						] }
 						onChange={ ( align ) => setAttributes( { align: align as CategoryGridAttributes['align'] } ) }
 					/>
 					<fieldset className="skvn-category-grid__column-controls">
-						<legend>{ __( 'Columns', 'skvn-marine-blocks' ) }</legend>
+						<legend>{ __( 'Columns', 'marine-blocks' ) }</legend>
 						<div className="skvn-category-grid__column-inputs">
 							{ ( [
-								{ key: 'columnsDesktop', label: __( 'Desktop', 'skvn-marine-blocks' ), fallback: 3, max: 4 },
-								{ key: 'columnsTablet', label: __( 'Tablet', 'skvn-marine-blocks' ), fallback: 2, max: 4 },
-								{ key: 'columnsMobile', label: __( 'Mobile', 'skvn-marine-blocks' ), fallback: 1, max: 2 },
+								{ key: 'columnsDesktop', label: __( 'Desktop', 'marine-blocks' ), fallback: 3, max: 4 },
+								{ key: 'columnsTablet', label: __( 'Tablet', 'marine-blocks' ), fallback: 2, max: 4 },
+								{ key: 'columnsMobile', label: __( 'Mobile', 'marine-blocks' ), fallback: 1, max: 2 },
 							] as const ).map( ( control ) => (
 								<ColumnNumberControl
 									key={ control.key }
@@ -204,7 +204,7 @@ export function Edit( { attributes, setAttributes, clientId }: EditProps ) {
 						</div>
 					</fieldset>
 					<SelectControl
-						label={ __( 'Gap', 'skvn-marine-blocks' ) }
+						label={ __( 'Gap', 'marine-blocks' ) }
 						onChange={ ( gap ) =>
 							setAttributes( {
 								gap: gap as CategoryGridAttributes['gap'],
@@ -216,37 +216,37 @@ export function Edit( { attributes, setAttributes, clientId }: EditProps ) {
 					<p className="skvn-category-grid__columns-legend">
 						{ __(
 							'Rows are generated automatically; the grid never limits how many categories it shows.',
-							'skvn-marine-blocks'
+							'marine-blocks'
 						) }
 					</p>
 				</PanelBody>
 
 				<PanelBody
 					initialOpen={ false }
-					title={ __( 'Display', 'skvn-marine-blocks' ) }
+					title={ __( 'Display', 'marine-blocks' ) }
 				>
 					<ToggleControl
 						checked={ attributes.showImage !== false }
-						label={ __( 'Show image', 'skvn-marine-blocks' ) }
+						label={ __( 'Show image', 'marine-blocks' ) }
 						onChange={ ( showImage ) => setAttributes( { showImage } ) }
 					/>
 					<ToggleControl
 						checked={ attributes.showName !== false }
-						label={ __( 'Show name', 'skvn-marine-blocks' ) }
+						label={ __( 'Show name', 'marine-blocks' ) }
 						onChange={ ( showName ) => setAttributes( { showName } ) }
 					/>
 					<ToggleControl
 						checked={ attributes.showDescription === true }
-						label={ __( 'Show description', 'skvn-marine-blocks' ) }
+						label={ __( 'Show description', 'marine-blocks' ) }
 						onChange={ ( showDescription ) => setAttributes( { showDescription } ) }
 					/>
 					{ attributes.showDescription === true && (
 						<SelectControl
 							help={ __(
 								'Full text shows the entire description without formatting. Longer descriptions make the row taller.',
-								'skvn-marine-blocks'
+								'marine-blocks'
 							) }
-							label={ __( 'Description display', 'skvn-marine-blocks' ) }
+							label={ __( 'Description display', 'marine-blocks' ) }
 							onChange={ ( descriptionDisplay ) =>
 								setAttributes( {
 									descriptionDisplay:
@@ -255,11 +255,11 @@ export function Edit( { attributes, setAttributes, clientId }: EditProps ) {
 							}
 							options={ [
 								{
-									label: __( 'Excerpt', 'skvn-marine-blocks' ),
+									label: __( 'Excerpt', 'marine-blocks' ),
 									value: 'excerpt',
 								},
 								{
-									label: __( 'Full text', 'skvn-marine-blocks' ),
+									label: __( 'Full text', 'marine-blocks' ),
 									value: 'full',
 								},
 							] }
@@ -274,35 +274,35 @@ export function Edit( { attributes, setAttributes, clientId }: EditProps ) {
 					) }
 					<ToggleControl
 						checked={ attributes.showCount === true }
-						label={ __( 'Show product count', 'skvn-marine-blocks' ) }
+						label={ __( 'Show product count', 'marine-blocks' ) }
 						onChange={ ( showCount ) => setAttributes( { showCount } ) }
 					/>
 					<ToggleControl
 						checked={ attributes.showCta === true }
-						label={ __( 'Show action label', 'skvn-marine-blocks' ) }
+						label={ __( 'Show action label', 'marine-blocks' ) }
 						onChange={ ( showCta ) => setAttributes( { showCta } ) }
 					/>
 					{ attributes.showCta === true && (
 						<TextControl
-							label={ __( 'Action label', 'skvn-marine-blocks' ) }
+							label={ __( 'Action label', 'marine-blocks' ) }
 							onChange={ ( ctaLabel ) => setAttributes( { ctaLabel } ) }
 							value={ attributes.ctaLabel || '' }
 						/>
 					) }
 				</PanelBody>
-				<PanelBody title={ __( 'Design', 'skvn-marine-blocks' ) }>
-					{ canUseDesignSidebar() ? <DesignShortcut clientId={ clientId } /> : <DesignFallback name="skvn-marine/product-category-grid" update={ setAttributes }>{ ( group ) => <CategoryDesignControls attributes={ attributes } setAttributes={ setAttributes } group={ group } /> }</DesignFallback> }
+				<PanelBody title={ __( 'Design', 'marine-blocks' ) }>
+					{ canUseDesignSidebar() ? <DesignShortcut clientId={ clientId } /> : <DesignFallback name="marine-blocks/product-category-grid" update={ setAttributes }>{ ( group ) => <CategoryDesignControls attributes={ attributes } setAttributes={ setAttributes } group={ group } /> }</DesignFallback> }
 				</PanelBody>
 			</InspectorControls>
 
 			<div { ...blockProps }>
-				<p className="skvn-editor-preview-frame__label">{ __( 'Product Category Grid', 'skvn-marine-blocks' ) }</p>
+				<p className="skvn-editor-preview-frame__label">{ __( 'Product Category Grid', 'marine-blocks' ) }</p>
 				<CategoryGridPreview attributes={ attributes } state={ data } />
 				{ attributes.showImage === false && (
 					<p className="skvn-category-grid__editor-note">
 						{ __(
 							'Images are turned off for this block. Cards show text only.',
-							'skvn-marine-blocks'
+							'marine-blocks'
 						) }
 					</p>
 				) }
@@ -310,7 +310,7 @@ export function Edit( { attributes, setAttributes, clientId }: EditProps ) {
 				<p className="skvn-category-grid__editor-note" role="status">
 					{ __(
 						'Some selected categories no longer exist. They are skipped on the front end and can be removed from the list.',
-						'skvn-marine-blocks'
+						'marine-blocks'
 					) }
 				</p>
 			) }

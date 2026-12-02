@@ -14,29 +14,29 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once __DIR__ . '/registry.php';
 require_once __DIR__ . '/admin-page.php';
 
-const SKVN_MARINE_BLOCKS_CORE_CONTROLS_OPTION = 'skvn_core_controls';
-const SKVN_MARINE_BLOCKS_HEADING_NUMBER_OPTION = 'skvn_heading_number';
+const MARINE_BLOCKS_CORE_CONTROLS_OPTION = 'skvn_core_controls';
+const MARINE_BLOCKS_HEADING_NUMBER_OPTION = 'skvn_heading_number';
 
 // Load feature PHP adapters that are enabled.
-add_action( 'init', 'skvn_marine_blocks_load_core_control_features', 1 );
+add_action( 'init', 'marine_blocks_load_core_control_features', 1 );
 
-add_action( 'admin_menu', 'skvn_marine_blocks_core_control_menu' );
-add_action( 'admin_init', 'skvn_marine_blocks_register_core_control_settings' );
-add_action( 'enqueue_block_editor_assets', 'skvn_marine_blocks_core_control_inject_config' );
+add_action( 'admin_menu', 'marine_blocks_core_control_menu' );
+add_action( 'admin_init', 'marine_blocks_register_core_control_settings' );
+add_action( 'enqueue_block_editor_assets', 'marine_blocks_core_control_inject_config' );
 
 /**
  * Register the Core Control submenu page under SKVN Marine.
  *
  * @return void
  */
-function skvn_marine_blocks_core_control_menu() {
+function marine_blocks_core_control_menu() {
 	add_submenu_page(
 		'skvn-marine',
-		esc_html__( 'SKVN Core Control', 'skvn-marine-blocks' ),
-		esc_html__( 'Core Control', 'skvn-marine-blocks' ),
+		esc_html__( 'SKVN Core Control', 'marine-blocks' ),
+		esc_html__( 'Core Control', 'marine-blocks' ),
 		'manage_options',
 		'skvn-marine-core-control',
-		'skvn_marine_blocks_render_core_control_page'
+		'marine_blocks_render_core_control_page'
 	);
 }
 
@@ -45,14 +45,14 @@ function skvn_marine_blocks_core_control_menu() {
  *
  * @return void
  */
-function skvn_marine_blocks_register_core_control_settings() {
+function marine_blocks_register_core_control_settings() {
 	register_setting(
 		'skvn_core_controls_group',
-		SKVN_MARINE_BLOCKS_CORE_CONTROLS_OPTION,
+		MARINE_BLOCKS_CORE_CONTROLS_OPTION,
 		array(
 			'type'              => 'array',
-			'sanitize_callback' => 'skvn_marine_blocks_sanitize_core_controls',
-			'default'           => skvn_marine_blocks_get_core_controls_defaults(),
+			'sanitize_callback' => 'marine_blocks_sanitize_core_controls',
+			'default'           => marine_blocks_get_core_controls_defaults(),
 		)
 	);
 
@@ -60,11 +60,11 @@ function skvn_marine_blocks_register_core_control_settings() {
 	// saves from the same Core Control form.
 	register_setting(
 		'skvn_core_controls_group',
-		SKVN_MARINE_BLOCKS_HEADING_NUMBER_OPTION,
+		MARINE_BLOCKS_HEADING_NUMBER_OPTION,
 		array(
 			'type'              => 'array',
-			'sanitize_callback' => 'skvn_marine_blocks_sanitize_heading_number',
-			'default'           => skvn_marine_blocks_heading_number_defaults(),
+			'sanitize_callback' => 'marine_blocks_sanitize_heading_number',
+			'default'           => marine_blocks_heading_number_defaults(),
 		)
 	);
 }
@@ -74,7 +74,7 @@ function skvn_marine_blocks_register_core_control_settings() {
  *
  * @return array{depth:string,style:string}
  */
-function skvn_marine_blocks_heading_number_defaults(): array {
+function marine_blocks_heading_number_defaults(): array {
 	return array(
 		'depth' => 'h3',
 		'style' => 'decimal',
@@ -87,8 +87,8 @@ function skvn_marine_blocks_heading_number_defaults(): array {
  * @param mixed $value Raw submitted value.
  * @return array{depth:string,style:string}
  */
-function skvn_marine_blocks_sanitize_heading_number( $value ): array {
-	$defaults = skvn_marine_blocks_heading_number_defaults();
+function marine_blocks_sanitize_heading_number( $value ): array {
+	$defaults = marine_blocks_heading_number_defaults();
 	$value    = is_array( $value ) ? $value : array();
 
 	$depth = isset( $value['depth'] ) ? sanitize_key( $value['depth'] ) : '';
@@ -105,9 +105,9 @@ function skvn_marine_blocks_sanitize_heading_number( $value ): array {
  *
  * @return array{depth:string,style:string}
  */
-function skvn_marine_blocks_get_heading_number(): array {
-	return skvn_marine_blocks_sanitize_heading_number(
-		get_option( SKVN_MARINE_BLOCKS_HEADING_NUMBER_OPTION, skvn_marine_blocks_heading_number_defaults() )
+function marine_blocks_get_heading_number(): array {
+	return marine_blocks_sanitize_heading_number(
+		get_option( MARINE_BLOCKS_HEADING_NUMBER_OPTION, marine_blocks_heading_number_defaults() )
 	);
 }
 
@@ -117,9 +117,9 @@ function skvn_marine_blocks_get_heading_number(): array {
  * @param mixed $value Raw submitted value.
  * @return array<string,bool>
  */
-function skvn_marine_blocks_sanitize_core_controls( $value ): array {
-	$registry = skvn_marine_blocks_core_control_registry();
-	$defaults = skvn_marine_blocks_get_core_controls_defaults();
+function marine_blocks_sanitize_core_controls( $value ): array {
+	$registry = marine_blocks_core_control_registry();
+	$defaults = marine_blocks_get_core_controls_defaults();
 	$input    = is_array( $value ) ? $value : array();
 	$result   = array();
 
@@ -135,16 +135,16 @@ function skvn_marine_blocks_sanitize_core_controls( $value ): array {
  *
  * @return void
  */
-function skvn_marine_blocks_core_control_inject_config() {
-	if ( ! wp_script_is( 'skvn-marine-blocks-editor', 'registered' ) ) {
+function marine_blocks_core_control_inject_config() {
+	if ( ! wp_script_is( 'marine-blocks-editor', 'registered' ) ) {
 		return;
 	}
 
-	$enabled = skvn_marine_blocks_get_core_controls();
+	$enabled = marine_blocks_get_core_controls();
 	$json    = wp_json_encode( $enabled );
 
 	wp_add_inline_script(
-		'skvn-marine-blocks-editor',
+		'marine-blocks-editor',
 		'window.skvnCoreControls = ' . $json . ';',
 		'before'
 	);
@@ -202,9 +202,9 @@ CSS
  *
  * @return array<string,bool>
  */
-function skvn_marine_blocks_get_core_controls(): array {
-	$defaults = skvn_marine_blocks_get_core_controls_defaults();
-	$stored   = get_option( SKVN_MARINE_BLOCKS_CORE_CONTROLS_OPTION, array() );
+function marine_blocks_get_core_controls(): array {
+	$defaults = marine_blocks_get_core_controls_defaults();
+	$stored   = get_option( MARINE_BLOCKS_CORE_CONTROLS_OPTION, array() );
 
 	if ( ! is_array( $stored ) ) {
 		return $defaults;
@@ -218,8 +218,8 @@ function skvn_marine_blocks_get_core_controls(): array {
  *
  * @return void
  */
-function skvn_marine_blocks_load_core_control_features() {
-	$enabled = skvn_marine_blocks_get_core_controls();
+function marine_blocks_load_core_control_features() {
+	$enabled = marine_blocks_get_core_controls();
 
 	if ( ! empty( $enabled['button_hover'] ) ) {
 		require_once __DIR__ . '/features/button-hover.php';

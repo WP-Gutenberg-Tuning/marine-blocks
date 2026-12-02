@@ -40,30 +40,30 @@ const TEMPLATE = [
 ];
 
 const VARIANT_OPTIONS = [
-	{ label: __( 'Default', 'skvn-marine-blocks' ), value: 'default' },
-	{ label: __( 'Featured', 'skvn-marine-blocks' ), value: 'featured' },
+	{ label: __( 'Default', 'marine-blocks' ), value: 'default' },
+	{ label: __( 'Featured', 'marine-blocks' ), value: 'featured' },
 	{
-		label: __( 'Process step', 'skvn-marine-blocks' ),
+		label: __( 'Process step', 'marine-blocks' ),
 		value: 'process-step',
 	},
-	{ label: __( 'Pricing', 'skvn-marine-blocks' ), value: 'pricing' },
+	{ label: __( 'Pricing', 'marine-blocks' ), value: 'pricing' },
 ];
 
 const IMAGE_TREATMENT_OPTIONS = [
-	{ label: __( 'Full bleed', 'skvn-marine-blocks' ), value: 'full-bleed' },
-	{ label: __( 'Inset', 'skvn-marine-blocks' ), value: 'inset' },
+	{ label: __( 'Full bleed', 'marine-blocks' ), value: 'full-bleed' },
+	{ label: __( 'Inset', 'marine-blocks' ), value: 'inset' },
 ];
 
 const MOTION_PRESET_OPTIONS = [
-	{ label: __( 'None', 'skvn-marine-blocks' ), value: 'none' },
-	{ label: __( 'Fade up', 'skvn-marine-blocks' ), value: 'fade-up' },
-	{ label: __( 'Fade in', 'skvn-marine-blocks' ), value: 'fade-in' },
-	{ label: __( 'Hover lift', 'skvn-marine-blocks' ), value: 'hover-lift' },
+	{ label: __( 'None', 'marine-blocks' ), value: 'none' },
+	{ label: __( 'Fade up', 'marine-blocks' ), value: 'fade-up' },
+	{ label: __( 'Fade in', 'marine-blocks' ), value: 'fade-in' },
+	{ label: __( 'Hover lift', 'marine-blocks' ), value: 'hover-lift' },
 ];
 
 const ENTRANCE_TRIGGER_OPTIONS = [
-	{ label: __( 'On scroll', 'skvn-marine-blocks' ), value: 'on-scroll' },
-	{ label: __( 'Always', 'skvn-marine-blocks' ), value: 'always' },
+	{ label: __( 'On scroll', 'marine-blocks' ), value: 'on-scroll' },
+	{ label: __( 'Always', 'marine-blocks' ), value: 'always' },
 ];
 
 function getCardClassName( {
@@ -105,9 +105,9 @@ export function Edit( { attributes, setAttributes }: CardEditProps ) {
 	return (
 		<div { ...blockProps }>
 			<InspectorControls>
-				<PanelBody title={ __( 'Style', 'skvn-marine-blocks' ) }>
+				<PanelBody title={ __( 'Style', 'marine-blocks' ) }>
 					<SelectControl
-						label={ __( 'Variant', 'skvn-marine-blocks' ) }
+						label={ __( 'Variant', 'marine-blocks' ) }
 						onChange={ ( variant ) => setAttributes( { variant } ) }
 						options={ VARIANT_OPTIONS }
 						value={ attributes.variant }
@@ -116,14 +116,14 @@ export function Edit( { attributes, setAttributes }: CardEditProps ) {
 						checked={ attributes.featured }
 						label={ __(
 							'Featured emphasis',
-							'skvn-marine-blocks'
+							'marine-blocks'
 						) }
 						onChange={ ( featured ) =>
 							setAttributes( { featured } )
 						}
 					/>
 					<SelectControl
-						label={ __( 'Image treatment', 'skvn-marine-blocks' ) }
+						label={ __( 'Image treatment', 'marine-blocks' ) }
 						onChange={ ( imageTreatment ) =>
 							setAttributes( { imageTreatment } )
 						}
@@ -132,9 +132,9 @@ export function Edit( { attributes, setAttributes }: CardEditProps ) {
 					/>
 				</PanelBody>
 				{ attributes.variant === 'process-step' && (
-					<PanelBody title={ __( 'Content', 'skvn-marine-blocks' ) }>
+					<PanelBody title={ __( 'Content', 'marine-blocks' ) }>
 						<TextControl
-							label={ __( 'Step number', 'skvn-marine-blocks' ) }
+							label={ __( 'Step number', 'marine-blocks' ) }
 							onChange={ ( stepNumber ) =>
 								setAttributes( { stepNumber } )
 							}
@@ -143,11 +143,11 @@ export function Edit( { attributes, setAttributes }: CardEditProps ) {
 					</PanelBody>
 				) }
 				<PanelBody
-					title={ __( 'Motion', 'skvn-marine-blocks' ) }
+					title={ __( 'Motion', 'marine-blocks' ) }
 					initialOpen={ false }
 				>
 					<SelectControl
-						label={ __( 'Motion preset', 'skvn-marine-blocks' ) }
+						label={ __( 'Motion preset', 'marine-blocks' ) }
 						onChange={ ( motionPreset ) =>
 							setAttributes( {
 								motionPreset,
@@ -169,7 +169,7 @@ export function Edit( { attributes, setAttributes }: CardEditProps ) {
 								<SelectControl
 									label={ __(
 										'Trigger',
-										'skvn-marine-blocks'
+										'marine-blocks'
 									) }
 									onChange={ ( motionTrigger ) =>
 										setAttributes( { motionTrigger } )
@@ -180,21 +180,21 @@ export function Edit( { attributes, setAttributes }: CardEditProps ) {
 							) }
 							<ToggleControl
 								checked={ motionDevices.desktop }
-								label={ __( 'Desktop', 'skvn-marine-blocks' ) }
+								label={ __( 'Desktop', 'marine-blocks' ) }
 								onChange={ ( enabled ) =>
 									setMotionDevice( 'desktop', enabled )
 								}
 							/>
 							<ToggleControl
 								checked={ motionDevices.tablet }
-								label={ __( 'Tablet', 'skvn-marine-blocks' ) }
+								label={ __( 'Tablet', 'marine-blocks' ) }
 								onChange={ ( enabled ) =>
 									setMotionDevice( 'tablet', enabled )
 								}
 							/>
 							<ToggleControl
 								checked={ motionDevices.mobile }
-								label={ __( 'Mobile', 'skvn-marine-blocks' ) }
+								label={ __( 'Mobile', 'marine-blocks' ) }
 								onChange={ ( enabled ) =>
 									setMotionDevice( 'mobile', enabled )
 								}

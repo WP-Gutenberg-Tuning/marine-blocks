@@ -21,90 +21,90 @@ export const CATEGORY_COLOR_SLUGS = COLOR_PALETTE_OPTIONS.map(
 ).filter( ( value ) => value !== '' );
 
 export const GAP_OPTIONS: { label: string; value: CategoryGap }[] = [
-	{ label: __( 'Small', 'skvn-marine-blocks' ), value: 'small' },
-	{ label: __( 'Medium', 'skvn-marine-blocks' ), value: 'medium' },
-	{ label: __( 'Large', 'skvn-marine-blocks' ), value: 'large' },
+	{ label: __( 'Small', 'marine-blocks' ), value: 'small' },
+	{ label: __( 'Medium', 'marine-blocks' ), value: 'medium' },
+	{ label: __( 'Large', 'marine-blocks' ), value: 'large' },
 ];
 
 export const MEDIA_FIT_OPTIONS: { label: string; value: CategoryMediaFit }[] = [
-	{ label: __( 'Contain (1:1 frame)', 'skvn-marine-blocks' ), value: 'contain' },
-	{ label: __( 'Cover (1:1 frame)', 'skvn-marine-blocks' ), value: 'cover' },
+	{ label: __( 'Contain (1:1 frame)', 'marine-blocks' ), value: 'contain' },
+	{ label: __( 'Cover (1:1 frame)', 'marine-blocks' ), value: 'cover' },
 ];
 
 export const RADIUS_OPTIONS: { label: string; value: CategoryRadius }[] = [
-	{ label: __( 'None', 'skvn-marine-blocks' ), value: 'none' },
-	{ label: __( 'Small', 'skvn-marine-blocks' ), value: 'sm' },
-	{ label: __( 'Medium', 'skvn-marine-blocks' ), value: 'md' },
-	{ label: __( 'Large', 'skvn-marine-blocks' ), value: 'lg' },
+	{ label: __( 'None', 'marine-blocks' ), value: 'none' },
+	{ label: __( 'Small', 'marine-blocks' ), value: 'sm' },
+	{ label: __( 'Medium', 'marine-blocks' ), value: 'md' },
+	{ label: __( 'Large', 'marine-blocks' ), value: 'lg' },
 ];
 
 export const PADDING_OPTIONS: { label: string; value: CategoryPadding }[] = [
-	{ label: __( 'None', 'skvn-marine-blocks' ), value: 'none' },
-	{ label: __( 'Small', 'skvn-marine-blocks' ), value: 'sm' },
-	{ label: __( 'Medium', 'skvn-marine-blocks' ), value: 'md' },
-	{ label: __( 'Large', 'skvn-marine-blocks' ), value: 'lg' },
+	{ label: __( 'None', 'marine-blocks' ), value: 'none' },
+	{ label: __( 'Small', 'marine-blocks' ), value: 'sm' },
+	{ label: __( 'Medium', 'marine-blocks' ), value: 'md' },
+	{ label: __( 'Large', 'marine-blocks' ), value: 'lg' },
 ];
 
 export const SHADOW_OPTIONS: { label: string; value: CategoryShadow }[] = [
-	{ label: __( 'None', 'skvn-marine-blocks' ), value: 'none' },
-	{ label: __( 'Soft', 'skvn-marine-blocks' ), value: 'soft' },
-	{ label: __( 'Strong', 'skvn-marine-blocks' ), value: 'strong' },
+	{ label: __( 'None', 'marine-blocks' ), value: 'none' },
+	{ label: __( 'Soft', 'marine-blocks' ), value: 'soft' },
+	{ label: __( 'Strong', 'marine-blocks' ), value: 'strong' },
 ];
 
 export const NAME_SIZE_OPTIONS = [
-	{ label: __( 'Inherit', 'skvn-marine-blocks' ), value: '' },
-	{ label: __( 'Small', 'skvn-marine-blocks' ), value: 'sm' },
-	{ label: __( 'Base', 'skvn-marine-blocks' ), value: 'base' },
-	{ label: __( 'Large', 'skvn-marine-blocks' ), value: 'lg' },
-	{ label: __( 'Extra large', 'skvn-marine-blocks' ), value: 'xl' },
+	{ label: __( 'Inherit', 'marine-blocks' ), value: '' },
+	{ label: __( 'Small', 'marine-blocks' ), value: 'sm' },
+	{ label: __( 'Base', 'marine-blocks' ), value: 'base' },
+	{ label: __( 'Large', 'marine-blocks' ), value: 'lg' },
+	{ label: __( 'Extra large', 'marine-blocks' ), value: 'xl' },
 ];
 
 export const DETAILS_SIZE_OPTIONS = [
-	{ label: __( 'Inherit', 'skvn-marine-blocks' ), value: '' },
-	{ label: __( 'Small', 'skvn-marine-blocks' ), value: 'sm' },
-	{ label: __( 'Base', 'skvn-marine-blocks' ), value: 'base' },
-	{ label: __( 'Large', 'skvn-marine-blocks' ), value: 'lg' },
+	{ label: __( 'Inherit', 'marine-blocks' ), value: '' },
+	{ label: __( 'Small', 'marine-blocks' ), value: 'sm' },
+	{ label: __( 'Base', 'marine-blocks' ), value: 'base' },
+	{ label: __( 'Large', 'marine-blocks' ), value: 'lg' },
 ];
 
 export const FONT_FAMILY_OPTIONS = [
-	{ label: __( 'Inherit', 'skvn-marine-blocks' ), value: '' },
-	{ label: __( 'System', 'skvn-marine-blocks' ), value: 'skvn-system' },
-	{ label: __( 'Heading', 'skvn-marine-blocks' ), value: 'skvn-heading' },
-	{ label: __( 'UI', 'skvn-marine-blocks' ), value: 'skvn-ui' },
+	{ label: __( 'Inherit', 'marine-blocks' ), value: '' },
+	{ label: __( 'System', 'marine-blocks' ), value: 'skvn-system' },
+	{ label: __( 'Heading', 'marine-blocks' ), value: 'skvn-heading' },
+	{ label: __( 'UI', 'marine-blocks' ), value: 'skvn-ui' },
 ];
 
 export const ACTION_DESTINATION_OPTIONS = [
-	{ label: __( 'Category archive', 'skvn-marine-blocks' ), value: 'archive' },
-	{ label: __( 'Custom URL', 'skvn-marine-blocks' ), value: 'custom' },
+	{ label: __( 'Category archive', 'marine-blocks' ), value: 'archive' },
+	{ label: __( 'Custom URL', 'marine-blocks' ), value: 'custom' },
 ];
 
 /* Plan 061 §3.3 — Call to action geometry controls. Enum values are technical
  * keys and are never translated (plan 061 §4). */
 export const ACTION_WIDTH_MODE_OPTIONS: { label: string; value: CategoryActionWidthMode }[] = [
-	{ label: __( 'Auto', 'skvn-marine-blocks' ), value: 'auto' },
-	{ label: __( 'Full', 'skvn-marine-blocks' ), value: 'full' },
-	{ label: __( 'Custom', 'skvn-marine-blocks' ), value: 'custom' },
+	{ label: __( 'Auto', 'marine-blocks' ), value: 'auto' },
+	{ label: __( 'Full', 'marine-blocks' ), value: 'full' },
+	{ label: __( 'Custom', 'marine-blocks' ), value: 'custom' },
 ];
 
 export const ACTION_ALIGN_OPTIONS: { label: string; value: CategoryActionAlign }[] = [
-	{ label: __( 'Left', 'skvn-marine-blocks' ), value: 'left' },
-	{ label: __( 'Center', 'skvn-marine-blocks' ), value: 'center' },
-	{ label: __( 'Right', 'skvn-marine-blocks' ), value: 'right' },
+	{ label: __( 'Left', 'marine-blocks' ), value: 'left' },
+	{ label: __( 'Center', 'marine-blocks' ), value: 'center' },
+	{ label: __( 'Right', 'marine-blocks' ), value: 'right' },
 ];
 
 export const ACTION_RADIUS_MODE_OPTIONS: { label: string; value: CategoryActionRadiusMode }[] = [
-	{ label: __( 'Pill', 'skvn-marine-blocks' ), value: 'pill' },
-	{ label: __( 'Custom', 'skvn-marine-blocks' ), value: 'custom' },
+	{ label: __( 'Pill', 'marine-blocks' ), value: 'pill' },
+	{ label: __( 'Custom', 'marine-blocks' ), value: 'custom' },
 ];
 
 export const ACTION_PLACEMENT_OPTIONS: { label: string; value: CategoryActionPlacement }[] = [
-	{ label: __( 'Follow content', 'skvn-marine-blocks' ), value: 'flow' },
-	{ label: __( 'Align to bottom', 'skvn-marine-blocks' ), value: 'bottom' },
+	{ label: __( 'Follow content', 'marine-blocks' ), value: 'flow' },
+	{ label: __( 'Align to bottom', 'marine-blocks' ), value: 'bottom' },
 ];
 
 export const ACTION_GAP_MODE_OPTIONS = [
-	{ label: __( 'Default', 'skvn-marine-blocks' ), value: 'default' },
-	{ label: __( 'Custom', 'skvn-marine-blocks' ), value: 'custom' },
+	{ label: __( 'Default', 'marine-blocks' ), value: 'default' },
+	{ label: __( 'Custom', 'marine-blocks' ), value: 'custom' },
 ];
 
 /** Bounded implementation defaults from plan 061 §3.3/§4 (seeds, not PASS). */
@@ -204,7 +204,7 @@ export function resolveActionPlacement( value: unknown ): CategoryActionPlacemen
  * editor preview and the frontend consume the same values).
  *
  * Emitted only while the CTA is shown; `actionGapPx` absent = Default 0.4rem.
- * Must stay in sync with `skvn_marine_blocks_category_grid_wrapper_style()`.
+ * Must stay in sync with `marine_blocks_category_grid_wrapper_style()`.
  */
 export function buildWrapperStyleVars( attributes: CategoryGridAttributes ): Record< string, string > {
 	if ( attributes.showCta !== true ) {
@@ -240,7 +240,7 @@ export function descriptionAlignClass( attributes: CategoryGridAttributes ): str
 
 /**
  * Wrapper class list. Must stay in sync with
- * `skvn_marine_blocks_category_grid_wrapper_class()` in PHP.
+ * `marine_blocks_category_grid_wrapper_class()` in PHP.
  */
 export function buildWrapperClass( attributes: CategoryGridAttributes ): string {
 	const gap = allowed<CategoryGap>(
@@ -287,7 +287,7 @@ export function buildWrapperClass( attributes: CategoryGridAttributes ): string 
 	 * Call to action geometry classes (plan 061 §3.3/§5.2). Emitted only while
 	 * the CTA is shown; default branches (Auto / Left / Pill / bottom) emit no
 	 * class so the baseline markup of old blocks stays byte-identical.
-	 * Mirrors `skvn_marine_blocks_category_grid_wrapper_class()` in PHP.
+	 * Mirrors `marine_blocks_category_grid_wrapper_class()` in PHP.
 	 */
 	if ( attributes.showCta === true ) {
 		const widthMode = resolveActionWidthMode( attributes.actionWidthMode );
@@ -324,7 +324,7 @@ export function buildWrapperClass( attributes: CategoryGridAttributes ): string 
  *
  * Container queries only style descendants of the container, so the tier
  * classes cannot live on the wrapper that owns `container-type`.
- * Mirrors `skvn_marine_blocks_category_grid_grid_class()` in PHP.
+ * Mirrors `marine_blocks_category_grid_grid_class()` in PHP.
  */
 export function buildGridClass( attributes: CategoryGridAttributes ): string {
 	return [
@@ -337,7 +337,7 @@ export function buildGridClass( attributes: CategoryGridAttributes ): string {
 
 /**
  * Role class list (color / font family / size) for one card part.
- * Mirrors `skvn_marine_blocks_category_grid_role_class()` in PHP.
+ * Mirrors `marine_blocks_category_grid_role_class()` in PHP.
  *
  * The action role is emitted as `__cta--*` to match the card markup class.
  */

@@ -32,7 +32,7 @@ function toggleNoNumber( className: string | undefined, on: boolean ): string | 
  */
 addFilter(
 	'editor.BlockEdit',
-	'skvn-marine/heading-no-number',
+	'marine-blocks/heading-no-number',
 	( BlockEdit: React.ComponentType< any > ) => {
 		return function HeadingNoNumberControls( props: any ) {
 			if (
@@ -52,13 +52,13 @@ addFilter(
 					<BlockEdit { ...props } />
 					<InspectorControls>
 						<PanelBody
-							title={ __( 'SKVN', 'skvn-marine-blocks' ) }
+							title={ __( 'SKVN', 'marine-blocks' ) }
 							initialOpen={ false }
 						>
 							<ToggleControl
 								label={ __(
 									'Bỏ đánh số mục này',
-									'skvn-marine-blocks'
+									'marine-blocks'
 								) }
 								checked={ checked }
 								onChange={ ( on: boolean ) =>

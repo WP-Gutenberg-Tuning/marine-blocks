@@ -2,21 +2,21 @@ import { __ } from '@wordpress/i18n';
 import type { CollectionAttributes } from './types';
 
 export const LAYOUT_OPTIONS = [
-	{ label: __( 'Grid', 'skvn-marine-blocks' ), value: 'grid' },
-	{ label: __( 'Carousel', 'skvn-marine-blocks' ), value: 'carousel' },
+	{ label: __( 'Grid', 'marine-blocks' ), value: 'grid' },
+	{ label: __( 'Carousel', 'marine-blocks' ), value: 'carousel' },
 ] as const;
 
 export const CONTENT_WIDTH_OPTIONS = [
-	{ label: __( 'Normal (content width)', 'skvn-marine-blocks' ), value: 'normal' },
-	{ label: __( 'Wide (wide width)', 'skvn-marine-blocks' ), value: 'wide' },
-	{ label: __( 'Full (page canvas)', 'skvn-marine-blocks' ), value: 'full' },
+	{ label: __( 'Normal (content width)', 'marine-blocks' ), value: 'normal' },
+	{ label: __( 'Wide (wide width)', 'marine-blocks' ), value: 'wide' },
+	{ label: __( 'Full (page canvas)', 'marine-blocks' ), value: 'full' },
 ] as const;
 
 /**
  * Max visible attribute values per group (Product Carousel).
  *
  * The allowlist and the fallback are duplicated in PHP
- * (skvn_marine_blocks_collection_spec_values_limit). Keep both in sync.
+ * (marine_blocks_collection_spec_values_limit). Keep both in sync.
  *
  * Fallback = 3: human decision 2026-10-19. It applies when a block has no
  * `specValuesLimit` (legacy, or a new carousel the editor has not set yet) or
@@ -27,9 +27,9 @@ export const SPEC_VALUES_LIMIT_VALUES = [ 2, 3, 4 ] as const;
 export const SPEC_VALUES_LIMIT_DEFAULT = 3;
 
 export const SPEC_VALUES_LIMIT_OPTIONS = [
-	{ label: __( '2 values per group', 'skvn-marine-blocks' ), value: 2 },
-	{ label: __( '3 values per group', 'skvn-marine-blocks' ), value: 3 },
-	{ label: __( '4 values per group', 'skvn-marine-blocks' ), value: 4 },
+	{ label: __( '2 values per group', 'marine-blocks' ), value: 2 },
+	{ label: __( '3 values per group', 'marine-blocks' ), value: 3 },
+	{ label: __( '4 values per group', 'marine-blocks' ), value: 4 },
 ] as const;
 
 export function resolveSpecValuesLimit( value: unknown ): number {
@@ -40,11 +40,11 @@ export function resolveSpecValuesLimit( value: unknown ): number {
 }
 
 export const ORDER_MODE_OPTIONS = [
-	{ label: __( 'Featured', 'skvn-marine-blocks' ), value: 'featured' },
-	{ label: __( 'Newest', 'skvn-marine-blocks' ), value: 'newest' },
-	{ label: __( 'Manual order', 'skvn-marine-blocks' ), value: 'manual' },
+	{ label: __( 'Featured', 'marine-blocks' ), value: 'featured' },
+	{ label: __( 'Newest', 'marine-blocks' ), value: 'newest' },
+	{ label: __( 'Manual order', 'marine-blocks' ), value: 'manual' },
 	{
-		label: __( 'Shuffle balanced', 'skvn-marine-blocks' ),
+		label: __( 'Shuffle balanced', 'marine-blocks' ),
 		value: 'shuffle-balanced',
 	},
 ] as const;
@@ -58,8 +58,8 @@ export const RESPONSIVE_PRESET_OPTIONS = [
 ] as const;
 
 export const RELATION_OPTIONS = [
-	{ label: __( 'Match any selected term', 'skvn-marine-blocks' ), value: 'OR' },
-	{ label: __( 'Match all selected terms', 'skvn-marine-blocks' ), value: 'AND' },
+	{ label: __( 'Match any selected term', 'marine-blocks' ), value: 'OR' },
+	{ label: __( 'Match all selected terms', 'marine-blocks' ), value: 'AND' },
 ] as const;
 
 export const IMAGE_RATIO_OPTIONS = [
@@ -67,36 +67,36 @@ export const IMAGE_RATIO_OPTIONS = [
 	{ label: '4:3', value: '4:3' },
 	{ label: '3:2', value: '3:2' },
 	{ label: '16:9', value: '16:9' },
-	{ label: __( 'Auto', 'skvn-marine-blocks' ), value: 'auto' },
+	{ label: __( 'Auto', 'marine-blocks' ), value: 'auto' },
 ] as const;
 
 export const BADGE_BEHAVIOR_OPTIONS = [
-	{ label: __( 'Display only', 'skvn-marine-blocks' ), value: 'display' },
-	{ label: __( 'Archive links', 'skvn-marine-blocks' ), value: 'archive-link' },
+	{ label: __( 'Display only', 'marine-blocks' ), value: 'display' },
+	{ label: __( 'Archive links', 'marine-blocks' ), value: 'archive-link' },
 ] as const;
 
 export const POST_ACTION_OPTIONS = [
-	{ label: __( 'Read more', 'skvn-marine-blocks' ), value: 'read' },
-	{ label: __( 'Custom URL', 'skvn-marine-blocks' ), value: 'custom' },
+	{ label: __( 'Read more', 'marine-blocks' ), value: 'read' },
+	{ label: __( 'Custom URL', 'marine-blocks' ), value: 'custom' },
 ] as const;
 
 export const PRODUCT_ACTION_OPTIONS = [
-	{ label: __( 'View product', 'skvn-marine-blocks' ), value: 'view' },
-	{ label: __( 'Request quote', 'skvn-marine-blocks' ), value: 'quote' },
-	{ label: __( 'Both', 'skvn-marine-blocks' ), value: 'both' },
-	{ label: __( 'Custom URL', 'skvn-marine-blocks' ), value: 'custom' },
+	{ label: __( 'View product', 'marine-blocks' ), value: 'view' },
+	{ label: __( 'Request quote', 'marine-blocks' ), value: 'quote' },
+	{ label: __( 'Both', 'marine-blocks' ), value: 'both' },
+	{ label: __( 'Custom URL', 'marine-blocks' ), value: 'custom' },
 ] as const;
 
 export const CARD_STYLE_OPTIONS = [
-	{ label: __( 'Default', 'skvn-marine-blocks' ), value: 'default' },
-	{ label: __( 'Featured (badge overlay)', 'skvn-marine-blocks' ), value: 'featured' },
+	{ label: __( 'Default', 'marine-blocks' ), value: 'default' },
+	{ label: __( 'Featured (badge overlay)', 'marine-blocks' ), value: 'featured' },
 ] as const;
 
 export const CHIP_STYLE_OPTIONS = [
-	{ label: __( 'Tag (pill + border)', 'skvn-marine-blocks' ), value: 'tag' },
-	{ label: __( 'Hashtag (#)', 'skvn-marine-blocks' ), value: 'hashtag' },
-	{ label: __( 'Dot (•)', 'skvn-marine-blocks' ), value: 'dot' },
-	{ label: __( 'Plain (/)', 'skvn-marine-blocks' ), value: 'plain' },
+	{ label: __( 'Tag (pill + border)', 'marine-blocks' ), value: 'tag' },
+	{ label: __( 'Hashtag (#)', 'marine-blocks' ), value: 'hashtag' },
+	{ label: __( 'Dot (•)', 'marine-blocks' ), value: 'dot' },
+	{ label: __( 'Plain (/)', 'marine-blocks' ), value: 'plain' },
 ] as const;
 
 /**
@@ -104,25 +104,25 @@ export const CHIP_STYLE_OPTIONS = [
  * Không expose display/3xl/4xl/5xl cho card trong đợt này.
  */
 export const FONT_FAMILY_OPTIONS = [
-	{ label: __( 'Inherit (theme)', 'skvn-marine-blocks' ), value: '' },
-	{ label: __( 'SKVN System', 'skvn-marine-blocks' ), value: 'skvn-system' },
-	{ label: __( 'SKVN Heading', 'skvn-marine-blocks' ), value: 'skvn-heading' },
-	{ label: __( 'SKVN UI', 'skvn-marine-blocks' ), value: 'skvn-ui' },
+	{ label: __( 'Inherit (theme)', 'marine-blocks' ), value: '' },
+	{ label: __( 'SKVN System', 'marine-blocks' ), value: 'skvn-system' },
+	{ label: __( 'SKVN Heading', 'marine-blocks' ), value: 'skvn-heading' },
+	{ label: __( 'SKVN UI', 'marine-blocks' ), value: 'skvn-ui' },
 ] as const;
 
 export const TITLE_SIZE_OPTIONS = [
-	{ label: __( 'Inherit', 'skvn-marine-blocks' ), value: '' },
-	{ label: __( 'Base', 'skvn-marine-blocks' ), value: 'base' },
-	{ label: __( 'Large', 'skvn-marine-blocks' ), value: 'lg' },
-	{ label: __( 'XL', 'skvn-marine-blocks' ), value: 'xl' },
-	{ label: __( '2XL', 'skvn-marine-blocks' ), value: '2xl' },
+	{ label: __( 'Inherit', 'marine-blocks' ), value: '' },
+	{ label: __( 'Base', 'marine-blocks' ), value: 'base' },
+	{ label: __( 'Large', 'marine-blocks' ), value: 'lg' },
+	{ label: __( 'XL', 'marine-blocks' ), value: 'xl' },
+	{ label: __( '2XL', 'marine-blocks' ), value: '2xl' },
 ] as const;
 
 export const DETAILS_SIZE_OPTIONS = [
-	{ label: __( 'Inherit', 'skvn-marine-blocks' ), value: '' },
-	{ label: __( 'Small', 'skvn-marine-blocks' ), value: 'sm' },
-	{ label: __( 'Base', 'skvn-marine-blocks' ), value: 'base' },
-	{ label: __( 'Large', 'skvn-marine-blocks' ), value: 'lg' },
+	{ label: __( 'Inherit', 'marine-blocks' ), value: '' },
+	{ label: __( 'Small', 'marine-blocks' ), value: 'sm' },
+	{ label: __( 'Base', 'marine-blocks' ), value: 'base' },
+	{ label: __( 'Large', 'marine-blocks' ), value: 'lg' },
 ] as const;
 
 /**
@@ -130,17 +130,17 @@ export const DETAILS_SIZE_OPTIONS = [
  * var(--wp--preset--color--{slug}). Không thêm bảng màu riêng.
  */
 export const COLOR_PALETTE_OPTIONS = [
-	{ label: __( 'Inherit (default)', 'skvn-marine-blocks' ), value: '' },
-	{ label: __( 'SKVN Blue 950', 'skvn-marine-blocks' ), value: 'skvn-blue-950' },
-	{ label: __( 'SKVN Blue 900', 'skvn-marine-blocks' ), value: 'skvn-blue-900' },
-	{ label: __( 'SKVN Blue 700', 'skvn-marine-blocks' ), value: 'skvn-blue-700' },
-	{ label: __( 'SKVN Mint 100', 'skvn-marine-blocks' ), value: 'skvn-mint-100' },
-	{ label: __( 'SKVN Gold 300', 'skvn-marine-blocks' ), value: 'skvn-gold-300' },
-	{ label: __( 'SKVN Teal 600', 'skvn-marine-blocks' ), value: 'skvn-teal-600' },
-	{ label: __( 'SKVN Sky 50', 'skvn-marine-blocks' ), value: 'skvn-sky-50' },
-	{ label: __( 'SKVN Slate 700', 'skvn-marine-blocks' ), value: 'skvn-slate-700' },
-	{ label: __( 'SKVN Slate 900', 'skvn-marine-blocks' ), value: 'skvn-slate-900' },
-	{ label: __( 'SKVN White', 'skvn-marine-blocks' ), value: 'skvn-white' },
+	{ label: __( 'Inherit (default)', 'marine-blocks' ), value: '' },
+	{ label: __( 'SKVN Blue 950', 'marine-blocks' ), value: 'skvn-blue-950' },
+	{ label: __( 'SKVN Blue 900', 'marine-blocks' ), value: 'skvn-blue-900' },
+	{ label: __( 'SKVN Blue 700', 'marine-blocks' ), value: 'skvn-blue-700' },
+	{ label: __( 'SKVN Mint 100', 'marine-blocks' ), value: 'skvn-mint-100' },
+	{ label: __( 'SKVN Gold 300', 'marine-blocks' ), value: 'skvn-gold-300' },
+	{ label: __( 'SKVN Teal 600', 'marine-blocks' ), value: 'skvn-teal-600' },
+	{ label: __( 'SKVN Sky 50', 'marine-blocks' ), value: 'skvn-sky-50' },
+	{ label: __( 'SKVN Slate 700', 'marine-blocks' ), value: 'skvn-slate-700' },
+	{ label: __( 'SKVN Slate 900', 'marine-blocks' ), value: 'skvn-slate-900' },
+	{ label: __( 'SKVN White', 'marine-blocks' ), value: 'skvn-white' },
 ] as const;
 
 export function resolveFontSize( value: unknown, allowed: readonly string[] ): string {
@@ -159,9 +159,9 @@ export function resolveFontSize( value: unknown, allowed: readonly string[] ): s
 
 /** Media layout options. 'flush' keeps existing card/image behavior. */
 export const MEDIA_LAYOUT_OPTIONS = [
-	{ label: __( 'Flush', 'skvn-marine-blocks' ), value: 'flush' },
-	{ label: __( 'Padded', 'skvn-marine-blocks' ), value: 'padded' },
-	{ label: __( 'Floating', 'skvn-marine-blocks' ), value: 'floating' },
+	{ label: __( 'Flush', 'marine-blocks' ), value: 'flush' },
+	{ label: __( 'Padded', 'marine-blocks' ), value: 'padded' },
+	{ label: __( 'Floating', 'marine-blocks' ), value: 'floating' },
 ] as const;
 export const MEDIA_LAYOUT_DEFAULT: MediaLayout = 'flush';
 

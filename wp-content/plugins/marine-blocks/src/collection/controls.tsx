@@ -116,8 +116,8 @@ export function CollectionEdit( {
 	const frameRef = useEditorPreviewFrame();
 	const isCarousel = attributes.layout === 'carousel';
 	const frameLabel = contentType === 'product'
-		? ( isCarousel ? __( 'Product Carousel', 'skvn-marine-blocks' ) : __( 'Product Grid', 'skvn-marine-blocks' ) )
-		: ( isCarousel ? __( 'Post Carousel', 'skvn-marine-blocks' ) : __( 'Post Grid', 'skvn-marine-blocks' ) );
+		? ( isCarousel ? __( 'Product Carousel', 'marine-blocks' ) : __( 'Product Grid', 'marine-blocks' ) )
+		: ( isCarousel ? __( 'Post Carousel', 'marine-blocks' ) : __( 'Post Grid', 'marine-blocks' ) );
 	const categoryTaxonomy =
 		contentType === 'product' ? 'product_cat' : 'category';
 	const tagTaxonomy = contentType === 'product' ? 'product_tag' : 'post_tag';
@@ -153,25 +153,25 @@ export function CollectionEdit( {
 		<section { ...blockProps }>
 			<p className="skvn-editor-preview-frame__label">{ frameLabel }</p>
 			<InspectorControls>
-				<PanelBody title={ __( 'Content', 'skvn-marine-blocks' ) }>
+				<PanelBody title={ __( 'Content', 'marine-blocks' ) }>
 					<TextControl
-						label={ __( 'Eyebrow label', 'skvn-marine-blocks' ) }
+						label={ __( 'Eyebrow label', 'marine-blocks' ) }
 						onChange={ ( eyebrow ) => setAttributes( { eyebrow } ) }
 						value={ attributes.eyebrow || '' }
 					/>
 					<ToggleControl
 						checked={ attributes.showHeading !== false }
-						label={ __( 'Show heading', 'skvn-marine-blocks' ) }
+						label={ __( 'Show heading', 'marine-blocks' ) }
 						onChange={ ( showHeading ) => setAttributes( { showHeading } ) }
 					/>
 					<TextControl
-						label={ __( 'Archive URL', 'skvn-marine-blocks' ) }
+						label={ __( 'Archive URL', 'marine-blocks' ) }
 						onChange={ ( archiveUrl ) => setAttributes( { archiveUrl } ) }
 						value={ attributes.archiveUrl || '' }
 					/>
 					{ ( attributes.archiveUrl || '' ) !== '' && (
 						<TextControl
-							label={ __( 'Archive link label', 'skvn-marine-blocks' ) }
+							label={ __( 'Archive link label', 'marine-blocks' ) }
 							onChange={ ( archiveLabel ) =>
 								setAttributes( { archiveLabel } )
 							}
@@ -180,7 +180,7 @@ export function CollectionEdit( {
 					) }
 					<ToggleControl
 						checked={ attributes.showCatalogCta === true }
-						label={ __( 'Show catalog CTA', 'skvn-marine-blocks' ) }
+						label={ __( 'Show catalog CTA', 'marine-blocks' ) }
 						onChange={ ( showCatalogCta ) =>
 							setAttributes( { showCatalogCta } )
 						}
@@ -188,14 +188,14 @@ export function CollectionEdit( {
 					{ attributes.showCatalogCta && (
 						<>
 							<TextControl
-								label={ __( 'Catalog CTA URL', 'skvn-marine-blocks' ) }
+								label={ __( 'Catalog CTA URL', 'marine-blocks' ) }
 								onChange={ ( catalogCtaUrl ) =>
 									setAttributes( { catalogCtaUrl } )
 								}
 								value={ attributes.catalogCtaUrl || '' }
 							/>
 							<TextControl
-								label={ __( 'Catalog CTA label', 'skvn-marine-blocks' ) }
+								label={ __( 'Catalog CTA label', 'marine-blocks' ) }
 								onChange={ ( catalogCtaLabel ) =>
 									setAttributes( { catalogCtaLabel } )
 								}
@@ -204,9 +204,9 @@ export function CollectionEdit( {
 						</>
 					) }
 				</PanelBody>
-				<PanelBody title={ __( 'Query', 'skvn-marine-blocks' ) }>
+				<PanelBody title={ __( 'Query', 'marine-blocks' ) }>
 					<SelectControl
-						label={ __( 'Order', 'skvn-marine-blocks' ) }
+						label={ __( 'Order', 'marine-blocks' ) }
 						onChange={ ( orderMode ) =>
 							setAttributes( {
 								orderMode: orderMode as CollectionOrderMode,
@@ -218,8 +218,8 @@ export function CollectionEdit( {
 					<FormTokenField
 						label={
 							contentType === 'product'
-								? __( 'Product categories', 'skvn-marine-blocks' )
-								: __( 'Post categories', 'skvn-marine-blocks' )
+								? __( 'Product categories', 'marine-blocks' )
+								: __( 'Post categories', 'marine-blocks' )
 						}
 						onChange={ ( categories ) =>
 							setAttributes( {
@@ -238,8 +238,8 @@ export function CollectionEdit( {
 					<FormTokenField
 						label={
 							contentType === 'product'
-								? __( 'Product tags', 'skvn-marine-blocks' )
-								: __( 'Post tags', 'skvn-marine-blocks' )
+								? __( 'Product tags', 'marine-blocks' )
+								: __( 'Post tags', 'marine-blocks' )
 						}
 						onChange={ ( tags ) =>
 							setAttributes( {
@@ -250,7 +250,7 @@ export function CollectionEdit( {
 						value={ selectedTermNames( attributes.tags || [], tagTerms ) }
 					/>
 					<SelectControl
-						label={ __( 'Taxonomy relation', 'skvn-marine-blocks' ) }
+						label={ __( 'Taxonomy relation', 'marine-blocks' ) }
 						onChange={ ( relation ) =>
 							setAttributes( {
 								relation: relation as CollectionRelation,
@@ -260,7 +260,7 @@ export function CollectionEdit( {
 						value={ selectControlValue( attributes.relation, RELATION_OPTIONS, 'OR' ) }
 					/>
 					<RangeControl
-						label={ __( 'Items to show', 'skvn-marine-blocks' ) }
+						label={ __( 'Items to show', 'marine-blocks' ) }
 						max={ contentType === 'product' ? 20 : attributes.layout === 'carousel' ? 10 : 9 }
 						min={ 1 }
 						onChange={ ( itemsToShow ) =>
@@ -269,14 +269,14 @@ export function CollectionEdit( {
 						value={ attributes.itemsToShow || 3 }
 					/>
 				</PanelBody>
-				<PanelBody title={ __( 'Card', 'skvn-marine-blocks' ) }>
+				<PanelBody title={ __( 'Card', 'marine-blocks' ) }>
 					<ToggleControl
 						checked={ attributes.showImage !== false }
-						label={ __( 'Show image', 'skvn-marine-blocks' ) }
+						label={ __( 'Show image', 'marine-blocks' ) }
 						onChange={ ( showImage ) => setAttributes( { showImage } ) }
 					/>
 					{ attributes.showImage !== false && ( contentType === 'post' || ! [ 'flush', 'padded', 'floating' ].includes( attributes.mediaLayout || '' ) ) && <SelectControl
-						label={ __( 'Image ratio (legacy frame)', 'skvn-marine-blocks' ) }
+						label={ __( 'Image ratio (legacy frame)', 'marine-blocks' ) }
 						onChange={ ( imageRatio ) =>
 							setAttributes( { imageRatio: imageRatio as ImageRatio } )
 						}
@@ -290,21 +290,21 @@ export function CollectionEdit( {
 					{ contentType === 'product' && attributes.showImage !== false && (
 						<>
 							<SelectControl
-								label={ __( 'Media layout', 'skvn-marine-blocks' ) }
+								label={ __( 'Media layout', 'marine-blocks' ) }
 								onChange={ ( mediaLayout ) =>
 									setAttributes( { mediaLayout: mediaLayout as MediaLayout } )
 								}
-								options={ [ { label: __( 'Legacy (saved ratio)', 'skvn-marine-blocks' ), value: '' }, ...MEDIA_LAYOUT_OPTIONS ] }
+								options={ [ { label: __( 'Legacy (saved ratio)', 'marine-blocks' ), value: '' }, ...MEDIA_LAYOUT_OPTIONS ] }
 								value={ selectControlValue(
 									attributes.mediaLayout,
-									[ { label: __( 'Legacy (saved ratio)', 'skvn-marine-blocks' ), value: '' }, ...MEDIA_LAYOUT_OPTIONS ],
+									[ { label: __( 'Legacy (saved ratio)', 'marine-blocks' ), value: '' }, ...MEDIA_LAYOUT_OPTIONS ],
 									''
 								) }
 							/>
 						</>
 					) }
 					<SelectControl
-						label={ __( 'Card style', 'skvn-marine-blocks' ) }
+						label={ __( 'Card style', 'marine-blocks' ) }
 						onChange={ ( cardStyle ) =>
 							setAttributes( { cardStyle: cardStyle as CardStyle } )
 						}
@@ -313,11 +313,11 @@ export function CollectionEdit( {
 					/>
 					<ToggleControl
 						checked={ attributes.equalHeight !== false }
-						label={ __( 'Equal height cards', 'skvn-marine-blocks' ) }
+						label={ __( 'Equal height cards', 'marine-blocks' ) }
 						onChange={ ( equalHeight ) => setAttributes( { equalHeight } ) }
 					/>
 					<SelectControl
-						label={ __( 'Badge behavior', 'skvn-marine-blocks' ) }
+						label={ __( 'Badge behavior', 'marine-blocks' ) }
 						onChange={ ( badgeBehavior ) =>
 							setAttributes( {
 								badgeBehavior: badgeBehavior as BadgeBehavior,
@@ -338,11 +338,11 @@ export function CollectionEdit( {
 						/>
 					) }
 				</PanelBody>
-				<PanelBody title={ __( 'Actions', 'skvn-marine-blocks' ) }>
+				<PanelBody title={ __( 'Actions', 'marine-blocks' ) }>
 					{ contentType === 'post' ? (
 						<>
 							<SelectControl
-								label={ __( 'Post action', 'skvn-marine-blocks' ) }
+								label={ __( 'Post action', 'marine-blocks' ) }
 								onChange={ ( postActionMode ) =>
 									setAttributes( {
 										postActionMode:
@@ -354,7 +354,7 @@ export function CollectionEdit( {
 							/>
 							{ attributes.postActionMode === 'custom' && (
 								<TextControl
-									label={ __( 'Custom action URL', 'skvn-marine-blocks' ) }
+									label={ __( 'Custom action URL', 'marine-blocks' ) }
 									onChange={ ( customActionUrl ) =>
 										setAttributes( { customActionUrl } )
 									}
@@ -365,7 +365,7 @@ export function CollectionEdit( {
 					) : (
 						<>
 							<SelectControl
-								label={ __( 'Product action', 'skvn-marine-blocks' ) }
+								label={ __( 'Product action', 'marine-blocks' ) }
 								onChange={ ( productActionMode ) =>
 									setAttributes( {
 										productActionMode:
@@ -377,7 +377,7 @@ export function CollectionEdit( {
 							/>
 							{ attributes.productActionMode === 'custom' && (
 								<TextControl
-									label={ __( 'Custom action URL', 'skvn-marine-blocks' ) }
+									label={ __( 'Custom action URL', 'marine-blocks' ) }
 									onChange={ ( customActionUrl ) =>
 										setAttributes( { customActionUrl } )
 									}
@@ -386,7 +386,7 @@ export function CollectionEdit( {
 							) }
 							<CheckboxControl
 								checked={ attributes.appendQuoteContext !== false }
-								label={ __( 'Append quote context', 'skvn-marine-blocks' ) }
+								label={ __( 'Append quote context', 'marine-blocks' ) }
 								onChange={ ( appendQuoteContext ) =>
 									setAttributes( { appendQuoteContext } )
 								}
@@ -394,9 +394,9 @@ export function CollectionEdit( {
 						</>
 					) }
 				</PanelBody>
-				<PanelBody title={ __( 'Layout', 'skvn-marine-blocks' ) }>
+				<PanelBody title={ __( 'Layout', 'marine-blocks' ) }>
 					<SelectControl
-						label={ __( 'Layout', 'skvn-marine-blocks' ) }
+						label={ __( 'Layout', 'marine-blocks' ) }
 						onChange={ ( layout ) =>
 							setAttributes( {
 								layout: layout as CollectionLayout,
@@ -406,7 +406,7 @@ export function CollectionEdit( {
 						value={ selectControlValue( attributes.layout, LAYOUT_OPTIONS, 'grid' ) }
 					/>
 					<SelectControl
-						label={ __( 'Responsive preset', 'skvn-marine-blocks' ) }
+						label={ __( 'Responsive preset', 'marine-blocks' ) }
 						onChange={ ( responsivePreset ) =>
 							setAttributes( {
 								responsivePreset:
@@ -419,9 +419,9 @@ export function CollectionEdit( {
 					<SelectControl
 						help={ __(
 							'New carousels start Wide. Existing blocks keep their layout until you change this.',
-							'skvn-marine-blocks'
+							'marine-blocks'
 						) }
-						label={ __( 'Content width', 'skvn-marine-blocks' ) }
+						label={ __( 'Content width', 'marine-blocks' ) }
 						onChange={ ( contentWidth ) =>
 							setAttributes( {
 								contentWidth:
@@ -435,14 +435,14 @@ export function CollectionEdit( {
 						<>
 							<ToggleControl
 								checked={ attributes.showArrows !== false }
-								label={ __( 'Show arrows', 'skvn-marine-blocks' ) }
+								label={ __( 'Show arrows', 'marine-blocks' ) }
 								onChange={ ( showArrows ) =>
 									setAttributes( { showArrows } )
 								}
 							/>
 							<ToggleControl
 								checked={ attributes.showPagination !== false }
-								label={ __( 'Show pagination', 'skvn-marine-blocks' ) }
+								label={ __( 'Show pagination', 'marine-blocks' ) }
 								onChange={ ( showPagination ) =>
 									setAttributes( { showPagination } )
 								}
@@ -450,7 +450,7 @@ export function CollectionEdit( {
 							{ contentType !== 'product' && (
 								<ToggleControl
 									checked={ attributes.autoplay === true }
-									label={ __( 'Autoplay', 'skvn-marine-blocks' ) }
+									label={ __( 'Autoplay', 'marine-blocks' ) }
 									onChange={ ( autoplay ) =>
 										setAttributes( { autoplay } )
 									}
@@ -460,7 +460,7 @@ export function CollectionEdit( {
 								<RangeControl
 									label={ __(
 										'Autoplay delay (seconds)',
-										'skvn-marine-blocks'
+										'marine-blocks'
 									) }
 									max={ 10 }
 									min={ 3 }
@@ -477,12 +477,12 @@ export function CollectionEdit( {
 						</>
 					) }
 				</PanelBody>
-				<PanelBody title={ __( 'Design', 'skvn-marine-blocks' ) }>
-					{ canUseDesignSidebar() ? <DesignShortcut clientId={ clientId } /> : <DesignFallback name={ `skvn-marine/${ contentType }-collection` } update={ setAttributes } imageDisabled={ contentType !== 'product' || attributes.showImage === false || ! [ 'padded', 'floating' ].includes( attributes.mediaLayout || '' ) }>{ ( group ) => <CollectionDesignControls attributes={ attributes } contentType={ contentType } setAttributes={ setAttributes } group={ group } /> }</DesignFallback> }
+				<PanelBody title={ __( 'Design', 'marine-blocks' ) }>
+					{ canUseDesignSidebar() ? <DesignShortcut clientId={ clientId } /> : <DesignFallback name={ `marine-blocks/${ contentType }-collection` } update={ setAttributes } imageDisabled={ contentType !== 'product' || attributes.showImage === false || ! [ 'padded', 'floating' ].includes( attributes.mediaLayout || '' ) }>{ ( group ) => <CollectionDesignControls attributes={ attributes } contentType={ contentType } setAttributes={ setAttributes } group={ group } /> }</DesignFallback> }
 				</PanelBody>
-				<PanelBody title={ __( 'Advanced', 'skvn-marine-blocks' ) }>
+				<PanelBody title={ __( 'Advanced', 'marine-blocks' ) }>
 					<TextControl
-						label={ __( 'Accessible label', 'skvn-marine-blocks' ) }
+						label={ __( 'Accessible label', 'marine-blocks' ) }
 						onChange={ ( accessibleLabel ) =>
 							setAttributes( { accessibleLabel } )
 						}
@@ -494,11 +494,11 @@ export function CollectionEdit( {
 							<SelectControl
 								help={ __(
 									'Limits values per attribute group, not the total number of chips. Full details stay on the product page. +N is information only — it does not expand.',
-									'skvn-marine-blocks'
+									'marine-blocks'
 								) }
 								label={ __(
 									'Max values per attribute group',
-									'skvn-marine-blocks'
+									'marine-blocks'
 								) }
 								onChange={ ( specValuesLimit ) =>
 									setAttributes( {
@@ -521,7 +521,7 @@ export function CollectionEdit( {
 				<RichText
 					className="skvn-collection__heading"
 					onChange={ ( heading ) => setAttributes( { heading } ) }
-					placeholder={ __( 'Collection heading...', 'skvn-marine-blocks' ) }
+					placeholder={ __( 'Collection heading...', 'marine-blocks' ) }
 					tagName="h2"
 					value={ attributes.heading }
 				/>
@@ -529,18 +529,18 @@ export function CollectionEdit( {
 			<RichText
 				className="skvn-collection__intro"
 				onChange={ ( intro ) => setAttributes( { intro } ) }
-				placeholder={ __( 'Optional intro...', 'skvn-marine-blocks' ) }
+				placeholder={ __( 'Optional intro...', 'marine-blocks' ) }
 				tagName="p"
 				value={ attributes.intro }
 			/>
 			<div className="skvn-collection__editor-body">
 				<div className="skvn-collection__editor-sample">
-					<p className="skvn-collection__editor-sample-heading">{ __( 'Card design', 'skvn-marine-blocks' ) }</p>
+					<p className="skvn-collection__editor-sample-heading">{ __( 'Card design', 'marine-blocks' ) }</p>
 				<PlaceholderCard
 					attributes={ attributes }
 					contentType={ contentType }
 				/>
-				<p className="skvn-collection__editor-caption">{ __( 'Illustrative sample — not live card data', 'skvn-marine-blocks' ) }</p>
+				<p className="skvn-collection__editor-caption">{ __( 'Illustrative sample — not live card data', 'marine-blocks' ) }</p>
 				</div>
 				<EditorInfoPanel
 					attributes={ attributes }
@@ -550,7 +550,7 @@ export function CollectionEdit( {
 				/>
 				<p className="skvn-collection__editor-limitations">{ queryPreviewNote( contentType ) }</p>
 			</div>
-			{ ( attributes.archiveUrl || ( attributes.showCatalogCta && attributes.catalogCtaUrl ) ) && <p>{ __( 'Footer actions:', 'skvn-marine-blocks' ) } { attributes.archiveUrl ? attributes.archiveLabel || __( 'View all', 'skvn-marine-blocks' ) : '' } { attributes.showCatalogCta && attributes.catalogCtaUrl ? attributes.catalogCtaLabel || __( 'View catalog', 'skvn-marine-blocks' ) : '' }</p> }
+			{ ( attributes.archiveUrl || ( attributes.showCatalogCta && attributes.catalogCtaUrl ) ) && <p>{ __( 'Footer actions:', 'marine-blocks' ) } { attributes.archiveUrl ? attributes.archiveLabel || __( 'View all', 'marine-blocks' ) : '' } { attributes.showCatalogCta && attributes.catalogCtaUrl ? attributes.catalogCtaLabel || __( 'View catalog', 'marine-blocks' ) : '' }</p> }
 		</section>
 	);
 }
@@ -669,7 +669,7 @@ const DUMMY_SPECS = [ 'Product attribute', 'Loin', 'Vacuum Pack' ];
  */
 const PREVIEW_SPEC_GROUPS: PreviewSpecGroup[] = [
 	{
-		label: __( 'Size', 'skvn-marine-blocks' ),
+		label: __( 'Size', 'marine-blocks' ),
 		values: [
 			'100–200 g',
 			'200–300 g',
@@ -679,11 +679,11 @@ const PREVIEW_SPEC_GROUPS: PreviewSpecGroup[] = [
 		],
 	},
 	{
-		label: __( 'Pack', 'skvn-marine-blocks' ),
+		label: __( 'Pack', 'marine-blocks' ),
 		values: [ 'IQF', 'Frozen block', 'Vacuum pack' ],
 	},
 	{
-		label: __( 'Freezing', 'skvn-marine-blocks' ),
+		label: __( 'Freezing', 'marine-blocks' ),
 		values: [ 'IQF' ],
 	},
 ];
@@ -732,7 +732,7 @@ function PreviewSpecGroups( {
 									{ `+${ remaining }` }
 									<span className="skvn-collection-card__visually-hidden">
 										{ sprintf(
-											__( '%d more values', 'skvn-marine-blocks' ),
+											__( '%d more values', 'marine-blocks' ),
 											remaining
 										) }
 									</span>
@@ -793,7 +793,7 @@ function PlaceholderCard( {
 		const showCategories = attributes.showPostCategories !== false;
 		const showExcerpt    = attributes.showExcerpt !== false;
 		const showDate       = attributes.showDate !== false;
-		const readMoreText   = ( attributes.readMoreLabel || '' ).trim() || __( 'Read more →', 'skvn-marine-blocks' );
+		const readMoreText   = ( attributes.readMoreLabel || '' ).trim() || __( 'Read more →', 'marine-blocks' );
 
 		return (
 			<div className={ cardClass }>
@@ -811,13 +811,13 @@ function PlaceholderCard( {
 					{ showDate && (
 						<span className={`skvn-collection-card__date${ detailsClasses }`}>Jan 1, 2025</span>
 					) }
-					{ attributes.showAuthor === true && <span className={ `skvn-collection-card__author${ detailsClasses }` }>{ __( 'Sample author', 'skvn-marine-blocks' ) }</span> }
+					{ attributes.showAuthor === true && <span className={ `skvn-collection-card__author${ detailsClasses }` }>{ __( 'Sample author', 'marine-blocks' ) }</span> }
 					<h3 className={`skvn-collection-card__title${ titleClasses }`}>
-						{ __( 'Post title', 'skvn-marine-blocks' ) }
+						{ __( 'Post title', 'marine-blocks' ) }
 					</h3>
 					{ showExcerpt && (
 						<p className={`skvn-collection-card__excerpt${ detailsClasses }`}>
-							{ __( 'Post excerpt preview…', 'skvn-marine-blocks' ) }
+							{ __( 'Post excerpt preview…', 'marine-blocks' ) }
 						</p>
 					) }
 					<span className={`skvn-collection-card__read-more${ actionClasses }`}>{ readMoreText }</span>
@@ -832,9 +832,9 @@ function PlaceholderCard( {
 	const actionMode = attributes.productActionMode || 'quote';
 	const isCarousel = attributes.layout === 'carousel';
 	const ctaText =
-		actionMode === 'quote' ? __( 'Request quote', 'skvn-marine-blocks' ) :
+		actionMode === 'quote' ? __( 'Request quote', 'marine-blocks' ) :
 		actionMode === 'none'  ? null :
-		__( 'View details', 'skvn-marine-blocks' );
+		__( 'View details', 'marine-blocks' );
 
 	const isFloating = mediaLayout === 'floating';
 	const floatStyle = isFloating
@@ -875,7 +875,7 @@ function PlaceholderCard( {
 			</div> }
 			<div className="skvn-collection-card__body">
 				<h3 className={`skvn-collection-card__title${ titleClasses }`}>
-					{ __( 'Product name', 'skvn-marine-blocks' ) }
+					{ __( 'Product name', 'marine-blocks' ) }
 				</h3>
 				{ showSpecs && isCarousel && (
 					<>
@@ -887,7 +887,7 @@ function PlaceholderCard( {
 						<p className="skvn-collection__editor-note">
 							{ __(
 								'Sample data — real values appear on the frontend.',
-								'skvn-marine-blocks'
+								'marine-blocks'
 							) }
 						</p>
 					</>
@@ -924,11 +924,11 @@ function EditorInfoPanel( {
 	const isProduct = contentType === 'product';
 
 	const fields = [
-		{ label: __( 'Image', 'skvn-marine-blocks' ), active: attributes.showImage !== false },
+		{ label: __( 'Image', 'marine-blocks' ), active: attributes.showImage !== false },
 		...( isProduct
 			? [
-				{ label: __( 'Spec chips', 'skvn-marine-blocks' ), active: attributes.showSpecChips !== false },
-				{ label: __( 'Tags badge', 'skvn-marine-blocks' ), active: attributes.showProductTags !== false },
+				{ label: __( 'Spec chips', 'marine-blocks' ), active: attributes.showSpecChips !== false },
+				{ label: __( 'Tags badge', 'marine-blocks' ), active: attributes.showProductTags !== false },
 			  ]
 			: [
 				{ label: 'Excerpt',    active: attributes.showExcerpt !== false },
@@ -939,13 +939,13 @@ function EditorInfoPanel( {
 		isProduct
 			? { label: `CTA: ${ actionModeLabel( attributes.productActionMode || 'quote' ) }`, active: ( attributes.productActionMode || 'quote' ) !== 'none' }
 			: { label: `CTA: ${ actionModeLabel( attributes.postActionMode || 'read' ) }`, active: true },
-		{ label: __( 'Equal height', 'skvn-marine-blocks' ), active: attributes.equalHeight !== false },
+		{ label: __( 'Equal height', 'marine-blocks' ), active: attributes.equalHeight !== false },
 	];
 
 	const summary = (
 		<div className="skvn-collection__editor-info">
 			<p className="skvn-collection__editor-info-heading">
-				{ __( 'Content summary', 'skvn-marine-blocks' ) }
+				{ __( 'Content summary', 'marine-blocks' ) }
 			</p>
 			<ul className="skvn-collection__editor-field-list">
 				{ fields.map( ( f ) => (
@@ -957,7 +957,7 @@ function EditorInfoPanel( {
 							{ f.active ? '✓' : '✗' }
 						</span>
 						{ f.label }
-						<span className="skvn-collection__editor-field-state">{ f.active ? __( 'On', 'skvn-marine-blocks' ) : __( 'Off', 'skvn-marine-blocks' ) }</span>
+						<span className="skvn-collection__editor-field-state">{ f.active ? __( 'On', 'marine-blocks' ) : __( 'Off', 'marine-blocks' ) }</span>
 					</li>
 				) ) }
 			</ul>
@@ -968,8 +968,8 @@ function EditorInfoPanel( {
 }
 
 function queryPreviewNote( contentType: 'post' | 'product' ) {
-	if ( contentType === 'post' ) return __( 'Approximate native REST sample, newest first, capped at 5 posts. Featured, manual and shuffle ordering and OR across category/tag filters are not reproduced. Frontend query remains authoritative.', 'skvn-marine-blocks' );
-	return __( 'Approximate native REST sample, newest first. Featured, manual and shuffle ordering and OR across category/tag filters are not reproduced. Frontend query remains authoritative.', 'skvn-marine-blocks' );
+	if ( contentType === 'post' ) return __( 'Approximate native REST sample, newest first, capped at 5 posts. Featured, manual and shuffle ordering and OR across category/tag filters are not reproduced. Frontend query remains authoritative.', 'marine-blocks' );
+	return __( 'Approximate native REST sample, newest first. Featured, manual and shuffle ordering and OR across category/tag filters are not reproduced. Frontend query remains authoritative.', 'marine-blocks' );
 }
 
 function QueryPreview( { query, contentType }: { query: ReturnType< typeof useQueryPreview >; contentType: 'post' | 'product' } ) {
@@ -991,25 +991,25 @@ function QueryPreview( { query, contentType }: { query: ReturnType< typeof useQu
 	const limit = columns * 3;
 	const visible = expanded ? items : items.slice( 0, limit );
 	const messages = {
-		loading: __( 'Loading query preview…', 'skvn-marine-blocks' ),
-		empty: __( 'No matching records in this preview.', 'skvn-marine-blocks' ),
-		error: __( 'Query preview could not be loaded. Check the REST response and permissions; frontend results are not shown here.', 'skvn-marine-blocks' ),
-		unavailable: __( 'Query preview is unavailable: WooCommerce or selected taxonomy terms are unavailable or still loading.', 'skvn-marine-blocks' ),
+		loading: __( 'Loading query preview…', 'marine-blocks' ),
+		empty: __( 'No matching records in this preview.', 'marine-blocks' ),
+		error: __( 'Query preview could not be loaded. Check the REST response and permissions; frontend results are not shown here.', 'marine-blocks' ),
+		unavailable: __( 'Query preview is unavailable: WooCommerce or selected taxonomy terms are unavailable or still loading.', 'marine-blocks' ),
 		results: '',
 	};
 	return <div ref={ container } className="skvn-collection__editor-query">
-		<h3 ref={ queryHeading } tabIndex={ -1 }>{ contentType === 'product' ? __( 'Product query preview', 'skvn-marine-blocks' ) : __( 'Post query preview', 'skvn-marine-blocks' ) }</h3>
+		<h3 ref={ queryHeading } tabIndex={ -1 }>{ contentType === 'product' ? __( 'Product query preview', 'marine-blocks' ) : __( 'Post query preview', 'marine-blocks' ) }</h3>
 		{ query.state !== 'results' ? <p role="status">{ messages[ query.state ] }</p> : <>
-			<p>{ sprintf( __( '%d records fetched for preview', 'skvn-marine-blocks' ), items.length ) }</p>
+			<p>{ sprintf( __( '%d records fetched for preview', 'marine-blocks' ), items.length ) }</p>
 			<ol className="skvn-collection__editor-product-grid" style={ { gridTemplateColumns: `repeat(${ columns }, minmax(0, 1fr))` } }>
-				{ visible.map( ( item ) => <li key={ item.id } className="skvn-collection__editor-product-item">{ decodeEntities( item.title?.rendered || __( 'Untitled', 'skvn-marine-blocks' ) ) }</li> ) }
+				{ visible.map( ( item ) => <li key={ item.id } className="skvn-collection__editor-product-item">{ decodeEntities( item.title?.rendered || __( 'Untitled', 'marine-blocks' ) ) }</li> ) }
 			</ol>
 			{ ( expanded || items.length > limit ) && <Button ref={ disclosure } variant="secondary" onClick={ () => {
 				// After a narrow→wide resize, collapsing can remove this button.
 				// Move only its own active focus; never steal focus from another input.
 				if ( expanded && items.length <= limit && disclosure.current === disclosure.current?.ownerDocument.activeElement ) queryHeading.current?.focus();
 				setExpanded( ! expanded );
-			} }>{ expanded ? __( 'Show less', 'skvn-marine-blocks' ) : sprintf( __( 'Show %d more', 'skvn-marine-blocks' ), items.length - limit ) }</Button> }
+			} }>{ expanded ? __( 'Show less', 'marine-blocks' ) : sprintf( __( 'Show %d more', 'marine-blocks' ), items.length - limit ) }</Button> }
 		</> }
 	</div>;
 }
@@ -1034,28 +1034,28 @@ function PostCardControls( {
 		<>
 			<ToggleControl
 				checked={ attributes.showDate !== false }
-				label={ __( 'Show date', 'skvn-marine-blocks' ) }
+				label={ __( 'Show date', 'marine-blocks' ) }
 				onChange={ ( showDate ) => setAttributes( { showDate } ) }
 			/>
 			<ToggleControl
 				checked={ attributes.showAuthor === true }
-				label={ __( 'Show author', 'skvn-marine-blocks' ) }
+				label={ __( 'Show author', 'marine-blocks' ) }
 				onChange={ ( showAuthor ) => setAttributes( { showAuthor } ) }
 			/>
 			<ToggleControl
 				checked={ attributes.showPostCategories !== false }
-				label={ __( 'Show categories (badge overlay)', 'skvn-marine-blocks' ) }
+				label={ __( 'Show categories (badge overlay)', 'marine-blocks' ) }
 				onChange={ ( showPostCategories ) =>
 					setAttributes( { showPostCategories } )
 				}
 			/>
 			<ToggleControl
 				checked={ attributes.showExcerpt !== false }
-				label={ __( 'Show excerpt', 'skvn-marine-blocks' ) }
+				label={ __( 'Show excerpt', 'marine-blocks' ) }
 				onChange={ ( showExcerpt ) => setAttributes( { showExcerpt } ) }
 			/>
 			<TextControl
-				label={ __( 'Read more label', 'skvn-marine-blocks' ) }
+				label={ __( 'Read more label', 'marine-blocks' ) }
 				onChange={ ( readMoreLabel ) => setAttributes( { readMoreLabel } ) }
 				value={ attributes.readMoreLabel || '' }
 			/>
@@ -1072,14 +1072,14 @@ function ProductCardControls( {
 		<>
 			<ToggleControl
 				checked={ attributes.showProductTags !== false }
-				label={ __( 'Show tags (badge overlay)', 'skvn-marine-blocks' ) }
+				label={ __( 'Show tags (badge overlay)', 'marine-blocks' ) }
 				onChange={ ( showProductTags ) =>
 					setAttributes( { showProductTags } )
 				}
 			/>
 			<ToggleControl
 				checked={ attributes.showSpecChips !== false }
-				label={ __( 'Show spec chips', 'skvn-marine-blocks' ) }
+				label={ __( 'Show spec chips', 'marine-blocks' ) }
 				onChange={ ( showSpecChips ) => setAttributes( { showSpecChips } ) }
 			/>
 
@@ -1090,21 +1090,21 @@ function ProductCardControls( {
 export type DesignGroup = 'image' | 'title' | 'details' | 'action';
 export function CollectionDesignControls( { attributes, contentType, setAttributes, group }: Omit< CollectionEditProps, 'clientId' > & { group: DesignGroup } ) {
 	if ( group === 'details' && ( contentType === 'product' ? attributes.showSpecChips === false : attributes.showDate === false && attributes.showAuthor !== true && attributes.showExcerpt === false ) ) {
-		return <p>{ __( 'Enable a Details field in Block settings before adjusting its design. Saved styles are retained.', 'skvn-marine-blocks' ) }</p>;
+		return <p>{ __( 'Enable a Details field in Block settings before adjusting its design. Saved styles are retained.', 'marine-blocks' ) }</p>;
 	}
 	const knownColors = COLOR_PALETTE_OPTIONS.map( ( option ) => option.value as string );
 	const invalid = [ attributes.titleColor, attributes.detailsColor, attributes.actionTextColor, attributes.actionBackgroundColor, attributes.actionHoverTextColor, attributes.actionHoverBackgroundColor, attributes.chipColorScheme ].some( ( value ) => value && ! knownColors.includes( value ) );
 	const invalidFont = [ attributes.titleFontFamily, attributes.detailsFontFamily, attributes.actionFontFamily ].some( ( value ) => value && ! FONT_FAMILY_OPTIONS.some( ( option ) => option.value === value ) );
 return <>
-{ invalid && <p role="status">{ __( 'An unavailable saved color is retained. It falls back until you choose a supported color or reset its component.', 'skvn-marine-blocks' ) }</p> }
-{ invalidFont && <p role="status">{ __( 'An unavailable saved font role is retained. It uses the inherited fallback until you choose a supported role or reset its component.', 'skvn-marine-blocks' ) }</p> }
+{ invalid && <p role="status">{ __( 'An unavailable saved color is retained. It falls back until you choose a supported color or reset its component.', 'marine-blocks' ) }</p> }
+{ invalidFont && <p role="status">{ __( 'An unavailable saved font role is retained. It uses the inherited fallback until you choose a supported role or reset its component.', 'marine-blocks' ) }</p> }
 { group === 'image' && ( contentType === 'product' && attributes.showImage !== false ? <>
 							{ attributes.mediaLayout === 'floating' && (
 								<>
 									<RangeControl
 										label={ __(
 											'Image width (% of card width)',
-											'skvn-marine-blocks'
+											'marine-blocks'
 										) }
 										min={ MEDIA_WIDTH_MIN }
 										max={ MEDIA_WIDTH_MAX }
@@ -1120,7 +1120,7 @@ return <>
 									<RangeControl
 										label={ __(
 											'Lift up from top edge (px)',
-											'skvn-marine-blocks'
+											'marine-blocks'
 										) }
 										min={ MEDIA_OFFSET_MIN }
 										max={ MEDIA_OFFSET_MAX }
@@ -1132,7 +1132,7 @@ return <>
 									/>
 									<ToggleControl
 										checked={ attributes.mediaShadowToggle === true }
-										label={ __( 'Image shadow', 'skvn-marine-blocks' ) }
+										label={ __( 'Image shadow', 'marine-blocks' ) }
 										onChange={ ( mediaShadowToggle ) =>
 											setAttributes( { mediaShadowToggle } )
 										}
@@ -1142,7 +1142,7 @@ return <>
 											<TextControl type="number"
 												label={ __(
 													'Shadow offset X',
-													'skvn-marine-blocks'
+													'marine-blocks'
 												) }
 												min={ MEDIA_SHADOW_OFFSET_MIN }
 												max={ MEDIA_SHADOW_OFFSET_MAX }
@@ -1160,7 +1160,7 @@ return <>
 											<TextControl type="number"
 												label={ __(
 													'Shadow offset Y',
-													'skvn-marine-blocks'
+													'marine-blocks'
 												) }
 												min={ MEDIA_SHADOW_OFFSET_MIN }
 												max={ MEDIA_SHADOW_OFFSET_MAX }
@@ -1178,7 +1178,7 @@ return <>
 											<SelectControl
 												label={ __(
 													'Shadow unit',
-													'skvn-marine-blocks'
+													'marine-blocks'
 												) }
 												onChange={ ( mediaShadowUnit ) =>
 													setAttributes( {
@@ -1195,7 +1195,7 @@ return <>
 											<RangeControl
 												label={ __(
 													'Shadow blur',
-													'skvn-marine-blocks'
+													'marine-blocks'
 												) }
 												min={ MEDIA_SHADOW_BLUR_MIN }
 												max={ MEDIA_SHADOW_BLUR_MAX }
@@ -1211,7 +1211,7 @@ return <>
 											<RangeControl
 												label={ __(
 													'Shadow opacity (%)',
-													'skvn-marine-blocks'
+													'marine-blocks'
 												) }
 												min={ MEDIA_SHADOW_OPACITY_MIN }
 												max={ MEDIA_SHADOW_OPACITY_MAX }
@@ -1233,7 +1233,7 @@ return <>
 									<TextControl type="number"
 										label={ __(
 											'Frame padding',
-											'skvn-marine-blocks'
+											'marine-blocks'
 										) }
 										min={ MEDIA_PADDING_MIN }
 										max={ MEDIA_PADDING_MAX }
@@ -1249,7 +1249,7 @@ return <>
 									<SelectControl
 										label={ __(
 											'Padding unit',
-											'skvn-marine-blocks'
+											'marine-blocks'
 										) }
 										onChange={ ( mediaPaddingUnit ) =>
 											setAttributes( {
@@ -1266,11 +1266,11 @@ return <>
 								</>
 							) }
 
-<p>{ __( 'Choose the media preset in Block settings. Existing bounds and defaults are preserved.', 'skvn-marine-blocks' ) }</p>
-</> : <p>{ __( 'Image adjustments are available for Product images. Image visibility and ratio stay in Block settings.', 'skvn-marine-blocks' ) }</p> ) }
+<p>{ __( 'Choose the media preset in Block settings. Existing bounds and defaults are preserved.', 'marine-blocks' ) }</p>
+</> : <p>{ __( 'Image adjustments are available for Product images. Image visibility and ratio stay in Block settings.', 'marine-blocks' ) }</p> ) }
 { group === 'title' && <>{/* Title role */}
 						<SelectControl
-							label={ __( 'Title font', 'skvn-marine-blocks' ) }
+							label={ __( 'Title font', 'marine-blocks' ) }
 							onChange={ ( titleFontFamily ) =>
 								setAttributes( {
 									titleFontFamily: titleFontFamily as FontFamily,
@@ -1280,7 +1280,7 @@ return <>
 							value={ selectControlValue( attributes.titleFontFamily, FONT_FAMILY_OPTIONS, '' ) }
 						/>
 						<SelectControl
-							label={ __( 'Title size', 'skvn-marine-blocks' ) }
+							label={ __( 'Title size', 'marine-blocks' ) }
 							onChange={ ( titleFontSize ) =>
 								setAttributes( {
 									titleFontSize: resolveFontSize(
@@ -1293,7 +1293,7 @@ return <>
 							value={ selectControlValue( attributes.titleFontSize, TITLE_SIZE_OPTIONS, '' ) }
 						/>
 						<SelectControl
-							label={ __( 'Title color', 'skvn-marine-blocks' ) }
+							label={ __( 'Title color', 'marine-blocks' ) }
 							onChange={ ( titleColor ) =>
 								setAttributes( { titleColor: titleColor as ColorSlug } )
 							}
@@ -1303,7 +1303,7 @@ return <>
 						</> }
 { group === 'details' && <>{/* Details role */}
 						<SelectControl
-							label={ __( 'Details font', 'skvn-marine-blocks' ) }
+							label={ __( 'Details font', 'marine-blocks' ) }
 							onChange={ ( detailsFontFamily ) =>
 								setAttributes( {
 									detailsFontFamily: detailsFontFamily as FontFamily,
@@ -1313,7 +1313,7 @@ return <>
 							value={ selectControlValue( attributes.detailsFontFamily, FONT_FAMILY_OPTIONS, '' ) }
 						/>
 						<SelectControl
-							label={ __( 'Details size', 'skvn-marine-blocks' ) }
+							label={ __( 'Details size', 'marine-blocks' ) }
 							onChange={ ( detailsFontSize ) =>
 								setAttributes( {
 									detailsFontSize: resolveFontSize(
@@ -1326,7 +1326,7 @@ return <>
 							value={ selectControlValue( attributes.detailsFontSize, DETAILS_SIZE_OPTIONS, '' ) }
 						/>
 						<SelectControl
-							label={ __( 'Details color', 'skvn-marine-blocks' ) }
+							label={ __( 'Details color', 'marine-blocks' ) }
 							onChange={ ( detailsColor ) =>
 								setAttributes( {
 									detailsColor: detailsColor as ColorSlug,
@@ -1338,7 +1338,7 @@ return <>
 						<ProductChipDesign attributes={ attributes } setAttributes={ setAttributes } contentType={ contentType } /></> }
 { group === 'action' && <>{/* Action role */}
 						<SelectControl
-							label={ __( 'Button font', 'skvn-marine-blocks' ) }
+							label={ __( 'Button font', 'marine-blocks' ) }
 							onChange={ ( actionFontFamily ) =>
 								setAttributes( {
 									actionFontFamily: actionFontFamily as FontFamily,
@@ -1348,7 +1348,7 @@ return <>
 							value={ selectControlValue( attributes.actionFontFamily, FONT_FAMILY_OPTIONS, '' ) }
 						/>
 						<SelectControl
-							label={ __( 'Button size', 'skvn-marine-blocks' ) }
+							label={ __( 'Button size', 'marine-blocks' ) }
 							onChange={ ( actionFontSize ) =>
 								setAttributes( {
 									actionFontSize: resolveFontSize(
@@ -1362,7 +1362,7 @@ return <>
 						/>
 						{ contentType === 'product' && (
 <SelectControl
-							label={ __( 'Button background', 'skvn-marine-blocks' ) }
+							label={ __( 'Button background', 'marine-blocks' ) }
 							onChange={ ( actionBackgroundColor ) =>
 								setAttributes( {
 									actionBackgroundColor:
@@ -1374,7 +1374,7 @@ return <>
 						/>
 ) }
 						<SelectControl
-							label={ __( 'Button text', 'skvn-marine-blocks' ) }
+							label={ __( 'Button text', 'marine-blocks' ) }
 							onChange={ ( actionTextColor ) =>
 								setAttributes( {
 									actionTextColor: actionTextColor as ColorSlug,
@@ -1385,7 +1385,7 @@ return <>
 						/>
 						{ contentType === 'product' && (
 <SelectControl
-							label={ __( 'Button hover background', 'skvn-marine-blocks' ) }
+							label={ __( 'Button hover background', 'marine-blocks' ) }
 							onChange={ ( actionHoverBackgroundColor ) =>
 								setAttributes( {
 									actionHoverBackgroundColor:
@@ -1397,7 +1397,7 @@ return <>
 						/>
 ) }
 						<SelectControl
-							label={ __( 'Button hover text', 'skvn-marine-blocks' ) }
+							label={ __( 'Button hover text', 'marine-blocks' ) }
 							onChange={ ( actionHoverTextColor ) =>
 								setAttributes( {
 									actionHoverTextColor: actionHoverTextColor as ColorSlug,
@@ -1413,14 +1413,14 @@ return <>
 function ProductChipDesign( { attributes, contentType, setAttributes }: Omit< CollectionEditProps, 'clientId' > ) {
 	// Every exposed slug has a plugin-owned CSS consumer and fallback.
 	const chipColorOptions = attributes.chipColorScheme && ! COLOR_PALETTE_OPTIONS.some( ( option ) => option.value === attributes.chipColorScheme )
-		? [ ...COLOR_PALETTE_OPTIONS, { value: attributes.chipColorScheme, label: __( 'Unavailable saved color (retained)', 'skvn-marine-blocks' ) } ]
+		? [ ...COLOR_PALETTE_OPTIONS, { value: attributes.chipColorScheme, label: __( 'Unavailable saved color (retained)', 'marine-blocks' ) } ]
 		: COLOR_PALETTE_OPTIONS;
 
 if ( contentType !== 'product' ) return null;
 return <>			{ attributes.showSpecChips !== false && (
 				<>
 					<SelectControl
-						label={ __( 'Chip style', 'skvn-marine-blocks' ) }
+						label={ __( 'Chip style', 'marine-blocks' ) }
 						onChange={ ( chipStyle ) =>
 							setAttributes( { chipStyle: chipStyle as ChipStyle } )
 						}
@@ -1432,7 +1432,7 @@ return <>			{ attributes.showSpecChips !== false && (
 						) }
 					/>
 					<SelectControl
-						label={ __( 'Chip color scheme', 'skvn-marine-blocks' ) }
+						label={ __( 'Chip color scheme', 'marine-blocks' ) }
 						onChange={ ( chipColorScheme ) =>
 							setAttributes( { chipColorScheme } )
 						}

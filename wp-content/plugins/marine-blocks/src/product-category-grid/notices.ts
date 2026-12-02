@@ -38,7 +38,7 @@ export function notifySaveResults(
 		notify(
 			sprintf(
 				/* translators: %s: error message. */
-				__( 'Category details could not be saved: %s', 'skvn-marine-blocks' ),
+				__( 'Category details could not be saved: %s', 'marine-blocks' ),
 				transportError
 			),
 			'error'
@@ -79,7 +79,7 @@ export function notifySaveResults(
 				/* translators: %d: number of categories changed elsewhere. */
 				__(
 					'%d category was changed elsewhere. Your draft is kept; review or reload it in the details panel.',
-					'skvn-marine-blocks'
+					'marine-blocks'
 				),
 				conflicts
 			),
@@ -91,7 +91,7 @@ export function notifySaveResults(
 		notify(
 			sprintf(
 				/* translators: %s: list of failure messages. */
-				__( 'Some category details were not saved: %s', 'skvn-marine-blocks' ),
+				__( 'Some category details were not saved: %s', 'marine-blocks' ),
 				failures.join( ' ' )
 			),
 			'error'
@@ -106,7 +106,7 @@ export function notifySaveResults(
 					'Category details saved for %d category.',
 					'Category details saved for %d categories.',
 					saved,
-					'skvn-marine-blocks'
+					'marine-blocks'
 				),
 				saved
 			),

@@ -1,19 +1,19 @@
 {
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
-  "name": "skvn-marine/step-slide",
+  "name": "marine-blocks/step-slide",
   "version": "1.4.0",
   "title": "Step Slide",
   "category": "skvn-marine",
   "icon": "slides",
   "description": "Single fullscreen step for the Step Slider block.",
   "parent": [
-    "skvn-marine/step-slider"
+    "marine-blocks/step-slider"
   ],
   "usesContext": [
-    "skvn-marine/stepFillPreset"
+    "marine-blocks/stepFillPreset"
   ],
-  "textdomain": "skvn-marine-blocks",
+  "textdomain": "marine-blocks",
   "attributes": {
     "backgroundImageId": {
       "type": "number",

@@ -1,13 +1,13 @@
 {
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
-  "name": "skvn-marine/card",
+  "name": "marine-blocks/card",
   "version": "1.4.0",
   "title": "SKVN Card",
   "category": "skvn-marine",
   "icon": "index-card",
   "description": "Governed editable card for SKVN layout grids.",
-  "textdomain": "skvn-marine-blocks",
+  "textdomain": "marine-blocks",
   "attributes": {
     "variant": {
       "type": "string",

@@ -1,6 +1,6 @@
 /* Theme Design sidebar spacing. PluginSidebar chrome lives in the parent
  * document editor, so this stylesheet is enqueued on enqueue_block_editor_assets
- * (handle skvn-marine-blocks-design-sidebar), never through block editorStyle.
+ * (handle marine-blocks-design-sidebar), never through block editorStyle.
  * Scoped to the shared Theme Design fieldset class only. WP admin chrome color,
  * no theme tokens, no !important, no fixed widths. */
 .skvn-theme-design {
