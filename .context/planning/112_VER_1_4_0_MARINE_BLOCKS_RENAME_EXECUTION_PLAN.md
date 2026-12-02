@@ -160,3 +160,15 @@ MB-01 đến MB-09 giữ nguyên ở MILESTONES. R3 dry-run và pilot site là b
 R1 được code khi human nói implement trên nhánh `feature/1.4.0-marine-blocks-migration`.
 
 R2 và R3 dùng mục 3 và mục 4 của file này: giữ chuỗi option, giữ class `skvn-` đã lưu, đăng ký song song tên block đến hết 1.4.0, công cụ nội dung không tự chạy lúc activate. Muốn đổi một default thì nói trước commit của phase đó.
+
+---
+
+## 8. Note trao đổi sau — folder `compat/` (2026-12-02)
+
+- **Vai trò:** lớp compatibility tạm thời của migration, ba file:
+  1. `compat/public-functions.php` — alias `skvn_marine_blocks_*` → `marine_blocks_*` cho consumer (theme SKVN, archive adapter) chưa gọi API mới. Guard `function_exists`, không deprecation notice (chạy frontend mỗi view).
+  2. `compat/rename-blocks.php` — parse block tree, đổi `blockName` `skvn-marine/*` → `marine-blocks/*`; giữ nguyên attributes/class/URL/option.
+  3. `compat/rename-blocks-command.php` — WP-CLI command dry-run/rename saved content (commit `9b6c181`), chỉ load khi `WP_CLI`.
+- **Điều kiện remove:** theme consumer đã gọi hết `marine_blocks_*` VÀ toàn bộ saved content đã rename sang `marine-blocks/*` (sau MB pass). Header các file ghi điều kiện này.
+- **Lỗi deploy đã gặp (AP-17, `.context/PITFALLS.md`):** gói rename thêm `require compat/` vào bootstrap (`marine-blocks.php:709,712`) nhưng không sửa `tools/build-deploy-artifact.mjs` → zip thiếu `compat/` → cài lên runtime fatal ngay khi activate. Đã fix packaging (copy + assert) + note trong pitfall; zip mới sau fix chưa đóng lại.
+- **Bài học:** mỗi folder runtime mới khi thêm `require` phải vào packaging cùng task; verify bằng `unzip -l` + smoke load `wp eval` trước khi giao zip.
