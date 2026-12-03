@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
 const themeRoot = resolve(root, 'wp-content/themes/skvn-marine');
-const pluginRoot = resolve(root, 'wp-content/plugins/skvn-marine-blocks');
+const pluginRoot = resolve(root, 'wp-content/plugins/marine-blocks');
 const patternsDir = resolve(themeRoot, 'patterns');
 
 const styleCss = readFileSync(resolve(themeRoot, 'style.css'), 'utf8');

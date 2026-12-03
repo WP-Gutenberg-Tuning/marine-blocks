@@ -23,7 +23,7 @@ function do_action( $hook ) {
 		foreach ( $callbacks as $callback ) { $callback(); }
 	}
 }
-function skvn_marine_blocks_render_product_card( ...$args ) { return '<article>Shared card</article>'; }
+function marine_blocks_render_product_card( ...$args ) { return '<article>Shared card</article>'; }
 function is_shop() { return true; }
 function wc_get_loop_prop( $key ) { return $GLOBALS['shortcode_fixture'] ?? false; }
 function in_the_loop() { return true; }

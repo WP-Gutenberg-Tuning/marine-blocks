@@ -207,3 +207,8 @@ docs/artifacts/editor-ui/*
 !docs/artifacts/editor-ui/step-slider-editor-stage-prototype.html
 !docs/artifacts/editor-ui/step-slider-editor-stage-prototype.css
 !docs/artifacts/editor-ui/step-slider-editor-stage-prototype.md
+
+
+# commandcode
+.commandcode/
+/docs/releases

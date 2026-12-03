@@ -697,14 +697,14 @@ function skvn_marine_archive_details(): void {
 function skvn_marine_archive_shared_card_ready(): bool {
 	return skvn_marine_is_native_product_archive()
 		&& ! empty( $GLOBALS['skvn_marine_archive_card_assets_ready'] )
-		&& function_exists( 'skvn_marine_blocks_render_product_card' );
+		&& function_exists( 'marine_blocks_render_product_card' );
 }
 
 add_action( 'wp_enqueue_scripts', function () {
 	if ( skvn_marine_is_native_product_archive()
-		&& function_exists( 'skvn_marine_blocks_render_product_card' )
-		&& function_exists( 'skvn_marine_blocks_enqueue_product_card_assets' ) ) {
-		$GLOBALS['skvn_marine_archive_card_assets_ready'] = skvn_marine_blocks_enqueue_product_card_assets();
+		&& function_exists( 'marine_blocks_render_product_card' )
+		&& function_exists( 'marine_blocks_enqueue_product_card_assets' ) ) {
+		$GLOBALS['skvn_marine_archive_card_assets_ready'] = marine_blocks_enqueue_product_card_assets();
 	}
 }, 40 );
 
@@ -733,7 +733,7 @@ add_filter( 'wc_get_template_part', function ( $template, $slug, $name ) {
  * for extensions that rely on Woo's old image/title link nesting.
  */
 function skvn_marine_archive_shared_product_content( $product ): void {
-	$html = skvn_marine_blocks_render_product_card( $product, array(), 'archive' );
+	$html = marine_blocks_render_product_card( $product, array(), 'archive' );
 	$callbacks = array(
 		'woocommerce_before_shop_loop_item' => array( 'woocommerce_template_loop_product_link_open' ),
 		'woocommerce_before_shop_loop_item_title' => array( 'woocommerce_show_product_loop_sale_flash', 'woocommerce_template_loop_product_thumbnail' ),

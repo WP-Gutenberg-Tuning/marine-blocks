@@ -75,7 +75,7 @@ function get_option( $key, $default ) {
 	return $GLOBALS['mock_option'][ $key ] ?? $default;
 }
 
-require __DIR__ . '/../../wp-content/plugins/skvn-marine-blocks/modules/pdp-related-settings/pdp-related-settings.php';
+require __DIR__ . '/../../wp-content/plugins/marine-blocks/modules/pdp-related-settings/pdp-related-settings.php';
 
 $checks = 0;
 
@@ -101,30 +101,30 @@ $active_meta = array(
 
 $GLOBALS['mock_post'] = new WP_Post( 'product' );
 $GLOBALS['mock_meta'] = array(
-	SKVN_MARINE_BLOCKS_PDP_RELATED_META => $active_meta,
+	MARINE_BLOCKS_PDP_RELATED_META => $active_meta,
 );
 
-$result = skvn_marine_blocks_pdp_related_promote_from_product( 42 );
+$result = marine_blocks_pdp_related_promote_from_product( 42 );
 check( is_array( $result ), 'promote returns array' );
 check( true === $result['useCustomRelatedCard'], 'forces owner on' );
 check( '4:3' === $result['imageRatio'], 'copies profile keys' );
 check( ! array_key_exists( 'override', $result ), 'no override on option' );
-$saved = $GLOBALS['mock_option'][ SKVN_MARINE_BLOCKS_PDP_RELATED_OPTION ];
+$saved = $GLOBALS['mock_option'][ MARINE_BLOCKS_PDP_RELATED_OPTION ];
 check( is_array( $saved ) && '4:3' === $saved['imageRatio'], 'option updated' );
 
-$GLOBALS['mock_meta'][ SKVN_MARINE_BLOCKS_PDP_RELATED_META ] = array( 'override' => false );
-$err = skvn_marine_blocks_pdp_related_promote_from_product( 42 );
+$GLOBALS['mock_meta'][ MARINE_BLOCKS_PDP_RELATED_META ] = array( 'override' => false );
+$err = marine_blocks_pdp_related_promote_from_product( 42 );
 check( $err instanceof WP_Error && 'no_override' === $err->get_error_code(), 'reject no override' );
 
-$GLOBALS['mock_meta'][ SKVN_MARINE_BLOCKS_PDP_RELATED_META ] = array(
+$GLOBALS['mock_meta'][ MARINE_BLOCKS_PDP_RELATED_META ] = array(
 	'override'             => true,
 	'useCustomRelatedCard' => false,
 );
-$err2 = skvn_marine_blocks_pdp_related_promote_from_product( 42 );
+$err2 = marine_blocks_pdp_related_promote_from_product( 42 );
 check( $err2 instanceof WP_Error && 'inactive' === $err2->get_error_code(), 'reject inactive owner' );
 
 $GLOBALS['mock_post'] = new WP_Post( 'page' );
-$err3 = skvn_marine_blocks_pdp_related_promote_from_product( 1 );
+$err3 = marine_blocks_pdp_related_promote_from_product( 1 );
 check( $err3 instanceof WP_Error && 'invalid_product' === $err3->get_error_code(), 'reject non-product' );
 
 fwrite( STDOUT, "PASS: {$checks} checks\n" );

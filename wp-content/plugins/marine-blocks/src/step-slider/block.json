@@ -1,0 +1,92 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "marine-blocks/step-slider",
+  "version": "1.4.0",
+  "title": "Step Slider",
+  "category": "skvn-marine",
+  "icon": "images-alt2",
+  "description": "Fullscreen step slider with manual navigation, fade, wipe, and text animation.",
+  "textdomain": "marine-blocks",
+  "allowedBlocks": [
+    "marine-blocks/step-slide"
+  ],
+  "providesContext": {
+    "marine-blocks/stepFillPreset": "fillPreset"
+  },
+  "attributes": {
+    "align": {
+      "type": "string",
+      "default": "full"
+    },
+    "autoplay": {
+      "type": "boolean",
+      "default": true
+    },
+    "pauseOnHover": {
+      "type": "boolean",
+      "default": true
+    },
+    "showPlayButton": {
+      "type": "boolean",
+      "default": true
+    },
+    "dwellPreset": {
+      "type": "string",
+      "enum": [
+        "5",
+        "8",
+        "10"
+      ],
+      "default": "8"
+    },
+    "loop": {
+      "type": "boolean",
+      "default": true
+    },
+    "heightMode": {
+      "type": "string",
+      "enum": [
+        "viewport",
+        "tall",
+        "content"
+      ],
+      "default": "viewport"
+    },
+    "tabHeight": {
+      "type": "number",
+      "default": 54
+    },
+    "textColumn": {
+      "type": "string",
+      "enum": [
+        "fullscreen",
+        "contained"
+      ],
+      "default": "fullscreen"
+    },
+    "progressColor": {
+      "type": "string",
+      "default": "#7ec8e3"
+    },
+    "textAnimation": {
+      "type": "string",
+      "enum": [
+        "slide",
+        "rise"
+      ],
+      "default": "slide"
+    },
+    "fillPreset": {
+      "type": "string",
+      "default": "deep-marine"
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ]
+  }
+}

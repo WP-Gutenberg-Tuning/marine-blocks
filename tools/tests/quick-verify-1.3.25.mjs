@@ -7,7 +7,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const root = resolve( import.meta.dirname, '../..' );
-const plugin = resolve( root, 'wp-content/plugins/skvn-marine-blocks' );
+const plugin = resolve( root, 'wp-content/plugins/marine-blocks' );
 const themeCustomizer = resolve( root, 'wp-content/themes/skvn-marine/inc/customizer.php' );
 
 const ds = readFileSync( resolve( plugin, 'src/design-sidebar/index.tsx' ), 'utf8' );

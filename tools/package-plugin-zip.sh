@@ -3,8 +3,8 @@ set -euo pipefail
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 repo_root="$(cd "$script_dir/.." && pwd)"
-source_dir="$repo_root/build/wp-content/plugins/skvn-marine-blocks"
-output_zip="$repo_root/build/skvn-marine-blocks.zip"
+source_dir="$repo_root/build/wp-content/plugins/marine-blocks"
+output_zip="$repo_root/build/marine-blocks.zip"
 
 if [[ ! -d "$source_dir" ]]; then
 	echo "Missing plugin artifact: $source_dir"

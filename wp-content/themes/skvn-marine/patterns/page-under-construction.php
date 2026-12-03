@@ -9,11 +9,11 @@
 <!-- wp:group {"align":"full","className":"skvn-under-construction-page","layout":{"type":"default"}} -->
 <div class="wp-block-group alignfull skvn-under-construction-page">
 
-	<!-- wp:skvn-marine/slider {"effect":"fade","preset":"hero"} -->
+	<!-- wp:marine-blocks/slider {"effect":"fade","preset":"hero"} -->
 	<div class="wp-block-skvn-marine-slider skvn-slider swiper skvn-slider--hero" data-skvn-slider='{"autoplay":true,"autoplayDelay":7000,"loop":true,"showArrows":true,"arrowStyle":"circle","arrowPosition":"side-center","showPagination":true,"paginationStyle":"dots","paginationPosition":"bottom-center","effect":"fade","slidesPerView":1}'>
 		<div class="skvn-slider__wrapper swiper-wrapper">
 
-			<!-- wp:skvn-marine/slide {"overlayOpacity":45,"backgroundImageUrl":"https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=1920&q=80","backgroundImageAlt":"Seafood packed for export"} -->
+			<!-- wp:marine-blocks/slide {"overlayOpacity":45,"backgroundImageUrl":"https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=1920&q=80","backgroundImageAlt":"Seafood packed for export"} -->
 			<div class="wp-block-skvn-marine-slide skvn-slide swiper-slide skvn-slide--has-background">
 				<img alt="<?php echo esc_attr__( 'Seafood packed for export', 'skvn-marine' ); ?>" class="skvn-slide__background-image" src="https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&amp;fit=crop&amp;w=1920&amp;q=80"/>
 				<span aria-hidden="true" class="skvn-slide__overlay" style="opacity: 0.45;"></span>
@@ -31,9 +31,9 @@
 				</div>
 				<!-- /wp:buttons -->
 			</div>
-			<!-- /wp:skvn-marine/slide -->
+			<!-- /wp:marine-blocks/slide -->
 
-			<!-- wp:skvn-marine/slide {"overlayOpacity":45,"backgroundImageUrl":"https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1920&q=80","backgroundImageAlt":"Cold storage and processing plant"} -->
+			<!-- wp:marine-blocks/slide {"overlayOpacity":45,"backgroundImageUrl":"https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1920&q=80","backgroundImageAlt":"Cold storage and processing plant"} -->
 			<div class="wp-block-skvn-marine-slide skvn-slide swiper-slide skvn-slide--has-background">
 				<img alt="<?php echo esc_attr__( 'Cold storage and processing plant', 'skvn-marine' ); ?>" class="skvn-slide__background-image" src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&amp;fit=crop&amp;w=1920&amp;q=80"/>
 				<span aria-hidden="true" class="skvn-slide__overlay" style="opacity: 0.45;"></span>
@@ -51,9 +51,9 @@
 				</div>
 				<!-- /wp:buttons -->
 			</div>
-			<!-- /wp:skvn-marine/slide -->
+			<!-- /wp:marine-blocks/slide -->
 
-			<!-- wp:skvn-marine/slide {"overlayOpacity":45,"backgroundImageUrl":"https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1920&q=80","backgroundImageAlt":"Fishing vessel at sea"} -->
+			<!-- wp:marine-blocks/slide {"overlayOpacity":45,"backgroundImageUrl":"https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1920&q=80","backgroundImageAlt":"Fishing vessel at sea"} -->
 			<div class="wp-block-skvn-marine-slide skvn-slide swiper-slide skvn-slide--has-background">
 				<img alt="<?php echo esc_attr__( 'Fishing vessel at sea', 'skvn-marine' ); ?>" class="skvn-slide__background-image" src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&amp;fit=crop&amp;w=1920&amp;q=80"/>
 				<span aria-hidden="true" class="skvn-slide__overlay" style="opacity: 0.45;"></span>
@@ -71,7 +71,7 @@
 				</div>
 				<!-- /wp:buttons -->
 			</div>
-			<!-- /wp:skvn-marine/slide -->
+			<!-- /wp:marine-blocks/slide -->
 
 		</div>
 		<div class="skvn-slider__controls">
@@ -82,7 +82,7 @@
 			<div class="skvn-slider__pagination swiper-pagination"></div>
 		</div>
 	</div>
-	<!-- /wp:skvn-marine/slider -->
+	<!-- /wp:marine-blocks/slider -->
 
 	<!-- wp:pattern {"slug":"skvn-marine/trust-strip"} /-->
 

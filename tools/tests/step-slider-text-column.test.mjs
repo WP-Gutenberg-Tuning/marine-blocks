@@ -6,7 +6,7 @@ import test from 'node:test';
 import vm from 'node:vm';
 
 const pluginRoot = new URL(
-	'../../wp-content/plugins/skvn-marine-blocks/',
+	'../../wp-content/plugins/marine-blocks/',
 	import.meta.url,
 );
 
@@ -85,7 +85,7 @@ test( 'block.json keeps fullscreen as the default', () => {
 
 test( 'PHP echoes the class only for the contained allowlist', () => {
 	const php = readPlugin( 'modules/step-slider-render/step-slider-render.php' );
-	assert.match( php, /function skvn_marine_blocks_normalize_step_text_column/ );
+	assert.match( php, /function marine_blocks_normalize_step_text_column/ );
 	assert.match(
 		php,
 		/return \( is_string\( \$value \) && 'contained' === \$value \) \? 'contained' : 'fullscreen';/,

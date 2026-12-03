@@ -108,23 +108,23 @@ updateTextFile('wp-content/themes/skvn-marine/style.css', [
 	[/^Version:\s*.+$/m, `Version: ${version}`],
 ]);
 
-updateTextFile('wp-content/plugins/skvn-marine-blocks/skvn-marine-blocks.php', [
+updateTextFile('wp-content/plugins/marine-blocks/marine-blocks.php', [
 	[/^ \* Version:\s*.+$/m, ` * Version: ${version}`],
 ]);
 
-updateJsonFile('wp-content/plugins/skvn-marine-blocks/package.json', (data) => {
+updateJsonFile('wp-content/plugins/marine-blocks/package.json', (data) => {
 	data.version = version;
 });
 
-updateJsonFile('wp-content/plugins/skvn-marine-blocks/package-lock.json', (data) => {
+updateJsonFile('wp-content/plugins/marine-blocks/package-lock.json', (data) => {
 	data.version = version;
 	if (data.packages && data.packages['']) {
 		data.packages[''].version = version;
 	}
 });
 
-updateBlockJsonFiles('wp-content/plugins/skvn-marine-blocks/src');
-updateBlockJsonFiles('wp-content/plugins/skvn-marine-blocks/build');
+updateBlockJsonFiles('wp-content/plugins/marine-blocks/src');
+updateBlockJsonFiles('wp-content/plugins/marine-blocks/build');
 
 if (dryRun) {
 	if (preview.length === 0) {
@@ -161,7 +161,7 @@ if (release) {
 
 	console.log('\nRelease artifacts ready:');
 	console.log('- build/skvn-marine.zip');
-	console.log('- build/skvn-marine-blocks.zip');
+	console.log('- build/marine-blocks.zip');
 	console.log('- build/wp-content/themes/skvn-marine/');
-	console.log('- build/wp-content/plugins/skvn-marine-blocks/');
+	console.log('- build/wp-content/plugins/marine-blocks/');
 }

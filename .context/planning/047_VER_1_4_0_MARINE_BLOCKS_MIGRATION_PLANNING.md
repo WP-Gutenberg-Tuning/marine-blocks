@@ -97,4 +97,6 @@ Trước runtime tạo `docs/testing/marine-blocks-migration-1-4-x.md` có URL/s
 
 ## Còn mở trước execution
 
-Start, inventory sites/consumers, compatibility duration, persisted key map, migration tooling và public version line. Không hỏi lại tên/product direction đã chốt. Tham chiếu launch gate còn hiệu lực: `docs/decisions/gu-supercharger-launch-post-1.5x.md`; phần identity cũ trong đó chỉ là lịch sử.
+Start implement, inventory site production, và thời điểm gỡ đăng ký tên block cũ sau 1.4.0. Không hỏi lại tên/product direction đã chốt. Tham chiếu launch gate còn hiệu lực: `docs/decisions/gu-supercharger-launch-post-1.5x.md`; phần identity cũ trong đó chỉ là lịch sử.
+
+**2026-12-01:** thứ tự làm, inventory repo, option/meta giữ nguyên chuỗi, và việc không replace class theme nằm ở plan [112](112_VER_1_4_0_MARINE_BLOCKS_RENAME_EXECUTION_PLAN.md). 112 là plan thực thi. File này vẫn là quyết định tên. Chưa code.

@@ -167,3 +167,17 @@ Default:    Không code hero fill trong 1.3.25. Interim: human bật loading + v
 Status:     OPEN
 Resolved:
 Decision:   OPEN
+
+## [2026-12-01 10:12] | slider
+Tension:    Rule giấu slide trước init của Step Slider phải ở specificity `(0, 7, 0)`, và trang không JS cần `<noscript><style>` in từ render. Cả hai lệch A3.
+Context:    Plan 110, cách 1, source 2026-12-01. Rule `min-height:100svh` sẵn có trong `src/step-slider/style.css` đã là `(0, 4, 0)`. Rule đúng trần A3 (một class + một pseudo) không thắng được nó, slide sau vẫn cao một viewport.
+Proposal:   Giữ selector dài trong file CSS của chính block, có comment. `<noscript>` chỉ chứa selector đó với khai báo hoàn nguyên, in một lần, không có dữ liệu người dùng. Timeout dùng `wp_add_inline_script`, không in `<script>` tay.
+Constraint: A3 MUST trần specificity một class + một pseudo, và NEVER in `<link>`/`<script>` tay. A1 MUST nội dung còn đọc được khi JS tắt.
+Severity:   low
+Tags:       slider, blocks
+Milestone:  V1 / 1.4.0
+Evidence:   `style.css` rule pre-init `min-height:100svh` (khoảng dòng 95). Plan 110. WordPress 6.5 `WP_Scripts::do_item` in inline script thành thẻ riêng, nên chặn src không nuốt timeout.
+Default:    Giữ cách đã code trong plan 110. Không nới A3 thành luật chung. Không thêm `!important`.
+Status:     OPEN
+Resolved:
+Decision:   OPEN

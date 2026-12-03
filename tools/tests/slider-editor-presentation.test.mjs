@@ -12,7 +12,7 @@ const ts = require( 'typescript' );
 const React = require( 'react' );
 const { renderToStaticMarkup } = require( 'react-dom/server' );
 const { JSDOM } = require( 'jsdom' );
-const root = resolve( 'wp-content/plugins/skvn-marine-blocks/src/slider/editor' );
+const root = resolve( 'wp-content/plugins/marine-blocks/src/slider/editor' );
 let store;
 const writes = [];
 const actions = { insertBlock: ( ...args ) => writes.push( args ), selectBlock: ( ...args ) => writes.push( args ) };
@@ -59,7 +59,7 @@ const { navigationPresentation } = load( resolve( root, 'navigation-options.ts' 
 const { revealRailRow } = load( resolve( root, 'rail-geometry.ts' ) );
 const { SliderEditorCanvas } = load( resolve( root, 'canvas.tsx' ) );
 const block = ( name, clientId, attributes = {}, innerBlocks = [] ) => ( { name, clientId, attributes, innerBlocks } );
-const slide = ( id, children = [], attrs = {} ) => block( 'skvn-marine/slide', id, attrs, children );
+const slide = ( id, children = [], attrs = {} ) => block( 'marine-blocks/slide', id, attrs, children );
 const plain = value => JSON.parse( JSON.stringify( value ) );
 
 test( 'metadata projects native custom name, RichTextData heading and safe fallback', () => {
@@ -69,7 +69,7 @@ test( 'metadata projects native custom name, RichTextData heading and safe fallb
 	assert.equal( slides[ 0 ].innerBlocks[ 0 ].attributes.content.html, '<strong>A &amp; B</strong>' );
 } );
 test( 'nested Slider does not donate its heading/image to the outer Slide', () => {
-	const nested = block( 'skvn-marine/slider', 'nested', {}, [ slide( 'inner', [ block( 'core/heading', 'h', { content: 'Wrong owner' } ) ] ) ] );
+	const nested = block( 'marine-blocks/slider', 'nested', {}, [ slide( 'inner', [ block( 'core/heading', 'h', { content: 'Wrong owner' } ) ] ) ] );
 	assert.equal( summarizeSlides( [ slide( 'a', [ nested ] ) ], '', () => null )[ 0 ].label, 'Slide 1' );
 } );
 test( 'Hero thumbnail uses small attachment rendition; Showcase reads native Image instead', () => {
@@ -111,7 +111,7 @@ function rendered( slides, settings = attrs, selected = null ) {
 	writes.length = 0;
 	store = {
 		getBlocks: id => id === 'slider' ? slides : [], getBlockOrder: () => slides.map( item => item.clientId ),
-		getBlockName: id => id === 'slider' ? 'skvn-marine/slider' : 'skvn-marine/slide', getBlockParents: id => id === 'heading' ? [ 'slider', slides[ 1 ]?.clientId ] : [],
+		getBlockName: id => id === 'slider' ? 'marine-blocks/slider' : 'marine-blocks/slide', getBlockParents: id => id === 'heading' ? [ 'slider', slides[ 1 ]?.clientId ] : [],
 		getBlockRootClientId: () => 'slider', getBlockMode: () => 'visual', getBlockSelectionStart: () => selected, getBlockSelectionEnd: () => selected,
 		canInsertBlockType: () => true, canEditBlock: () => true, getBlockEditingMode: () => 'default', getTemplateLock: () => false, areInnerBlocksControlled: () => false,
 	};

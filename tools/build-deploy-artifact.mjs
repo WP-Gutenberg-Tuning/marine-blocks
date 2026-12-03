@@ -4,11 +4,11 @@ import { spawnSync } from 'node:child_process';
 
 const root = resolve(import.meta.dirname, '..');
 const artifactRoot = resolve(root, 'build');
-const pluginRoot = resolve(root, 'wp-content/plugins/skvn-marine-blocks');
+const pluginRoot = resolve(root, 'wp-content/plugins/marine-blocks');
 const themeSource = resolve(root, 'wp-content/themes/skvn-marine');
-const pluginSource = resolve(root, 'wp-content/plugins/skvn-marine-blocks');
+const pluginSource = resolve(root, 'wp-content/plugins/marine-blocks');
 const themeTarget = resolve(artifactRoot, 'wp-content/themes/skvn-marine');
-const pluginTarget = resolve(artifactRoot, 'wp-content/plugins/skvn-marine-blocks');
+const pluginTarget = resolve(artifactRoot, 'wp-content/plugins/marine-blocks');
 
 function assertInsideRoot(path) {
 	const rel = relative(root, path);
@@ -54,7 +54,7 @@ cpSync(themeSource, themeTarget, {
 });
 
 mkdirSync(pluginTarget, { recursive: true });
-cpSync(resolve(pluginSource, 'skvn-marine-blocks.php'), resolve(pluginTarget, 'skvn-marine-blocks.php'));
+cpSync(resolve(pluginSource, 'marine-blocks.php'), resolve(pluginTarget, 'marine-blocks.php'));
 cpSync(resolve(pluginSource, 'build'), resolve(pluginTarget, 'build'), { recursive: true });
 if (existsSync(resolve(pluginSource, 'modules'))) {
 	cpSync(resolve(pluginSource, 'modules'), resolve(pluginTarget, 'modules'), { recursive: true });
@@ -62,11 +62,15 @@ if (existsSync(resolve(pluginSource, 'modules'))) {
 if (existsSync(resolve(pluginSource, 'assets'))) {
 	cpSync(resolve(pluginSource, 'assets'), resolve(pluginTarget, 'assets'), { recursive: true });
 }
+if (existsSync(resolve(pluginSource, 'compat'))) {
+	cpSync(resolve(pluginSource, 'compat'), resolve(pluginTarget, 'compat'), { recursive: true });
+}
 
-assertExists(resolve(pluginTarget, 'skvn-marine-blocks.php'), 'plugin bootstrap');
+assertExists(resolve(pluginTarget, 'marine-blocks.php'), 'plugin bootstrap');
 assertExists(resolve(pluginTarget, 'build'), 'plugin build directory');
 assertExists(resolve(pluginTarget, 'modules/collection-render/cards.php'), 'public product card presenter');
 assertExists(resolve(pluginTarget, 'assets/css/product-card.css'), 'standalone product card stylesheet');
+assertExists(resolve(pluginTarget, 'compat/public-functions.php'), 'compat public functions required by the bootstrap');
 assertExists(resolve(themeTarget, 'inc/templates/archive-product-card.php'), 'native Woo archive card adapter');
 assertExists(resolve(themeTarget, 'inc/templates/related-product-card.php'), 'native Woo related card adapter');
 if (existsSync(resolve(pluginSource, 'modules'))) {

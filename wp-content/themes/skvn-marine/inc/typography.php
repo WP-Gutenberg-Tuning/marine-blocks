@@ -6,7 +6,7 @@
  * CSS custom properties for palette and heading scale via wp_add_inline_style.
  *
  * This file owns only CSS delivery. Admin UI and option write belong to:
- * wp-content/plugins/skvn-marine-blocks/modules/typography-settings/typography-settings.php
+ * wp-content/plugins/marine-blocks/modules/typography-settings/typography-settings.php
  *
  * Scope contract: docs/decisions/typography-scope-and-font-loading.md
  */
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Shared option key — must match SKVN_MARINE_BLOCKS_TYPOGRAPHY_OPTION in plugin.
+ * Shared option key — must match MARINE_BLOCKS_TYPOGRAPHY_OPTION in plugin.
  */
 const SKVN_MARINE_TYPOGRAPHY_OPTION = 'skvn_typography';
 
@@ -46,7 +46,7 @@ function skvn_marine_typography_scope_selector( string $context ): string {
 /**
  * Default typography values.
  *
- * Must stay in sync with skvn_marine_blocks_get_default_typography() in plugin.
+ * Must stay in sync with marine_blocks_get_default_typography() in plugin.
  *
  * @return array<string,mixed>
  */
@@ -70,15 +70,15 @@ function skvn_marine_get_default_typography() {
 /**
  * Get typography settings safe for CSS output.
  *
- * When skvn-marine-blocks is active, delegate read + sanitize to the plugin
+ * When marine-blocks is active, delegate read + sanitize to the plugin
  * owner of skvn_typography. When the plugin is inactive, return theme defaults
  * only and ignore any raw option value in the database (C1 fallback).
  *
  * @return array<string,mixed>
  */
 function skvn_marine_get_typography() {
-	if ( function_exists( 'skvn_marine_blocks_get_typography' ) ) {
-		return skvn_marine_blocks_get_typography();
+	if ( function_exists( 'marine_blocks_get_typography' ) ) {
+		return marine_blocks_get_typography();
 	}
 
 	return skvn_marine_get_default_typography();

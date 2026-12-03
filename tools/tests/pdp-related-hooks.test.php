@@ -45,12 +45,12 @@ function get_stylesheet_directory() { return __DIR__ . '/../../wp-content/themes
 class WooCommerce {}
 class MockWooInstance { public function plugin_path() { return '/woo'; } }
 function WC() { return new MockWooInstance(); }
-function skvn_marine_blocks_pdp_related_is_active( $resolved ) {
+function marine_blocks_pdp_related_is_active( $resolved ) {
 	return is_array( $resolved ) && true === ( $resolved['useCustomRelatedCard'] ?? false );
 }
-function skvn_marine_blocks_get_pdp_related( $id ) { return $GLOBALS['related_profile_fixture']; }
-function skvn_marine_blocks_render_product_card( ...$args ) { return '<article class="skvn-collection-card--related">Shared</article>'; }
-function skvn_marine_blocks_enqueue_product_card_assets() { return ! empty( $GLOBALS['related_assets_fixture'] ); }
+function marine_blocks_get_pdp_related( $id ) { return $GLOBALS['related_profile_fixture']; }
+function marine_blocks_render_product_card( ...$args ) { return '<article class="skvn-collection-card--related">Shared</article>'; }
+function marine_blocks_enqueue_product_card_assets() { return ! empty( $GLOBALS['related_assets_fixture'] ); }
 function woocommerce_template_loop_product_link_open() { echo '<native-link>'; }
 function woocommerce_template_loop_add_to_cart() { echo '<native-cart>'; }
 function extension_callback() { echo '<extension>'; }

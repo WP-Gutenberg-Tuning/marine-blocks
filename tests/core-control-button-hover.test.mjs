@@ -6,7 +6,7 @@ const root = resolve( import.meta.dirname, '..' );
 const buttonHoverPhp = readFileSync(
 	resolve(
 		root,
-		'wp-content/plugins/skvn-marine-blocks/modules/core-control/features/button-hover.php',
+		'wp-content/plugins/marine-blocks/modules/core-control/features/button-hover.php',
 	),
 	'utf8',
 );

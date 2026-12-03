@@ -1,5 +1,12 @@
 # Group / Island width — container recipe và verification (1.3.20)
 
+> **Update 2026-12-03:** Product hóa **hai hộp** (alignfull band + constrained 1200px) → decision
+> `docs/decisions/group-two-box-full-bleed-background.md` + pattern
+> `skvn-marine/section-band-wide-content` (`patterns/section-band-wide-content.php`). §3–§4
+> giữ nguyên evidence; tham chiếu theme chi tiết nằm ở decision §3.
+> **Update 2026-12-03 (2):** Human chốt **phương án B** (Core/pattern); không Wide một block +
+> pseudo bleed. GP transitional — chuẩn bị đổi parent theme; không coi rule GP `100vw` là chuẩn.
+
 > Trạng thái: **Recipe doc — human verify onsite**. Hiện tượng đã human xác nhận 2026-11-11
 > (grid 4→2 cột trong Group). Không có code delta trong đợt này — pipeline width đã tồn tại;
 > product hóa (island pattern) **deferred 1.4.x** theo quyết định human 2026-11-11.

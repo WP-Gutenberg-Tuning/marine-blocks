@@ -130,7 +130,7 @@ Execution053 update 2026-11-05: human đã cho triển khai + agent commit. Coll
 
 - `.context/planning/039_ROADMAP_C_B2B_TOOLKIT_CAROUSEL_FIRST_PLANNING.md` — Roadmap C milestone stack. Câu current 1.3.17/1.3.18/1.3.20 trong file là lịch sử. Con trỏ hiện hành là MILESTONES: 1.3.25. Mapping 1.4.0→1.4.3→Inserter giữ; kho chưa số nằm ở bổ sung 2026-11-26 đầu file.
 
-- `.context/planning/047_VER_1_4_0_MARINE_BLOCKS_MIGRATION_PLANNING.md` — 1.4.0 Marine Blocks migration. PLANNED, chưa start. Source of truth identity. Bổ sung 2026-11-26: current 1.3.25, 12 block.json, A13/DP-12, 077 đã có source, các kho 1.4.x không hút vào MB-*.
+- `.context/planning/047_VER_1_4_0_MARINE_BLOCKS_MIGRATION_PLANNING.md` — 1.4.0 Marine Blocks migration. Source of truth identity. Bổ sung 2026-11-26: 12 block.json, A13/DP-12, 077 đã có source, các kho 1.4.x không hút vào MB-*. Thực thi: [112](planning/112_VER_1_4_0_MARINE_BLOCKS_RENAME_EXECUTION_PLAN.md) (2026-12-01, chưa code). Current là 1.4.0.
 - `.context/planning/078_FUTURE_CANDIDATE_THEME_BLOCK_TEMPLATE_SURFACE_BOUNDARY_PLANNING.md` — stockpile 1.4.x cho Post Page (cũ 1.3.23) và boundary template/block. Chưa gán SemVer, chưa start. Gate SURFACE-01/02.
 - `.context/planning/091_FUTURE_CANDIDATE_1_4_X_MARINE_SETTINGS_UX_REORGANIZATION_PLANNING.md` — settings UX 1.4.x, FUTURE_CANDIDATE, SemVer TBD. Có thể giao một phần với 1.4.1. Khác file `091_HEADING_FONT_SCOPE_H1_H3_REPAIR_PLAN.md` (typography, không phải milestone này).
 - `.context/planning/093_FUTURE_CANDIDATE_1_4_X_SLIDER_START_ANIMATION_PLANNING.md` — slider start animation, kho 1.4.x, chưa số, chưa chen hàng 1.4.0–1.4.3. Hero fill transparent là tension riêng 2026-11-25, chưa có file plan.
@@ -243,7 +243,7 @@ Technical reports (không phải decision scope):
 - Replace hàng loạt chỉ theo inventory plugin/theme/shared. Hàm nội bộ có thể đổi đồng bộ; wrapper chỉ cần cho consumer chưa chuyển. Saved blocks/markup, option/meta keys phải có compatibility hoặc migration riêng; không global replace `skvn` trong repo/DB.
 - Identity GU Supercharger và mục tiêu full-FSE bị thay thế. Migration sớm hơn không tự thay public-launch gate sau 1.5.x, reset version về 0.0.1, hoặc hủy acceptance/milestone cũ.
 - Source of truth: `.context/planning/047_VER_1_4_0_MARINE_BLOCKS_MIGRATION_PLANNING.md`.
-- Bổ sung 2026-11-26: câu “current vẫn 1.3.18” trong mục Marine Blocks này là snapshot ngày chốt. Current là 1.3.25. 1.4.0 vẫn chưa start. Chi tiết ở plan 047.
+- Bổ sung 2026-12-01: human chuyển current **1.4.0** (metadata bump; naming source `skvn-*` giữ đến MB PASS). 1.3.25 → `MILESTONES_HISTORY` §1.3.25. Câu “current vẫn 1.3.18/1.3.25” phía trên là snapshot lịch sử. Chi tiết ở plan 047.
 
 [manual] Architecture Decisions — Project-Wide
 

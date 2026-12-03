@@ -1,0 +1,58 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "marine-blocks/slide",
+  "version": "1.4.0",
+  "title": "SKVN Slide",
+  "category": "skvn-marine",
+  "icon": "slides",
+  "description": "Single slide for the SKVN slider block.",
+  "parent": [
+    "marine-blocks/slider"
+  ],
+  "usesContext": [
+    "marine-blocks/sliderPreset"
+  ],
+  "textdomain": "marine-blocks",
+  "attributes": {
+    "backgroundImageId": {
+      "type": "number",
+      "default": 0
+    },
+    "backgroundImageUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "backgroundImageAlt": {
+      "type": "string",
+      "default": ""
+    },
+    "backgroundImageFocalPoint": {
+      "type": "object",
+      "default": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "overlayOpacity": {
+      "type": "number",
+      "default": 35
+    },
+    "backgroundFillMode": {
+      "type": "string",
+      "default": "default"
+    },
+    "backgroundFillColor": {
+      "type": "string",
+      "default": ""
+    },
+    "backgroundFillGradient": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "html": false,
+    "reusable": false
+  }
+}

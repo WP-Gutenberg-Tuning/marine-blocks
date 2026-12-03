@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Default product page design (14 keys, no override).
  *
- * Keep in sync with skvn_marine_blocks_get_default_product_design() in plugin.
+ * Keep in sync with marine_blocks_get_default_product_design() in plugin.
  *
  * @return array<string,mixed>
  */
@@ -49,7 +49,7 @@ function skvn_marine_sanitize_product_design_bool( $value ) {
 /**
  * Sanitize site-level product page design.
  *
- * Keep in sync with skvn_marine_blocks_sanitize_product_design() in plugin.
+ * Keep in sync with marine_blocks_sanitize_product_design() in plugin.
  *
  * @param mixed $raw Raw stored value.
  * @return array<string,mixed>
@@ -96,8 +96,8 @@ function skvn_marine_sanitize_product_design( $raw ) {
  * @return array<string,mixed>
  */
 function skvn_marine_get_product_design( $product_id ) {
-	if ( function_exists( 'skvn_marine_blocks_get_product_design' ) ) {
-		return skvn_marine_blocks_get_product_design( $product_id );
+	if ( function_exists( 'marine_blocks_get_product_design' ) ) {
+		return marine_blocks_get_product_design( $product_id );
 	}
 
 	return skvn_marine_get_default_product_design();

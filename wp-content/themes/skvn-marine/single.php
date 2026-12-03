@@ -203,8 +203,8 @@ if ( ! function_exists( 'skvn_marine_sidebar_related_ids' ) ) {
 		<!-- SIDEBAR -->
 		<aside class="skvn-single-sidebar" aria-label="<?php esc_attr_e( 'Sidebar', 'skvn-marine' ); ?>">
 			<?php
-			$skvn_sidebar = function_exists( 'skvn_marine_blocks_get_sidebar_content' )
-				? skvn_marine_blocks_get_sidebar_content()
+			$skvn_sidebar = function_exists( 'marine_blocks_get_sidebar_content' )
+				? marine_blocks_get_sidebar_content()
 				: null;
 
 			if ( $skvn_sidebar ) :
@@ -235,8 +235,8 @@ if ( ! function_exists( 'skvn_marine_sidebar_related_ids' ) ) {
 				$skvn_islands = array();
 
 				// TOC (per-post content).
-				$skvn_toc_raw = function_exists( 'skvn_marine_blocks_get_post_toc' )
-					? skvn_marine_blocks_get_post_toc( get_the_ID() )
+				$skvn_toc_raw = function_exists( 'marine_blocks_get_post_toc' )
+					? marine_blocks_get_post_toc( get_the_ID() )
 					: '';
 				if ( '' === trim( $skvn_toc_raw ) && ! empty( $skvn_sidebar['toc']['html'] ) ) {
 						$skvn_toc_raw = $skvn_sidebar['toc']['html'];
