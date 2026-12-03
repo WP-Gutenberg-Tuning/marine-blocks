@@ -807,7 +807,7 @@ Plan: `.context/planning/047_VER_1_4_0_MARINE_BLOCKS_MIGRATION_PLANNING.md` — 
 
 Migration không đồng nghĩa public launch; gate sau 1.5.x giữ tới quyết định riêng, không tự reset version 0.0.1 hoặc hủy acceptance cũ.
 
-**Bổ sung 2026-12-01 — Core Group Canvas Color (trailing 1.4.0):** human giao làm trong **1.4.0 sau đổi tên** (sau P1 plan [047](planning/047_VER_1_4_0_MARINE_BLOCKS_MIGRATION_PLANNING.md)). Plan [111](planning/111_VER_1_4_0_GROUP_CANVAS_COLOR_EXECUTION_PLAN.md); spec `docs/ideations/skvn-canvas-color-spec.md`. Acceptance **GCC-01–11** trong plan 111; **không** thay **MB-01–MB-09**. Chưa start cho đến cổng P1 + lệnh implement.
+**Bổ sung 2026-12-01 — Core Group Canvas Color (trailing 1.4.0) — đã loại bỏ:** human giao làm trong **1.4.0 sau đổi tên** (sau P1 plan [047](planning/047_VER_1_4_0_MARINE_BLOCKS_MIGRATION_PLANNING.md)). Plan [111](planning/111_VER_1_4_0_GROUP_CANVAS_COLOR_EXECUTION_PLAN.md); spec `docs/ideations/skvn-canvas-color-spec.md`. Acceptance **GCC-01–11** trong plan 111; **không** thay **MB-01–MB-09**. Chưa start cho đến cổng P1 + lệnh implement. Đã loại bỏ 2026-12-03: source plugin đã gỡ. Thân đoạn này giữ để blame. DP-24.
 
 ### 1.4.1 — SKVN Theme Init Setup UI
 

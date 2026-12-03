@@ -1,4 +1,6 @@
-# Decision — Core Group Canvas Color (Core Control `group_canvas_color`)
+# Decision — Core Group Canvas Color (Core Control `group_canvas_color`) — đã loại bỏ
+
+> Đã loại bỏ 2026-12-03. Source plugin đã gỡ. Thân quyết định dưới đây giữ nguyên để blame. Không implement lại từ file này.
 
 **Status:** ACTIVE · **Milestone:** V1 / 1.4.0 (trailing sau rename P1) · **Date:** 2026-12-02
 **Plan:** `.context/planning/111_VER_1_4_0_GROUP_CANVAS_COLOR_EXECUTION_PLAN.md`

@@ -1,4 +1,6 @@
-# Core Group Canvas Color — 1.4.0 trailing onsite runbook
+# Core Group Canvas Color — 1.4.0 trailing onsite runbook — đã loại bỏ
+
+> Đã loại bỏ 2026-12-03. Source plugin đã gỡ. Runbook dưới đây giữ nguyên để blame. Không chạy acceptance GCC từ file này.
 
 Feature: Core Control `group_canvas_color` (default off). Panel "Canvas Color" trên `core/group`: nền tràn hai mép site qua box-shadow + clip-path, nội dung giữ Wide/Content width. Plan: `.context/planning/111_VER_1_4_0_GROUP_CANVAS_COLOR_EXECUTION_PLAN.md`.
 

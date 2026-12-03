@@ -1,4 +1,6 @@
-# Core Group Canvas Color — 1.4.0 trailing (sau đổi tên)
+# Core Group Canvas Color — 1.4.0 trailing (sau đổi tên) — đã loại bỏ
+
+> Đã loại bỏ 2026-12-03. Source plugin đã gỡ. Thân tài liệu dưới đây giữ nguyên để blame. Không implement lại từ file này.
 
 **Status:** PLANNED — chưa start. Human **2026-12-01:** làm trong **V1 / 1.4.0**, **sau** gói đổi tên source (P1 plan [047](047_VER_1_4_0_MARINE_BLOCKS_MIGRATION_PLANNING.md)). Không thay thế acceptance **MB-01–MB-09**; acceptance riêng **GCC-*** bên dưới.
 

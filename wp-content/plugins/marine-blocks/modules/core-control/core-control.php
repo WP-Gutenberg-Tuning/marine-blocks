@@ -228,8 +228,4 @@ function marine_blocks_load_core_control_features() {
 	if ( ! empty( $enabled['post_heading_numbers'] ) ) {
 		require_once __DIR__ . '/features/post-heading-numbers.php';
 	}
-
-	if ( ! empty( $enabled['group_canvas_color'] ) ) {
-		require_once __DIR__ . '/features/group-canvas.php';
-	}
 }

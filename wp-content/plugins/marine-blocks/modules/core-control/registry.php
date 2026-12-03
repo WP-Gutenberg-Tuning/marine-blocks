@@ -32,11 +32,6 @@ function marine_blocks_core_control_registry(): array {
 			'description' => esc_html__( 'Auto-number h2–h5 inside blog post body (CSS counters) + per-heading toggle to skip. Style 1.1.1 không nên nhảy cấp; mixed (I/1/a) không bị.', 'marine-blocks' ),
 			'default'     => false,
 		),
-		'group_canvas_color' => array(
-			'label'       => esc_html__( 'Core Group Canvas Color', 'marine-blocks' ),
-			'description' => esc_html__( 'Add a Canvas Color control to core/group so section backgrounds span the full site width while inner content keeps Wide or Content width—without switching the group to Full width.', 'marine-blocks' ),
-			'default'     => false,
-		),
 	);
 }
 

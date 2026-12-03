@@ -351,6 +351,10 @@ một trong ba mode:
 
 `CLAUDE.md` Work Plan Rule: coi là đã satisfy khi (a) human đã approve hướng trong cùng thread, hoặc (b) routing = `CODE_NOW` với chỉ thị implement rõ. Plan dài + chờ approve chỉ khi routing = `ASK_ARCHITECTURE` hoặc scope còn mơ hồ.
 
+### Loại bỏ tính năng — docs và plan
+
+Human 2026-12-03: khi human nói loại bỏ / drop một tính năng, source của tính năng được gỡ. Docs, plan, decision, runbook, handoff và mục trong register **không xóa file và không xóa đoạn**. Chỉ bổ sung vào tiêu đề (H1 hoặc tên mục) cụm `đã loại bỏ` và ngày. Thân tài liệu giữ nguyên để `git blame` còn trỏ về lần viết gốc. Một dòng note ngay dưới tiêu đề được phép. Không viết lại file thành stub.
+
 ### Block/UI review — ba nhóm và hai lớp xuyên suốt
 
 Human chốt phương pháp 2026-10-14. Trước audit/review/planning hoặc implementation block/UI liên quan frontend, editor hoặc runtime, đọc:
