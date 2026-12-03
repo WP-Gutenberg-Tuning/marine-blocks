@@ -7,6 +7,10 @@
 
 > **Tóm tắt:** Màu nền Core Group luôn tô **đúng hộp của block**. Muốn nền chạm hai mép canvas mà chữ/grid vẫn 1200px → **hai hộp**: hộp ngoài `alignfull` (paint), hộp trong `layout: constrained` + measure 1200px (hoặc con `alignwide`). Không dùng plugin “canvas color”, không `100vw` bleed.
 
+**Human 2026-12-03 — chốt phương án B (Core / pattern):** Không làm Wide một block + pseudo bleed (A) và không mở attribute `bleedBackground` (C). Sản phẩm = pattern + recipe §4; toolbar **Full** cho hộp có nền, measure 1200px qua constrained / Wide con. So sánh wp.org: [Layout (`theme.json`)](https://developer.wordpress.org/themes/global-settings-and-styles/settings/layout/), [Pattern structure](https://developer.wordpress.org/news/2024/03/pattern-design-tips-and-tricks-for-developers/), [Group + inner content width](https://learn.wordpress.org/lesson/designing-with-the-group-block/).
+
+**GeneratePress:** stack hiện tại vẫn GP + child — mục §3.3 chỉ tham chiếu lịch sử. Human chuẩn bị **bỏ GP** hoặc **root theme khác**; khi đổi, bỏ/neutralize từng bước rule GP-specific trong `style.css` (`.alignfull` reset), không sửa `themes/generatepress/**`.
+
 ---
 
 ## 1. Vấn đề
@@ -73,16 +77,16 @@ Các nguồn dưới đây là **cùng mô hình hai tầng**, khác tên contro
 
 Core **không** tách “background layer”; Full Group + constrained children là bản native của “Boxed”.
 
-### 3.3 GeneratePress (parent — chỉ tham chiếu, không sửa)
+### 3.3 GeneratePress (transitional — không mở rộng)
 
 | File (runtime site) | Rule | Ý nghĩa |
 |---------------------|------|---------|
-| `generatepress/assets/css/main.css` ~475–480 | `.no-sidebar .entry-content .alignfull { margin-left: calc(-100vw/2 + 100%/2); max-width: 100vw; }` | Bleed bằng **viewport math** |
+| `generatepress/assets/css/main.css` ~475–480 | `.no-sidebar .entry-content .alignfull { margin-left: calc(-100vw/2 + 100%/2); max-width: 100vw; }` | Bleed bằng **viewport math** — **không** làm chuẩn SKVN |
 | Cùng file ~1292–1296 | `.full-width-content .entry-content .alignwide { margin-left: 0; max-width: unset; }` | Wide không escape container |
 
-SKVN **không** copy GP `100vw` bleed trên canvas full-width: scrollbar + contract A9 (`docs/standards/css-layout-safety-contract.md`). Canvas SKVN dùng `width: 100%; margin: 0` trên `.alignfull` (`style.css`, `body.skvn-full-width-canvas …`).
+SKVN **không** copy GP `100vw` bleed: scrollbar + contract A9 (`docs/standards/css-layout-safety-contract.md`). Trên canvas: `body.skvn-full-width-canvas … .alignfull` → `width: 100%; margin: 0` (chồng lên GP tạm thời).
 
-GP vẫn là tham chiếu lịch sử vì stack local dùng GP + child `skvn-marine`; delta +80px category grid trong Group đã audit `docs/decisions/group-island-windpress-stopgap-1.3.20.md`.
+**Hướng human 2026-12-03:** GP là nợ triển khai, không phải pattern đích. Sau khi đổi parent/FSE theme: xóa phụ thuộc GP margin bleed; island chỉ còn Core B + `theme.json` layout. Audit nested +80px cũ: `docs/decisions/group-island-windpress-stopgap-1.3.20.md`.
 
 ### 3.4 SKVN Marine child theme
 
@@ -141,6 +145,9 @@ Runbook geometry cũ vẫn dùng được: `docs/testing/group-island-width-1.3.
 
 | Không | Lý do |
 |-------|--------|
+| **A** — Group **Wide** + `::before` nền full | Ngoài layout API Core; tech debt cao; human đã bác 2026-12-03 |
+| **C** — Wide + class/attr bleed tùy biến | Extension SKVN, không pattern wp.org; chỉ xem lại nếu Core không đủ sau đổi theme |
+| Một Group **Wide** kỳ vọng nền tràn | Semantics Core: wide = `wideSize` box; nền full = **Full** (hoặc pattern §5) |
 | Theme CSS ép mọi con trong Group = 1200px | Phá one-owner; core constrained đã có |
 | `100vw` / `-50vw` trên band | CSS layout safety |
 | Sửa `themes/generatepress/**` | AGENTS boundary |

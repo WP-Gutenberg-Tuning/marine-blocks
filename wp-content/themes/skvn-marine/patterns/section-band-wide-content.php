@@ -3,7 +3,7 @@
  * Title: SKVN Section Band (full background, 1200px content)
  * Slug: skvn-marine/section-band-wide-content
  * Categories: skvn-marine
- * Description: Two-box band — outer Group is alignfull (background paints full canvas); constrained layout uses 1200px for all direct children. Insert a Category Grid or other blocks inside.
+ * Description: WordPress-standard band (option B): set alignment to Full for background bleed; Layout keeps inner blocks at 1200px. Do not use Wide on this group if you need full-width background. Add Category Grid or other blocks inside.
  */
 ?>
 <!-- wp:group {"align":"full","backgroundColor":"skvn-sky-50","className":"skvn-section","layout":{"type":"constrained","contentSize":"1200px","wideSize":"1200px"}} -->
