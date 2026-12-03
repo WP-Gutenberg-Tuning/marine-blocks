@@ -22,6 +22,7 @@ $skvn_marine_includes = array(
 	'inc/typography.php',
 	'inc/customizer.php',
 	'inc/preloader.php',
+	'inc/group-wide-size.php',
 );
 
 // B2B context: hide comment section on all single posts.
