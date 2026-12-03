@@ -269,6 +269,8 @@ Implementer phải gửi lại: danh sách file, output 2 test PHP, diff stat, �
 
 Reviewer **không** tự Execute trên production. Human backup DB trước Execute.
 
+**Human 2026-12-03:** R6 không test chi tiết. Plugin mới cài trên vài trang, chưa có nhiều widget/option. Review source (chỉ đụng field `content`, không SQL replace) là đủ. Không dry-run/Execute widget, không sửa autoload `update_option` trong đợt này.
+
 ---
 
 ## 9. Trạng thái
@@ -276,6 +278,6 @@ Reviewer **không** tự Execute trên production. Human backup DB trước Exec
 | ID | Plan |
 |---|---|
 | BB-01..04 | Mục 3–4 |
-| BB-05 | Mục 5 — **phương án B (human 2026-12-03)** |
+| BB-05 | Mục 5 — **phương án B**. Review 2026-12-03: R6 source đủ, **không test chi tiết** (human: ít trang cài plugin). |
 
 Milestone: **1.4.0 IN PROGRESS** — remediation ≠ MB pass.
