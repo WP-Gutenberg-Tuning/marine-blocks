@@ -23,6 +23,7 @@ const SKVN_MARINE_PAGE_DISPLAY_PRESETS     = array(
 
 add_action( 'init', 'skvn_marine_register_page_display_meta' );
 add_action( 'enqueue_block_editor_assets', 'skvn_marine_enqueue_page_display_controls' );
+add_filter( 'block_editor_settings_all', 'skvn_marine_page_display_editor_canvas_styles', 10, 2 );
 add_filter( 'body_class', 'skvn_marine_page_display_body_classes' );
 add_filter( 'skvn_marine_sidebar_layout', 'skvn_marine_page_display_sidebar_layout' );
 
@@ -142,6 +143,51 @@ function skvn_marine_enqueue_page_display_controls() {
 			filemtime( $style_path )
 		);
 	}
+}
+
+/**
+ * Mirror frontend canvas width inside the editor iframe.
+ *
+ * style.css rules need body.skvn-full-width-canvas and .entry-content.
+ * The iframe has neither, so None / Wide / Full stay on the theme.json box
+ * until these rules load. Only pages that actually use the canvas get them.
+ *
+ * @param array<string,mixed>     $settings Editor settings.
+ * @param WP_Block_Editor_Context $context  Editor context.
+ * @return array<string,mixed>
+ */
+function skvn_marine_page_display_editor_canvas_styles( $settings, $context ) {
+	$post = ( $context instanceof WP_Block_Editor_Context ) ? $context->post : null;
+
+	if ( ! $post instanceof WP_Post || 'page' !== $post->post_type ) {
+		return $settings;
+	}
+
+	if ( ! skvn_marine_page_uses_display_feature( $post->ID, '_skvn_full_width_canvas' ) ) {
+		return $settings;
+	}
+
+	$path = get_stylesheet_directory() . '/assets/css/full-width-canvas-editor.css';
+
+	if ( ! is_readable( $path ) ) {
+		return $settings;
+	}
+
+	$css = file_get_contents( $path );
+
+	if ( ! is_string( $css ) || '' === $css ) {
+		return $settings;
+	}
+
+	if ( ! isset( $settings['styles'] ) || ! is_array( $settings['styles'] ) ) {
+		$settings['styles'] = array();
+	}
+
+	$settings['styles'][] = array(
+		'css' => $css,
+	);
+
+	return $settings;
 }
 
 /**
