@@ -211,3 +211,4 @@ docs/artifacts/editor-ui/*
 
 # commandcode
 .commandcode/
+/docs/releases
