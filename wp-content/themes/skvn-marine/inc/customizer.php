@@ -42,6 +42,12 @@ function skvn_marine_font_presets(): array {
 			'body'    => "'Inter', system-ui, sans-serif",
 			'gfonts'  => 'https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Inter:wght@400;500&display=swap',
 		),
+		'playfair-be-vietnam' => array(
+			'label'   => 'Playfair Display + Be Vietnam Pro',
+			'heading' => "'Playfair Display', Georgia, serif",
+			'body'    => "'Be Vietnam Pro', system-ui, sans-serif",
+			'gfonts'  => 'https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap',
+		),
 		'barlow'     => array(
 			'label'   => 'Barlow (sans-serif)',
 			'heading' => "'Barlow', system-ui, sans-serif",
