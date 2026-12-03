@@ -189,6 +189,7 @@ Ledger phiên làm việc migration; tra lại tại đây trước khi hỏi l�
   - R2 (đăng ký song song tên block cũ): **chưa code** — việc tiếp theo được đề xuất.
   - R3: tool có (CLI + admin), **chưa chạy trên site nào**; dry-run đầu tiên pending; evidence về sau.
   - R4 (CSS class): chưa mở, chờ bảng owner.
+  - **2026-12-03 — Bugbot CSS/pattern/rename:** ledger `docs/testing/marine-blocks-migration-css-namespace-audit-2026-12-03.md` (BB-01–BB-05). Mẫu selector đôi: `assets/css/responsive-spacer.css`. Pattern slug trust-strip: theme slug vẫn `skvn-marine/trust-strip`, không `marine-blocks/trust-strip`. Human chọn BB-05B → implement plan [114](114_VER_1_4_0_MARINE_BLOCKS_BUGBOT_REMEDIATION_EXECUTION_PLAN.md), handoff `docs/workflows/prompts/agent-handoff-1.4.0-marine-blocks-bugbot-remediation.md`.
   - MB-01–MB-09: chưa mục nào PASS.
 - **Quy trình đã giao human (onsite):** backup DB → Dry run (ghi số) → Execute → Dry run lần 2 phải = 0 → gửi kết quả để ghi evidence.
 - **Evidence Dry run onsite lần 1 (2026-12-02, admin tool):** còn **3 bài / 19 block** `skvn-marine/*` — post ID 221 (10 block), 567 (4), 877 (5); skipped 0. Con số này vừa là inventory cho chính sách dựng tay, vừa là baseline trước Execute. Execute + dry-run lần 2 (=0) chưa chạy.

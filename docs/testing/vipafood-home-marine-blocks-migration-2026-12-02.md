@@ -78,3 +78,7 @@ Hệ quả nhìn thấy nếu mở trang không có cache che:
 6. Carousel sản phẩm phải vẫn tải `collection-view.ts.css` và `collection-view.ts.js`.
 
 Pass: mỗi block plugin trên trang có đúng file CSS/JS của tên `marine-blocks/*`, và HTML không phụ thuộc class `wp-block-skvn-marine-*` để có hình. Fail: HTML còn tên cũ mà stylesheet của block đó vắng, trong khi file đó tồn tại trong `wp-content/plugins/marine-blocks/`.
+
+## 7. Follow-up sau rename nội dung (CSS class wrapper)
+
+Khi bài đã dùng block `marine-blocks/*`, class wrapper trên frontend là `wp-block-marine-blocks-*`. Một số CSS plugin/theme vẫn chỉ nhắm `wp-block-skvn-marine-*` (alignfull, card grid). Ledger defect + hướng sửa + tham chiếu GeneratePress / WordPress core: [marine-blocks-migration-css-namespace-audit-2026-12-03.md](marine-blocks-migration-css-namespace-audit-2026-12-03.md).
