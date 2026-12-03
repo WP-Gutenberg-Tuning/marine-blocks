@@ -15,8 +15,8 @@ $skvn_why_choose_icons = array(
 ?>
 <!-- wp:group {"align":"wide","className":"skvn-why-grid","layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide skvn-why-grid">
-	<!-- wp:group {"className":"skvn-why-card","layout":{"type":"constrained"}} -->
-	<div class="wp-block-group skvn-why-card">
+	<!-- wp:group {"className":"skvn-why-card skvn-reveal","layout":{"type":"constrained"}} -->
+	<div class="wp-block-group skvn-why-card skvn-reveal">
 		<!-- wp:image {"url":"<?php echo $skvn_why_choose_icons['leaf']; ?>","sizeSlug":"full","linkDestination":"none","className":"skvn-why-card__mark"} -->
 		<figure class="wp-block-image size-full skvn-why-card__mark"><img src="<?php echo $skvn_why_choose_icons['leaf']; ?>" alt=""/></figure>
 		<!-- /wp:image -->
@@ -31,8 +31,8 @@ $skvn_why_choose_icons = array(
 	</div>
 	<!-- /wp:group -->
 
-	<!-- wp:group {"className":"skvn-why-card","layout":{"type":"constrained"}} -->
-	<div class="wp-block-group skvn-why-card">
+	<!-- wp:group {"className":"skvn-why-card skvn-reveal","layout":{"type":"constrained"}} -->
+	<div class="wp-block-group skvn-why-card skvn-reveal">
 		<!-- wp:image {"url":"<?php echo $skvn_why_choose_icons['medal']; ?>","sizeSlug":"full","linkDestination":"none","className":"skvn-why-card__mark"} -->
 		<figure class="wp-block-image size-full skvn-why-card__mark"><img src="<?php echo $skvn_why_choose_icons['medal']; ?>" alt=""/></figure>
 		<!-- /wp:image -->
@@ -47,8 +47,8 @@ $skvn_why_choose_icons = array(
 	</div>
 	<!-- /wp:group -->
 
-	<!-- wp:group {"className":"skvn-why-card","layout":{"type":"constrained"}} -->
-	<div class="wp-block-group skvn-why-card">
+	<!-- wp:group {"className":"skvn-why-card skvn-reveal","layout":{"type":"constrained"}} -->
+	<div class="wp-block-group skvn-why-card skvn-reveal">
 		<!-- wp:image {"url":"<?php echo $skvn_why_choose_icons['globe']; ?>","sizeSlug":"full","linkDestination":"none","className":"skvn-why-card__mark"} -->
 		<figure class="wp-block-image size-full skvn-why-card__mark"><img src="<?php echo $skvn_why_choose_icons['globe']; ?>" alt=""/></figure>
 		<!-- /wp:image -->
@@ -63,8 +63,8 @@ $skvn_why_choose_icons = array(
 	</div>
 	<!-- /wp:group -->
 
-	<!-- wp:group {"className":"skvn-why-card","layout":{"type":"constrained"}} -->
-	<div class="wp-block-group skvn-why-card">
+	<!-- wp:group {"className":"skvn-why-card skvn-reveal","layout":{"type":"constrained"}} -->
+	<div class="wp-block-group skvn-why-card skvn-reveal">
 		<!-- wp:image {"url":"<?php echo $skvn_why_choose_icons['trend']; ?>","sizeSlug":"full","linkDestination":"none","className":"skvn-why-card__mark"} -->
 		<figure class="wp-block-image size-full skvn-why-card__mark"><img src="<?php echo $skvn_why_choose_icons['trend']; ?>" alt=""/></figure>
 		<!-- /wp:image -->

@@ -14,7 +14,7 @@
 		return;
 	}
 
-	var revealItems = document.querySelectorAll('[data-skvn-reveal]');
+	var revealItems = document.querySelectorAll('[data-skvn-reveal], .skvn-reveal');
 
 	if (!revealItems.length) {
 		return;
