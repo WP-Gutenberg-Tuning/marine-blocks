@@ -10,7 +10,9 @@
  * in the plugin zip. Four classes (0,4,0) beat GP without SKVN body classes.
  * Dual-layer: theme may still reset every .alignfull on SKVN canvas.
  * Do not use 100vw / -50vw / overflow-x:hidden. Do not subtract header.
+ * Target both namespaces: marine-blocks (current) and skvn-marine (saved content pre-migration).
  */
+.entry-content .wp-block-marine-blocks-step-slider.skvn-step-slider.alignfull,
 .entry-content .wp-block-skvn-marine-step-slider.skvn-step-slider.alignfull {
 	box-sizing: border-box;
 	margin-left: 0;

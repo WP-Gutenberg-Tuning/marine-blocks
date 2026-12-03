@@ -84,7 +84,7 @@
 	</div>
 	<!-- /wp:marine-blocks/slider -->
 
-	<!-- wp:pattern {"slug":"marine-blocks/trust-strip"} /-->
+	<!-- wp:pattern {"slug":"skvn-marine/trust-strip"} /-->
 
 	<!-- wp:group {"className":"skvn-section skvn-under-construction-page__note","layout":{"type":"constrained"}} -->
 	<div class="wp-block-group skvn-section skvn-under-construction-page__note">

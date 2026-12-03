@@ -1778,6 +1778,7 @@ body.skvn-full-width-canvas .site-content .entry-content .alignfull {
 }
 
 .skvn-card-grid > .wp-block-column,
+.skvn-card-grid > .wp-block-marine-blocks-card,
 .skvn-card-grid > .wp-block-skvn-marine-card,
 .skvn-card-grid > .skvn-card,
 .skvn-card-grid > .wp-block-group {
@@ -1786,6 +1787,7 @@ body.skvn-full-width-canvas .site-content .entry-content .alignfull {
 	width: unset !important;
 }
 
+.skvn-card-grid > .wp-block-marine-blocks-card,
 .skvn-card-grid > .wp-block-skvn-marine-card,
 .skvn-card-grid > .skvn-card,
 .skvn-card-grid > .wp-block-group {

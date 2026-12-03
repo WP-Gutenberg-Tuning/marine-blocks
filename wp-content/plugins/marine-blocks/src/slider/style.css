@@ -4,7 +4,10 @@
  * margin-left:-40px; width:calc(100% + 80px). .alignwide is (0,2,1).
  * Theme canvas adapter is not in the plugin zip. Four classes (0,4,0).
  * Do not use 100vw / -50vw / overflow-x:hidden. Do not subtract header.
+ * Target both namespaces: marine-blocks (current) and skvn-marine (saved content pre-migration).
  */
+.entry-content .wp-block-marine-blocks-slider.skvn-slider.alignfull,
+.entry-content .wp-block-marine-blocks-slider.skvn-slider.alignwide,
 .entry-content .wp-block-skvn-marine-slider.skvn-slider.alignfull,
 .entry-content .wp-block-skvn-marine-slider.skvn-slider.alignwide {
 	box-sizing: border-box;

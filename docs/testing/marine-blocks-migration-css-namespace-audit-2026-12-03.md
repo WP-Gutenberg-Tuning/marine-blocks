@@ -190,10 +190,10 @@ Onsite: các bước §6 trong [vipafood-home-marine-blocks-migration-2026-12-02
 
 | ID | Trạng thái |
 |---|---|
-| BB-01 | Chưa làm |
-| BB-02 | Chưa làm |
-| BB-03 | Chưa làm |
-| BB-04 | Chưa làm |
-| BB-05 | Chưa làm — **B** đã chọn; plan 114 |
+| BB-01 | Đã có source (2026-12-03, dual namespace trong `src/**/*.css` + `editor.css`; chờ `npm run build` + DevTools kiểm chứng) |
+| BB-02 | Đã có source (2026-12-03, `card-chrome.css` + theme `style.css`; chờ build + smoke card grid) |
+| BB-03 | Đã có source (2026-12-03, pattern slug `skvn-marine/trust-strip`; chờ kiểm inserter onsite) |
+| BB-04 | Đã có source (2026-12-03, preload OR legacy block name; chờ view-source kiểm chứng) |
+| BB-05 | Đã có source — **B**. Human 2026-12-03: không test chi tiết (ít trang cài plugin). Không dry-run/Execute widget trong đợt này. |
 
 Milestone: **V1 / 1.4.0** — không coi PASS MB-* chỉ vì document này.

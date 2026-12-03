@@ -655,7 +655,7 @@ function marine_blocks_preload_step_slider_view( $resources ) {
 	}
 
 	$post = get_queried_object();
-	if ( ! ( $post instanceof WP_Post ) || ! has_block( 'marine-blocks/step-slider', $post ) ) {
+	if ( ! ( $post instanceof WP_Post ) || ! ( has_block( 'marine-blocks/step-slider', $post ) || has_block( 'skvn-marine/step-slider', $post ) ) ) {
 		return $resources;
 	}
 

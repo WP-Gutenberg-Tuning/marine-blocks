@@ -12,7 +12,9 @@
  * stays so a later viewport rule cannot stretch this card.
  * margin-block-end matches the 10px gap in useEditorPreviewFrame.
  * That hook only pads the top when the previous sibling is also a frame,
- * so the following non-frame block was flush. */
+ * so the following non-frame block was flush.
+ * Target both namespaces: marine-blocks (current) and skvn-marine (saved content pre-migration). */
+.wp-block-marine-blocks-step-slider.skvn-step-slider.skvn-step-slider--editor,
 .wp-block-skvn-marine-step-slider.skvn-step-slider.skvn-step-slider--editor {
 	display: block;
 	flex: none;

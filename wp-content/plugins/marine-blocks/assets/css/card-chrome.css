@@ -24,8 +24,10 @@
 	width: 100%;
 }
 
-/* flex/width unset !important — copied from theme; not a width bleed reset. */
+/* flex/width unset !important — copied from theme; not a width bleed reset.
+ * Child selectors cover both namespaces: marine-blocks (current) and skvn-marine (saved content pre-migration). */
 .skvn-card-grid > .wp-block-column,
+.skvn-card-grid > .wp-block-marine-blocks-card,
 .skvn-card-grid > .wp-block-skvn-marine-card,
 .skvn-card-grid > .skvn-card,
 .skvn-card-grid > .wp-block-group {
@@ -34,6 +36,7 @@
 	width: unset !important;
 }
 
+.skvn-card-grid > .wp-block-marine-blocks-card,
 .skvn-card-grid > .wp-block-skvn-marine-card,
 .skvn-card-grid > .skvn-card,
 .skvn-card-grid > .wp-block-group {
