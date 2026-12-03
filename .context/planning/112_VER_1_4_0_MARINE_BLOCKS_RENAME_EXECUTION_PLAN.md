@@ -5,7 +5,7 @@ Status: **R1–R3 source đã commit trên `feature/1.4.0-marine-blocks-migratio
 Current: **V1 / 1.4.0 — Marine Blocks Identity & Compatibility Migration** (IN PROGRESS; metadata 1.4.0; source vẫn `skvn-*`).
 Nhánh làm việc đã có: `feature/1.4.0-marine-blocks-migration`. Mọi commit đổi tên nằm trên nhánh này. Không đổi tên trên `main`.
 
-Authority: plan [047](047_VER_1_4_0_MARINE_BLOCKS_MIGRATION_PLANNING.md) là quyết định tên và luật replace. File này chỉ xếp thứ tự. Acceptance vẫn **MB-01–MB-09**. Plan [111](111_VER_1_4_0_GROUP_CANVAS_COLOR_EXECUTION_PLAN.md) chỉ được code sau khi **R1** của file này đã nằm trên nhánh.
+Authority: plan [047](047_VER_1_4_0_MARINE_BLOCKS_MIGRATION_PLANNING.md) là quyết định tên và luật replace. File này chỉ xếp thứ tự. Acceptance vẫn **MB-01–MB-09**. Plan [111](111_VER_1_4_0_GROUP_CANVAS_COLOR_EXECUTION_PLAN.md) chỉ được code sau khi **R1** của file này đã nằm trên nhánh. Đã loại bỏ 2026-12-03: không code Canvas Color.
 
 Human 2026-12-01: lập plan đổi tên. Cách đã chốt từ 2026-11-04: replace theo nhóm inventory, không find-replace chữ `skvn` trên cả repo hoặc database. Theme giữ `skvn-marine`.
 
@@ -136,7 +136,7 @@ Dynamic render được đổi class chỉ khi selector theme không phụ thu�
 
 Không hút vào commit đổi tên:
 
-- Plan 111 Canvas Color — sau R1, acceptance GCC-* riêng.
+- Plan 111 Canvas Color — sau R1, acceptance GCC-* riêng. Đã loại bỏ 2026-12-03: không code.
 - PDP related adapter theme/plugin (tension OPEN 2026-11-15). Chưa chọn B hoặc C thì không chuyển hook Woo.
 - Căn giữa page theo meta GeneratePress (tension OPEN 2026-11-25).
 - Hero `fill-transparent` khi có ảnh (tension 1.4.x).
@@ -172,3 +172,23 @@ R2 và R3 dùng mục 3 và mục 4 của file này: giữ chuỗi option, giữ
 - **Điều kiện remove:** theme consumer đã gọi hết `marine_blocks_*` VÀ toàn bộ saved content đã rename sang `marine-blocks/*` (sau MB pass). Header các file ghi điều kiện này.
 - **Lỗi deploy đã gặp (AP-17, `.context/PITFALLS.md`):** gói rename thêm `require compat/` vào bootstrap (`marine-blocks.php:709,712`) nhưng không sửa `tools/build-deploy-artifact.mjs` → zip thiếu `compat/` → cài lên runtime fatal ngay khi activate. Đã fix packaging (copy + assert) + note trong pitfall; zip mới sau fix chưa đóng lại.
 - **Bài học:** mỗi folder runtime mới khi thêm `require` phải vào packaging cùng task; verify bằng `unzip -l` + smoke load `wp eval` trước khi giao zip.
+
+---
+
+## 9. Nhật ký trao đổi — 2026-12-02
+
+Ledger phiên làm việc migration; tra lại tại đây trước khi hỏi lại agent.
+
+- **AP-17 ĐÃ ĐÓNG.** Zip `build/marine-blocks.zip` build 2026-12-02 16:45 (sau commit fix `646793f`), verified `unzip -l`: đủ 3 file `compat/` + `modules/`. Chưa có evidence bản zip lỗi từng được cài onsite.
+- **Chính sách migration onsite — human chốt:** không chạy migration tự động, **dựng tay lại các block** trên onsite. Option/meta giữ nguyên chuỗi nên settings sống sót qua cài đè. R3 (WP-CLI rename) thành **optional per-site** — dùng dry-run làm công cụ inventory. Note này thay đổi kế hoạch gốc của R3 cho onsite hiện tại.
+- **Lỗi WP-CLI onsite:** host cPanel thiếu extension `iconv` (fatal trong Symfony polyfill của WP-CLI toolkit) → đường 1 (bật iconv) bị bỏ, chọn **đường 2: admin tool không cần WP-CLI**.
+- **SOURCE MỚI 2026-12-02 — admin rename tool:** `compat/rename-blocks-admin.php` — trang **Tools → Marine Blocks Rename Blocks** (capability `manage_options` + nonce, nút Dry run / Execute confirm, bảng Post ID + số block đổi, dùng lại `marine_blocks_rename_block_tree`). Require trong `marine-blocks.php:711-713` guard `is_admin()`. PHP lint PASS cả hai file; **không cần npm build** (thuần PHP). File tạm — xóa cùng `compat/` sau MB pass.
+- **Quy tắc đã nhắc human:** chỉ MỘT plugin active (`marine-blocks`); cài song song `skvn-marine-blocks` + `marine-blocks` gây duplicate registration/menu/option — plan cấm tường minh.
+- **Trạng thái khi đóng phiên:**
+  - R1: source xong, trên nhánh `feature/1.4.0-marine-blocks-migration`.
+  - R2 (đăng ký song song tên block cũ): **chưa code** — việc tiếp theo được đề xuất.
+  - R3: tool có (CLI + admin), **chưa chạy trên site nào**; dry-run đầu tiên pending; evidence về sau.
+  - R4 (CSS class): chưa mở, chờ bảng owner.
+  - MB-01–MB-09: chưa mục nào PASS.
+- **Quy trình đã giao human (onsite):** backup DB → Dry run (ghi số) → Execute → Dry run lần 2 phải = 0 → gửi kết quả để ghi evidence.
+- **Evidence Dry run onsite lần 1 (2026-12-02, admin tool):** còn **3 bài / 19 block** `skvn-marine/*` — post ID 221 (10 block), 567 (4), 877 (5); skipped 0. Con số này vừa là inventory cho chính sách dựng tay, vừa là baseline trước Execute. Execute + dry-run lần 2 (=0) chưa chạy.
