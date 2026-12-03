@@ -13,18 +13,32 @@
  */
 
 /*
- * Plugin-owned alignfull reset (plan 092 / DP-12). GeneratePress inline
- * body:not(.no-sidebar) .entry-content .alignfull is (0,3,1):
- * margin-left:-40px; width:calc(100% + 80px). .alignwide is (0,2,1).
- * Theme canvas adapter is not in the plugin zip. Four classes (0,4,0).
- * Do not use 100vw / -50vw / overflow-x:hidden. Do not subtract header.
+ * Plugin-owned alignment reset (plan 092 / DP-12).
+ * GeneratePress .full-width-content .entry-content .alignwide is (0,3,0):
+ * max-width:unset. Group constrained layout caps > .alignwide at wideSize
+ * with only (0,2,0). max-width:none at (0,4,0) beats both, so a Wide grid
+ * inside a Full constrained Group ignores contentSize/wideSize and stretches
+ * with the background.
+ * alignfull still fills its parent. alignwide stops at the theme wide size
+ * (theme.json wideSize, 1200px) and stays centered by the layout's margin:auto.
+ * Target both namespaces: marine-blocks and saved skvn-marine markup.
+ * Do not use 100vw / -50vw / overflow-x:hidden.
  */
-.entry-content .wp-block-skvn-marine-product-category-grid.skvn-category-grid.alignfull,
-.entry-content .wp-block-skvn-marine-product-category-grid.skvn-category-grid.alignwide {
+.entry-content .wp-block-marine-blocks-product-category-grid.skvn-category-grid.alignfull,
+.entry-content .wp-block-skvn-marine-product-category-grid.skvn-category-grid.alignfull {
 	box-sizing: border-box;
 	margin-left: 0;
 	margin-right: 0;
 	max-width: none;
+	width: 100%;
+}
+
+.entry-content .wp-block-marine-blocks-product-category-grid.skvn-category-grid.alignwide,
+.entry-content .wp-block-skvn-marine-product-category-grid.skvn-category-grid.alignwide {
+	box-sizing: border-box;
+	margin-left: 0;
+	margin-right: 0;
+	max-width: var(--wp--style--global--wide-size, var(--skvn-wide-width, 1200px));
 	width: 100%;
 }
 
