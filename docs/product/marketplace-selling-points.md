@@ -20,7 +20,7 @@ Gate launch hiện hành vẫn theo [quyết định public launch](../decisions
 |---|---|---|---|---|
 | SP-01 | Content Actions — Copy content / Paste content only | Tái sử dụng nội dung giữa các block cùng loại/cùng cấu trúc, giữ thiết kế block đích, giảm nhập lại khi dựng lại section | Source `0a53a2d`, repair `8ee4a3f`;18/18 model tests human báo2026-11-06;11/11 controller tests với WP APIs mock. Build/lint/onsite chưa nghiệm thu | Đã xác nhận là sale point; lưu brief, chưa viết listing/demo bán hàng |
 | SP-02 | Organized Editor UI — khung làm việc có thứ tự | Phân biệt rõ các block và nhóm công việc, giúp người biên tập định hướng và hạn chế nhầm lẫn | Human chọn2026-11-06; evidence UI cần chụp sau deploy, acceptance của từng surface vẫn riêng | Tổng hợp nội bộ; agent nhắc chụp ảnh lúc deploy, trình bày khi chuẩn bị marketplace |
-| SP-03 | Core Group Canvas Color | Tách màu nền section full-bleed khỏi độ rộng nội dung Group (Wide/Content) | Spec ideation + plan [111](../../.context/planning/111_VER_1_4_0_GROUP_CANVAS_COLOR_EXECUTION_PLAN.md); chưa source, chưa runtime | Tổng hợp intro nội bộ2026-12-01; chưa chọn là sale point marketplace, chưa public claim |
+| SP-03 | Core Group Canvas Color — đã loại bỏ | Tách màu nền section full-bleed khỏi độ rộng nội dung Group (Wide/Content) | Spec ideation + plan [111](../../.context/planning/111_VER_1_4_0_GROUP_CANVAS_COLOR_EXECUTION_PLAN.md); chưa source, chưa runtime | Tổng hợp intro nội bộ2026-12-01; chưa chọn là sale point marketplace, chưa public claim |
 
 ## 3. SP-01 — Content Actions
 
@@ -126,7 +126,9 @@ Improve core Gutenberg where teams get stuck—width, color, and workflow—so y
 
 Các tính năng custom block (Slider, Collection, …) có brief riêng ngoài Core Control; không ép vào khung stuck-point core trừ khi human gộp narrative.
 
-## 7. SP-03 — Core Group Canvas Color
+## 7. SP-03 — Core Group Canvas Color — đã loại bỏ
+
+> Đã loại bỏ 2026-12-03. Đoạn dưới giữ nguyên để blame. Không dùng làm public claim.
 
 **Recorded2026-12-01:** Ghi intro để tổng hợp trước marketplace; **chưa** xác nhận là sale point đã duyệt như SP-01. Technical: plan [111](../../.context/planning/111_VER_1_4_0_GROUP_CANVAS_COLOR_EXECUTION_PLAN.md), spec `docs/ideations/skvn-canvas-color-spec.md`.
 
