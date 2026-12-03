@@ -1,75 +1,95 @@
 # Marine Blocks
 
-Marine Block is a WordPress source repository for a B2B seafood/export website.
+**Marine Blocks** is a WordPress Gutenberg block plugin for building fast,
+conversion-focused B2B websites — product catalogs, quote funnels, and rich
+storytelling pages — without touching code. It ships as a standalone plugin
+with its own styling and runtime, so it works independently of any specific
+theme.
 
-This repository contains the custom child theme, custom Gutenberg block plugin,
-AI context files, and development documentation used to build the site.
+This repository is the source of truth for Marine Blocks and its companion
+child theme, **SKVN Marine** (a GeneratePress child theme used on our own
+production sites). The theme is secondary here; the plugin is the product.
 
-This repository is **not** a full WordPress runtime installation.
-
-Build with Codex, Grok Build and Claude using [context-mapping](https://github.com/WhySchools/context-mapping)
+> This repository is **not** a full WordPress runtime installation.
 
 ---
 
-## What This Repo Contains
+## Why Marine Blocks
+
+Building a B2B export/catalog site with stock Gutenberg means fighting the
+editor: sliders that break, no product query blocks, no design controls for
+marketers, and styling locked inside a theme. Marine Blocks solves that:
+
+- **Purpose-built block suite** — sliders, dynamic product/post collections,
+  category grids, showcases, and layout blocks, all edited natively in
+  Gutenberg (InnerBlocks, real attributes, no page-builder lock-in).
+- **Design controls for marketers** — a dedicated design sidebar exposes
+  typography, color, spacing, and layout controls per block and per page, so
+  content teams never need raw CSS, class names, or hex values.
+- **WooCommerce-native, no lock-in** — collection blocks query through native
+  WordPress/WooCommerce APIs and store only attributes, never HTML snapshots.
+  If WooCommerce is inactive, blocks degrade gracefully instead of fataling.
+- **Works with any theme** — plugin-owned CSS keeps blocks correct even if the
+  theme changes; the theme stays the owner of site-wide canvas and tokens.
+
+---
+
+## What the Plugin Does
+
+### Slider family
+
+- **Slider** with Hero, Product Showcase, and Card Carousel presets — dynamic
+  PHP rendering, one InnerBlocks tree, governed autoplay (`5/7/9/12s`), arrow
+  and pagination controls (visibility, style, position), keyboard navigation,
+  and a redesigned editor stage that never runs autoplay inside the editor.
+- **Step Slider** — a fullscreen, tab-navigated slider for sequential
+  process/timeline storytelling with per-step progress and motion presets.
+- **Parallax** — translate + scale depth on background layers with governed
+  intensity presets and safe `prefers-reduced-motion` fallbacks.
+
+### Dynamic collections
+
+- **Product Grid / Product Carousel** and **Post Grid / Post Carousel** —
+  dynamic blocks with query controls (category/tag multi-select, item limits,
+  responsive presets), styled cards, badge behavior, image fallbacks, and
+  **Request a Quote** CTAs that preserve product context in the URL.
+- **Product Category Grid** — pick product categories, render a responsive
+  grid with optional descriptions/counts, and edit category thumbnail and
+  description inline from the block, with conflict-safe saving.
+
+### Design & editor controls
+
+- **Design sidebar** — plugin tabs, selection-aware controls, and theme design
+  group (typography, fonts, brand colors) for supported blocks and pages.
+- **Product page design controls** and **PDP related-card profile & chips** —
+  related product cards with grouped specs, chips, and copy-card support.
+- **Core Controls** — opt-in enhancements for core blocks, including
+  **Button Hover Colors** with animation presets (Rise, Fade, Pop, Slide,
+  Wipe, Bounce, easing options) and block copy/paste utilities.
+
+### Settings modules
+
+- Footer page settings (render a chosen page as the site footer, GeneratePress
+  compatible), header settings, preloader, image upload SEO (auto title/alt
+  with optional prefix), sidebar/blog content, and typography settings.
+
+### Accessibility & motion policy
+
+Every animation and carousel respects `prefers-reduced-motion`, autoplay
+exposes pause controls, and the editor never hides content behind `opacity: 0`.
+
+---
+
+## Repository Layout
 
 ```text
-wp-content/themes/skvn-marine/
-wp-content/plugins/skvn-marine-blocks/
-.context/
-docs/
-tests/
-tools/
-AGENTS.md
+wp-content/plugins/marine-blocks/     Marine Blocks plugin (the product)
+wp-content/themes/skvn-marine/        SKVN Marine child theme (companion)
+.context/                             AI working memory (milestones, plans, tensions)
+docs/                                 Decisions, standards, workflows, test plans
+tests/  tools/                        Automated checks and dev tooling
+AGENTS.md                             Mandatory protocol for AI agents
 ```
-
-- `wp-content/themes/skvn-marine/` is the custom GeneratePress child theme.
-- `wp-content/plugins/skvn-marine-blocks/` is the custom Gutenberg block plugin.
-- `.context/` is active AI working memory for milestones, tensions, modules, and planning.
-- `docs/` contains human-readable decisions, standards, workflows, tests, and review artifacts.
-- `AGENTS.md` is the mandatory protocol for AI agents.
-
----
-
-## What This Repo Does Not Contain
-
-Do not commit WordPress runtime files here.
-
-This repo must not contain:
-
-- WordPress core
-- External WordPress plugins
-- Uploads
-- Runtime cache
-- Local credentials
-- Local database dumps
-- Machine-local environment files
-
-External plugins belong in the local/test WordPress runtime, not in this source repo.
-
-Examples of external plugins that must not be committed here:
-
-- WooCommerce
-- Contact Form 7
-- CFDB7
-- Rank Math
-- WindPress
-- Out of the Block: OpenStreetMap
-- Antispam Bee
-- Polylang
-
----
-
-## Architecture
-
-- Parent theme: GeneratePress
-- Child theme: `skvn-marine`
-- Custom blocks plugin: `skvn-marine-blocks`
-- Product model: WooCommerce native products, categories, and attributes
-- Quote flow: Contact Form 7 + CFDB7 + n8n
-- Map engine: Out of the Block: OpenStreetMap
-- Styling: child theme CSS, WindPress/Tailwind, Gutenberg patterns
-- Custom block architecture: block-centric feature modules with minimal shared services
 
 Core rule:
 
@@ -77,70 +97,24 @@ Core rule:
 If changing the theme would make a feature disappear, the feature belongs in the plugin.
 ```
 
----
-
-## Current Milestone
-
-The current milestone is tracked in:
-
-```text
-.context/MILESTONES.md
-```
-
-Do not assume the milestone from this README. Read the milestone file.
+The repo must never contain WordPress core, external plugins, uploads, caches,
+credentials, or machine-local environment files — those belong to the separate
+WordPress runtime (configured in git-ignored `.local/ENVIRONMENT.md`).
 
 ---
 
-## Local Runtime
+## Development
 
-The WordPress runtime is separate from this source repo.
-
-Machine-local runtime details live in:
-
-```text
-.local/ENVIRONMENT.md
-```
-
-That file is ignored by git and may contain credentials. Do not commit it.
-
-Before running WP-CLI, activating plugins, starting a local server, or testing inside WordPress, read `.local/ENVIRONMENT.md` and confirm the runtime root.
-
----
-
-## Development Workflow
-
-For human developers:
-
-1. Work on source code in this repo.
-2. Test inside the separate local WordPress runtime.
-3. Keep external plugins in the runtime only.
-4. Keep custom theme and plugin code in this repo.
-5. Run relevant checks before submitting changes.
-
-For AI agents:
-
-1. Read `AGENTS.md` before doing any work.
-2. Follow the context loading protocol exactly.
-3. Use TDD when the task has testable behavior.
-4. Do not edit the GeneratePress parent theme.
-5. Do not install external plugins into this repo.
-6. Do not treat `.context/proposals/` as active protocol.
-
----
-
-## Common Checks
-
-Theme PHP syntax:
+Theme PHP syntax check:
 
 ```bash
 php -l wp-content/themes/skvn-marine/functions.php
 ```
 
-Plugin build:
+Plugin build + PHP lint (combined, run after any plugin change):
 
 ```bash
-cd wp-content/plugins/skvn-marine-blocks
-npm run build
+source /home/shinkuro/.nvm/nvm.sh && nvm use 20 && cd /mnt/d/Github/skvn-marine/wp-content/plugins/marine-blocks && npm run build && find modules/ -name "*.php" -exec php -l {} \;
 ```
 
 Context consistency:
@@ -149,7 +123,10 @@ Context consistency:
 context-gen check-consistency .
 ```
 
-If a task changes WordPress runtime behavior, also run a runtime smoke test in the local WordPress site.
+The current milestone and acceptance state are tracked in `.context/MILESTONES.md` — do not assume them from this README.
+
+For AI agents: read `AGENTS.md` before any work, follow the context loading
+protocol, and never edit the GeneratePress parent theme.
 
 ---
 
@@ -157,130 +134,26 @@ If a task changes WordPress runtime behavior, also run a runtime smoke test in t
 
 ```text
 docs/decisions/   Approved or working project decisions (start at docs/decisions/README.md)
-  |- reports/     Technical references and implementation logs (not decision scope)
-  |- archives/    Superseded / implemented-and-closed decisions (not loaded by default)
+  |- reports/     Technical references and implementation logs
+  |- archives/    Superseded / closed decisions
 docs/standards/   Coding, AI, and security standards
 docs/workflows/   Development, deployment, QA, and context workflows
 docs/testing/     Test plans and verification notes
 docs/explain/     Simplified explanations for review
 docs/artifacts/   Visual/static artifacts for review
+docs/releases/    Release notes per published version
 ```
 
-The active AI context map lives in:
-
-```text
-.context/
-```
-
-Important context files:
-
-- `.context/GLOBAL.md`
-- `.context/MILESTONES.md`
-- `.context/TENSIONS_OPEN.md`
-- `.context/TENSIONS_ACTIVE.md`
-- `.context/modules/`
-- `.context/planning/`
-
-`.context/proposals/` is for local review drafts only and is ignored by git.
+Important context files: `.context/GLOBAL.md`, `.context/MILESTONES.md`,
+`.context/TENSIONS_OPEN.md`, `.context/TENSIONS_ACTIVE.md`,
+`.context/modules/`, `.context/planning/`.
 
 ---
 
-## AI Agent PR Requirements
+## Release Notes
 
-Every AI-generated PR must explain the work clearly enough that a non-technical reviewer can understand it.
-
-Before opening a PR, the agent must confirm:
-
-- It read `AGENTS.md`.
-- It understood the current milestone in `.context/MILESTONES.md`.
-- It checked `.context/TENSIONS_OPEN.md` and `.context/TENSIONS_ACTIVE.md`.
-- It changed only files related to the requested scope.
-- It did not edit GeneratePress parent theme files.
-- It did not commit credentials, runtime files, uploads, WordPress core, or external plugins.
-- It updated `.context/` only if the work introduced or changed a project decision.
-
-Use this PR description format:
-
-```markdown
-## What This PR Solves
-
-Explain the problem in plain language.
-
-Example:
-This PR fixes the page layout so homepage sections can stretch across the screen instead of being squeezed into a narrow column.
-
-## What Changed
-
-List the important changes.
-
-Example:
-- Added a full-width page template.
-- Updated layout CSS for full-width sections.
-- Kept the normal site header and footer.
-
-## Scope Check
-
-Explain what was intentionally not changed.
-
-Example:
-This PR only changes the child theme layout. It does not change WooCommerce, external plugins, GeneratePress parent theme, or product data.
-
-## Context Update
-
-Choose one:
-
-- No context update needed because this only implements an existing decision.
-- Updated `.context/...` because this changes a project decision.
-- Added a tension because the request conflicts with an existing rule.
-
-## Checks Run
-
-List the checks that were run.
-
-Example:
-- `php -l wp-content/themes/skvn-marine/functions.php`
-- `context-gen check-consistency .`
-
-## Explain Like I Am Five
-
-Explain the PR in very simple words.
-
-Example:
-The website had a small box for big page sections. This PR makes the box wide enough so the design can breathe, while keeping the top and bottom of the website the same.
-```
-
-Do not open a PR with vague descriptions.
-
-Bad PR descriptions:
-
-- "Updated files"
-- "Fixed issue"
-- "Improved layout"
-- "Made changes"
-- "Refactor"
-- "WIP"
-
-A valid PR must say:
-
-- What problem it solves
-- What areas it changed
-- What it deliberately did not change
-- Whether `.context/` was updated
-- What checks were run
-- A simple explanation a non-technical person can understand
-
----
-
-## Safety Rules
-
-- Do not edit `themes/generatepress/`.
-- Do not commit credentials.
-- Do not commit external plugins.
-- Do not commit WordPress core.
-- Do not overwrite manual image ALT text.
-- Do not custom-code the quote form handler in V1.
-- Do not rename project namespaces, prefixes, slugs, or text domains.
-- Do not treat local proposal drafts as active project protocol.
+Release notes for each published version live in `docs/releases/`
+(see [docs/releases/1.4.0.md](docs/releases/1.4.0.md) for the current release).
 
 ---
 
