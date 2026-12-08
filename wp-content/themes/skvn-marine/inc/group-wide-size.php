@@ -2,10 +2,11 @@
 /**
  * Let a Group's own wide size win over the site-wide CSS variable.
  *
- * Category Grid alignwide reads --wp--style--global--wide-size. Core prints a
- * custom wideSize as a low-specificity max-width on the child, so the plugin
- * variable stays 1200px. Setting the variable on the Group makes descendants
- * use that Group's value. Nested Groups set their own value.
+ * Category Grid alignwide reads --wp--style--global--wide-size at a higher
+ * specificity than core's per-Group max-width. Core's alignwide value is
+ * layout.wideSize, or layout.contentSize when wide size is empty. Copy that
+ * same value onto the Group. A constrained Group with neither size sets the
+ * site-wide value so it does not inherit a parent Group's custom size.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -36,17 +37,63 @@ function skvn_marine_sanitize_css_length( $value ) {
 }
 
 /**
- * Read a Group wide size at render time.
+ * Read a Group layout attribute.
+ *
+ * @param array<string,mixed> $block Parsed block.
+ * @return array<string,mixed>
+ */
+function skvn_marine_group_layout( $block ) {
+	if ( ! isset( $block['attrs']['layout'] ) || ! is_array( $block['attrs']['layout'] ) ) {
+		return array();
+	}
+
+	return $block['attrs']['layout'];
+}
+
+/**
+ * Wide size core would print for this Group's alignwide children.
+ *
+ * wideSize wins. An empty wide size falls back to contentSize, matching
+ * wp_get_layout_style() in wp-includes/block-supports/layout.php.
  *
  * @param array<string,mixed> $block Parsed block.
  * @return string
  */
-function skvn_marine_group_wide_size( $block ) {
-	if ( ! isset( $block['attrs']['layout'] ) || ! is_array( $block['attrs']['layout'] ) ) {
-		return '';
+function skvn_marine_group_custom_wide_size( $block ) {
+	$layout = skvn_marine_group_layout( $block );
+	$wide   = skvn_marine_sanitize_css_length( $layout['wideSize'] ?? '' );
+
+	if ( '' !== $wide ) {
+		return $wide;
 	}
 
-	return skvn_marine_sanitize_css_length( $block['attrs']['layout']['wideSize'] ?? '' );
+	return skvn_marine_sanitize_css_length( $layout['contentSize'] ?? '' );
+}
+
+/**
+ * Site-wide wide size from merged theme.json / global styles.
+ *
+ * @return string
+ */
+function skvn_marine_global_wide_size() {
+	static $wide_size = null;
+
+	if ( null !== $wide_size ) {
+		return $wide_size;
+	}
+
+	$wide_size = '1200px';
+
+	if ( function_exists( 'wp_get_global_settings' ) ) {
+		$from_theme = wp_get_global_settings( array( 'layout', 'wideSize' ) );
+		$clean      = skvn_marine_sanitize_css_length( is_string( $from_theme ) ? $from_theme : '' );
+
+		if ( '' !== $clean ) {
+			$wide_size = $clean;
+		}
+	}
+
+	return $wide_size;
 }
 
 /**
@@ -57,9 +104,7 @@ function skvn_marine_group_wide_size( $block ) {
  * @return string
  */
 function skvn_marine_group_wide_size_style( $block_content, $block ) {
-	$wide_size = skvn_marine_group_wide_size( $block );
-
-	if ( '' === $wide_size || ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
+	if ( ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
 		return $block_content;
 	}
 
@@ -69,8 +114,18 @@ function skvn_marine_group_wide_size_style( $block_content, $block ) {
 		return $block_content;
 	}
 
-	$style     = $processor->get_attribute( 'style' );
-	$style     = is_string( $style ) ? rtrim( $style, " \t\n\r;" ) : '';
+	$wide_size = skvn_marine_group_custom_wide_size( $block );
+
+	if ( '' === $wide_size && true === $processor->has_class( 'is-layout-constrained' ) ) {
+		$wide_size = skvn_marine_global_wide_size();
+	}
+
+	if ( '' === $wide_size ) {
+		return $block_content;
+	}
+
+	$style       = $processor->get_attribute( 'style' );
+	$style       = is_string( $style ) ? rtrim( $style, " \t\n\r;" ) : '';
 	$declaration = '--wp--style--global--wide-size:' . $wide_size;
 	$processor->set_attribute( 'style', '' === $style ? $declaration : $style . ';' . $declaration );
 
@@ -100,5 +155,13 @@ function skvn_marine_enqueue_group_wide_size_editor() {
 		),
 		filemtime( $path ),
 		true
+	);
+
+	wp_localize_script(
+		'skvn-marine-group-wide-size',
+		'skvnGroupWideSize',
+		array(
+			'globalWideSize' => skvn_marine_global_wide_size(),
+		)
 	);
 }

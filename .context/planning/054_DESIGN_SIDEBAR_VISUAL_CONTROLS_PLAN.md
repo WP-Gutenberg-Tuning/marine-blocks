@@ -4,6 +4,24 @@
 
 2026-11-05. **Planning / chờ chốt Q1–Q3, chưa triển khai visual controls.** Current V1 / 1.3.19; đây là đề xuất cải thiện presentation của Design Sidebar hiện có, không đổi milestone/metadata hoặc nghiệm thu1.3.20. User yêu cầu agent commit tồn đọng và tài liệu planning, không phải coding Sidebar trong lượt này.
 
+## 0. Human 2026-12-08 — sidebar Product Category Grid, thứ tự làm
+
+Surface: sidebar riêng của block Product Category Grid (Selected block), nhóm đang mở bằng dropdown **Design component → Image**, control **Image fit = Cover (1:1 frame)**. Ảnh chụp cùng ngày khoanh đúng control này. Ghi ở plan Editor UI này vì dropdown và Image fit đều thuộc shell/consumer Category của 054. Không duyệt Q1/Q2, không đổi current milestone.
+
+**Làm sau.** Design component phải là tab (hàng Image / Title / Details / Action), đúng hướng Q3 phương án A. Chưa làm trong lượt mở lại đầu tiên. Không kèm visual tile, không thêm group, không đổi tab Theme Design.
+
+**Làm đầu tiên.** Image fit **Cover** phải phủ ảnh hết chiều ngang của card. Khung 1:1 giữ để các card cùng hàng cao đều. Contain giữ nguyên: không crop, nằm trong khung.
+
+Hiện trạng trước sửa: `.skvn-category-grid__card` nhận `padding` của card (`--skvn-category-grid-pad`, mặc định md `1.25rem`). `.skvn-category-grid__media` là `width: 100%` **bên trong** padding đó, `aspect-ratio: 1 / 1`. Class `--media-cover` chỉ đặt `object-fit: cover` lên ảnh trong khung thụt vào. Help cũ nói “Cover fills the frame”. Cover vì vậy chưa chạm hai mép ngang của card khi card còn padding.
+
+Decision đã có, dùng lại cho việc này:
+
+- `docs/decisions/product-card-grid-layout-contract.md`: ảnh card full-bleed đi xuyên padding của card; `object-fit: cover`; full card width.
+- Witness cùng hợp đồng: `wp-content/themes/skvn-marine/style.css` `.skvn-card--image-full-bleed` kéo ảnh xuyên padding (`margin` âm bằng padding) rồi `width: 100%` + `object-fit: cover`.
+- Spec Category `docs/ideations/category-grid-spec.md` §3.2: Cover cho ảnh bối cảnh; “preset sát mép” dùng lại nếu audit xác nhận. Plan 049 Q2=A vẫn giữ khung 1:1 và lựa chọn Cover/Contain; câu này chỉ sửa Cover đang không sát mép ngang.
+
+**Source 2026-12-08, chờ human xác nhận.** Cover: `.skvn-category-grid--media-cover .skvn-category-grid__media` kéo lên và sang hai bên bằng `--skvn-category-grid-pad`, `width: calc(100% + 2 * pad)`, góc trên bằng radius của card. Khác witness Card ở chỗ padding Category Grid là preset (0 / 0.75rem / 1.25rem / 2rem), nên không hardcode `-1.25rem`. Contain không đổi. `mediaFit` đã lưu giữ nguyên. Help control đổi thành Cover fills the full card width. Chưa build. Test runbook và đưa mục này sang milestone archive chỉ làm sau khi human xác nhận editor và frontend.
+
 ## 1. Mục tiêu và quyết định đã có
 
 Chọn thiết kế bằng hình mẫu phù hợp với thứ người dùng đang chỉnh, giảm các dropdown khó hình dung. Giữ shell048/051, block attrs/Page Save/Undo và Theme Design storage/session recovery riêng.

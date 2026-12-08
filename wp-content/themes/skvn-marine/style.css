@@ -1982,8 +1982,17 @@ body.skvn-full-width-canvas .site-content .entry-content .alignfull {
 	display: grid;
 	gap: 1.5rem;
 	grid-template-columns: repeat(4, minmax(0, 1fr));
-	margin-inline: auto;
-	max-width: var(--skvn-wide-width);
+	margin-inline: 0;
+	max-width: none;
+	width: 100%;
+}
+
+/* Nested in wide/constrained group: never re-apply alignwide width (avoids ~1280px breakout). */
+.is-layout-constrained .skvn-why-grid.alignwide,
+.is-layout-flow .skvn-why-grid.alignwide,
+.wp-block-group-is-layout-constrained > .skvn-why-grid.alignwide {
+	margin-inline: 0;
+	max-width: 100%;
 	width: 100%;
 }
 
@@ -2001,6 +2010,36 @@ body.skvn-full-width-canvas .site-content .entry-content .alignfull {
 
 .editor-styles-wrapper .wp-block-group.skvn-why-grid > .block-editor-inner-blocks > .block-editor-block-list__layout > .wp-block {
 	max-width: none;
+}
+
+/*
+ * WindPress/Tailwind utility .size-full collides with WP core/image sizeSlug "full"
+ * (same class on block wrapper / <figure>). Editor-only — see DP-26.
+ */
+.editor-styles-wrapper :where(figure).wp-block-image.size-full,
+.editor-styles-wrapper .wp-block-image.size-full {
+	height: auto;
+	max-height: none;
+	max-width: 100%;
+	min-height: 0;
+	width: auto;
+}
+
+.editor-styles-wrapper .wp-block-image.size-full.skvn-why-card__mark,
+.editor-styles-wrapper .block-editor-block-list__block.wp-block-image.skvn-why-card__mark {
+	align-self: start;
+	height: auto;
+	max-height: none;
+	max-width: 46px;
+	min-height: 0;
+	width: 46px;
+}
+
+.editor-styles-wrapper .wp-block-image.size-full.skvn-why-card__mark img {
+	display: block;
+	height: 46px;
+	object-fit: contain;
+	width: 46px;
 }
 
 .skvn-why-card {
@@ -3939,7 +3978,7 @@ body.single-product .content-area {
 /* Trust signals */
 .skvn-product-trust {
 	display: grid;
-	grid-template-columns: repeat(3, 1fr);
+	grid-template-columns: repeat(var(--skvn-product-trust-count, 3), minmax(0, 1fr));
 	gap: 0.5rem;
 	margin-top: 1.25rem;
 	padding-top: 1.25rem;
@@ -3952,8 +3991,8 @@ body.single-product .content-area {
 	align-items: center;
 	gap: 0.25rem;
 	padding: 0.625rem 0.375rem;
-	background: var(--skvn-color-sky-50);
-	border: 1px solid rgba(3, 105, 161, 0.12);
+	background: var(--skvn-product-trust-bg, var(--skvn-color-sky-50));
+	border: 1px solid color-mix(in srgb, var(--skvn-product-trust-text, var(--skvn-color-blue-700)) 12%, transparent);
 	border-radius: 6px;
 	text-align: center;
 }
@@ -3967,7 +4006,7 @@ body.single-product .content-area {
 	font-size: 0.5625rem;
 	text-transform: uppercase;
 	letter-spacing: 0.08em;
-	color: var(--skvn-color-blue-700);
+	color: var(--skvn-product-trust-text, var(--skvn-color-blue-700));
 	line-height: 1.3;
 }
 

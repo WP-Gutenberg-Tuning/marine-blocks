@@ -69,6 +69,7 @@ Cột "Đọc bắt buộc" là tối thiểu. Cột "Đọc thêm khi" chỉ đ
 | Thêm InnerBlocks, block cha–con | A5.1, A5.3, A7.4 | Cần context chung: A5.1 · Cần template khóa: A7.4 | Phụ lục 1, Giao diện |
 | CSS frontend, responsive | A1, A2, A3 | Có bảng dữ liệu: A2.4 · Có ảnh: A2.5 · Có form: A1 | Phụ lục 1, Giao diện |
 | Trang Settings cổ điển | A4.1–A4.2, C5, B8 | Có trường bí mật: C5 · Có React: A4.3 | Phụ lục 1, Backend |
+| Meta box ghi đè trên màn sửa sản phẩm Woo | A4.5 | Tab của hộp đó: A4.5 · Control của block FSE: A5.3 | Phụ lục 1, Giao diện |
 | Màn hình admin React, danh sách lớn | A4.3–A4.4, A8.2, C6 | Cần DataViews: A4.4 · Cần phân trang: C6.4 | Phụ lục 1, cả ba |
 | Chọn nơi lưu dữ liệu | B1, B2 | Phân vân CPT hay bảng: B10 · Dữ liệu tạm: B7 | Phụ lục 1, DB |
 | Tạo CPT, taxonomy, meta | B1, B2, B10, C1 | Cần REST/Editor: B10 · Meta nhạy cảm: C3, B10 | Phụ lục 1, DB |
@@ -133,6 +134,7 @@ Dùng bảng này khi bảng định tuyến chưa đủ rõ, hoặc khi cần b
 | A3 | Kiến trúc CSS, BEM, enqueue, RTL, reduced motion | Mọi task có CSS |
 | A4.1–A4.2 | Admin cổ điển, Settings, form, notice, list table | Trang admin không React |
 | A4.3–A4.4 | Admin React, `@wordpress/components`, DataViews | Màn hình admin lớn, danh sách |
+| A4.5 | Meta box Woo trên màn sửa sản phẩm, tách khỏi sidebar FSE | Khi thêm hoặc sửa hộp ghi đè của product |
 | A5.1–A5.2 | `block.json`, attribute, nơi dữ liệu block sống | Mọi task block |
 | A5.3–A5.6 | Vị trí control, supports trước custom, tra cứu pattern, tổ chức Inspector | Mọi task Editor UI |
 | A5.8–A5.10 | Ma trận supports đầy đủ, `block.json` mẫu, deprecated và migrate block | Block mới phức tạp, sửa block cũ |
@@ -427,6 +429,21 @@ Hai cơ chế, chọn theo tính chất màn hình, không trộn trong cùng m�
 - Với cả hai cơ chế: NEVER tải toàn bộ bản ghi xuống client rồi phân trang bằng JS. Trần `per_page` ở server là chốt cuối, client xin quá trần thì server cắt về trần.
 - Trạng thái lọc, sắp xếp và trang hiện tại SHOULD phản ánh lên URL (query string) để quản trị viên gửi liên kết cho nhau và tải lại trang không mất ngữ cảnh.
 - Hành động phá hủy trong danh sách luôn cần xác nhận và luôn kiểm tra capability theo từng đối tượng khi hành động áp lên nhiều đối tượng cùng lúc: được quyền trên 9 trong 10 mục không có nghĩa là được xóa cả 10.
+
+### A4.5. Meta box sản phẩm Woo — không phải sidebar FSE
+
+Nguồn: Marine Block Enhancer, 2026-12-04. WordPress 7.1.4 (`wp-admin/includes/post.php` khoảng dòng 2437). Rank Math 1.0.270 (`includes/admin/metabox/class-metabox.php`). Hồ sơ: Phần E.
+
+Setting ghi đè của **một sản phẩm WooCommerce** là meta box trên màn sửa product. Nó không phải Inspector của block, không phải `PluginDocumentSettingPanel`, và không phải pattern FSE.
+
+- MUST đăng ký bằng `add_meta_box()`, context `normal`, để WordPress vẽ tiêu đề và nút đóng mở của `.postbox`. Callback chỉ điền `.inside`. NEVER dựng một `.postbox` thứ hai bên trong.
+- MUST truyền `__back_compat_meta_box` true khi product đang dùng block editor. WordPress khi đó không đưa hộp vào danh sách meta box do script editor quản, và `do_meta_boxes()` vẫn in hộp ở dưới bài.
+- MUST dùng `TabPanel` của `@wordpress/components` khi hộp có tab. `title` của tab là phần tử gồm icon và `span` chữ. NEVER truyền prop `icon` cùng `title` trên WordPress 7: runtime đang chạy sẽ giấu chữ và chỉ giữ icon làm tooltip.
+- MUST để nội dung tab nằm thẳng trong panel của tab. NEVER thêm `PanelBody` chỉ để có một nút đóng mở trùng tên tab.
+- MUST ghi `Under development.` bằng tiếng Anh, text domain của plugin, trên tab đã có chỗ nhưng chưa có control. Không giấu tab đó.
+- MUST lưu bằng nonce trong callback và `save_post` của post type. Ô có `name` phải còn trong DOM khi người dùng đang đứng ở tab khác, nếu không lần lưu đó mất dữ liệu.
+- NEVER đặt setting cả site vào meta box này. Setting cả site ở trang Settings của plugin. Sidebar FSE (`InspectorControls`, `PluginDocumentSettingPanel`) chỉ cho control của block, theo A5.3.
+- NEVER copy class, icon, điểm, preview hay checklist của một plugin SEO. Màu của hộp là token admin đã chốt, ghi hex, vì `wp-admin` không load CSS của theme.
 
 ## A5. Editor UI — Gutenberg
 
@@ -1933,6 +1950,7 @@ Phần này là hồ sơ, không phải một bộ checklist thứ hai. Các bà
 | Pattern check: ternary có `else` explicit cho `undefined`, boolean toggle kiểm tra `!== false` / `=== true`, `SelectControl` có value fallback | A5.11 | Phụ lục 1, Giao diện; Recipe 15 |
 | Pitfall DP-06 đã sửa root cause (ghi chú 2026-11-10): root cause đúng là tên component không tồn tại trong runtime `wp.components` (bản dist core WordPress 7.1 chỉ có tên dạng `__experimental*`), không phải attribute `undefined` như bản đầu quy nhầm | A5.11 | Thứ tự chẩn đoán ở A5.11 |
 | Chiều ngang chrome Editor (2026-11-20): Slider thiếu class align nên canvas áp content width mặc định; Responsive Spacer ép `alignfull` cùng `max-width: none` và `margin-inline: 0` nên tràn cột Wide | A5.12 | Phụ lục 1, Giao diện; Recipe 15 |
+| Meta box ghi đè sản phẩm Woo (2026-12-04): hộp rộng dưới màn sửa product, không phải sidebar FSE. Tab là `TabPanel`; tab chưa có control ghi Under development | A4.5 | Phụ lục 1, Giao diện |
 
 Ba quy tắc khi dùng hồ sơ này:
 

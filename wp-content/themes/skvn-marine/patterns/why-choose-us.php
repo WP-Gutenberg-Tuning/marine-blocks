@@ -13,8 +13,8 @@ $skvn_why_choose_icons = array(
 	'trend' => esc_url( get_stylesheet_directory_uri() . '/assets/images/why-choose/trend.svg' ),
 );
 ?>
-<!-- wp:group {"align":"wide","className":"skvn-why-grid","layout":{"type":"default"}} -->
-<div class="wp-block-group alignwide skvn-why-grid">
+<!-- wp:group {"className":"skvn-why-grid","layout":{"type":"default"}} -->
+<div class="wp-block-group skvn-why-grid">
 	<!-- wp:group {"className":"skvn-why-card skvn-reveal","layout":{"type":"constrained"}} -->
 	<div class="wp-block-group skvn-why-card skvn-reveal">
 		<!-- wp:image {"url":"<?php echo $skvn_why_choose_icons['leaf']; ?>","sizeSlug":"full","linkDestination":"none","className":"skvn-why-card__mark"} -->

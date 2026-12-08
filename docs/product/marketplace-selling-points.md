@@ -21,6 +21,7 @@ Gate launch hiện hành vẫn theo [quyết định public launch](../decisions
 | SP-01 | Content Actions — Copy content / Paste content only | Tái sử dụng nội dung giữa các block cùng loại/cùng cấu trúc, giữ thiết kế block đích, giảm nhập lại khi dựng lại section | Source `0a53a2d`, repair `8ee4a3f`;18/18 model tests human báo2026-11-06;11/11 controller tests với WP APIs mock. Build/lint/onsite chưa nghiệm thu | Đã xác nhận là sale point; lưu brief, chưa viết listing/demo bán hàng |
 | SP-02 | Organized Editor UI — khung làm việc có thứ tự | Phân biệt rõ các block và nhóm công việc, giúp người biên tập định hướng và hạn chế nhầm lẫn | Human chọn2026-11-06; evidence UI cần chụp sau deploy, acceptance của từng surface vẫn riêng | Tổng hợp nội bộ; agent nhắc chụp ảnh lúc deploy, trình bày khi chuẩn bị marketplace |
 | SP-03 | Core Group Canvas Color — đã loại bỏ | Tách màu nền section full-bleed khỏi độ rộng nội dung Group (Wide/Content) | Spec ideation + plan [111](../../.context/planning/111_VER_1_4_0_GROUP_CANVAS_COLOR_EXECUTION_PLAN.md); chưa source, chưa runtime | Tổng hợp intro nội bộ2026-12-01; chưa chọn là sale point marketplace, chưa public claim |
+| SP-04 | Quote commerce — B2B sẵn, một công tắc | Agent dựng site B2B không ghép thêm quote plugin và catalog mode. Mặc định xin báo giá. Bật tắt là xong | Human chọn sale point 2026-12-08. Nghiên cứu `docs/ideations/b2b-quote-commerce-mode.md`. Chưa source, chưa runtime. Thảo luận và plan chi tiết ở 1.4.4 | Đã xác nhận là sale point. Pitch tiếng Anh trong §8. Chưa public claim |
 
 ## 3. SP-01 — Content Actions
 
@@ -76,7 +77,7 @@ Demo cần chuẩn bị **khi tới giai đoạn trình bày**: hai block cùng 
 
 ## 4. Source of truth và cập nhật tiếp
 
-SP-02 brief tại§5; SP-03 tại§7. **Khung giới thiệu plugin / Core Control** tại§6 — dùng khi viết landing, marketplace hoặc mô tả vì sao cần Marine Blocks. Các tính năng human chọn tiếp theo dùng SP-04… Không tái dùng ID đã có.
+SP-02 brief tại§5; SP-03 tại§7; SP-04 tại§8. **Khung giới thiệu plugin / Core Control** tại§6 — dùng khi viết landing, marketplace hoặc mô tả vì sao cần Marine Blocks. Các tính năng human chọn tiếp theo dùng SP-05… Không tái dùng ID đã có.
 
 - Product/technical policies, thảo luận và quyết định tiếp tục ở [plan057](../../.context/planning/057_FUTURE_CANDIDATE_BLOCK_CONTENT_COPY_PASTE.md), không tạo spec song song tại đây.
 - Acceptance/evidence: [runbook Content Actions](../testing/block-content-actions.md); giữ CCP-* và R01–R06.
@@ -126,6 +127,14 @@ Improve core Gutenberg where teams get stuck—width, color, and workflow—so y
 
 Các tính năng custom block (Slider, Collection, …) có brief riêng ngoài Core Control; không ép vào khung stuck-point core trừ khi human gộp narrative.
 
+### B2B setup — vì sao plugin đủ cho agent (English)
+
+Human 2026-12-08. Đây là lý do của SP-04, không phải mô tả một control. Bản đủ và giới hạn nằm ở §8. Chưa public claim.
+
+```text
+Marine Blocks lets an AI agent stand up a B2B catalog without assembling a quote plugin, a catalog-mode add-on, and a set of one-off buttons. The site arrives ready to request a quote. One switch turns purchasing back on when the shop should sell directly. The quote button already leads to a page, and the form on that page can be the form plugin the site already uses. Pre-built. On or off. Done.
+```
+
 ## 7. SP-03 — Core Group Canvas Color — đã loại bỏ
 
 > Đã loại bỏ 2026-12-03. Đoạn dưới giữ nguyên để blame. Không dùng làm public claim.
@@ -163,3 +172,49 @@ Editors keep the group at **Wide** or **Content** width for typography and align
 | Intro copy trong register | Đã ghi2026-12-01 |
 | Human chọn là sale point marketplace | Chưa — chỉ intro bank |
 | Source / onsite | Chưa làm |
+
+## 8. SP-04 — Quote commerce, B2B ready for an AI agent
+
+**Human decision 2026-12-08:** tính năng này nằm trong bản sale pitch của plugin. Lý do không phải “thêm một control”. Lý do là người dùng AI agent dựng site B2B đỡ phải cài nhiều plugin: đường báo giá dựng sẵn, bật tắt là xong.
+
+Pitch dưới đây là tiếng Anh, để dùng khi viết giới thiệu plugin. Chưa phải listing đã duyệt. Chưa có source. Không đưa vào public claim trước khi 1.4.4 có plan, code, và nghiệm thu.
+
+### Sale pitch (English)
+
+```text
+Marine Blocks lets an AI agent stand up a B2B catalog without assembling a quote plugin, a catalog-mode add-on, and a set of one-off buttons. The site arrives ready to request a quote. One switch turns purchasing back on when the shop should sell directly. The quote button already leads to a page, and the form on that page can be the form plugin the site already uses. Pre-built. On or off. Done.
+```
+
+### One sentence (English)
+
+```text
+Ship a B2B site that already asks for a quote, then flip one switch if the shop should sell instead.
+```
+
+### Stuck point the pitch answers (English)
+
+```text
+A B2B WooCommerce setup usually means another plugin to hide Add to cart, another plugin to collect the quote, and a theme setting to match. An agent has to learn each one before the first product page works.
+```
+
+### What the pitch is allowed to mean
+
+| Hạng mục | Giới hạn |
+|---|---|
+| Việc agent khỏi cài | Plugin báo giá riêng (kiểu YITH, Addify, B2BKing) và catalog mode của theme |
+| Việc vẫn cần | WooCommerce cho sản phẩm. Form trên trang đích vẫn là Contact Form 7 hoặc Fluent Forms mà site đang dùng. Marine không nhận diện và không map field |
+| Mặc định | Báo giá. Giống site SKVN hiện tại, lúc đó đang gắn cứng trong theme, chưa có công tắc |
+| Một công tắc | `purchase` trả Add to cart và không in CTA báo giá do theme hoặc plugin gắn |
+| Form | Nằm trên trang cùng site. Nút chỉ mở path và gắn `product_id` |
+| Không hứa | Hết mọi plugin, mọi form plugin, đổi cả cấu trúc trang B2B/B2C, tiết kiệm số giờ, hoặc “đã có sẵn trong bản đang cài” |
+| Version | Thảo luận và plan chi tiết ở 1.4.4. Pitch không đổi current 1.4.0 và không phải lệnh code |
+
+### Evidence
+
+| Mục | Trạng thái 2026-12-08 |
+|---|---|
+| Human chọn là sale point | Đã xác nhận. Why = dựng B2B cho AI agent, dựng sẵn, bật tắt |
+| Pitch tiếng Anh | Đã ghi trong mục này và §6 |
+| Nghiên cứu hai trục, plugin/theme khác | `docs/ideations/b2b-quote-commerce-mode.md` |
+| Source / onsite | Chưa làm |
+| Public claim, listing, demo | Chưa. Chờ plan 1.4.4 và runtime |

@@ -70,6 +70,8 @@ assertExists(resolve(pluginTarget, 'marine-blocks.php'), 'plugin bootstrap');
 assertExists(resolve(pluginTarget, 'build'), 'plugin build directory');
 assertExists(resolve(pluginTarget, 'modules/collection-render/cards.php'), 'public product card presenter');
 assertExists(resolve(pluginTarget, 'assets/css/product-card.css'), 'standalone product card stylesheet');
+assertExists(resolve(pluginTarget, 'assets/icons/marine-blocks-admin-menu-20.svg'), 'wp-admin menu icon SVG');
+assertExists(resolve(pluginTarget, 'modules/footer-settings/admin-menu-icon.php'), 'wp-admin menu icon helper');
 assertExists(resolve(pluginTarget, 'compat/public-functions.php'), 'compat public functions required by the bootstrap');
 assertExists(resolve(themeTarget, 'inc/templates/archive-product-card.php'), 'native Woo archive card adapter');
 assertExists(resolve(themeTarget, 'inc/templates/related-product-card.php'), 'native Woo related card adapter');

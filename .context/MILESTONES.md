@@ -57,7 +57,7 @@ Checklist đầy đủ HERO-*/SED-* đã move sang MILESTONES_HISTORY §1.3.21; 
 | Content Actions | Toàn bộ CCP-* và CCP-R1–R4/R01–R06;057 |18modelPASS/11controller mockedPASS giữ; real WP clipboard/parse/Undo/permissions/Save/menu/runtime/build Chờ kiểm chứng. Right-click058 vẫn Deferred sau2.0. |
 | Carousel carry từ1.3.18 | UX-01–13 (UX-02a và IDs con), UI-18-TITLE/STYLE; TECH-01–13 (TECH-08a/12 và IDs con), E01–E15;045/040 | E02/PASS có sẵn giữ nguyên; phần khác giữ status/evidence gốc, không làm lại PASS nếu không có regression. |
 | Legacy carry C/D/media/arrows | State owner/overflow C, skeleton D-01–08, Post visual, controls hide/disabled, G-MEDIA, editor preview040§13 | Chờ kiểm chứng; giữ human override không sửa skeleton hoặc thêm skeleton toàn trang. Arrow centering source chờ onsite. |
-| Chưa duyệt |054 visual controls Q1–Q3 | Planning/deferred, không tự start cùng1.3.21. Giữ decision/evidence tại plan, chờ human chọn khi trở lại scope. |
+| Chưa duyệt |054 visual controls Q1–Q3 | Planning/deferred, không tự start cùng1.3.21. Giữ decision/evidence tại plan, chờ human chọn khi trở lại scope. **2026-12-08:** Cover Category Grid đã có source xuyên padding card (plan054 §0); Design component thành tab vẫn để sau (Q3 A). Test và archive chờ human xác nhận. Chưa build. |
 
 **Loading/navigation046 vẫn thuộc1.3.18**, acceptance LDR-01–09/UXHF-01–10 theo runbook riêng; không nhập vào1.3.21. **Defer 2026-11-13:** sau fade, slider `viewport-below-header` nhích size (offset `5rem` → đo header+admin bar; scrollbar ~17px). Human xác nhận load đầu vẫn đổi nhẹ và tạm bỏ qua. Chẩn đoán + số đo: `docs/debug-casebook/PITFALLS.md` Pitfall 10, `.context/PITFALLS.md` DP-09. Không sửa trong 1.3.21.
 
@@ -809,6 +809,10 @@ Migration không đồng nghĩa public launch; gate sau 1.5.x giữ tới quyế
 
 **Bổ sung 2026-12-01 — Core Group Canvas Color (trailing 1.4.0) — đã loại bỏ:** human giao làm trong **1.4.0 sau đổi tên** (sau P1 plan [047](planning/047_VER_1_4_0_MARINE_BLOCKS_MIGRATION_PLANNING.md)). Plan [111](planning/111_VER_1_4_0_GROUP_CANVAS_COLOR_EXECUTION_PLAN.md); spec `docs/ideations/skvn-canvas-color-spec.md`. Acceptance **GCC-01–11** trong plan 111; **không** thay **MB-01–MB-09**. Chưa start cho đến cổng P1 + lệnh implement. Đã loại bỏ 2026-12-03: source plugin đã gỡ. Thân đoạn này giữ để blame. DP-24.
 
+**Bổ sung 2026-12-04 — Responsive site dùng plugin (cỡ chữ điện thoại + preview editor):** human giao trong **1.4.0**, đánh dấu quan trọng. Plan [116](planning/116_VER_1_4_0_PLUGIN_RESPONSIVE_TYPE_AND_EDITOR_PREVIEW_PLANNING.md). Nghiên cứu: `docs/ideations/plugin-responsive-type-and-editor-preview.md` (local, gitignore). Acceptance **RTY-*** / **EDV-*** **Chưa làm**. Không thay **MB-01–MB-09**. Chưa start; công thức co chữ và kiểu preview chưa promote.
+
+**Không thuộc 1.4.0:** summary trang sản phẩm, gallery thumbnail, autoplay và Marine Block Enhancer. Human 2026-12-04 tách sang **1.4.5**. Plan [117](planning/117_VER_1_4_5_PDP_SUMMARY_AND_ENHANCER_PLANNING.md).
+
 ### 1.4.1 — SKVN Theme Init Setup UI
 
 Status: **PENDING**
@@ -1079,6 +1083,45 @@ Acceptance — tất cả **Chưa làm**, chưa có runtime evidence:
 - [ ] MAP-TRACE-01 — Execution plan phải giữ toàn bộ UI-*, ED-*, BE-*, DOC-* trong index; chốt hoặc defer rõ các điểm mở: snapshot revision, chỉnh đồng thời, thẻ rỗng/xóa sạch nội dung, zoom/mobile, grab offset, undo/reorder, thêm List/Buttons. Không tự thêm scope hoặc bỏ acceptance.
 - [ ] Tạo runbook `docs/testing/` trước runtime/onsite: URL, setup/fixtures, steps, expected/pass-fail và evidence; human nghiệm thu trước completion. Version đã chốt; start cần lệnh riêng.
 
+### 1.4.4 — Quote commerce: hành động mua và chỗ đặt form
+
+Status: **PLANNED — thảo luận và plan chi tiết, chưa start**.  
+Confirmed: **2026-12-08** — human gắn số **1.4.4** cho việc thảo luận hai trục và viết plan chi tiết. Current vẫn **1.4.0**. Chưa có plan trong `.context/planning/`. Chưa code.
+
+Version rationale: scope mới (công tắc thương mại), không phải migration 1.4.0 và không phải summary/gallery 1.4.5. Số để trống từ 2026-12-04 được human lấy cho mục này. Không đổi 1.4.0, 1.4.1, 1.4.2, 1.4.3, 1.4.5, 1.5.0. Gán số không phải lệnh start, bump metadata, hoặc release.
+
+Nghiên cứu: `docs/ideations/b2b-quote-commerce-mode.md`.
+
+Hai trục, chi tiết và dẫn plugin/theme nằm trong file đó:
+
+- Trục A — hành động mua. Mặc định `quote` (hành vi SKVN hiện tại). `purchase` trả Add to cart Woo và không in CTA báo giá do theme/plugin gắn.
+- Trục B — form nằm trên trang đích cùng site. Nút chỉ mở path và gắn `product_id`. Marine không nhận diện Contact Form 7 hay Fluent Forms.
+
+Việc của milestone này khi được mở: thảo luận các câu còn mở trong file nghiên cứu, rồi viết plan chi tiết. Plan đó phải dẫn sale pitch SP-04. Chưa viết plan trong lượt 2026-12-08.
+
+**Bổ sung 2026-12-08 — sale pitch:** human đưa mục này vào bản sale pitch của plugin. Why: agent dựng site B2B không phải ghép quote plugin và catalog mode; mặc định xin báo giá, một công tắc trả lại mua hàng, form nằm trên trang đích. Pitch tiếng Anh: `docs/product/marketplace-selling-points.md` §8 (SP-04). Chưa public claim, chưa source.
+
+### 1.4.5 — Product summary, gallery, and Marine Block Enhancer
+
+Status: **PLANNED — Chưa làm, chưa start**.  
+Confirmed: **2026-12-04** — human tách plan sản phẩm ra khỏi 1.4.0 và chốt số **1.4.5**. Current vẫn **1.4.0**.
+
+Version rationale: scope mới trên trang sản phẩm, không phải việc migration. Human chọn patch **1.4.5**. Ngày 2026-12-04 **1.4.4 không gán** cho mục này. Ngày 2026-12-08 human gán 1.4.4 cho quote commerce (mục phía trên), không đổi scope 1.4.5. Không đổi 1.4.0, 1.4.1, 1.4.2, 1.4.3, 1.5.0. Xác nhận số không phải lệnh start, bump metadata, hoặc release.
+
+Scope: setting site cho badge, màu hàng trust, URL hai nút, autoplay gallery. Chữ hai nút tiếng Anh trong code. Thumbnail một dãy có mũi tên, không thêm thư viện. Đợt sau trong cùng version: meta box Marine Block Enhancer gom setting từng sản phẩm thành tab Layout, Visibility, Trust, Related, màu mint. Không copy Rank Math.
+
+Plan: [117](planning/117_VER_1_4_5_PDP_SUMMARY_AND_ENHANCER_PLANNING.md).
+
+Acceptance — tất cả **Chưa làm**:
+
+- [ ] PDP-SET-01 — Trang Product summary của plugin lưu badge, màu, hai path, autoplay. Mặc định không đổi ba badge hiện tại. Autoplay tắt sẵn.
+- [ ] PDP-CTA-01 — Hai nút và dòng chú thích tiếng Anh, dịch bằng gettext. URL báo giá vẫn có `product_id`. URL liên hệ đọc setting.
+- [ ] PDP-TRUST-01 — Tối đa 3 badge. Màu cả hàng bằng palette slug. `showTrust` tắt thì không in hàng.
+- [ ] PDP-GAL-01 — Thumbnail một hàng, mũi tên khi tràn, không thư viện JS mới.
+- [ ] PDP-GAL-02 — Autoplay bật thì ảnh chạy tới tấm cuối rồi dừng. Giảm chuyển động thì không tự chạy.
+- [ ] PDP-ENH-01 — Lượt đầu của 1.4.5: Marine Block Enhancer, tab Trust, ghi đè màu và badge. Màu mint. Không gỡ panel Product page hay Related products.
+- [ ] PDP-ENH-02 — Sau: đem Layout, Visibility, Related vào Enhancer. Acceptance PDP-SET, PDP-CTA, PDP-GAL cũng sau lượt đầu.
+
 ### 1.3.x — WooCommerce + Blog Archive Repair (Future Candidate, SemVer TBD)
 
 Status: **PLANNED — discussion, chưa start**. Human2026-11-06 yêu cầu sửa hai archive trong1.3.x, tạo file để thảo luận trước; chưa chọn predecessor/version cụ thể. **Đề xuất** sau1.3.23 Post Page Basic Design Controls; không tự gán1.3.24, đổi current hoặc bump metadata. Trước implementation xác nhận scope/PATCH rationale, version chưa dùng và start theo AGENTS. Nếu phát sinh feature/controls mới cần đánh giá lại SemVer, không tự coi nhãn1.3.x là ngoại lệ numbering.
@@ -1179,6 +1222,8 @@ Status: **PLANNED — chưa start**.
 Human decision **2026-11-05**: Inserter hiện rối, icon thiếu phân biệt và grouping chưa phù hợp nên chính người dựng plugin cũng hay bấm nhầm. Ghi scope sửa **sau các mục1.4.x đã có**, hiện là sau1.4.3 Interactive Illustrated Map. Thứ tự: 1.4.0 Migration → 1.4.1 Setup UI → 1.4.2 Layout/Quote Validation → 1.4.3 Map → Inserter SVG & Organization. Chưa tự gán1.4.4 hoặc chuyển current1.3.19; số SemVer/start cần xác nhận trước implementation theo Version Naming Rule.
 
 **Bổ sung 2026-12-01:** current là **1.4.0**. Inserter vẫn chưa start. SemVer vẫn TBD.
+
+**Bổ sung 2026-12-08:** **1.4.4** đã gán cho quote commerce (thảo luận và plan chi tiết, chưa start). Inserter không lấy số đó.
 
 Scope: inventory base blocks/variations/inner blocks; SVG phù hợp công dụng, family nhất quán; grouping theo nhiệm vụ, tên/search rõ; audit entry trùng hoặc không nên chèn độc lập. Giữ saved-content compatibility, namespaces/attrs/defaults khi thay presentation; không patch core/private DOM. Không đồng nhất với Design Sidebar visual controls054 hoặc preview frame053/055; các acceptance đó giữ riêng.
 

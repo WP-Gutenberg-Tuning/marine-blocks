@@ -143,20 +143,43 @@ function skvn_marine_woocommerce_single_quote_cta() {
 		</a>
 		<?php endif; ?>
 		<?php if ( ! empty( $design['showTrust'] ) ) : ?>
-		<div class="skvn-product-trust" role="list">
-			<div class="skvn-product-trust__item" role="listitem">
-				<span class="skvn-product-trust__icon" aria-hidden="true">🏅</span>
-				<span class="skvn-product-trust__label"><?php esc_html_e( 'VSATTP Bộ Y Tế', 'skvn-marine' ); ?></span>
+			<?php
+			$summary = function_exists( 'marine_blocks_get_product_summary' ) ? marine_blocks_get_product_summary( $product->get_id() ) : array();
+			if ( array_key_exists( 'badges', $summary ) ) {
+				$badges = $summary['badges'];
+			} else {
+				$badges = array(
+					array( 'icon' => '🏅', 'text' => __( 'VSATTP Bộ Y Tế', 'skvn-marine' ) ),
+					array( 'icon' => '❄️', 'text' => __( 'Cold Chain Certified', 'skvn-marine' ) ),
+					array( 'icon' => '✅', 'text' => __( 'Bảo hành 24 tháng', 'skvn-marine' ) ),
+				);
+			}
+
+			$style_pairs = array(
+				'--skvn-product-trust-count: ' . max( 1, count( $badges ) ),
+			);
+			if ( function_exists( 'marine_blocks_pdp_related_action_color_slugs' ) ) {
+				$slugs = marine_blocks_pdp_related_action_color_slugs();
+				if ( ! empty( $summary['trustBackground'] ) && in_array( $summary['trustBackground'], $slugs, true ) ) {
+					$style_pairs[] = '--skvn-product-trust-bg: var(--wp--preset--color--' . $summary['trustBackground'] . ')';
+				}
+				if ( ! empty( $summary['trustText'] ) && in_array( $summary['trustText'], $slugs, true ) ) {
+					$style_pairs[] = '--skvn-product-trust-text: var(--wp--preset--color--' . $summary['trustText'] . ')';
+				}
+			}
+			?>
+			<?php if ( ! empty( $badges ) ) : ?>
+			<div class="skvn-product-trust" role="list" style="<?php echo esc_attr( implode( '; ', $style_pairs ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- values are internal variable names, integers, or allowlisted slugs ?>">
+				<?php foreach ( $badges as $badge ) : ?>
+				<div class="skvn-product-trust__item" role="listitem">
+					<?php if ( ! empty( $badge['icon'] ) ) : ?>
+					<span class="skvn-product-trust__icon" aria-hidden="true"><?php echo esc_html( $badge['icon'] ); ?></span>
+					<?php endif; ?>
+					<span class="skvn-product-trust__label"><?php echo esc_html( $badge['text'] ); ?></span>
+				</div>
+				<?php endforeach; ?>
 			</div>
-			<div class="skvn-product-trust__item" role="listitem">
-				<span class="skvn-product-trust__icon" aria-hidden="true">❄️</span>
-				<span class="skvn-product-trust__label"><?php esc_html_e( 'Cold Chain Certified', 'skvn-marine' ); ?></span>
-			</div>
-			<div class="skvn-product-trust__item" role="listitem">
-				<span class="skvn-product-trust__icon" aria-hidden="true">✅</span>
-				<span class="skvn-product-trust__label"><?php esc_html_e( 'Bảo hành 24 tháng', 'skvn-marine' ); ?></span>
-			</div>
-		</div>
+			<?php endif; ?>
 		<?php endif; ?>
 	</div>
 	<?php

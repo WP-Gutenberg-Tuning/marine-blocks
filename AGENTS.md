@@ -779,6 +779,9 @@ Mỗi task đưa cho AI nên có đủ 6 phần:
 | 1.4.0 | Marine Blocks Migration — **current** từ 2026-12-01, IN PROGRESS |
 | 1.4.1 | SKVN Theme Init Setup UI |
 | 1.4.2 | Layout Blocks Validation & Quote Evaluation |
+| 1.4.3 | Interactive Illustrated Map — PLANNED, chưa start |
+| 1.4.4 | Quote commerce — hai trục mua/báo giá và chỗ đặt form. Human 2026-12-08: thảo luận và plan chi tiết, chưa start. Nghiên cứu `docs/ideations/b2b-quote-commerce-mode.md` |
+| 1.4.5 | Product summary, gallery, and Marine Block Enhancer — PLANNED, chưa start |
 | 1.5.0 | Woo Catalog Plugin |
 | 1.6.0 | SKVN Surface Presets |
 | 1.7.0 | Front page trang Chuyển đổi số |

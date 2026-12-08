@@ -7,6 +7,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require_once __DIR__ . '/admin-menu-icon.php';
+
 const MARINE_BLOCKS_FOOTER_PAGE_OPTION = 'skvn_footer_page_id';
 const MARINE_BLOCKS_FOOTER_BACKGROUND_OPTION = 'skvn_footer_background_preset';
 
@@ -25,7 +27,7 @@ function marine_blocks_footer_settings_menu() {
 		'manage_options',
 		'skvn-marine',
 		'marine_blocks_render_footer_settings_page',
-		'dashicons-admin-site-alt3'
+		marine_blocks_get_admin_menu_icon_data_uri()
 	);
 
 	add_submenu_page(

@@ -32,6 +32,7 @@ require_once __DIR__ . '/modules/step-fill-presets/step-fill-presets.php';
 require_once __DIR__ . '/modules/feature-showcase-render/feature-showcase-render.php';
 require_once __DIR__ . '/modules/typography-settings/typography-settings.php';
 require_once __DIR__ . '/modules/product-design/product-design.php';
+require_once __DIR__ . '/modules/product-summary/product-summary.php';
 require_once __DIR__ . '/modules/pdp-related-settings/pdp-related-settings.php';
 require_once __DIR__ . '/modules/core-control/core-control.php';
 require_once __DIR__ . '/modules/sidebar-blog-content/sidebar-blog-content.php';

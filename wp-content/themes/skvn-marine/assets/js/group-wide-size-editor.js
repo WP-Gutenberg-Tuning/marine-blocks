@@ -8,16 +8,47 @@
 		return typeof value === 'string' && /^(?:0|[0-9]*\.?[0-9]+)(?:px|em|rem|%|vw|vh)$/.test( value.trim() );
 	}
 
+	var globalWideSize = ( window.skvnGroupWideSize && cssLength( window.skvnGroupWideSize.globalWideSize ) )
+		? window.skvnGroupWideSize.globalWideSize.trim()
+		: '';
+
+	function customWideSize( layout ) {
+		if ( ! layout ) {
+			return '';
+		}
+
+		if ( cssLength( layout.wideSize ) ) {
+			return layout.wideSize.trim();
+		}
+
+		if ( cssLength( layout.contentSize ) ) {
+			return layout.contentSize.trim();
+		}
+
+		return '';
+	}
+
 	var withGroupWideSize = createHigherOrderComponent( function ( BlockListBlock ) {
 		return function ( props ) {
 			var wideSize = useSelect( function ( select ) {
 				var block = select( 'core/block-editor' ).getBlock( props.clientId );
 
-				if ( ! block || 'core/group' !== block.name || ! block.attributes.layout ) {
+				if ( ! block || 'core/group' !== block.name ) {
 					return '';
 				}
 
-				return cssLength( block.attributes.layout.wideSize ) ? block.attributes.layout.wideSize.trim() : '';
+				var layout = block.attributes.layout || null;
+				var custom = customWideSize( layout );
+
+				if ( custom ) {
+					return custom;
+				}
+
+				if ( layout && 'constrained' === layout.type && globalWideSize ) {
+					return globalWideSize;
+				}
+
+				return '';
 			}, [ props.clientId ] );
 
 			if ( ! wideSize ) {

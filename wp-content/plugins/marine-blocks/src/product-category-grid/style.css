@@ -19,8 +19,11 @@
  * with only (0,2,0). max-width:none at (0,4,0) beats both, so a Wide grid
  * inside a Full constrained Group ignores contentSize/wideSize and stretches
  * with the background.
- * alignfull still fills its parent. alignwide stops at the theme wide size
- * (theme.json wideSize, 1200px) and stays centered by the layout's margin:auto.
+ * alignfull still fills its parent. alignwide stops at --wp--style--global--wide-size.
+ * Theme sets that to theme.json wideSize (1200px). A Group with its own content
+ * or wide size redefines the variable on its wrapper (inc/group-wide-size.php):
+ * wide size wins, and an empty wide size uses that Group's content size, the
+ * same fallback core uses for .alignwide. The layout's margin:auto keeps it centered.
  * Target both namespaces: marine-blocks and saved skvn-marine markup.
  * Do not use 100vw / -50vw / overflow-x:hidden.
  */
@@ -253,6 +256,21 @@
 
 .skvn-category-grid--media-cover .skvn-category-grid__image {
 	object-fit: cover;
+}
+
+/*
+ * Cover spans the card's own padding, same contract as
+ * .skvn-card--image-full-bleed. The offset is this card's padding
+ * (--skvn-category-grid-pad: 0 / 0.75rem / 1.25rem / 2rem), not a fixed
+ * 1.25rem and not a page bleed. Width grows by the two side paddings so
+ * the 1:1 frame meets both card edges; the card's outer size stays put.
+ * Contain keeps the inset frame above.
+ */
+.skvn-category-grid--media-cover .skvn-category-grid__media {
+	border-radius: var(--skvn-category-grid-radius, 12px) var(--skvn-category-grid-radius, 12px) 0 0;
+	margin-block-start: calc(-1 * var(--skvn-category-grid-pad, 0));
+	margin-inline: calc(-1 * var(--skvn-category-grid-pad, 0));
+	width: calc(100% + (2 * var(--skvn-category-grid-pad, 0)));
 }
 
 .skvn-category-grid__image-fallback {

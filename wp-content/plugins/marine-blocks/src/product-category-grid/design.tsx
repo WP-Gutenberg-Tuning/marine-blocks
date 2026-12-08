@@ -137,7 +137,7 @@ export function CategoryDesignControls( {
 					/>
 					<SelectControl
 						help={ __(
-							'The 1:1 frame keeps every card the same height. Contain never crops; Cover fills the frame.',
+							'The 1:1 frame keeps every card the same height. Contain stays inside the card padding and never crops. Cover fills the full card width.',
 							'marine-blocks'
 						) }
 						label={ __( 'Image fit', 'marine-blocks' ) }
