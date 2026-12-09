@@ -1,0 +1,18 @@
+/*
+ * Hide FSE template parts on pages that opt in.
+ * Header and footer selectors match Ipsum style.css rules for those parts.
+ * The title selector follows Ipsum page patterns that contain a post title.
+ * Confirm all three on staging before adding another selector.
+ */
+
+body.skvn-hide-header header.wp-block-template-part {
+	display: none;
+}
+
+body.skvn-hide-footer footer.wp-block-template-part {
+	display: none;
+}
+
+body.skvn-hide-title .wp-block-post-title {
+	display: none;
+}
