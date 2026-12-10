@@ -145,6 +145,55 @@ class independently calculate the same width. Theme canvas + plugin block-box
 reset may both set `width: 100%; margin: 0` on `.alignfull`; they must not
 disagree on geometry.
 
+## Block gap is not root padding
+
+The same spacing token often feeds two different properties. A 32px gap does
+not say which one. On Ipsum and Wave Tuning, preset spacing 40 is
+`clamp(24px, 2.33vw, 32px)`, so a 1920px viewport computes **32px**. Read
+`margin-top` and `padding-top` separately before advising a fix.
+
+Core global styles for a constrained layout:
+
+```css
+:root { --wp--style--block-gap: var(--wp--preset--spacing--40); }
+:root :where(.is-layout-constrained) > * {
+  margin-block-start: var(--wp--preset--spacing--40);
+  margin-block-end: 0;
+}
+:root :where(.is-layout-constrained) > :first-child {
+  margin-block-start: 0;
+}
+```
+
+`:where()` adds no specificity. `:first-child` is `(0,1,1)` and beats `> *`
+at `(0,0,1)` even though the star rule is later in the sheet.
+
+When a hero sits about 32px below the block above it:
+
+1. The element with `margin-top: 32px` is usually **not** the slider. It is
+   the second child of an `is-layout-constrained` parent. On a page template
+   that is `.entry-content` (Post Content) after a group that holds the post
+   title. The slider is the first child of `.entry-content`, so its own
+   `margin-block-start` is 0.
+2. Horizontal `alignfull` rules do not clear it. `.has-global-padding > .alignfull`
+   and a container rule such as
+   `.wp-container-core-group-is-layout-… > .alignfull { margin-left; margin-right }`
+   set only the inline margins. The block gap stays.
+3. Inline `padding: 0` on `<main>` does not remove it. That padding wins over
+   `.has-global-padding` on `<main>` only. The next sibling still receives the
+   block gap. A left/right inset of the same 32px is a different use of
+   spacing 40: padding from `--wp--style--root--padding-left/right` on
+   `.has-global-padding`, cancelled for a direct `.alignfull` child by a
+   negative margin of that same variable.
+
+Do not “fix” this with `margin-top: 0` on the slider. The slider does not own
+the margin. To close the gap, set that group’s block spacing in the template,
+or set the Post Content block’s top margin to 0.
+
+Observed 2026-12-10 on `https://toihoc.whyschools.org/` (WordPress 7.2, Ipsum
++ Wave Tuning). Case notes:
+`docs/testing/WAVETUNING-004-toihoc-homepage-defects-report-2026-12-10.md` §4.
+
 ## Overflow Rule
 
 `overflow-x: hidden` or `overflow-x: clip` is not a width fix.
@@ -200,6 +249,12 @@ Need a full-width section?
 |  +- Plugin block using alignfull -> plugin CSS must also reset GP bleed
 |     on that block (width:100%; margin:0; spec ≥ 0,3,1). Do not leave
 |     that reset only in theme style.css.
+|
++- Is the complaint a gap above the block, not a side inset?
+|  +- margin-top matches block gap (spacing 40) and the block is not
+|  |  :first-child of a constrained parent -> see "Block gap is not root padding".
+|  |  Do not zero the slider margin.
+|  +- padding-left/right matches root padding -> alignfull breakout, not block gap.
 |
 +- Are viewport units still necessary?
    +- No  -> do not use them.

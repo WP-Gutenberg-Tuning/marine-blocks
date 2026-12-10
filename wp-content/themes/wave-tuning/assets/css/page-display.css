@@ -16,3 +16,26 @@ body.skvn-hide-footer footer.wp-block-template-part {
 body.skvn-hide-title .wp-block-post-title {
 	display: none;
 }
+
+/*
+ * Constrained <main> gives every child except the first
+ * margin-block-start: var(--wp--preset--spacing--40)
+ * (32px at 1920px). Post Content is the second child, after the title
+ * group, so that margin sits on .entry-content. The slider is the first
+ * child of Post Content and already has margin-block-start: 0.
+ * Inline padding 0 on main does not clear this. Specificity (0,2,1) beats
+ * the core :where() rule (0,0,1). Does not change gaps inside nested groups.
+ */
+main.wp-block-group.is-layout-constrained > * + * {
+	margin-block-start: 0;
+}
+
+/*
+ * Landing canvas. Owner is this body class on the page only.
+ * Constrained content uses the theme wide size. alignfull stays on
+ * core's root-padding breakout (.has-global-padding > .alignfull),
+ * so it meets the canvas edge. No 100vw, no 50vw margin, no overflow-x.
+ */
+body.skvn-full-width-canvas {
+	--wp--style--global--content-size: var(--wp--style--global--wide-size);
+}

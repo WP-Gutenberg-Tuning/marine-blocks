@@ -34,6 +34,25 @@
 	width: 100%;
 }
 
+/*
+ * Root-padding breakout. Ipsum/WaveTuning paint
+ * .has-global-padding { padding: var(--wp--style--root--padding-*) }
+ * and core pulls a direct .alignfull child back with the same variable as a
+ * negative margin. The margin:0 rules above are (0,4,0) and cancel that, so
+ * the hero stays inset by spacing-40 (32px at 1920px). This match is (0,5,0)
+ * and only the direct child of a padded container, so it beats the (0,4,0)
+ * margin reset above. Width stays auto so the negative margins widen the box.
+ * Not 100vw and not -50vw. GeneratePress .entry-content has no
+ * .has-global-padding, so the reset above still owns it.
+ */
+.has-global-padding > .wp-block-skvn-marine-slider.skvn-slider.alignfull.swiper,
+.has-global-padding > .wp-block-marine-blocks-slider.skvn-slider.alignfull.swiper {
+	margin-left: calc(var(--wp--style--root--padding-left, 0px) * -1);
+	margin-right: calc(var(--wp--style--root--padding-right, 0px) * -1);
+	max-width: none;
+	width: auto;
+}
+
 .skvn-slider {
 	--skvn-slider-arrow-size: 2.75rem;
 	--skvn-slider-arrow-glyph-size: 1rem;
@@ -325,6 +344,40 @@
 .skvn-slider__pagination--bottom-left   { justify-content: flex-start; }
 .skvn-slider__pagination--bottom-center { justify-content: center; }
 .skvn-slider__pagination--bottom-right  { justify-content: flex-end; }
+
+/*
+ * Swiper's .swiper-pagination-bullets.swiper-pagination-horizontal is (0,2,0):
+ * left:0; width:100%. The (0,1,0) center rule still applies translateX(-50%),
+ * so a full-width bar shifts left by half and the dots sit on the left edge.
+ * One of two bullets then falls outside the slider. These selectors are (0,4,0).
+ * Cluster controls keep their own relative positioning.
+ */
+.skvn-slider__controls:not(.skvn-slider__controls--cluster) .skvn-slider__pagination.swiper-pagination-horizontal.skvn-slider__pagination--bottom-left,
+.skvn-slider__controls:not(.skvn-slider__controls--cluster) .skvn-slider__pagination.swiper-pagination-horizontal.skvn-slider__pagination--bottom-center,
+.skvn-slider__controls:not(.skvn-slider__controls--cluster) .skvn-slider__pagination.swiper-pagination-horizontal.skvn-slider__pagination--bottom-right {
+	bottom: 1.25rem;
+	top: auto;
+	width: max-content;
+	max-width: calc(100% - 2.5rem);
+}
+
+.skvn-slider__controls:not(.skvn-slider__controls--cluster) .skvn-slider__pagination.swiper-pagination-horizontal.skvn-slider__pagination--bottom-left {
+	left: 1.25rem;
+	right: auto;
+	transform: none;
+}
+
+.skvn-slider__controls:not(.skvn-slider__controls--cluster) .skvn-slider__pagination.swiper-pagination-horizontal.skvn-slider__pagination--bottom-center {
+	left: 50%;
+	right: auto;
+	transform: translateX(-50%);
+}
+
+.skvn-slider__controls:not(.skvn-slider__controls--cluster) .skvn-slider__pagination.swiper-pagination-horizontal.skvn-slider__pagination--bottom-right {
+	left: auto;
+	right: 1.25rem;
+	transform: none;
+}
 
 .skvn-slider__arrows--minimal .skvn-slider__arrow {
 	background: transparent;

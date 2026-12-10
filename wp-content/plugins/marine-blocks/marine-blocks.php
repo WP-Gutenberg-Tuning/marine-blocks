@@ -21,6 +21,103 @@ if ( ! defined( 'MARINE_BLOCKS_PLUGIN_DIR' ) ) {
 	define( 'MARINE_BLOCKS_PLUGIN_DIR', __DIR__ );
 }
 
+/**
+ * Basename of the pre-1.4.0 plugin.
+ *
+ * That copy declares the same skvn_marine_blocks_* functions with no function_exists() guard.
+ *
+ * @return string
+ */
+function marine_blocks_legacy_plugin_basename() {
+	return 'skvn-marine-blocks/skvn-marine-blocks.php';
+}
+
+/**
+ * Deactivate SKVN Marine Blocks when this plugin is active.
+ *
+ * The active-plugin list for the current request is already fixed, so the legacy
+ * file can still be included once. The shared function names are declared later.
+ *
+ * @return void
+ */
+function marine_blocks_deactivate_legacy_plugin() {
+	$legacy  = marine_blocks_legacy_plugin_basename();
+	$plugins = (array) get_option( 'active_plugins', array() );
+	$network = is_multisite() ? (array) get_site_option( 'active_sitewide_plugins', array() ) : array();
+
+	if ( ! in_array( $legacy, $plugins, true ) && ! isset( $network[ $legacy ] ) ) {
+		return;
+	}
+
+	if ( ! function_exists( 'deactivate_plugins' ) ) {
+		require_once ABSPATH . 'wp-admin/includes/plugin.php';
+	}
+
+	deactivate_plugins( $legacy, true );
+	set_transient( 'marine_blocks_legacy_plugin_deactivated', 1, DAY_IN_SECONDS );
+}
+
+/**
+ * Keep the legacy plugin out of the site active list.
+ *
+ * @param mixed $plugins Plugin list being saved.
+ * @return mixed
+ */
+function marine_blocks_strip_legacy_active_plugin( $plugins ) {
+	$legacy = marine_blocks_legacy_plugin_basename();
+
+	if ( is_array( $plugins ) && in_array( $legacy, $plugins, true ) ) {
+		$plugins = array_values( array_diff( $plugins, array( $legacy ) ) );
+		set_transient( 'marine_blocks_legacy_plugin_deactivated', 1, DAY_IN_SECONDS );
+	}
+
+	return $plugins;
+}
+
+/**
+ * Keep the legacy plugin out of the network active list.
+ *
+ * @param mixed $plugins Network plugin map being saved.
+ * @return mixed
+ */
+function marine_blocks_strip_legacy_network_plugin( $plugins ) {
+	$legacy = marine_blocks_legacy_plugin_basename();
+
+	if ( is_array( $plugins ) && isset( $plugins[ $legacy ] ) ) {
+		unset( $plugins[ $legacy ] );
+		set_transient( 'marine_blocks_legacy_plugin_deactivated', 1, DAY_IN_SECONDS );
+	}
+
+	return $plugins;
+}
+
+/**
+ * Tell an admin that the legacy plugin was turned off.
+ *
+ * @return void
+ */
+function marine_blocks_legacy_plugin_deactivated_notice() {
+	if ( ! current_user_can( 'activate_plugins' ) ) {
+		return;
+	}
+
+	if ( ! get_transient( 'marine_blocks_legacy_plugin_deactivated' ) ) {
+		return;
+	}
+
+	delete_transient( 'marine_blocks_legacy_plugin_deactivated' );
+
+	echo '<div class="notice notice-warning"><p>';
+	esc_html_e( 'SKVN Marine Blocks was deactivated because Marine Blocks replaces it.', 'marine-blocks' );
+	echo '</p></div>';
+}
+
+marine_blocks_deactivate_legacy_plugin();
+add_filter( 'pre_update_option_active_plugins', 'marine_blocks_strip_legacy_active_plugin' );
+add_filter( 'pre_update_site_option_active_sitewide_plugins', 'marine_blocks_strip_legacy_network_plugin' );
+add_action( 'admin_notices', 'marine_blocks_legacy_plugin_deactivated_notice' );
+add_action( 'network_admin_notices', 'marine_blocks_legacy_plugin_deactivated_notice' );
+
 require_once __DIR__ . '/modules/footer-settings/footer-settings.php';
 require_once __DIR__ . '/modules/header-settings/header-settings.php';
 require_once __DIR__ . '/modules/seo-settings/seo-settings.php';
@@ -171,6 +268,24 @@ function marine_blocks_register_legacy_block( $slug ) {
 	}
 	if ( property_exists( $primary, 'allowed_blocks' ) && is_array( $primary->allowed_blocks ) ) {
 		$args['allowed_blocks'] = marine_blocks_legacy_block_names( $primary->allowed_blocks );
+	}
+
+	// Saved skvn-marine/* blocks render through this alias. Asset handles live on
+	// the primary type; without this copy the frontend prints the markup and
+	// never enqueues the slider CSS or view script.
+	$asset_handles = array(
+		'editor_script_handles',
+		'script_handles',
+		'view_script_handles',
+		'view_script_module_ids',
+		'editor_style_handles',
+		'style_handles',
+		'view_style_handles',
+	);
+	foreach ( $asset_handles as $handle_key ) {
+		if ( ! empty( $primary->$handle_key ) && is_array( $primary->$handle_key ) ) {
+			$args[ $handle_key ] = $primary->$handle_key;
+		}
 	}
 
 	register_block_type( $legacy_name, $args );
