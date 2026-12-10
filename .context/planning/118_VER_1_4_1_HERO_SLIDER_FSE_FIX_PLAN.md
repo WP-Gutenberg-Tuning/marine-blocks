@@ -3,7 +3,8 @@
 Đọc `.context/planning/INDEX-MARINE-BLOCKS-WAVE-TUNING.md` trước. Làm trên nhánh `feature/marine-blocks-wave-tuning`, không làm trên `main`.
 
 > Ngày: 2026-12-10. Đây là kế hoạch sửa block slider đã có. Không tạo hero mới, không tạo template theme thay slider.
-> Không sửa source trong lượt viết plan này. Chưa code.
+> Không sửa source trong lượt viết plan này.
+> Trạng thái 2026-12-10: source đã bắt đầu trên nhánh `feature/marine-blocks-wave-tuning`. Không phải chuyển milestone. Runtime chưa PASS.
 
 ## Phản biện 2026-12-10 — slider hiện có trên cả hai theme
 

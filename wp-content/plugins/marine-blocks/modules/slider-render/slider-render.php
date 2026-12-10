@@ -214,6 +214,46 @@ function marine_blocks_render_slider_inner_blocks( $block ) {
 }
 
 /**
+ * Drop the alignwide class token from a hero slider wrapper.
+ *
+ * Hero width owner is alignfull. Saved content may still store align "wide";
+ * this only edits the escaped class attribute after get_block_wrapper_attributes().
+ *
+ * @param string $wrapper_attributes Attribute string already escaped by core.
+ * @return string
+ */
+function marine_blocks_strip_slider_hero_alignwide( $wrapper_attributes ) {
+	if ( ! is_string( $wrapper_attributes ) || false === strpos( $wrapper_attributes, 'alignwide' ) ) {
+		return $wrapper_attributes;
+	}
+
+	$updated = preg_replace_callback(
+		'/class="([^"]*)"/',
+		static function ( $matches ) {
+			$classes = preg_split( '/\s+/', trim( $matches[1] ) );
+			if ( ! is_array( $classes ) ) {
+				return $matches[0];
+			}
+
+			$classes = array_values(
+				array_filter(
+					$classes,
+					static function ( $class ) {
+						return 'alignwide' !== $class && '' !== $class;
+					}
+				)
+			);
+
+			return 'class="' . implode( ' ', $classes ) . '"';
+		},
+		$wrapper_attributes,
+		1
+	);
+
+	return is_string( $updated ) ? $updated : $wrapper_attributes;
+}
+
+/**
  * Render the Slider shell and controls.
  *
  * @param array    $attributes Block attributes.
@@ -431,6 +471,11 @@ function marine_blocks_render_slider( $attributes, $content, $block ) {
 	);
 
 	$wrapper_attributes = get_block_wrapper_attributes( $wrapper_args );
+
+	if ( 'hero' === $preset ) {
+		$wrapper_attributes = marine_blocks_strip_slider_hero_alignwide( $wrapper_attributes );
+	}
+
 	$slides             = marine_blocks_render_slider_inner_blocks( $block );
 	$output             = '<div ' . $wrapper_attributes . '>';
 	$output            .= '<div class="skvn-slider__wrapper swiper-wrapper">' . $slides . '</div>';

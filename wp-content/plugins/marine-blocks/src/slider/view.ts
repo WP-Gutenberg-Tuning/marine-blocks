@@ -336,6 +336,38 @@ function setPaginationA11y(
 		} );
 }
 
+const SLIDER_HEADER_SELECTORS = [
+	'header.wp-block-template-part',
+	'#masthead',
+	'.site-header',
+] as const;
+
+function sliderHeaderIsMeasurable( element: HTMLElement ): boolean {
+	const style = window.getComputedStyle( element );
+	if ( style.display === 'none' || style.visibility === 'hidden' ) {
+		return false;
+	}
+
+	return element.getBoundingClientRect().height > 0;
+}
+
+/**
+ * First visible header, in selector priority order.
+ * A comma selector would follow DOM order instead of this order.
+ */
+function findVisibleSliderHeader(): HTMLElement | null {
+	for ( const selector of SLIDER_HEADER_SELECTORS ) {
+		const candidates = document.querySelectorAll< HTMLElement >( selector );
+		for ( const candidate of candidates ) {
+			if ( sliderHeaderIsMeasurable( candidate ) ) {
+				return candidate;
+			}
+		}
+	}
+
+	return null;
+}
+
 function initSlider( slider: SliderElement ): void {
 		if ( slider.classList.contains( 'skvn-slider--editor' ) ) {
 			return;
@@ -425,26 +457,45 @@ function initSlider( slider: SliderElement ): void {
 				return;
 			}
 
-			const header = document.querySelector< HTMLElement >(
-				'#masthead, .site-header'
-			);
+			const header = findVisibleSliderHeader();
 			const adminBar = document.querySelector< HTMLElement >(
 				'#wpadminbar'
 			);
-			const offset =
-				( header?.getBoundingClientRect().height ?? 0 ) +
-				( adminBar?.getBoundingClientRect().height ?? 0 );
+			const adminBarHeight =
+				adminBar?.getBoundingClientRect().height ?? 0;
+			const adminOffset = adminBarHeight > 0 ? adminBarHeight : 0;
+			const refreshSwiper = () => {
+				const activeSwiper = swiperInstance ?? slider.swiper;
+				if ( activeSwiper && ! activeSwiper.destroyed ) {
+					activeSwiper.updateSize();
+					activeSwiper.updateSlides();
+				}
+			};
 
+			if ( ! header ) {
+				slider.style.removeProperty( '--skvn-slider-viewport-offset' );
+				refreshSwiper();
+				return;
+			}
+
+			const headerBox = header.getBoundingClientRect();
+			const headerPosition = window.getComputedStyle( header ).position;
+			const headerInFlow =
+				headerPosition === 'static' || headerPosition === 'relative';
+
+			if ( headerBox.height <= 0 ) {
+				slider.style.removeProperty( '--skvn-slider-viewport-offset' );
+				refreshSwiper();
+				return;
+			}
+
+			const headerOffset = headerInFlow ? headerBox.height : 0;
+			const offset = headerOffset + adminOffset;
 			slider.style.setProperty(
 				'--skvn-slider-viewport-offset',
 				`${ Math.max( 0, Math.round( offset ) ) }px`
 			);
-
-			const activeSwiper = swiperInstance ?? slider.swiper;
-			if ( activeSwiper && ! activeSwiper.destroyed ) {
-				activeSwiper.updateSize();
-				activeSwiper.updateSlides();
-			}
+			refreshSwiper();
 		};
 		syncViewportHeight();
 		const publishReady = () => {
@@ -467,7 +518,32 @@ function initSlider( slider: SliderElement ): void {
 		};
 
 		if ( config.slideCount <= 1 ) {
+			if ( slider.classList.contains( 'skvn-slider--static' ) ) {
+				slider.skvnSliderCleanup?.();
+			}
+
 			slider.classList.add( 'skvn-slider--static' );
+
+			if ( config.heightPreset === 'viewport-below-header' ) {
+				const syncOnViewportChange = () => {
+					syncViewportHeight();
+				};
+				window.addEventListener( 'resize', syncOnViewportChange );
+				window.addEventListener( 'load', syncOnViewportChange );
+
+				let cleaned = false;
+				slider.skvnSliderCleanup = () => {
+					if ( cleaned ) {
+						return;
+					}
+
+					cleaned = true;
+					window.removeEventListener( 'resize', syncOnViewportChange );
+					window.removeEventListener( 'load', syncOnViewportChange );
+					delete slider.skvnSliderCleanup;
+				};
+			}
+
 			window.requestAnimationFrame( publishReady );
 			return;
 		}

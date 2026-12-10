@@ -17,6 +17,23 @@
 	width: 100%;
 }
 
+/*
+ * Hero alignfull without .entry-content (plan 118, 2026-12-10).
+ * FSE pages have no .entry-content, so the reset above does not match and
+ * alignwide's wide size would clamp the hero. Specificity is (0,3,0): it
+ * loses to GeneratePress body:not(.no-sidebar) .entry-content .alignfull
+ * (0,3,1). The .entry-content rule above stays the GP reset at (0,4,0).
+ * Width owner is this hero box against its parent. Do not use 100vw, -50vw,
+ * or overflow-x to hide a gap.
+ */
+.wp-block-skvn-marine-slider.skvn-slider--hero.alignfull,
+.wp-block-marine-blocks-slider.skvn-slider--hero.alignfull {
+	box-sizing: border-box;
+	margin: 0;
+	max-width: none;
+	width: 100%;
+}
+
 .skvn-slider {
 	--skvn-slider-arrow-size: 2.75rem;
 	--skvn-slider-arrow-glyph-size: 1rem;
