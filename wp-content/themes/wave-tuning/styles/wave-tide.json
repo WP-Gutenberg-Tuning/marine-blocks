@@ -1,0 +1,41 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Wave Tide",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"color": "#f8fafc",
+					"name": "Base",
+					"slug": "base"
+				},
+				{
+					"color": "#0f172a",
+					"name": "Contrast",
+					"slug": "contrast"
+				},
+				{
+					"color": "#0c4a6e",
+					"name": "Accent",
+					"slug": "accent-1"
+				},
+				{
+					"color": "#082f49",
+					"name": "Strong Contrast",
+					"slug": "accent-3"
+				},
+				{
+					"color": "#eaf7ff",
+					"name": "Surface",
+					"slug": "accent-5"
+				},
+				{
+					"color": "#cbd5e1",
+					"name": "Border",
+					"slug": "accent-6"
+				}
+			]
+		}
+	}
+}

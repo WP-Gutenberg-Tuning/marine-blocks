@@ -14,19 +14,29 @@ Usage: bash tools/release-artifact.sh [<semver>] [--dry-run] [--bump-only]
 
 Runs the SKVN Marine release workflow from the repo root:
   1. Bump theme/plugin/block metadata versions  (skipped when no semver)
-  2. Build deploy artifact (plugin npm build + copy theme/plugin)
-  3. Package theme and plugin zip files
+  2. Build deploy artifact (plugin npm build + copy skvn-marine and marine-blocks)
+  3. Package both theme zips and the plugin zip
   4. Sync build output to local WP runtime       (only when no semver)
 
 When called without a semver, steps 2-4 run immediately — useful for
 testing CSS/PHP changes without bumping versions.
+
+The default path writes three zips, in this order:
+  build/skvn-marine.zip
+  build/wave-tuning.zip
+  build/marine-blocks.zip
+
+skvn-marine and marine-blocks are zipped from the deploy artifact.
+wave-tuning is staged from wp-content/themes/wave-tuning by
+tools/package-theme-zip.sh (default mode: all). To package only that
+theme, run: bash tools/package-theme-zip.sh wave-tuning
 
 Options:
   --dry-run    Preview version file changes only (requires semver)
   --bump-only  Bump versions without build or zip steps (requires semver)
 
 Examples:
-  bash tools/release-artifact.sh              # build + zip + local sync
+  bash tools/release-artifact.sh              # build + all 3 zips + local sync
   bash tools/release-artifact.sh 1.3.4        # full release flow
   bash tools/release-artifact.sh 1.3.4 --dry-run
   bash tools/release-artifact.sh 1.3.4 --bump-only
@@ -113,15 +123,17 @@ echo "==> Step 2/3: Build deploy artifact"
 node tools/build-deploy-artifact.mjs
 
 echo
-echo "==> Step 3/3: Package theme and plugin zip files"
+echo "==> Step 3/3: Package both theme zips and the plugin zip"
 bash tools/package-theme-zip.sh
 bash tools/package-plugin-zip.sh
 
 echo
 echo "Artifacts ready:"
 echo "- build/skvn-marine.zip"
+echo "- build/wave-tuning.zip"
 echo "- build/marine-blocks.zip"
 echo "- build/wp-content/themes/skvn-marine/"
+echo "- build/wp-content/themes/wave-tuning/"
 echo "- build/wp-content/plugins/marine-blocks/"
 
 if [[ "$no_version" -eq 1 ]]; then
@@ -142,6 +154,9 @@ if [[ "$no_version" -eq 1 ]]; then
 	rsync -a --delete \
 		"$repo_root/build/wp-content/themes/skvn-marine/" \
 		"$wp_runtime/wp-content/themes/skvn-marine/"
+	rsync -a --delete \
+		"$repo_root/build/wp-content/themes/wave-tuning/" \
+		"$wp_runtime/wp-content/themes/wave-tuning/"
 	rsync -a --delete \
 		"$repo_root/build/wp-content/plugins/marine-blocks/" \
 		"$wp_runtime/wp-content/plugins/marine-blocks/"

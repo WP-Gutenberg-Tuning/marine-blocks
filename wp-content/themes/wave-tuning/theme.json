@@ -1,4 +1,133 @@
 {
-  "$schema": "https://schemas.wp.org/trunk/theme.json",
-  "version": 3
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"color": "#fcfcfc",
+					"name": "Base",
+					"slug": "base"
+				},
+				{
+					"color": "#000000bf",
+					"name": "Contrast",
+					"slug": "contrast"
+				},
+				{
+					"color": "#3355ff",
+					"name": "Accent",
+					"slug": "accent-1"
+				},
+				{
+					"color": "#000000",
+					"name": "Strong Contrast",
+					"slug": "accent-3"
+				},
+				{
+					"color": "#0a0a0a08",
+					"name": "Surface",
+					"slug": "accent-5"
+				},
+				{
+					"color": "#0a0a0a33",
+					"name": "Border",
+					"slug": "accent-6"
+				},
+				{
+					"color": "#082f49",
+					"name": "Blue 950",
+					"slug": "wave-tuning-blue-950"
+				},
+				{
+					"color": "#0c4a6e",
+					"name": "Blue 900",
+					"slug": "wave-tuning-blue-900"
+				},
+				{
+					"color": "#0369a1",
+					"name": "Blue 700",
+					"slug": "wave-tuning-blue-700"
+				},
+				{
+					"color": "#ddfaf4",
+					"name": "Mint 100",
+					"slug": "wave-tuning-mint-100"
+				},
+				{
+					"color": "#e9c766",
+					"name": "Gold 300",
+					"slug": "wave-tuning-gold-300"
+				},
+				{
+					"color": "#0d9488",
+					"name": "Teal 600",
+					"slug": "wave-tuning-teal-600"
+				},
+				{
+					"color": "#eaf7ff",
+					"name": "Sky 50",
+					"slug": "wave-tuning-sky-50"
+				},
+				{
+					"color": "#334155",
+					"name": "Slate 700",
+					"slug": "wave-tuning-slate-700"
+				},
+				{
+					"color": "#0f172a",
+					"name": "Slate 900",
+					"slug": "wave-tuning-slate-900"
+				},
+				{
+					"color": "#ffffff",
+					"name": "White",
+					"slug": "wave-tuning-white"
+				}
+			],
+			"gradients": [
+				{
+					"gradient": "linear-gradient(to bottom, var(--wp--preset--color--accent-5) 0%, var(--wp--preset--color--base) 100%)",
+					"name": "Vertical soft wash to base",
+					"slug": "gradient-1"
+				},
+				{
+					"gradient": "linear-gradient(to bottom, var(--wp--preset--color--accent-5) 90%, var(--wp--preset--color--base) 90%)",
+					"name": "Vertical hard wash to base",
+					"slug": "gradient-2"
+				},
+				{
+					"slug": "wave-tuning-navy-deep",
+					"name": "Wave Tuning Navy Deep",
+					"gradient": "linear-gradient(135deg, #082f49 0%, #0c4a6e 100%)"
+				},
+				{
+					"slug": "wave-tuning-ocean",
+					"name": "Wave Tuning Ocean",
+					"gradient": "linear-gradient(135deg, #0c4a6e 0%, #0d9488 100%)"
+				},
+				{
+					"slug": "wave-tuning-midnight",
+					"name": "Wave Tuning Midnight",
+					"gradient": "linear-gradient(135deg, #082f49 0%, #0f172a 100%)"
+				}
+			]
+		},
+		"layout": {
+			"contentSize": "760px",
+			"wideSize": "1280px"
+		}
+	},
+	"styles": {
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--besley)"
+				}
+			}
+		},
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--inter)"
+		}
+	}
 }

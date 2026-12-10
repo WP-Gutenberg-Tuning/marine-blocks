@@ -1,0 +1,41 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Wave Paper",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"color": "#fcfaf7",
+					"name": "Base",
+					"slug": "base"
+				},
+				{
+					"color": "#1c1a17",
+					"name": "Contrast",
+					"slug": "contrast"
+				},
+				{
+					"color": "#0c4a6e",
+					"name": "Accent",
+					"slug": "accent-1"
+				},
+				{
+					"color": "#1c1a17",
+					"name": "Strong Contrast",
+					"slug": "accent-3"
+				},
+				{
+					"color": "#f1ede6",
+					"name": "Surface",
+					"slug": "accent-5"
+				},
+				{
+					"color": "#ddd5c7",
+					"name": "Border",
+					"slug": "accent-6"
+				}
+			]
+		}
+	}
+}

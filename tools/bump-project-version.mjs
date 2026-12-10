@@ -17,7 +17,7 @@ function printUsage() {
 	console.error('');
 	console.error('Options:');
 	console.error('  --dry-run   Preview version file changes without writing');
-	console.error('  --release   After bump: build deploy artifact and create theme/plugin zip files');
+	console.error('  --release   After bump: build deploy artifact and create skvn-marine, wave-tuning, and marine-blocks zips');
 	console.error('  --package   Alias for --release');
 	console.error('');
 	console.error('Examples:');
@@ -152,7 +152,7 @@ if (release) {
 
 	try {
 		runStep('Build deploy artifact', 'node', ['tools/build-deploy-artifact.mjs']);
-		runStep('Package theme zip', 'bash', ['tools/package-theme-zip.sh']);
+		runStep('Package theme zips', 'bash', ['tools/package-theme-zip.sh']);
 		runStep('Package plugin zip', 'bash', ['tools/package-plugin-zip.sh']);
 	} catch (error) {
 		console.error(`\n${error.message}`);
@@ -161,7 +161,9 @@ if (release) {
 
 	console.log('\nRelease artifacts ready:');
 	console.log('- build/skvn-marine.zip');
+	console.log('- build/wave-tuning.zip');
 	console.log('- build/marine-blocks.zip');
 	console.log('- build/wp-content/themes/skvn-marine/');
+	console.log('- build/wp-content/themes/wave-tuning/');
 	console.log('- build/wp-content/plugins/marine-blocks/');
 }
