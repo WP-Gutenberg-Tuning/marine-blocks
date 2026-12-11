@@ -31,6 +31,7 @@ Lỗi quy trình/validation của Content Actions (review `0a53a2d`, 2026-11-05)
 | REST Update/autosave 500, message có `iconv()` | Critical error khi lưu page có chữ không ASCII (`cá`). Xóa iThemes trong wp-admin không được, plugin vẫn còn | PHP web thiếu extension `iconv`. Gỡ thư mục plugin bằng File Manager nếu cần dừng caller; hết hẳn thì bật `iconv` | [CASE-009](hosting/009_REST_SAVE_500_UNDEFINED_ICONV.md) |
 | Admin “cookie hết hạn”, REST 403 | `rest_cookie_invalid_nonce`, message `Cookie check failed`. Lâu lâu, tab admin mở lâu | Nonce `wp_rest` hết hạn hoặc lệch session. Reload trang admin | [CASE-010](hosting/010_REST_COOKIE_INVALID_NONCE.md) |
 | Step Slider nền ảnh lệch theo Content Container | Default/Contained đổi crop. Ảnh là background, phải phủ kín và giữ focal. Làm sau | Theme đổi bề rộng cột. Nền không được đọc chiều rộng đó | [CASE-011](slider/011_STEP_SLIDER_CONTENT_CONTAINER_CROP_AND_READY_HEIGHT.md) |
+| Content width đã bật, logo/menu header vẫn sát mép | Toggle Inner blocks use content width đang on. Hàng header vẫn full viewport | Alignment của group con (Full width), không phải toggle cha | [CASE-012](gutenberg/012_CONSTRAINED_LAYOUT_SKIPS_ALIGNFULL.md) |
 
 ---
 

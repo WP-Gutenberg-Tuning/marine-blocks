@@ -24,9 +24,17 @@ description: >
 
 ---
 
+## Bước 0: Cổng intake
+
+Dừng tại đây nếu chưa đủ cổng **Bug intake — trước khi phân tích** trong `AGENTS.md` (bản rút: `.cursor/rules/bug-intake.mdc`).
+
+Chưa có theme (SKVN Marine hoặc Wave Tuning), chưa có phạm vi, hoặc chưa đủ 3 tiêu chí do human trả lời: hỏi một lượt rồi dừng. Môi trường lấy từ `.local/bug-intake-env.md` không tính vào bộ 3. Không lập State A/B, không liệt kê clue, không đề xuất fix. Human nói rõ "phân tích với dữ liệu hiện có" thì được tiếp ở mức giả thuyết và ghi tiêu chí còn thiếu.
+
+Không có cả URL trang lỗi lẫn DOM/ảnh element: chưa kết luận nguyên nhân.
+
 ## Bước 1: Đọc triệu chứng đúng cách
 
-Trước khi làm bất cứ điều gì, khai thác tối đa thông tin từ mô tả lỗi.
+Sau khi qua Bước 0, khai thác tối đa thông tin từ mô tả lỗi.
 
 Mỗi câu mô tả lỗi đều chứa **ít nhất 1 clue ẩn**:
 
@@ -286,6 +294,7 @@ window.dispatchEvent(new Event('resize'))
 ## References Theo Case
 
 - WordPress/Gutenberg footer đã render nhưng layout vẫn sai, `alignfull` tràn ngang, wrapper `site-footer` lệch âm, hoặc có khoảng trắng dưới footer: đọc `references/footer-full-width-overflow.md`.
+- FSE / Wave Tuning: **Inner blocks use content width** đã bật mà logo hoặc menu header vẫn sát mép, ngoài khung content/wide: đọc `docs/debug-casebook/gutenberg/012_CONSTRAINED_LAYOUT_SKIPS_ALIGNFULL.md`. Tư vấn đổi Align của group con từ Full sang Wide. Không nói toggle hỏng.
 - SKVN Marine — full agent+human workflow (diagnose → compare options → human chọn → implement → DevTools verify → decision vs ideation docs): `docs/workflows/agent-ui-layout-collaboration-method.md`. Case: single post hero GP flex sibling + mobile island padding stack.
 
 ---
@@ -335,14 +344,16 @@ Plugin CSS 0,2,1 viết trước → deploy → hover không đổi màu
 
 Khi debug cho người khác, luôn yêu cầu đủ thông tin này:
 
+Cổng bắt buộc trước mẫu này: `AGENTS.md` → Bug intake. Theme và phạm vi là bắt buộc. Tổng ít nhất 3 câu human trả lời. Môi trường im lặng lấy từ `.local/bug-intake-env.md` và không tính vào bộ 3.
+
 ```
-1. Môi trường SAI:   [browser, device, login status, cache status]
-2. Môi trường ĐÚNG:  [browser, device, login status, cache status]  
-3. Bước tái hiện:    [step by step để reproduce]
-4. Expected:         [trông như thế nào khi đúng]
-5. Actual:           [trông như thế nào khi sai]
-6. Đã thử:           [những gì đã thử và kết quả]
-7. Screenshots:      [cả 2 states nếu có thể]
+1. Theme:            [SKVN Marine | Wave Tuning]
+2. Trang + DOM:      [URL, hoặc chưa có trang; HTML/DOM/ảnh element, hoặc chưa có]
+3. Lỗi:              [mô tả hoặc ảnh]
+4. Surface:          [Editor UI | Frontend | cả hai]
+5. Môi trường:       [câu human | DEFAULT_ENVIRONMENT trong .local/bug-intake-env.md]
+6. Phân tích delta:  [sai gì | muốn đúng thế nào]
+7. Phạm vi:          [một trang | mọi trang; desktop | tablet | mobile | tất cả]
 ```
 
 ---

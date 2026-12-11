@@ -13,6 +13,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 require_once __DIR__ . '/registry.php';
 require_once __DIR__ . '/admin-page.php';
+// Always on. The inspector toggle defaults off; this is not a Core Control flag.
+require_once __DIR__ . '/features/group-full-width-background.php';
 
 const MARINE_BLOCKS_CORE_CONTROLS_OPTION = 'skvn_core_controls';
 const MARINE_BLOCKS_HEADING_NUMBER_OPTION = 'skvn_heading_number';

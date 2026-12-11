@@ -1,0 +1,32 @@
+---
+description: Before analyzing a bug, collect theme, scope, and at least one more human-answered intake fact. Environment default lives only in .local/bug-intake-env.md.
+alwaysApply: true
+---
+
+# Bug intake — trước khi phân tích
+
+Hai theme lệch nhau: **SKVN Marine** (`skvn-marine`) và **Wave Tuning** (`wave-tuning`). Không suy theme từ file đang mở trong repo. Chưa đủ cổng thì không phân tích, không đoán nguyên nhân, không sửa source.
+
+## Cổng
+
+Human báo lỗi UI, layout, Editor UI, Frontend, hoặc bảo fix một hiện tượng nhìn thấy.
+
+Bắt buộc có tiêu chí 1 và 7. Tổng cộng ít nhất 3 tiêu chí human trả lời trong tin nhắn hoặc thread. Tiêu chí 5 lấy từ file mặc định của máy không tính vào bộ 3. Đã có thì không hỏi lại. Thiếu thì hỏi một lượt rồi dừng, không kèm giả thuyết hay hướng sửa.
+
+Human nói rõ "phân tích với dữ liệu hiện có" thì được tiếp, ghi tiêu chí còn thiếu, kết luận ở mức giả thuyết.
+
+Báo lỗi chưa đủ intake không vào `CODE_NOW`.
+
+## Tiêu chí
+
+1. **Bắt buộc — theme.** Đúng hai lựa chọn: SKVN Marine (`skvn-marine`) hoặc Wave Tuning (`wave-tuning`).
+2. **Trang và DOM.** Có URL trang đang lỗi không? Có HTML/DOM của element lỗi, hoặc ảnh DevTools, không? Không có cả URL lẫn DOM/ảnh element thì chưa kết luận nguyên nhân.
+3. **Lỗi là gì.** Mô tả cụ thể hoặc ảnh.
+4. **Surface.** Editor UI, Frontend, hoặc cả hai.
+5. **Môi trường.** Human trả lời thì dùng câu đó. Không trả lời thì đọc `.local/bug-intake-env.md`. File thiếu: hỏi một lần `onsite` hay `local`, ghi đúng file đó, không lấy mặc định từ repo. Nói một câu giá trị đang dùng.
+6. **Phân tích delta.** Sai gì. Muốn đúng thế nào. Hai câu này là đầu vào. Chỗ lệch thuộc layer nào là việc sau cổng.
+7. **Bắt buộc — phạm vi.** Một trang hay mọi trang; desktop, tablet, mobile, hay tất cả. "Mọi trang" không có URL thứ hai vẫn là lời human, chưa đủ để sửa rule global.
+
+## Sau khi đủ
+
+Đọc đúng theme đã chọn. Không áp prefix, canvas, hay quy tắc CSS của theme kia. Skill `ui-debug` chỉ chạy sau cổng này.

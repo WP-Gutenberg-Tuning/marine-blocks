@@ -330,6 +330,24 @@ unzip -l build/skvn-marine-blocks.zip | grep 'skvn-marine-blocks/modules/'
 - Agent chỉ được chạy lại sau khi human cung cấp output hoặc yêu cầu rõ ràng
   agent thử lại.
 
+### Bug intake — trước khi phân tích
+
+Hai theme lệch nhau: **SKVN Marine** (`skvn-marine`) và **Wave Tuning** (`wave-tuning`). Không suy theme từ file đang mở trong repo. Bản rút cho mọi session: `.cursor/rules/bug-intake.mdc`. Môi trường mặc định của từng máy chỉ nằm ở `.local/bug-intake-env.md` (gitignored).
+
+Human báo lỗi UI, layout, Editor UI, Frontend, hoặc bảo fix một hiện tượng nhìn thấy. Bắt buộc có tiêu chí 1 và 7. Tổng cộng ít nhất 3 tiêu chí human trả lời trong tin nhắn hoặc thread. Tiêu chí 5 lấy từ file mặc định của máy không tính vào bộ 3. Đã có thì không hỏi lại. Thiếu thì hỏi một lượt rồi dừng — không kèm giả thuyết hay hướng sửa. Chưa đủ thì không đoán nguyên nhân và không sửa source.
+
+Human nói rõ "phân tích với dữ liệu hiện có" thì được tiếp, ghi tiêu chí còn thiếu, kết luận ở mức giả thuyết.
+
+1. **Bắt buộc — theme.** Đúng hai lựa chọn: SKVN Marine (`skvn-marine`) hoặc Wave Tuning (`wave-tuning`).
+2. **Trang và DOM.** Có URL trang đang lỗi không? Có HTML/DOM của element lỗi, hoặc ảnh DevTools, không? Không có cả URL lẫn DOM/ảnh element thì chưa kết luận nguyên nhân.
+3. **Lỗi là gì.** Mô tả cụ thể hoặc ảnh.
+4. **Surface.** Editor UI, Frontend, hoặc cả hai.
+5. **Môi trường.** Human trả lời thì dùng câu đó. Không trả lời thì đọc `.local/bug-intake-env.md`. File thiếu: hỏi một lần `onsite` hay `local`, ghi đúng file đó, không lấy mặc định từ repo. Nói một câu giá trị đang dùng.
+6. **Phân tích delta.** Sai gì. Muốn đúng thế nào. Hai câu này là đầu vào. Chỗ lệch thuộc layer nào là việc sau cổng.
+7. **Bắt buộc — phạm vi.** Một trang hay mọi trang; desktop, tablet, mobile, hay tất cả. "Mọi trang" không có URL thứ hai vẫn là lời human, chưa đủ để sửa rule global.
+
+Đủ intake rồi mới đọc theme đã chọn. Không áp prefix, canvas, hay quy tắc CSS của theme kia. Skill `ui-debug` chỉ chạy sau cổng này.
+
 ### Agent response routing — Bắt buộc
 
 Sau khi load context, agent **không** mặc định viết plan dài rồi chờ approve. Chọn
@@ -348,6 +366,7 @@ một trong ba mode:
 - Human giao **audit / đọc codebase** → báo cáo compact theo domain; chỉ code khi human giao fix cụ thể hoặc milestone checklist.
 - Human giao **ghi milestone / standard / protocol** → cập nhật `.context/` hoặc `docs/standards/` ngay (`CODE_NOW` cho docs).
 - `[manual]` còn placeholder, tension HIGH, hoặc đụng `themes/generatepress/` → **DỪNG** (không thuộc ba mode trên).
+- Báo lỗi chưa đủ **Bug intake** → **DỪNG** hỏi intake, không vào `CODE_NOW`. Đủ intake và human đã chọn hướng sửa thì mới `CODE_NOW`.
 
 `CLAUDE.md` Work Plan Rule: coi là đã satisfy khi (a) human đã approve hướng trong cùng thread, hoặc (b) routing = `CODE_NOW` với chỉ thị implement rõ. Plan dài + chờ approve chỉ khi routing = `ASK_ARCHITECTURE` hoặc scope còn mơ hồ.
 
@@ -828,6 +847,8 @@ Repo này (`D:\Github\skvn-marine`) là **source repo để dev**, KHÔNG phải
 WordPress runtime root nghĩa là **thư mục cài WordPress đầy đủ để chạy/test website**, ví dụ thư mục có `wp-admin/`, `wp-includes/`, `wp-content/`, `wp-config.php`. Với người không quen technical wording, có thể hiểu đơn giản là: **thư mục chứa toàn bộ bộ cài WordPress của site local/test**.
 
 Nếu có file `.local/ENVIRONMENT.md`, agent phải đọc file đó để biết path môi trường local của máy hiện tại.
+
+Môi trường mặc định khi báo lỗi mà human không nói local/onsite: đọc `.local/bug-intake-env.md`. File này không có trong git. Thiếu file thì hỏi một lần rồi ghi, không chép mặc định vào repo.
 
 Nếu chưa có `.local/ENVIRONMENT.md` và task cần thao tác với WordPress runtime (cài/activate plugin, test theme/plugin, chạy WP-CLI trên site), agent PHẢI hỏi human cung cấp WordPress runtime root trước. Khi hỏi, nói rõ đây là **đường dẫn tới thư mục cài WordPress đầy đủ của site local/test**, không phải source repo theme/plugin. Sau khi human cung cấp path, agent PHẢI tạo `.local/ENVIRONMENT.md` và ghi lại:
 

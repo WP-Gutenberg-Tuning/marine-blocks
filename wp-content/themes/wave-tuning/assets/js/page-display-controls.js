@@ -17,41 +17,41 @@
 	var CONTROLS = [
 		{
 			key: '_skvn_hide_header',
-			label: __( 'Hide site header', 'skvn-marine' ),
+			label: __( 'Hide site header', 'wave-tuning' ),
 			help: __( 'Hide the site header on this page.', 'wave-tuning' ),
 		},
 		{
 			key: '_skvn_hide_footer',
-			label: __( 'Hide site footer', 'skvn-marine' ),
-			help: __( 'Hide the site footer on this page.', 'skvn-marine' ),
+			label: __( 'Hide site footer', 'wave-tuning' ),
+			help: __( 'Hide the site footer on this page.', 'wave-tuning' ),
 		},
 		{
 			key: '_skvn_hide_title',
-			label: __( 'Hide page title', 'skvn-marine' ),
+			label: __( 'Hide page title', 'wave-tuning' ),
 			help: __( 'Hide the page title on this page.', 'wave-tuning' ),
 		},
 		{
 			key: '_skvn_full_width_canvas',
-			label: __( 'Full width canvas', 'skvn-marine' ),
-			help: __( 'Remove the default content container and sidebar for full-bleed page content.', 'skvn-marine' ),
+			label: __( 'Full width canvas', 'wave-tuning' ),
+			help: __( 'Remove the default content container and sidebar for full-bleed page content.', 'wave-tuning' ),
 		},
 	];
 
 	var PRESET_OPTIONS = [
 		{
-			label: __( 'Default page', 'skvn-marine' ),
+			label: __( 'Default page', 'wave-tuning' ),
 			value: 'default',
 		},
 		{
-			label: __( 'SKVN Landing Canvas', 'skvn-marine' ),
+			label: __( 'SKVN Landing Canvas', 'wave-tuning' ),
 			value: 'skvn_landing_canvas',
 		},
 		{
-			label: __( 'SKVN Request Quote Page', 'skvn-marine' ),
+			label: __( 'SKVN Request Quote Page', 'wave-tuning' ),
 			value: 'skvn_request_quote_page',
 		},
 		{
-			label: __( 'Custom settings', 'skvn-marine' ),
+			label: __( 'Custom settings', 'wave-tuning' ),
 			value: 'custom',
 		},
 	];
@@ -113,7 +113,7 @@
 			PluginDocumentSettingPanel,
 			{
 				name: 'skvn-page-display',
-				title: __( 'SKVN Page Display', 'skvn-marine' ),
+				title: __( 'SKVN Page Display', 'wave-tuning' ),
 				className: 'skvn-page-display-panel',
 			},
 			createElement(
@@ -121,8 +121,8 @@
 				null,
 				createElement( SelectControl, {
 					className: 'skvn-page-display-preset',
-					label: __( 'Page preset', 'skvn-marine' ),
-					help: __( 'Apply the page setup in one step. SKVN Request Quote Page prepares the quote surface without requiring raw CSS classes.', 'skvn-marine' ),
+					label: __( 'Page preset', 'wave-tuning' ),
+					help: __( 'Apply the page setup in one step. SKVN Request Quote Page prepares the quote surface without requiring raw CSS classes.', 'wave-tuning' ),
 					value: preset,
 					options: PRESET_OPTIONS,
 					onChange: function ( value ) {
@@ -137,7 +137,7 @@
 							isDismissible: false,
 							status: 'info',
 						},
-						__( 'Page title remains editable here and is hidden on the frontend.', 'skvn-marine' )
+						__( 'Page title remains editable here and is hidden on the frontend.', 'wave-tuning' )
 					),
 				CONTROLS.map( function ( control ) {
 					return createElement( ToggleControl, {

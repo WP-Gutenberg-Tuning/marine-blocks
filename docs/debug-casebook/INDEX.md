@@ -17,6 +17,7 @@ Registry chính của các án lệ kỹ thuật trong SKVN Marine.
 | `CASE-009` | Hosting / PHP | [REST save 500 undefined iconv](hosting/009_REST_SAVE_500_UNDEFINED_ICONV.md) | `PROVEN` (host chưa bật `iconv`) | 500 trong `polyfill-mbstring` + `iconv()` + `mb_check_encoding(..., 'ASCII')` là thiếu extension PHP, không phải block có tên trong chuỗi bị kiểm |
 | `CASE-010` | Hosting / REST | [REST 403 Cookie check failed](hosting/010_REST_COOKIE_INVALID_NONCE.md) | `PROVEN` | `rest_cookie_invalid_nonce` là nonce `wp_rest` hết hiệu lực, không phải plugin trong URL và không phải cookie trình duyệt hết hạn |
 | `CASE-011` | Slider | [Content Container crop and ready height](slider/011_STEP_SLIDER_CONTENT_CONTAINER_CROP_AND_READY_HEIGHT.md) | `PROVEN` (nền ảnh làm sau) | Nền ảnh phủ kín hộp slide và tự giữ focal. Theme không được đổi crop. `is-ready` là việc chiều cao riêng |
+| `CASE-012` | Gutenberg / FSE | [Content width bật nhưng header vẫn tràn vì con là Full width](gutenberg/012_CONSTRAINED_LAYOUT_SKIPS_ALIGNFULL.md) | `PROVEN` | Inner blocks use content width bỏ qua con Full width. Con đó nhận margin âm bằng padding ngang của cha. Tư vấn đổi Align của group con sang Wide |
 
 ## Guides
 
