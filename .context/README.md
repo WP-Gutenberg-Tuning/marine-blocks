@@ -51,8 +51,9 @@ Current naming rule:
 
 - Planning files use a three-digit ordering prefix for human scanning (thứ tự tư duy).
 - The first planning file starts at `000_`.
-- Implemented or completed plans move to `.context/planning/archives/` — prefix giữ nguyên.
-- Archive index: `.context/planning/archives/README.md`.
+- Implemented or completed plans live at `.context/planning/archived/<owner>/<feature>/` — prefix giữ nguyên.
+- Archive index: `.context/planning/archived/INDEX.md`.
+- Ideation đã promote nằm ở `docs/ideations/promoted/<feature>/` — index: `docs/ideations/promoted/INDEX.md`.
 
 Active planning lives at `.context/planning/` root; see `GLOBAL.md` [manual] Planning section.
 
@@ -69,3 +70,5 @@ Unapproved structural proposals live in:
 ```
 
 Files here are for review and debate. They are not active protocol until the human approves and the relevant root files are updated.
+
+Proposal đã bị plan thay thế nằm ở `.context/proposals/archived/<owner>/<feature>/` — index: `.context/proposals/archived/INDEX.md`.
