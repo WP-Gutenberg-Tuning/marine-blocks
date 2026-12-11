@@ -27,7 +27,7 @@ Ngoài 196 file: `docs/demo-prep/` 8 markdown và `docs/tasks/` 1 file để yê
 
 `.context/planning/` đang để plan đã làm, plan đang mở, và việc Wave Tuning trên nhánh `feature/marine-blocks-wave-tuning` cùng một mặt phẳng. Đã có `.context/planning/archives/` (số nhiều, phẳng, 19 plan + `README.md`) từ đợt 2026-06-30. `GLOBAL.md` và `.context/README.md` vẫn bảo agent chuyển plan xong vào `planning/archives/`.
 
-Mục tiêu: plan đã làm nằm ở `archive/<owner>/<feature>/` (đúng hai cấp). Ideation là ngoại lệ human vừa đặt tên: cấp 1 là status (`promoted` hoặc `rejected`), cấp 2 là feature. Owner của ideation ghi trong INDEX, không thành thư mục thứ ba. Thân file không viết lại, nên `git blame` vẫn trỏ tác giả gốc với file đang tracked. Index là nội dung mới duy nhất trong thư mục đích.
+Mục tiêu: plan đã làm nằm ở `archived/<owner>/<feature>/` (đúng hai cấp). Human 2026-12-11 đổi tên thư mục đích từ `archive` thành `archived`. Thư mục cũ `planning/archives/` và `docs/ideations/archive/` (Woo) giữ nguyên tên. Ideation là ngoại lệ human vừa đặt tên: cấp 1 là status (`promoted` hoặc `rejected`), cấp 2 là feature. Owner của ideation ghi trong INDEX, không thành thư mục thứ ba. Thân file không viết lại, nên `git blame` vẫn trỏ tác giả gốc với file đang tracked. Index là nội dung mới duy nhất trong thư mục đích.
 
 Luật «loại bỏ tính năng thì không xóa doc» (human 2026-12-03) nói về **gỡ tính năng**, không nói về **đổi chỗ**. Archive trong plan này là relocation. File đã ghi `đã loại bỏ` (plan 111) được chuyển chỗ, không xóa, không viết lại thân.
 
@@ -37,9 +37,9 @@ Luật «loại bỏ tính năng thì không xóa doc» (human 2026-12-03) nói 
 
 | Thư mục | Vì sao vào | Hình thư mục | Ghi chú thực thi |
 |---|---|---|---|
-| `.context/planning/` | Plan đánh số và plan Wave Tuning. `GLOBAL.md` gọi đây là planning snapshots | `archive/<owner>/<feature>/` | 19 plan trong `archives/` (kể cả 019, 023, 025) chuyển hết vào cây mới. `archives/README.md` ở lại làm pointer ở phase 3 |
+| `.context/planning/` | Plan đánh số và plan Wave Tuning. `GLOBAL.md` gọi đây là planning snapshots | `archived/<owner>/<feature>/` | 19 plan trong `archives/` (kể cả 019, 023, 025) chuyển hết vào cây mới. `archives/README.md` ở lại làm pointer ở phase 3 |
 | `docs/ideations/` | Scratchpad ý tưởng. Index `README-claude.md` | `promoted/<feature>/` và, khi có file, `rejected/<feature>/` | Không dùng `closed/`. Không dùng `archive/` vì `docs/ideations/archive/` đã là nghiên cứu Woo Archive B2B. Hầu hết ideation bị gitignore; 4 file tracked đều ở lại |
-| `.context/proposals/` | GLOBAL: proposal không phải protocol. Draft 032 đã bị plan 1.3.8 thay | `archive/plugin/slider/` | Cả thư mục gitignored. Phase 2 là move filesystem |
+| `.context/proposals/` | GLOBAL: proposal không phải protocol. Draft 032 đã bị plan 1.3.8 thay | `archived/plugin/slider/` | Cả thư mục gitignored. Phase 2 là move filesystem |
 
 Hai hình không được «sửa lại» cho giống nhau. Planning là owner rồi feature. Ideation là status rồi feature: cấp 1 là `promoted` hoặc `rejected`, cấp 2 là feature. Human 2026-12-11 yêu cầu tên thư mục tiếng Anh; `rejected` là từ status đã có trong `docs/ideations/README-claude.md`. Agent sau không được đổi ideation về `owner/feature`.
 
@@ -57,14 +57,14 @@ Hai hình không được «sửa lại» cho giống nhau. Planning là owner r
 | `docs/ideations/icon logo/` | SVG/PNG, không phải plan markdown |
 | `docs/ideations/sliders/**` và các phiếu `step-slider-phase1/`, `step-slider-phase2/` | Không có plan đã gắn theo luật ideation mới. Để nguyên |
 
-`docs/demo-prep/` và `docs/tasks/` không tạo archive. Luật «thiếu dấu PASS thì coi là đã test» chỉ áp cho plan có source. Hai chỗ này không đạt điều kiện đó.
+`docs/demo-prep/` và `docs/tasks/` không tạo `archived/`. Luật «thiếu dấu PASS thì coi là đã test» chỉ áp cho plan có source. Hai chỗ này không đạt điều kiện đó.
 
 ## Cây đề xuất
 
 Phase 1 chỉ tạo nhánh đã có ít nhất một file trong bảng chuyển. Không tạo `rejected/` (chưa có file trên đĩa). Không tạo `quote-flow/`, `migration/`, `catalog/`, `wave-tuning/`.
 
 ```text
-.context/planning/archive/
+.context/planning/archived/
   INDEX.md
   plugin/
     slider/
@@ -105,7 +105,7 @@ docs/ideations/promoted/
   slider/
   step-slider/
 
-.context/proposals/archive/
+.context/proposals/archived/
   INDEX.md
   plugin/
     slider/
@@ -132,10 +132,10 @@ Agent áp theo thứ tự, dừng ở luật đầu tiên khớp. Đọc tên fi
 - Block, Inspector, slider, collection, button hover, core control → `plugin`.
 - Typography theme, post hero, blog sidebar, loading screen, trang product ở theme → `theme`.
 - Category Grid → `plugin/category` dù đọc term Woo.
-- `059` và `060` → `woocommerce/archive` (chủ đề là trang archive shop).
+- `059` và `060` → `woocommerce/archive` (feature trang shop archive, không phải thư mục đích `archived/`).
 - `025` gồm post, product và archive. Một feature phải thắng: `theme/post`, vì human cho phép `post` khi tiêu đề là cải thiện trang Post / Product / Archive.
 - `019` là umbrella slider + carousel + showcase. Một feature: `plugin/slider`, vì file nói không tạo họ block Slider thứ hai.
-- Không tách một file thành hai nơi. Không thêm cấp thư mục thứ ba dưới `archive/`.
+- Không tách một file thành hai nơi. Không thêm cấp thư mục thứ ba dưới `archived/`.
 
 Token cụ thể hơn thắng: `step-slider` / `step-slide` thắng `slider`; `carousel` thắng `collection`; `category` thắng `woocommerce`; hover nút core thắng `core-control` (`button-hover`). Hover marker cascade (`089`, `090`) là `plugin/hover-marker`, không nhét vào `button-hover`.
 
@@ -143,7 +143,7 @@ INDEX của file đã chuyển ghi phần còn sống nếu có. `033` không c�
 
 ## Mẫu INDEX.md
 
-`planning/archive/INDEX.md` và `docs/ideations/promoted/INDEX.md` là file mới. Không tóm tắt lại thân. Khi có file `rejected`, thêm `docs/ideations/rejected/INDEX.md`. Đợt này chưa tạo `rejected/` vì không có file.
+`planning/archived/INDEX.md` và `docs/ideations/promoted/INDEX.md` là file mới. Không tóm tắt lại thân. Khi có file `rejected`, thêm `docs/ideations/rejected/INDEX.md`. Đợt này chưa tạo `rejected/` vì không có file.
 
 | Cột | Nội dung |
 |---|---|
@@ -160,14 +160,14 @@ Ví dụ:
 
 | File | Old path | New path | Quyết định | Status | Milestone | Blame |
 |---|---|---|---|---|---|---|
-| `049_VER_1_3_20_PRODUCT_CATEGORY_GRID_EXECUTION_PLAN.md` | `.context/planning/049_...` | `.context/planning/archive/plugin/category/049_...` | Category Grid đã có source; carry CG/DS và evidence onsite vẫn ghi trong MILESTONES | DONE_WITH_CARRY_OVER | V1 / 1.3.20 | Thân không sửa. git mv giữ history. |
-| `023_VERSION_1_3_4_CORE_CONTROL_PLANNING.md` | `.context/planning/archives/023_...` | `.context/planning/archive/plugin/core-control/023_...` | Banner archive nói hover đã có decision; Copy/Paste chưa ship. MILESTONES vẫn 1.3.4 PENDING | PENDING | V1 / 1.3.4 | Thân không sửa. git mv giữ history. |
+| `049_VER_1_3_20_PRODUCT_CATEGORY_GRID_EXECUTION_PLAN.md` | `.context/planning/049_...` | `.context/planning/archived/plugin/category/049_...` | Category Grid đã có source; carry CG/DS và evidence onsite vẫn ghi trong MILESTONES | DONE_WITH_CARRY_OVER | V1 / 1.3.20 | Thân không sửa. git mv giữ history. |
+| `023_VERSION_1_3_4_CORE_CONTROL_PLANNING.md` | `.context/planning/archives/023_...` | `.context/planning/archived/plugin/core-control/023_...` | Banner archive nói hover đã có decision; Copy/Paste chưa ship. MILESTONES vẫn 1.3.4 PENDING | PENDING | V1 / 1.3.4 | Thân không sửa. git mv giữ history. |
 
 Phase 2 dùng `git mv` cho file tracked. Cấm copy rồi xóa. Cấm sửa byte trong file vừa chuyển.
 
 ## Bảng di chuyển — planning (71)
 
-Old path của nhóm A và E là `.context/planning/archives/<file>`. Các nhóm khác là `.context/planning/<file>`. New path là `.context/planning/archive/` cộng cột đích.
+Old path của nhóm A và E là `.context/planning/archives/<file>`. Các nhóm khác là `.context/planning/<file>`. New path là `.context/planning/archived/` cộng cột đích.
 
 ### A. Đã nằm `archives/`, README coi là xong (16)
 
@@ -285,7 +285,7 @@ Các phiếu `step-slider-phase1/` và `step-slider-phase2/` có chữ «Đã lo
 
 | File | Đích | Status |
 |---|---|---|
-| `032_SLIDER_PARALLAX_1_3_6_PROPOSAL.md` | `.context/proposals/archive/plugin/slider/` | superseded |
+| `032_SLIDER_PARALLAX_1_3_6_PROPOSAL.md` | `.context/proposals/archived/plugin/slider/` | superseded |
 
 Draft trước plan `032`. Milestone 1.3.8 DONE. Không có git history.
 
@@ -366,7 +366,7 @@ Phase 3 mới sửa link. Đợt này không sửa.
 | `.context/MILESTONES.md` | Carry register trỏ `049`, `055`, `057`, `059`, `060`, `066` (ở lại), `076`, `078`, `089` |
 | `.context/GLOBAL.md` khoảng dòng 57 và danh sách plan trong `[manual]` | Đang dạy đưa plan xong vào `planning/archives/` |
 | `.context/README.md` mục Planning | Cùng luật `archives/` |
-| `.context/planning/archives/README.md` | Sau phase 2 mọi path plan trong bảng này chết. Phase 3 đổi file index này thành đoạn trỏ `archive/INDEX.md`. Không sửa plan đã chuyển |
+| `.context/planning/archives/README.md` | Sau phase 2 mọi path plan trong bảng này chết. Phase 3 đổi file index này thành đoạn trỏ `archived/INDEX.md`. Không sửa plan đã chuyển |
 | `.context/modules/` | Chưa mở từng file. Phase 3 grep `planning/` trong ba module |
 | `docs/decisions/README.md` | Trỏ `047` (không gãy). Decision khác có thể trỏ plan sắp chuyển |
 | Link trong plan còn sống | Sửa ở file còn sống. Không sửa thân file đã chuyển. `074` ở lại nhưng trỏ `075` sắp chuyển |
@@ -384,7 +384,7 @@ Năm câu đã chốt. Không đợi thêm để chuyển 78 file. Năm file Ste
 
 **Phase 2.** `git mv` file planning tracked. Move filesystem cho 6 ideation và 1 proposal. Không sửa byte file vừa chuyển. Không đụng `018`, `079`, `081`, `082`, `083`. Cập nhật INDEX thành `Đã chuyển`. `planning/archives/` sau bước này chỉ còn `README.md`.
 
-**Phase 3.** Sửa path ở mục Rủi ro, kèm ghi chú ngắn trên link trong file còn sống. `archives/README.md` thành pointer tới `archive/INDEX.md`. Một câu trong `GLOBAL.md` và `.context/README.md`: plan đã làm nằm ở `planning/archive/<owner>/<feature>/`. Ideation đã promote nằm ở `docs/ideations/promoted/<feature>/`. Không viết lại thân file đã chuyển. Không đụng luật SemVer của tên file planning.
+**Phase 3.** Sửa path ở mục Rủi ro, kèm ghi chú ngắn trên link trong file còn sống. `archives/README.md` thành pointer tới `archived/INDEX.md`. Một câu trong `GLOBAL.md` và `.context/README.md`: plan đã làm nằm ở `planning/archived/<owner>/<feature>/`. Ideation đã promote nằm ở `docs/ideations/promoted/<feature>/`. Không viết lại thân file đã chuyển. Không đụng luật SemVer của tên file planning.
 
 Khi một tính năng bị loại bỏ sau này: vẫn không xóa doc. Thêm `đã loại bỏ` và ngày vào H1, rồi `git mv` với status `rejected` (plan) hoặc vào `rejected/<feature>/` (ideation).
 
