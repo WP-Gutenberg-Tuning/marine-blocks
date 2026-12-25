@@ -2,8 +2,8 @@
 
 **Date:** 2026-11-25  
 **Status:** IN PROGRESS — P1 plugin source done; **P1b theme hero shim** (customizer specificity) for prod w/ legacy plugin; evidence `docs/testing/typography-vipafood-home-font-scope-investigation.md`  
-**Supersedes / extends:** [091](091_HEADING_FONT_SCOPE_H1_H3_REPAIR_PLAN.md) (theme-only slice — đã commit `4d93e93`, chưa đủ end-to-end)  
-**Contracts:** `docs/decisions/typography-scope-and-font-loading.md` §6, [044](044_HERO_SLIDER_CONTRAST_AND_FLICKER_REPAIR_PLAN.md) §4 (theme owns typography tokens)  
+**Supersedes / extends:** [091](archived/theme/typography/091_HEADING_FONT_SCOPE_H1_H3_REPAIR_PLAN.md) (theme-only slice — đã commit `4d93e93`, chưa đủ end-to-end)  
+**Contracts:** `docs/decisions/typography-scope-and-font-loading.md` §6, [044](archived/plugin/slider/044_HERO_SLIDER_CONTRAST_AND_FLICKER_REPAIR_PLAN.md) §4 (theme owns typography tokens)  
 **Related tension:** `TENSIONS_OPEN` Slider Inter / 4D defer 1.4.x; PCA-08 convention audit
 
 ---
@@ -255,7 +255,7 @@ Chỉ khi E0-2 = B1 xác nhận.
 Cập nhật:
 
 - `docs/testing/typography-scope-isolation-1.3.6.md` — thêm SL-FONT-01.
-- Pointer từ [091](091_HEADING_FONT_SCOPE_H1_H3_REPAIR_PLAN.md) → 094 “full repair”.
+- Pointer từ [091](archived/theme/typography/091_HEADING_FONT_SCOPE_H1_H3_REPAIR_PLAN.md) → 094 “full repair”.
 
 ---
 
