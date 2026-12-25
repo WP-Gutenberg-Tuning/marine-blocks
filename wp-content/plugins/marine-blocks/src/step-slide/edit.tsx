@@ -35,6 +35,7 @@ import {
 import {
 	normalizeFillMode,
 	resolveCustomFillBackground,
+	shouldApplyFillTransparent,
 	type SlideFillAttributes,
 } from '../slide/fill';
 import {
@@ -324,7 +325,9 @@ export function Edit( { attributes, clientId, context, setAttributes }: StepSlid
 	const blockProps = useBlockProps( {
 		className: `skvn-step-slide skvn-step-slide--editor${
 			hasImage ? ' skvn-step-slide--has-background' : ''
-		}${ fillMode === 'transparent' && ! hasImage ? ' skvn-step-slide--fill-transparent' : '' }`,
+		}${ shouldApplyFillTransparent( fillMode, hasImage )
+			? ' skvn-step-slide--fill-transparent'
+			: '' }`,
 		style: {
 			...( slideBackground || {} ),
 			...( isInactiveInEditor ? { display: 'none' } : {} ),

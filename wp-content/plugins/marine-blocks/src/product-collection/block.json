@@ -3,10 +3,10 @@
   "apiVersion": 3,
   "name": "marine-blocks/product-collection",
   "version": "1.4.0",
-  "title": "SKVN Product Collection",
-  "category": "skvn-marine",
+  "title": "Product Collection",
+  "category": "marine-collection",
   "icon": "products",
-  "description": "Dynamic SKVN product grid or carousel collection.",
+  "description": "Dynamic Marine Blocks product grid or carousel collection.",
   "textdomain": "marine-blocks",
   "attributes": {
     "layout": {

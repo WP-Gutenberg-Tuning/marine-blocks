@@ -6,7 +6,8 @@
  * Per-product override: post meta `_skvn_pdp_related` with an `override` key.
  * The owner switch `useCustomRelatedCard` gates all custom related rendering;
  * everything else renders native WooCommerce output.
- * Keep in sync with the theme copy in `inc/pdp-related.php`.
+ * Woo related-loop hooks live in `pdp-related-hook.php` (plan 121, Decision B);
+ * the theme keeps a fallback copy only.
  *
  * @package marine-blocks
  */
@@ -39,6 +40,9 @@ add_action( 'admin_post_marine_blocks_pdp_related_copy', 'marine_blocks_pdp_rela
 add_action( 'wp_ajax_marine_blocks_pdp_related_promote', 'marine_blocks_pdp_related_promote_ajax' );
 add_action( 'wp_ajax_marine_blocks_pdp_related_copy_pages', 'marine_blocks_pdp_related_copy_pages_ajax' );
 add_action( 'enqueue_block_editor_assets', 'marine_blocks_pdp_related_editor_bootstrap', 20 );
+
+require_once __DIR__ . '/pdp-related-hook.php';
+marine_blocks_pdp_related_register_hooks();
 
 /**
  * Collection CTA palette slugs (empty = inherit card CSS).

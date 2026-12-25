@@ -4,6 +4,8 @@ export type SlideFillAttributes = {
 	backgroundFillMode?: BackgroundFillMode | string;
 	backgroundFillColor?: string;
 	backgroundFillGradient?: string;
+	backgroundImageId?: number;
+	backgroundImageUrl?: string;
 };
 
 export function normalizeFillMode(
@@ -55,6 +57,24 @@ export function resolveCustomFillBackground(
 	);
 }
 
+export function hasSlideBackgroundImage(
+	attrs: SlideFillAttributes
+): boolean {
+	return Boolean( attrs.backgroundImageId || attrs.backgroundImageUrl );
+}
+
+/**
+ * `transparent` only suppresses the preset fill when there is no background
+ * image. With an image the preset gradient stays under the media until it
+ * decodes (3α contract, mirrors step-slide PHP).
+ */
+export function shouldApplyFillTransparent(
+	mode?: string,
+	hasImage?: boolean
+): boolean {
+	return normalizeFillMode( mode ) === 'transparent' && ! hasImage;
+}
+
 export function getSlideFillClassSuffix(
 	attrs: SlideFillAttributes,
 	preset: string
@@ -65,7 +85,7 @@ export function getSlideFillClassSuffix(
 
 	const mode = normalizeFillMode( attrs.backgroundFillMode );
 
-	if ( mode === 'transparent' ) {
+	if ( shouldApplyFillTransparent( mode, hasSlideBackgroundImage( attrs ) ) ) {
 		return ' skvn-slide--fill-transparent';
 	}
 

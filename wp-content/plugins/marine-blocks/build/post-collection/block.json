@@ -3,10 +3,10 @@
   "apiVersion": 3,
   "name": "marine-blocks/post-collection",
   "version": "1.4.0",
-  "title": "SKVN Post Collection",
-  "category": "skvn-marine",
+  "title": "Post Collection",
+  "category": "marine-collection",
   "icon": "welcome-write-blog",
-  "description": "Dynamic SKVN post grid or carousel collection.",
+  "description": "Dynamic Marine Blocks post grid or carousel collection.",
   "textdomain": "marine-blocks",
   "attributes": {
     "layout": {

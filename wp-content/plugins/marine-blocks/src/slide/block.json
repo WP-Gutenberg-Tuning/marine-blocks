@@ -3,10 +3,10 @@
   "apiVersion": 3,
   "name": "marine-blocks/slide",
   "version": "1.4.0",
-  "title": "SKVN Slide",
-  "category": "skvn-marine",
+  "title": "Slide",
+  "category": "marine-slider",
   "icon": "slides",
-  "description": "Single slide for the SKVN slider block.",
+  "description": "Single slide for the Marine Blocks slider block.",
   "parent": [
     "marine-blocks/slider"
   ],

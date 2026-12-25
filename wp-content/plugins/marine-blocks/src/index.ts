@@ -90,24 +90,7 @@ function registerMarineBlock( name: string, settings: BlockConfiguration ): void
 	registerBlockType( legacyName, legacySettings );
 }
 
-registerMarineBlock( spacerMetadata.name, {
-	...spacerMetadata,
-	edit: SpacerEdit,
-	save: spacerSave,
-} );
-
-registerMarineBlock( accordionMetadata.name, {
-	...accordionMetadata,
-	edit: AccordionEdit,
-	save: accordionSave,
-} );
-
-registerMarineBlock( slideMetadata.name, {
-	...slideMetadata,
-	edit: SlideEdit,
-	save: slideSave,
-} );
-
+// Inserter order follows this registration order (plan 119 §7.2). Hidden children register last.
 registerMarineBlock( sliderMetadata.name, {
 	...sliderMetadata,
 	deprecated: sliderDeprecated,
@@ -116,29 +99,10 @@ registerMarineBlock( sliderMetadata.name, {
 } );
 registerSliderVariations();
 
-registerMarineBlock( stepSlideMetadata.name, {
-	...stepSlideMetadata,
-	deprecated: stepSlideDeprecated,
-	edit: StepSlideEdit,
-	save: stepSlideSave,
-} );
-
 registerMarineBlock( stepSliderMetadata.name, {
 	...stepSliderMetadata,
 	edit: StepSliderEdit,
 	save: stepSliderSave,
-} );
-
-registerMarineBlock( cardGridMetadata.name, {
-	...cardGridMetadata,
-	edit: CardGridEdit,
-	save: cardGridSave,
-} );
-
-registerMarineBlock( cardMetadata.name, {
-	...cardMetadata,
-	edit: CardEdit,
-	save: cardSave,
 } );
 
 registerMarineBlock( featureShowcaseMetadata.name, {
@@ -147,13 +111,6 @@ registerMarineBlock( featureShowcaseMetadata.name, {
 	edit: FeatureShowcaseEdit,
 	save: featureShowcaseSave,
 } );
-
-registerMarineBlock( postCollectionMetadata.name, {
-	...postCollectionMetadata,
-	edit: PostCollectionEdit,
-	save: postCollectionSave,
-} );
-registerPostCollectionVariations();
 
 registerMarineBlock( productCollectionMetadata.name, {
 	...productCollectionMetadata,
@@ -167,4 +124,48 @@ registerMarineBlock( productCategoryGridMetadata.name, {
 	edit: ProductCategoryGridEdit,
 	// Dynamic block: the front end is rendered by PHP, so nothing is stored.
 	save: () => null,
+} );
+
+registerMarineBlock( postCollectionMetadata.name, {
+	...postCollectionMetadata,
+	edit: PostCollectionEdit,
+	save: postCollectionSave,
+} );
+registerPostCollectionVariations();
+
+registerMarineBlock( cardGridMetadata.name, {
+	...cardGridMetadata,
+	edit: CardGridEdit,
+	save: cardGridSave,
+} );
+
+registerMarineBlock( accordionMetadata.name, {
+	...accordionMetadata,
+	edit: AccordionEdit,
+	save: accordionSave,
+} );
+
+registerMarineBlock( spacerMetadata.name, {
+	...spacerMetadata,
+	edit: SpacerEdit,
+	save: spacerSave,
+} );
+
+registerMarineBlock( cardMetadata.name, {
+	...cardMetadata,
+	edit: CardEdit,
+	save: cardSave,
+} );
+
+registerMarineBlock( slideMetadata.name, {
+	...slideMetadata,
+	edit: SlideEdit,
+	save: slideSave,
+} );
+
+registerMarineBlock( stepSlideMetadata.name, {
+	...stepSlideMetadata,
+	deprecated: stepSlideDeprecated,
+	edit: StepSlideEdit,
+	save: stepSlideSave,
 } );

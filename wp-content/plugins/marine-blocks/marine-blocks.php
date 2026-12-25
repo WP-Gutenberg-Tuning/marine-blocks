@@ -151,14 +151,17 @@ function marine_blocks_enqueue_editor_script() {
 }
 
 /**
- * Register the shared SKVN Marine block inserter category.
+ * Register Marine inserter categories at the front of the inserter.
+ *
+ * Order is Marine Slider, Marine Collection, Marine Layout. No empty
+ * Marine Blocks / skvn-marine category. Icons stay deferred (plan 056).
  *
  * @param array $categories Existing block categories.
  * @return array
  */
 function marine_blocks_register_category( $categories ) {
 	foreach ( $categories as $category ) {
-		if ( isset( $category['slug'] ) && 'skvn-marine' === $category['slug'] ) {
+		if ( isset( $category['slug'] ) && 'marine-slider' === $category['slug'] ) {
 			return $categories;
 		}
 	}
@@ -166,9 +169,16 @@ function marine_blocks_register_category( $categories ) {
 	array_unshift(
 		$categories,
 		array(
-			'slug'  => 'skvn-marine',
-			'title' => __( 'Marine Blocks', 'marine-blocks' ),
-			'icon'  => 'admin-site-alt3',
+			'slug'  => 'marine-slider',
+			'title' => __( 'Marine Slider', 'marine-blocks' ),
+		),
+		array(
+			'slug'  => 'marine-collection',
+			'title' => __( 'Marine Collection', 'marine-blocks' ),
+		),
+		array(
+			'slug'  => 'marine-layout',
+			'title' => __( 'Marine Layout', 'marine-blocks' ),
 		)
 	);
 

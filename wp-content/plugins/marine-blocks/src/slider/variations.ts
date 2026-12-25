@@ -96,12 +96,12 @@ const cardSlide = (
 export function registerSliderVariations() {
 	registerBlockVariation( 'marine-blocks/slider', {
 		name: 'skvn-hero-slider',
-		title: __( 'SKVN Hero Slider', 'marine-blocks' ),
+		title: __( 'Hero Slider', 'marine-blocks' ),
 		description: __(
 			'Campaign hero with two editable slides, primary calls to action, and fade transition.',
 			'marine-blocks'
 		),
-		category: 'skvn-marine',
+		category: 'marine-slider',
 		icon: 'cover-image',
 		scope: [ 'inserter' ],
 		isDefault: true,
@@ -142,12 +142,12 @@ export function registerSliderVariations() {
 
 	registerBlockVariation( 'marine-blocks/slider', {
 		name: 'skvn-product-showcase',
-		title: __( 'SKVN Product Showcase', 'marine-blocks' ),
+		title: __( 'Split Slider', 'marine-blocks' ),
 		description: __(
 			'Flow-based image and content split for products, services, or capabilities.',
 			'marine-blocks'
 		),
-		category: 'skvn-marine',
+		category: 'marine-slider',
 		icon: 'columns',
 		scope: [ 'inserter' ],
 		attributes: {
@@ -186,12 +186,12 @@ export function registerSliderVariations() {
 
 	registerBlockVariation( 'marine-blocks/slider', {
 		name: 'skvn-card-carousel',
-		title: __( 'SKVN Card Carousel', 'marine-blocks' ),
+		title: __( 'Card Carousel', 'marine-blocks' ),
 		description: __(
 			'Responsive carousel showing three cards on desktop, two on tablet, and one on mobile.',
 			'marine-blocks'
 		),
-		category: 'skvn-marine',
+		category: 'marine-slider',
 		icon: 'grid-view',
 		scope: [ 'inserter' ],
 		attributes: {

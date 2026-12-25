@@ -7,6 +7,7 @@ import {
 import {
 	normalizeFillMode,
 	resolveCustomFillBackground,
+	shouldApplyFillTransparent,
 	type SlideFillAttributes,
 } from '../slide/fill';
 import { resolveStepSlideOverlay } from './overlay-preset';
@@ -66,7 +67,7 @@ export function save( { attributes }: StepSlideSaveProps ) {
 		className: `skvn-step-slide swiper-slide${
 			hasImage ? ' skvn-step-slide--has-background' : ''
 		}${
-			fillMode === 'transparent' && ! hasImage
+			shouldApplyFillTransparent( fillMode, hasImage )
 				? ' skvn-step-slide--fill-transparent'
 				: ''
 		}`,

@@ -3,10 +3,13 @@
   "apiVersion": 3,
   "name": "marine-blocks/card",
   "version": "1.4.0",
-  "title": "SKVN Card",
-  "category": "skvn-marine",
+  "title": "Card",
+  "category": "marine-layout",
   "icon": "index-card",
-  "description": "Governed editable card for SKVN layout grids.",
+  "description": "Governed editable card for Marine Blocks layout grids.",
+  "parent": [
+    "marine-blocks/card-grid"
+  ],
   "textdomain": "marine-blocks",
   "attributes": {
     "variant": {

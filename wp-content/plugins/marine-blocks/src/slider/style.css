@@ -668,6 +668,30 @@
 	width: 100%;
 }
 
+/*
+ * Contained text column (plan 120). The slide stays full-bleed. The text box
+ * is the theme wide size. Padding on .skvn-slide would stack with this inset,
+ * so the contained rule clears it. Specificity (0,3,0) beats the hero slide
+ * padding and the 72rem content cap, both (0,2,0).
+ */
+.skvn-slider--hero.is-text-contained .skvn-slide {
+	padding-inline: 0;
+}
+
+.skvn-slider--hero.is-text-contained .skvn-slide__content {
+	box-sizing: border-box;
+	margin-inline: auto;
+	max-width: min(100%, var(--wp--style--global--wide-size, 1200px));
+	padding-inline: var(--skvn-text-column-inset, 1rem);
+	width: min(100%, var(--wp--style--global--wide-size, 1200px));
+}
+
+@media (min-width: 768px) {
+	.skvn-slider--hero.is-text-contained .skvn-slide__content {
+		padding-inline: var(--skvn-text-column-inset, 1.5rem);
+	}
+}
+
 /* Default: all hero content flush-left to the same edge. Center/right are opt-in
    via per-block alignment so heading, text and buttons never stagger. */
 .skvn-slider--hero .skvn-slide__content > * {

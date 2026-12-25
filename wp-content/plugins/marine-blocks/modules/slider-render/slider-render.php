@@ -10,6 +10,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * Normalize the hero text-column setting.
+ *
+ * Only the exact string "contained" is accepted. Missing, empty, and any
+ * other value stay full screen and must not add a class. Same rule as
+ * marine_blocks_normalize_step_text_column. Kept local so slider render
+ * does not depend on the step-slider module.
+ *
+ * @param mixed $value Raw attribute.
+ * @return string fullscreen|contained
+ */
+function marine_blocks_normalize_slider_text_column( $value ) {
+	return ( is_string( $value ) && 'contained' === $value ) ? 'contained' : 'fullscreen';
+}
+
+/**
  * Return an approved Slider preset.
  *
  * @param mixed $value Raw preset value.
@@ -464,6 +479,13 @@ function marine_blocks_render_slider( $attributes, $content, $block ) {
 		$class_name .= ' skvn-slider--pagination-' . $pagination_style;
 	}
 
+	if (
+		'hero' === $preset &&
+		'contained' === marine_blocks_normalize_slider_text_column( $attributes['textColumn'] ?? '' )
+	) {
+		$class_name .= ' is-text-contained';
+	}
+
 	$wrapper_args = array(
 		'class'            => $class_name,
 		'data-skvn-slider' => wp_json_encode( $config ),
@@ -533,6 +555,21 @@ function marine_blocks_normalize_slide_fill_mode( $value ) {
 	}
 
 	return 'default';
+}
+
+/**
+ * Whether the transparent fill mode suppresses the preset fill layer.
+ *
+ * 3α contract (plan 121): transparent only removes the fill when the slide
+ * has no background image. With an image the preset gradient stays under the
+ * media until it decodes, so the hero never paints page-background white.
+ *
+ * @param string $mode      Normalized fill mode.
+ * @param bool   $has_image Whether the slide renders a background image.
+ * @return bool
+ */
+function marine_blocks_should_apply_fill_transparent( $mode, $has_image ) {
+	return 'transparent' === $mode && ! $has_image;
 }
 
 /**
@@ -668,7 +705,7 @@ function marine_blocks_render_slide( $attributes, $content, $block ) {
 	if ( 'hero' === $preset ) {
 		$fill_mode = marine_blocks_normalize_slide_fill_mode( $attributes['backgroundFillMode'] ?? '' );
 
-		if ( 'transparent' === $fill_mode ) {
+		if ( marine_blocks_should_apply_fill_transparent( $fill_mode, $has_image ) ) {
 			$class_name .= ' skvn-slide--fill-transparent';
 		} elseif ( 'custom' === $fill_mode ) {
 			$fill_background = marine_blocks_resolve_slide_fill_background( $attributes );

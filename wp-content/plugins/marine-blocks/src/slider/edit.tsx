@@ -35,6 +35,11 @@ const SLIDER_CONTENT_MOTION_OPTIONS = [
 	{ label: __('Fade', 'marine-blocks'), value: 'fade' },
 ] as const;
 
+const SLIDER_TEXT_COLUMN_OPTIONS = [
+	{ label: __('Full screen', 'marine-blocks'), value: 'fullscreen' },
+	{ label: __('Contained', 'marine-blocks'), value: 'contained' },
+] as const;
+
 const SLIDER_HEIGHT_PRESET_OPTIONS = [
 	{ label: __('Default', 'marine-blocks'), value: 'default' },
 	{ label: __('Content height', 'marine-blocks'), value: 'content' },
@@ -79,6 +84,7 @@ export type SliderAttributes = {
 	transitionStyle: '' | 'directional-wipe' | 'fade' | 'zoom-out';
 	transitionDuration: number;
 	contentMotion: 'off' | 'stagger' | 'fade';
+	textColumn: 'fullscreen' | 'contained';
 	heightPreset:
 		| 'default'
 		| 'content'
@@ -348,6 +354,29 @@ export function Edit({ attributes, clientId, setAttributes }: SliderEditProps) {
 							'default'
 						)}
 					/>
+					{attributes.preset === 'hero' && (
+						<SelectControl
+							help={__(
+								'Places the heading, text, and button in the page column. The image still covers the whole slide.',
+								'marine-blocks'
+							)}
+							label={__('Text column', 'marine-blocks')}
+							onChange={(textColumn) =>
+								setAttributes({
+									textColumn:
+										textColumn === 'contained'
+											? 'contained'
+											: 'fullscreen',
+								})
+							}
+							options={[...SLIDER_TEXT_COLUMN_OPTIONS]}
+							value={selectControlValue(
+								attributes.textColumn,
+								SLIDER_TEXT_COLUMN_OPTIONS,
+								'fullscreen'
+							)}
+						/>
+					)}
 					{!hasGovernedSlidesPerView && (
 						<RangeControl
 							label={__('Slides per view', 'marine-blocks')}

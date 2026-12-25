@@ -3,10 +3,10 @@
   "apiVersion": 3,
   "name": "marine-blocks/accordion",
   "version": "1.4.0",
-  "title": "SKVN Accordion",
-  "category": "skvn-marine",
+  "title": "Accordion",
+  "category": "marine-layout",
   "icon": "menu",
-  "description": "Accessible accordion skeleton for SKVN Marine content.",
+  "description": "Accessible accordion skeleton for Marine Blocks content.",
   "textdomain": "marine-blocks",
   "attributes": {
     "heading": {

@@ -4,7 +4,7 @@
   "name": "marine-blocks/step-slider",
   "version": "1.4.0",
   "title": "Step Slider",
-  "category": "skvn-marine",
+  "category": "marine-slider",
   "icon": "images-alt2",
   "description": "Fullscreen step slider with manual navigation, fade, wipe, and text animation.",
   "textdomain": "marine-blocks",

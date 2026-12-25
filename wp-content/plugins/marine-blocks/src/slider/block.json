@@ -3,8 +3,8 @@
   "apiVersion": 3,
   "name": "marine-blocks/slider",
   "version": "1.4.0",
-  "title": "SKVN Slider",
-  "category": "skvn-marine",
+  "title": "Slider",
+  "category": "marine-slider",
   "icon": "images-alt2",
   "description": "Slider with native slide editing, a slide list and static navigation previews.",
   "textdomain": "marine-blocks",
@@ -65,6 +65,14 @@
         "fade"
       ],
       "default": "off"
+    },
+    "textColumn": {
+      "type": "string",
+      "enum": [
+        "fullscreen",
+        "contained"
+      ],
+      "default": "fullscreen"
     },
     "heightPreset": {
       "type": "string",

@@ -4,7 +4,7 @@
   "name": "marine-blocks/responsive-spacer",
   "version": "1.4.0",
   "title": "Responsive Spacer",
-  "category": "skvn-marine",
+  "category": "marine-layout",
   "icon": "image-flip-vertical",
   "description": "Add vertical spacing with separate desktop, tablet, and mobile values.",
   "textdomain": "marine-blocks",

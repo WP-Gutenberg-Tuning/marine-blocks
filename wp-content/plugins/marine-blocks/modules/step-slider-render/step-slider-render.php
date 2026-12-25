@@ -588,7 +588,7 @@ function marine_blocks_render_step_slide( $attributes, $content, $block ) {
 		$pos_x   = number_format( $focal['x'] * 100, 2, '.', '' ) . '%';
 		$pos_y   = number_format( $focal['y'] * 100, 2, '.', '' ) . '%';
 		$wrapper_style = '--skvn-slide-bg-pos-x:' . $pos_x . ';--skvn-slide-bg-pos-y:' . $pos_y . ';';
-	} elseif ( 'transparent' === $fill_mode ) {
+	} elseif ( marine_blocks_should_apply_fill_transparent( $fill_mode, $has_image ) ) {
 		$class_name .= ' skvn-step-slide--fill-transparent';
 	} elseif ( 'custom' === $fill_mode ) {
 		$fill_background = marine_blocks_resolve_slide_fill_background( $attributes );

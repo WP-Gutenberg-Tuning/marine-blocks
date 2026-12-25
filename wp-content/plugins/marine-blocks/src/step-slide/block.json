@@ -4,7 +4,7 @@
   "name": "marine-blocks/step-slide",
   "version": "1.4.0",
   "title": "Step Slide",
-  "category": "skvn-marine",
+  "category": "marine-slider",
   "icon": "slides",
   "description": "Single fullscreen step for the Step Slider block.",
   "parent": [

@@ -301,14 +301,15 @@
 	width: min(100%, var(--wp--style--global--wide-size, 1200px));
 	max-width: min(100%, var(--wp--style--global--wide-size, 1200px));
 	margin-inline: auto;
-	/* Same inset as .inside-header (1rem, 1.5rem from 768px) so left-aligned
-	   text shares the logo's left edge. Full screen keeps the clamp padding. */
-	padding-inline: 1rem;
+	/* Theme sets --skvn-text-column-inset. Missing token keeps the SKVN
+	   header inset: 1rem, then 1.5rem from 768px. Full screen keeps the
+	   clamp padding on the rule above. */
+	padding-inline: var(--skvn-text-column-inset, 1rem);
 }
 
 @media (min-width: 768px) {
 	.skvn-step-slider.is-text-contained .skvn-step-slide__content {
-		padding-inline: 1.5rem;
+		padding-inline: var(--skvn-text-column-inset, 1.5rem);
 	}
 }
 
