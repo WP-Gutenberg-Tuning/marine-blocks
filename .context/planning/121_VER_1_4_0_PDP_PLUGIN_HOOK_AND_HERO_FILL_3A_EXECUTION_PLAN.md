@@ -1,9 +1,9 @@
 # V1 / 1.4.0 — WP-A PDP related hook về plugin (Decision B) + WP-B Hero fill 3α
 
 **Created:** 2026-12-22.
-**Status: SOURCE IMPLEMENTED 2026-12-22 — chưa build, chưa onsite PASS.** Mock tests
+**Status: PASS theo human 2026-12-25.** Human xác nhận PDP hook đã xong, không lỗi; Hero fill chưa thấy lỗi onsite. Không đòi thêm evidence tool. Mock tests
 PASS: `pdp-related-hook-plugin.test.php` 14, `pdp-related-hooks.test.php` 16 (fallback
-theme), `hero-fill-transparent.test.php` 5. Human chạy build + lint rồi chạy runbook
+theme), `hero-fill-transparent.test.php` 5. Runbook:
 `docs/testing/hero-fill-transparent-and-pdp-plugin-hook-1.4.0.md`.
 **Human chốt 2026-12-22:**
 - **Decision 1 (PDP related): chọn B** — hook Woo + adapter template nằm plugin.

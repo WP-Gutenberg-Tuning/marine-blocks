@@ -801,7 +801,7 @@ Plan: `.context/planning/047_VER_1_4_0_MARINE_BLOCKS_MIGRATION_PLANNING.md` — 
 - [x] MB-02/03/06: visual/query/runtime và independence **PASS theo human 2026-12-22**.
 - [x] MB-04/05: settings, theme consumers, idempotent data migration **PASS theo human 2026-12-22**.
 - [x] MB-07/08: packaging/activation và rollback rehearsal **PASS theo human 2026-12-22**.
-- [ ] Follow-up dọn dẹp migration (không chặn PASS, chờ human): R4 CSS class + chạy rename tool trên site (evidence Execute + dry-run lần 2 = 0 chưa có) + xóa `compat/rename-blocks*` và file tạm sau khi site ổn — plan 112.
+- [ ] Follow-up dọn dẹp migration (không chặn PASS, chờ human): R4 CSS class + chạy rename tool trên site (evidence Execute + dry-run lần 2 = 0 chưa có) + xóa `compat/rename-blocks*` và file tạm sau khi site ổn — plan 112. Human 2026-12-25 chốt `compat/` giữ đến 1.5.0 rồi xóa; PASS theo human là acceptance evidence.
 - [ ] Start xác nhận trước implementation (SemVer 1.4.0 đã chốt); pilot onsite và human nghiệm thu trước completion.
 - PDP related Woo adapter còn nằm theme (`inc/pdp-related.php`); tension OPEN 2026-11-15 — lập plan chi tiết khi start (B/C), không làm trong 1.3.22. Ideation `docs/ideations/pdp-related-theme-plugin-independence.md`.
 - Menu top-level `SKVN Marine` → label source Marine Blocks khi 1.4.0; không option đổi tên trong plugin (ASE onsite). Related global admin là plan 077: câu “chưa start” superseded 2026-11-26 (source `2f11904`, human tạm PASS cùng 1.3.22). Rework adapter theme/plugin vẫn tension OPEN, không gộp vào migration cho đến khi chọn B hoặc C.
@@ -814,9 +814,11 @@ Migration không đồng nghĩa public launch; gate sau 1.5.x giữ tới quyế
 
 **Bổ sung 2026-12-12 — Hộp chữ chung hero và step slider:** human giao làm trong **1.4.0**. Plan [120](planning/120_FUTURE_CANDIDATE_SHARED_TEXT_COLUMN_PLANNING.md). Source đã viết. Acceptance **TC-*** **Đã có source / Chờ kiểm chứng** (chưa PASS). Không thay **MB-01–MB-09**. Không bump version.
 
-**Bổ sung 2026-12-22 — PDP hook về plugin (Decision B) + Hero fill 3α+4D:** human chốt PDP chọn **B** (hook Woo + adapter vào plugin) và Hero chọn **3α + 4D** qua memo `docs/ideations/pdp-related-and-hero-fill-decision-memo-2026-12-22.md`. Plan [121](planning/121_VER_1_4_0_PDP_PLUGIN_HOOK_AND_HERO_FILL_3A_EXECUTION_PLAN.md). Hai tension tương ứng (2026-11-15, 2026-11-25) đã move `TENSIONS_ACTIVE.md` `RESOLVED_ACTIVE`. 4D đã thoả (không còn `@import` — grep 2026-12-22). 2B LCP để mục chờ. Breaking note: slide đã lưu `transparent` + có ảnh sẽ hiện gradient dưới ảnh sau deploy. Không thay **MB-01–MB-09**; acceptance WP-A/WP-B trong plan — **Đã có source / Chờ kiểm chứng** (mock tests 35 PASS; build/lint/onsite chưa).
+**Bổ sung 2026-12-22 — PDP hook về plugin (Decision B) + Hero fill 3α+4D:** human chốt PDP chọn **B** (hook Woo + adapter vào plugin) và Hero chọn **3α + 4D** qua memo `docs/ideations/pdp-related-and-hero-fill-decision-memo-2026-12-22.md`. Plan [121](planning/121_VER_1_4_0_PDP_PLUGIN_HOOK_AND_HERO_FILL_3A_EXECUTION_PLAN.md). Hai tension tương ứng (2026-11-15, 2026-11-25) đã move `TENSIONS_ACTIVE.md` `RESOLVED_ACTIVE`. 4D đã thoả (không còn `@import` — grep 2026-12-22). 2B LCP để mục chờ. **PASS theo human 2026-12-25:** PDP hook xong, không lỗi; Hero fill chưa thấy lỗi onsite. Không đòi thêm evidence tool. Breaking note: slide đã lưu `transparent` + có ảnh sẽ hiện gradient dưới ảnh sau deploy. Không thay **MB-01–MB-09**.
 
 **Bổ sung 2026-12-11 — Inserter ba nhóm:** human sửa `build/*/block.json`, sau đó chốt cách 1. Plan [119](planning/119_VER_1_4_0_INSERTER_BLOCK_TITLES_EXECUTION_PLAN.md) mục 7. Ba category **Marine Slider**, **Marine Collection**, **Marine Layout**. Layout còn Card Grid, Accordion, Responsive Spacer. Icon và màu để plan [056](planning/056_FUTURE_CANDIDATE_BLOCK_INSERTER_ORGANIZATION.md), human làm khi rảnh. Source implement 2026-12-11, chờ human build và kiểm inserter. Acceptance **LBL-04–07** **Đã có source / Chờ kiểm chứng** (chưa PASS). LBL-01–03 là bản sáng, không còn là gate. Không thay **MB-01–MB-09**. Không bump version.
+
+**Bổ sung 2026-12-25 — Card Grid Stage 1 Surface + Hover (scope addition):** human giao Stage 1 trong **1.4.0**. Plan [122](planning/122_VER_1_4_0_CARD_GRID_STAGE_1_PLAN.md), runbook `docs/testing/card-grid-stage-1.md`. Source đã commit `a742f51`; chưa build/onsite PASS. Acceptance **S1-UI/UX/TECH** **Chưa làm** cho tới runbook evidence. Không thay **MB-01–MB-09**. Không bump version.
 
 **Không thuộc 1.4.0:** summary trang sản phẩm, gallery thumbnail, autoplay và Marine Block Enhancer. Human 2026-12-04 tách sang **1.4.5**. Plan [117](planning/117_VER_1_4_5_PDP_SUMMARY_AND_ENHANCER_PLANNING.md).
 
@@ -825,6 +827,8 @@ Migration không đồng nghĩa public launch; gate sau 1.5.x giữ tới quyế
 Status: **PENDING**
 
 **Bổ sung 2026-12-11 — Post/CPT Category Grid (scope addition):** block mới cho `post` và mọi CPT public đã có một taxonomy hierarchical public. Không sửa Product Category Grid (source, attribute, resolver, REST, thumbnail, hide-empty); grid sản phẩm đã lưu vẫn hợp lệ. Decision: `docs/decisions/post-category-grid-any-cpt.md`. Giữ nguyên **SKVN Theme Init Setup UI**. Chưa start. Current vẫn **1.4.0**. Không bump metadata. Không phải lệnh start.
+
+**Bổ sung 2026-12-25 — Card Grid Stage 2 Editorial + Proof Strip (scope addition):** human gán Stage 2 sang **1.4.1**. Plan [123](planning/123_VER_1_4_1_CARD_GRID_STAGE_2_PLAN.md). Editorial variant, eyebrow plain-text, auto-index CSS counters, `tabletColumns`, Proof Strip variation, equal heights + CTA pin đáy. Chưa start. Current vẫn **1.4.0**. Không bump metadata. Không phải lệnh start.
 
 Purpose:
 
@@ -1289,6 +1293,8 @@ Purpose:
 - Tách data registration ra khỏi `skvn-marine-blocks` — blocks plugin sẽ optional-read từ catalog plugin.
 - Enable các feature card đòi hỏi structured product data mà 1.3.7 không thể implement.
 - Cung cấp catalog type selector (seafood, courses, custom) — mỗi type là 1 profile riêng.
+
+**Bổ sung 2026-12-25 — cleanup migration:** human chốt giữ `compat/rename-blocks*` và file tạm đến **1.5.0**, sau đó mới xóa. Lần tới khi mở 1.5.0, agent nhắc human chạy cleanup: R4 CSS class + rename tool trên site + xóa `compat/rename-blocks*` và file tạm.
 
 Decisions đã chốt (2026-06-18):
 
