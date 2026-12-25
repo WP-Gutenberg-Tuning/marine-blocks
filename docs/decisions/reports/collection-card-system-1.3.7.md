@@ -21,7 +21,7 @@ Milestone 1.3.7 redesign toàn bộ card render và footer layout của hai coll
 - **Post card restructure** — date trước title, read-more label configurable
 - **Catalog CTA ghost button** trong footer (cả 2 blocks)
 
-Xem chi tiết từng quyết định tại: `.context/planning/028_VER_1_3_7_COLLECTION_UI_CARD_STYLES_PLANNING.md`
+Xem chi tiết từng quyết định tại: `.context/planning/archived/plugin/collection/028_VER_1_3_7_COLLECTION_UI_CARD_STYLES_PLANNING.md`
 
 ---
 

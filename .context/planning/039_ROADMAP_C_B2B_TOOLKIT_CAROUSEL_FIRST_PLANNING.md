@@ -10,7 +10,7 @@
 **POC chuẩn:** `.local/product-carousel-swiper-poc-03.html` (đã chốt, không chọn lại).
 **Engine:** Swiper 11 giữ nguyên (`docs/decisions/collection-carousel-engine-keep-swiper.md`).
 
-**Planning phân rã 1.3.17 (2026-10-14):** [040 — Block UI / Editor UX / Technical](040_VER_1_3_17_CAROUSEL_UI_UX_TECHNICAL_PLANNING.md) chứa baseline source, IDs/states/evidence, mapping toàn bộ §4–§4a và giải thích tích lũy. Đọc §10 cho delta human đã chốt với POC: mobile arrows giữ khi showArrows bật/có thể trượt, Product full title, Product mới media 1:1/contain; values/control/migration chi tiết còn mở, Post duyệt riêng. Không suy ra PASS hoặc phê duyệt settings architecture.
+**Planning phân rã 1.3.17 (2026-10-14):** [040 — Block UI / Editor UX / Technical](archived/plugin/carousel/040_VER_1_3_17_CAROUSEL_UI_UX_TECHNICAL_PLANNING.md) chứa baseline source, IDs/states/evidence, mapping toàn bộ §4–§4a và giải thích tích lũy. Đọc §10 cho delta human đã chốt với POC: mobile arrows giữ khi showArrows bật/có thể trượt, Product full title, Product mới media 1:1/contain; values/control/migration chi tiết còn mở, Post duyệt riêng. Không suy ra PASS hoặc phê duyệt settings architecture.
 
 ---
 
@@ -72,7 +72,7 @@ Hệ quả bắt buộc:
 - T-DEMO-1 (đề xuất 1.3.15 cho parallax stabilization) vẫn OPEN và **không bị 1.3.21 xử lý**; 1.3.21 chỉ đụng Hero contrast.
 - Đây là tiền lệ hotfix ngoài current milestone; nếu lặp lại nhiều lần thì cân nhắc lại T-DEMO-1 thay vì tiếp tục nhồi version.
 
-Scope/acceptance: `.context/planning/044_HERO_SLIDER_CONTRAST_AND_FLICKER_REPAIR_PLAN.md` (§4.2–§4.3, §7). Kiểm chứng: `docs/testing/hero-slider-contrast-and-flicker-repair.md`.
+Scope/acceptance: `.context/planning/archived/plugin/slider/044_HERO_SLIDER_CONTRAST_AND_FLICKER_REPAIR_PLAN.md` (§4.2–§4.3, §7). Kiểm chứng: `docs/testing/hero-slider-contrast-and-flicker-repair.md`.
 
 ## 3. Mapping cũ → mới, từng mục (truy vết, không xóa code)
 
@@ -166,7 +166,7 @@ Scope giữ nguyên M1 đã chốt; không thêm hệ thống settings nâng cao
 
 - **1.3.17 IN PROGRESS: Product/Post Carousel Block UI & Visual QA** — UI-01–08/UI-02a/03a/04a, visual Product/Post, responsive/geometry và regression tối thiểu của phần UI thay đổi.
 - **1.3.18 PLANNED, chưa start: Product/Post Carousel Editor UX & Technical** — UX-01–08/UX-02a và TECH-01–11/TECH-08a Deferred theo mapping 040 §11.1. Build/test verification chia theo phần thực sự thay ở từng version.
-- §4–§4a giữ acceptance baseline trước split để không mất việc; phân công version chính thức tại [040 §11](040_VER_1_3_17_CAROUSEL_UI_UX_TECHNICAL_PLANNING.md#11-quyết-định-tách-scope-thành-hai-semver--2026-10-14-hiện-hành). Full keyboard/loop/pause/query/security/lifecycle/editor parity thuộc 1.3.18, không kéo lại current qua nhãn regression.
+- §4–§4a giữ acceptance baseline trước split để không mất việc; phân công version chính thức tại [040 §11](archived/plugin/carousel/040_VER_1_3_17_CAROUSEL_UI_UX_TECHNICAL_PLANNING.md#11-quyết-định-tách-scope-thành-hai-semver--2026-10-14-hiện-hành). Full keyboard/loop/pause/query/security/lifecycle/editor parity thuộc 1.3.18, không kéo lại current qua nhãn regression.
 - Current cần visual evidence + minimum smoke Grid/links/interactions/focus/reduce/no new fatal-invalid-block của UI đổi. Source defects cũ giữ evidence và Deferred, không tự PASS.
 - Hướng đã chốt: CTA thẳng hàng; controls có tác dụng (hide/disabled mở); Post riêng; preset + bounded controls + reset rõ; truthful preview/help; inset padding vài mức token đều top/left/right, radius tự tính. Chưa token values/default/reset semantics/panel layout/technical architecture.
 - P0–P5 tại §5 là trình tự gộp trước split; dùng 040 §11.5 cho execution current. M1 gồm hai patch; không tự start 1.3.18 hoặc M2. Không archive/transition/bump trong lượt planning.

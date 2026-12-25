@@ -20,7 +20,7 @@ DRAFT_PATH: docs/ideations/step-slider-phase2/ink.md
 
 ## Đọc, rồi dừng
 
-1. `.context/planning/079_VER_1_3_24_FULLSCREEN_STEP_SLIDER_EXECUTION_PLAN.md` — toàn file. §8, §8a, §9a giữ nguyên. §10 là việc giai đoạn 2 sẽ code sau, không phải lệnh code của lượt này.
+1. `.context/planning/archived/plugin/step-slider/079_VER_1_3_24_FULLSCREEN_STEP_SLIDER_EXECUTION_PLAN.md` — toàn file. §8, §8a, §9a giữ nguyên. §10 là việc giai đoạn 2 sẽ code sau, không phải lệnh code của lượt này.
 2. `wp-content/plugins/skvn-marine-blocks/src/step-slider/block.json`
 3. `wp-content/plugins/skvn-marine-blocks/src/step-slider/edit.tsx`
 4. `wp-content/plugins/skvn-marine-blocks/src/step-slider/frontend.ts`
@@ -91,7 +91,7 @@ DRAFT_PATH: docs/ideations/step-slider-phase2/glm.md
 
 ## Đọc, rồi dừng
 
-1. `.context/planning/079_VER_1_3_24_FULLSCREEN_STEP_SLIDER_EXECUTION_PLAN.md` — toàn file. §8, §8a, §9a giữ nguyên. §10 là việc giai đoạn 2 sẽ code sau, không phải lệnh code của lượt này.
+1. `.context/planning/archived/plugin/step-slider/079_VER_1_3_24_FULLSCREEN_STEP_SLIDER_EXECUTION_PLAN.md` — toàn file. §8, §8a, §9a giữ nguyên. §10 là việc giai đoạn 2 sẽ code sau, không phải lệnh code của lượt này.
 2. `wp-content/plugins/skvn-marine-blocks/src/step-slider/block.json`
 3. `wp-content/plugins/skvn-marine-blocks/src/step-slider/edit.tsx`
 4. `wp-content/plugins/skvn-marine-blocks/src/step-slider/frontend.ts`

@@ -1,7 +1,7 @@
 # Slider Editor width / alignment — 1.3.21 editor runbook
 
 Date: 2026-11-09. **Planned tests; feature delta not implemented or executed.**
-Spec: [plan063](../../.context/planning/063_VER_1_3_21_SLIDER_EDITOR_UI_EXECUTION_PLAN.md) §10 Slider Editor UI Redesign.
+Spec: [plan063](../../.context/planning/archived/plugin/slider/063_VER_1_3_21_SLIDER_EDITOR_UI_EXECUTION_PLAN.md) §10 Slider Editor UI Redesign.
 Baseline: Slider editor Concept01 source (`src/slider/edit.tsx`, `assets/css/slider-editor.css`).
 
 ## 1. Target and setup

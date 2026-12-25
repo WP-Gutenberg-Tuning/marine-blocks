@@ -4,7 +4,7 @@ Ngày tạo: **2026-11-05**. Status: **Deferred — human decision**, chưa tri�
 
 ## 1. Quyết định và ranh giới
 
-Human tách khỏi [plan057](057_FUTURE_CANDIDATE_BLOCK_CONTENT_COPY_PASTE.md): Content actions trong menu ⋮ từng block làm trước. Menu chuột phải đợi **sau khi qua2.0**, lúc đó agent tổng hợp các tính năng đề xuất rồi trình human xác định mốc thực hiện. Đây là trigger review/xếp lịch, không phải SemVer hoặc approval implementation. Không tự xếp ngay2.0.1/2.1.0, không đưa vào current1.3.19.
+Human tách khỏi [plan057](archived/plugin/content-actions/057_FUTURE_CANDIDATE_BLOCK_CONTENT_COPY_PASTE.md): Content actions trong menu ⋮ từng block làm trước. Menu chuột phải đợi **sau khi qua2.0**, lúc đó agent tổng hợp các tính năng đề xuất rồi trình human xác định mốc thực hiện. Đây là trigger review/xếp lịch, không phải SemVer hoặc approval implementation. Không tự xếp ngay2.0.1/2.1.0, không đưa vào current1.3.19.
 
 057 không phụ thuộc058. Không thêm handler contextmenu, không thay menu browser/native editor, không quảng bá right-click trong057. Khi mở058, xem xét tái dùng content actions/adapters của057 nếu đã có và phù hợp; không tạo engine copy/paste cạnh tranh.
 
@@ -14,7 +14,7 @@ Sau khi qua2.0, tổng hợp các tính năng đề xuất đang chờ thành m�
 
 ## 3. Research và hướng thiết kế khi mở lại
 
-- Research lịch sử và rationale giữ tại [057 §9](057_FUTURE_CANDIDATE_BLOCK_CONTENT_COPY_PASTE.md#9-chuột-phải-và-khả-năng-khám-phá--research--proposal-2026-11-05); các proposal ở đó chưa phải quyết định triển khai058. Nút menu riêng trên header đã được thay bởi menu ⋮ từng block cho057.
+- Research lịch sử và rationale giữ tại [057 §9](archived/plugin/content-actions/057_FUTURE_CANDIDATE_BLOCK_CONTENT_COPY_PASTE.md#9-chuột-phải-và-khả-năng-khám-phá--research--proposal-2026-11-05); các proposal ở đó chưa phải quyết định triển khai058. Nút menu riêng trên header đã được thay bởi menu ⋮ từng block cho057.
 - [MDN contextmenu](https://developer.mozilla.org/en-US/docs/Web/API/Element/contextmenu_event): web app thường chặn default rồi hiển thị menu ứng dụng; không phải thêm item vào native browser menu. Chỉ preventDefault chưa cung cấp menu/focus/keyboard.
 - [WordPress Preferences](https://wordpress.org/documentation/article/preferences-overview/) có `Allow right-click contextual menus`; audit preference, canvas/List View và API đúng version trước khi chọn cơ chế. Chưa có evidence public extension point trên onsite.
 - Ưu tiên native integration nếu phù hợp; custom menu cần review riêng. Không chặn toàn editor hoặc text selection/input/contenteditable/link/image; xác định block thực sự được click, nested target và iframe document/coordinates. Không private DOM hack.

@@ -13,7 +13,7 @@ Current scope: follow-up1.3.19, approved plan052; source added, onsite pending. 
 PASS cần screenshot/geometry/keyboard/state evidence theo từng CP; FAIL ghi URL/build/steps/expected/actual/console. Source parse PASS không thay runtime PASS. Root chưa chạy build/PHP lint/onsite; assets thay đổi bởi bên ngoài trong lúc sửa source không chứng minh đã chứa source cuối.
 
 Ngày lập: 2026-10-20. **Chờ kiểm chứng**. Lượt planning không có runtime PASS mới.
-Plan: `.context/planning/045_VER_1_3_18_CAROUSEL_EDITOR_UX_TECHNICAL_EXECUTION_PLAN.md` §9–13.
+Plan: `.context/planning/archived/plugin/carousel/045_VER_1_3_18_CAROUSEL_EDITOR_UX_TECHNICAL_EXECUTION_PLAN.md` §9–13.
 
 ## Onsite checkpoint — 2026-11-04
 

@@ -13,7 +13,7 @@ CONVENTION: Chỉ mục đọc, 0.1–0.5, A1 (nguyên tắc giao diện), A2.1�
 
 Contract `docs/standards/block-ui-editor-ux-technical-review-contract.md` mục 1–3.
 
-Quan sát source: `wp-content/themes/skvn-marine/theme.json` (typography), `inc/typography.php`, plan [055](055_VER_1_3_19_RESPONSIVE_SPACER_PLAN.md) mục editor preview, plan [105](105_FUTURE_CANDIDATE_FONT_SIZE_6XL_7XL_PLANNING.md), tension typography 2026-06-12 trong `TENSIONS_OPEN.md`.
+Quan sát source: `wp-content/themes/skvn-marine/theme.json` (typography), `inc/typography.php`, plan [055](archived/plugin/spacer/055_VER_1_3_19_RESPONSIVE_SPACER_PLAN.md) mục editor preview, plan [105](archived/theme/typography/105_FUTURE_CANDIDATE_FONT_SIZE_6XL_7XL_PLANNING.md), tension typography 2026-06-12 trong `TENSIONS_OPEN.md`.
 
 ## 1. Việc plan này giữ
 

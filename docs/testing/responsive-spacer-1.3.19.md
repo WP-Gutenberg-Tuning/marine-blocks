@@ -14,7 +14,7 @@ Planning only; source repair chưa thực hiện. Plan055 đầu file ghi repair
 - **Evidence:** trước/sau screenshot cùng build, URL/pageID/version, root/parent/reference rect và computed styles, stylesheet URL/version + frame selector trong registered CSS/iframe (CASE-008), saved attrs/console. FAIL ghi expected/actual theo RS-W01/02/03; chưa đo là Chờ kiểm chứng, không PASS từ source.
 
 Ngày 2026-11-05. Status: **Đã có source / Chờ kiểm chứng onsite**. Human cho implementation+commit trong **V1 / 1.3.19**; không ghi runtime PASS/deferred acceptance.
-Spec: `.context/planning/055_VER_1_3_19_RESPONSIVE_SPACER_PLAN.md` (RS-*).
+Spec: `.context/planning/archived/plugin/spacer/055_VER_1_3_19_RESPONSIVE_SPACER_PLAN.md` (RS-*).
 
 Source self-check: 13/13 Node tests PASS (5 Spacer +8 shared frame), model/viewport/CSS-contract và geometry mô phỏng, không phải WordPress/browser evidence. Build/lint/onsite chưa chạy.
 

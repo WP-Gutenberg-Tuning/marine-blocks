@@ -24,7 +24,7 @@ Nếu DRAFT_PATH còn là placeholder, dừng và hỏi path. Không tự chọn
 
 ## Đọc, rồi dừng
 
-1. `.context/planning/079_VER_1_3_24_FULLSCREEN_STEP_SLIDER_EXECUTION_PLAN.md` — toàn file.
+1. `.context/planning/archived/plugin/step-slider/079_VER_1_3_24_FULLSCREEN_STEP_SLIDER_EXECUTION_PLAN.md` — toàn file.
 2. Đúng 11 mục trong plan 079 §7. Không mở file Slider/Slide khác. Không tìm block khác để tham khảo.
 
 Contract đã chốt, không được đề xuất mở lại: không swipe; không Ken Burns; không autoplay/loop ở giai đoạn 1; không xóa child khi quá 8; không timer thứ hai; không sửa file Slider/Slide hiện có; frontend phải là `src/step-slider/frontend.ts`, cấm `view.ts`; số 800 ms, cascade 0/100/200/300 ms và duration 400 ms giữ nguyên. Muốn đổi số, ghi vào mục “Xin human sửa §8”, không âm thầm đổi trong hướng làm.

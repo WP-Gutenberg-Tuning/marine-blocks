@@ -40,7 +40,7 @@
 > - `docs/decisions/archives/post-heading-numbering-1.3.14.md`
 > - `docs/decisions/archives/skvn-1.3.x-architecture-and-decisions.md`
 >
-> Context cũng đang modified (không phải docs). Được phép ghi theo OUTPUT: `.context/MILESTONES.md` (tối đa 1 entry). Được đọc: `.context/modules/THEME_SKVN_MARINE.md`. **Cấm sửa nội dung DP-07** trong `.context/PITFALLS.md`. Không đụng các path `.context/` còn lại trong status, gồm `CONVENTION.md`, `README.md`, `PLUGIN_SKVN_MARINE_BLOCKS.md`, planning 026/037/040/041/042/059/061 và `planning/archives/*`.
+> Context cũng đang modified (không phải docs). Được phép ghi theo OUTPUT: `.context/MILESTONES.md` (tối đa 1 entry). Được đọc: `.context/modules/THEME_SKVN_MARINE.md`. **Cấm sửa nội dung DP-07** trong `.context/PITFALLS.md`. Không đụng các path `.context/` còn lại trong status, gồm `CONVENTION.md`, `README.md`, `PLUGIN_SKVN_MARINE_BLOCKS.md`, planning 026/037/040/041/042/059/061 và `planning/archives/*` (thư mục này chỉ còn README; plan đã chuyển sang `.context/planning/archived/` ngày 2026-12-11).
 >
 > Working tree còn source theme/plugin modified. Research này không duyệt chúng và không được sửa hoặc commit:
 >

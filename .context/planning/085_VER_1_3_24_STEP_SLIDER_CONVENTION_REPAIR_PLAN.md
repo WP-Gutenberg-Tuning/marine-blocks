@@ -3,10 +3,10 @@
 Created: **2026-11-19**.  
 Updated: **2026-11-19** — bổ sung Gói F (text animation) từ quyết định RevSlider.  
 Status: **PLANNING — chưa lệnh code.** Current pointer giữ **V1 / 1.3.24 — Fullscreen Step Slider**.  
-Không bump metadata, không zip/deploy, không gộp vào [084](084_VER_1_3_25_PLUGIN_CONVENTION_GAP_AUDIT.md) (1.3.25 **loại trừ** Step Slider).
+Không bump metadata, không zip/deploy, không gộp vào [084](archived/plugin/convention/084_VER_1_3_25_PLUGIN_CONVENTION_GAP_AUDIT.md) (1.3.25 **loại trừ** Step Slider).
 
 Nguồn lệch: rà soát convention 2026-11-19 trên `src/step-slider/**`, `src/step-slide/**`, `modules/step-slider-render/step-slider-render.php`.  
-Nguồn palette: human 2026-11-18 (SS-DS-01), pitfall **AP-15**, plan [083](083_VER_1_3_24_STEP_SLIDER_SETTINGS_PARITY_PLAN.md) §13. Không mở lại bản slug-only đã rút.  
+Nguồn palette: human 2026-11-18 (SS-DS-01), pitfall **AP-15**, plan [083](archived/plugin/step-slider/083_VER_1_3_24_STEP_SLIDER_SETTINGS_PARITY_PLAN.md) §13. Không mở lại bản slug-only đã rút.  
 Nguồn text animation: human 2026-11-19, reverse-engineer Slider Revolution “From Soil to Harvest”; decision [`docs/decisions/sliders/step-slider/step-slider-text-animation-1.3.24.md`](../../docs/decisions/sliders/step-slider/step-slider-text-animation-1.3.24.md). File gốc: `C:\Users\VPF-Champion\Downloads\step-slider-text-animation-decision.md`.
 
 ---

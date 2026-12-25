@@ -112,7 +112,7 @@ Tất cả yêu cầu dưới đây **Chưa làm** trong phạm vi sidebar mới
 
 ## 7. Trade-offs, các quyết định còn mở
 
-Execution plan ngày 2026-11-04: [048 — Sidebar 1.3.19](../../.context/planning/048_VER_1_3_19_PLUGIN_DESIGN_SIDEBAR_EXECUTION_PLAN.md). Dùng §3–5 cho control mapping/gói công việc/acceptance và §6 cho decision register hiện hành. Human đã duyệt Q1=A: Fonts chỉnh trực tiếp trong sidebar, tái dùng preset/theme_mod; Q2=A: draft + Save riêng theo nhóm, chỉ áp dụng sau lưu, giữ draft khi chuyển tab/đóng sidebar/lỗi, Discard theo nhóm; Page Save không ghi settings chung, chưa live preview draft. Tên UI đề xuất Marine Blocks theo identity đã chốt; defaults/linked global styles tiếp tục ngoài scope. Inventory/API/capability audit là việc agent thực hiện. Các đoạn ideation dưới giữ rationale, không mở lại version hoặc scope đã chốt; chưa start milestone.
+Execution plan ngày 2026-11-04: [048 — Sidebar 1.3.19](../../.context/planning/archived/plugin/sidebar/048_VER_1_3_19_PLUGIN_DESIGN_SIDEBAR_EXECUTION_PLAN.md). Dùng §3–5 cho control mapping/gói công việc/acceptance và §6 cho decision register hiện hành. Human đã duyệt Q1=A: Fonts chỉnh trực tiếp trong sidebar, tái dùng preset/theme_mod; Q2=A: draft + Save riêng theo nhóm, chỉ áp dụng sau lưu, giữ draft khi chuyển tab/đóng sidebar/lỗi, Discard theo nhóm; Page Save không ghi settings chung, chưa live preview draft. Tên UI đề xuất Marine Blocks theo identity đã chốt; defaults/linked global styles tiếp tục ngoài scope. Inventory/API/capability audit là việc agent thực hiện. Các đoạn ideation dưới giữ rationale, không mở lại version hoặc scope đã chốt; chưa start milestone.
 
 Lợi: giảm độ dài Inspector, phân tách nội dung và thiết kế, có điểm truy cập chung cho các block được hỗ trợ. Giá: thêm bước chuyển panel, dễ nhầm block/global và tăng công việc selection/focus/save lifecycle. Sidebar mới không tự làm controls rộng hơn.
 
@@ -122,7 +122,7 @@ Default trước khi human xác nhận SemVer và bắt đầu milestone kế ti
 
 ## 8. Tham chiếu và bài học
 
-- [Planning 045](../../.context/planning/045_VER_1_3_18_CAROUSEL_EDITOR_UX_TECHNICAL_EXECUTION_PLAN.md), đặc biệt S3–S6: acceptance hiện có phải được giữ khi chuyển surface.
+- [Planning 045](../../.context/planning/archived/plugin/carousel/045_VER_1_3_18_CAROUSEL_EDITOR_UX_TECHNICAL_EXECUTION_PLAN.md), đặc biệt S3–S6: acceptance hiện có phải được giữ khi chuyển surface.
 - [Review contract](../standards/block-ui-editor-ux-technical-review-contract.md).
 - [WordPress PluginSidebar](https://developer.wordpress.org/block-editor/reference-guides/slotfills/plugin-sidebar/): extension point cho sidebar; phải đối chiếu phiên bản dependencies của repo trước implementation.
 - [Yoast sidebar](https://yoast.com/help/optimize-your-content-with-yoast-seo-sidebar/) và [site features](https://yoast.com/help/yoast-seo-settings-site-features/): tách chỉnh nội dung hiện tại với quản trị toàn site.

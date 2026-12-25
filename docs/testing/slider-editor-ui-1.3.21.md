@@ -1,6 +1,6 @@
 # Slider Editor UI1.3.21 — native implementation/fidelity runbook
 
-2026-11-09. **Human P1 UX accepted; Concept01 P2/P3 có source, full UI/runtime Chờ kiểm chứng.** Current source/gate063§13; P1 flag/harness§2 bên dưới là lịch sử, không cần bật lại.19selection/Add tests PASS; human presentation10/10 PASS (64421.461315ms). Specs: [063 execution](../../.context/planning/063_VER_1_3_21_SLIDER_EDITOR_UI_EXECUTION_PLAN.md), [062 fidelity](../../.context/planning/062_VER_1_3_21_SLIDER_EDITOR_ARTIFACT_IMPLEMENTATION_CONTRACT.md), [044 scope/contrast](../../.context/planning/044_HERO_SLIDER_CONTRAST_AND_FLICKER_REPAIR_PLAN.md).
+2026-11-09. **Human P1 UX accepted; Concept01 P2/P3 có source, full UI/runtime Chờ kiểm chứng.** Current source/gate063§13; P1 flag/harness§2 bên dưới là lịch sử, không cần bật lại.19selection/Add tests PASS; human presentation10/10 PASS (64421.461315ms). Specs: [063 execution](../../.context/planning/archived/plugin/slider/063_VER_1_3_21_SLIDER_EDITOR_UI_EXECUTION_PLAN.md), [062 fidelity](../../.context/planning/archived/plugin/slider/062_VER_1_3_21_SLIDER_EDITOR_ARTIFACT_IMPLEMENTATION_CONTRACT.md), [044 scope/contrast](../../.context/planning/archived/plugin/slider/044_HERO_SLIDER_CONTRAST_AND_FLICKER_REPAIR_PLAN.md).
 
 ## 0. Current handoff — Concept01 sau human xác nhận P1
 

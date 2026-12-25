@@ -1,6 +1,6 @@
 # Plugin convention gap — 1.3.25 onsite test runbook
 
-Milestone: **V1 / 1.3.25**. Plan: `.context/planning/092_VER_1_3_25_WP1_WP5_EXECUTION_PLAN.md`.
+Milestone: **V1 / 1.3.25**. Plan: `.context/planning/archived/plugin/convention/092_VER_1_3_25_WP1_WP5_EXECUTION_PLAN.md`.
 
 Preconditions: human runs plugin build + `php -l` (see plan §12). WP6 (hover marker) is out of scope here.
 

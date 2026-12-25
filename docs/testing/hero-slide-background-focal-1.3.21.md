@@ -1,6 +1,6 @@
 # Hero slide background image focal point — test runbook (1.3.21)
 
-Plan: `.context/planning/069_VER_1_3_21_HERO_SLIDE_BACKGROUND_IMAGE_FOCAL_POINT_PLAN.md`  
+Plan: `.context/planning/archived/plugin/slider/069_VER_1_3_21_HERO_SLIDE_BACKGROUND_IMAGE_FOCAL_POINT_PLAN.md`  
 Acceptance: **HSF-***
 
 ## Preconditions

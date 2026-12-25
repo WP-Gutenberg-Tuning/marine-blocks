@@ -4,6 +4,8 @@ Kế hoạch vệ sinh tài liệu. Không phải milestone sản phẩm. Không
 
 Phase 2 (chuyển file) đã chạy ngày 2026-12-11. Commit này không viết lại link trong `AGENTS.md`, `MILESTONES.md`, hay các plan khác.
 
+Human 2026-12-11 đưa WAVETUNING-001 đến 003 vào `archived/theme/wave-tuning/`. Chưa commit.
+
 Năm câu hỏi đã được human chốt ngày 2026-12-11 (mục cuối). Lượt sửa plan này **không** `git mv`, không tạo thư mục, không sửa thân file khác, không commit.
 
 Chỉ còn 5 file Step Slider ở mục «Chờ human chốt» chưa được phép chuyển. Mọi file trong bảng di chuyển được thực thi ở phase 2 mà không đợi năm câu nữa.
@@ -418,6 +420,7 @@ Khi một tính năng bị loại bỏ sau này: vẫn không xóa doc. Thêm `�
 6. **Feature folder Why Choose Us.** Human 2026-12-11 đổi feature folder `why-choose-us` thành `patterns`. Plan `113` nằm ở `.context/planning/archived/theme/patterns/`. Owner vẫn là `theme`.
 7. **Tên thư mục.** Human 2026-12-11 chốt tên thư mục tài liệu đã xong là `archived`; `archive` và `archives` trong plan này đổi theo, trừ `docs/ideations/archive/` (nghiên cứu Woo).
 8. **Sáu plan số cũ.** Human 2026-12-11 duyệt `001`, `002`, `006`, `007`, `008`, `038` vào tập chuyển. Đường dẫn viết bằng `archived/`. Chi tiết ở mục F.
+9. **Onsite 2026-12-11, đợt hai.** Human archive carry 1.3.19–1.3.20, pass 080, pass hover marker với nợ animation tới 1.4.4, pass 094.
 
 ## Đề xuất thêm 2026-12-11 — plan số cũ còn ở root
 
@@ -475,3 +478,77 @@ Lượt chốt 2026-12-11, header (khoảng 40–80 dòng, xa hơn khi status n�
 Lượt plan số cũ còn ở root, 2026-12-11: H1 và dòng Status khoảng 30–60 dòng đầu của `001`, `002`, `003`, `005`, `006`, `007`, `008`, `014`. Các file `009`, `010`, `012`, `013`, `022`, `026`, `027`, `037`, `038`, `039`, `047`, `054`, `056`, `058`, `064`, `065`, `066`, `071`, `073`, `074` dùng header đã đọc ở lượt trước, đối chiếu lại status trong `MILESTONES.md` và heading `0.7.0`, `0.7.1`, `1.0.0`, `1.1.0` trong `MILESTONES_HISTORY.md`. Không đọc hết thân.
 
 Không chạy build, lint, WP-CLI, hay commit. Không `git mv`.
+
+## Onsite human chốt PASS 2026-12-11
+
+Sáu mục dưới đây human đóng. Không sửa `MILESTONES.md` hay runbook trong lượt này. Plan 029 đã nằm trong `archived`. Không đánh PASS cho plan `094`.
+
+| # | ID | Milestone | Lời human | Nguồn |
+|---|---|---|---|---|
+| 1 | Font heading / typography scope | 1.3.6 | Đã xong. Theme FSE thì có thể tùy chỉnh. | `docs/testing/typography-scope-isolation-1.3.6.md` dòng 6, trước đó «chờ human verify onsite/local». Status ghi ở đây: **PASS**, human 2026-12-11 |
+| 2 | Flank controls `‹ pagination ›` | 1.3.11 | Pass. Các vị trí khác không vỡ | `docs/testing/onsite-slider-flank-controls-1.3.6.md`; `MILESTONES.md` khoảng dòng 657–662 |
+| 3 | Hover nút trong Slider và trên card collection | 1.3.11 | Pass | `docs/testing/onsite-button-hover-1.3.7.md`; `MILESTONES.md` khoảng dòng 665–670 |
+| 4 | Product/Post Grid và Carousel, dữ liệu thật | 1.3.11 | Đang dùng trên trang thật, tính là Pass | `docs/testing/onsite-dynamic-collections-1.3.3.md`; `MILESTONES.md` khoảng dòng 673–675 |
+| 5 | Logo lúc tải và fade chuyển trang, LDR-01–09 | 1.3.18 | Ổn, tính là Pass. Trang `https://minhhaifishery.com/home/` | `MILESTONES.md` dòng 82; `docs/testing/site-loading-navigation-ux-hotfix-1.3.18.md` |
+| 6 | Mũi tên carousel căn giữa | 1.3.18 | Pass | `MILESTONES.md` dòng 59, «Arrow centering source chờ onsite» |
+
+## Onsite chưa PASS — chờ human chốt 2026-12-11
+
+Còn **2** nhóm, cả hai thuộc 1.1.2. 1.3.21 carry đã waived. Carry 1.3.19–1.3.20, icon sidebar 080, hover marker WP6 và plan 094 đã được human đóng ở mục dưới. Chưa commit.
+
+### 1.1.2 — PENDING
+
+- Quote data-flow từ trang sản phẩm / card / block. Runbook `docs/testing/onsite-quote-flow-0.7.0.md` và `onsite-quote-flow-0.7.1.md`. Trạng thái: checkbox chưa tick. `MILESTONES.md` khoảng dòng 200–201.
+- Map block nhìn thấy trên trang map. Runbook `docs/testing/onsite-map-block-1.1.2.md`. Trạng thái: checkbox chưa tick. `MILESTONES.md` khoảng dòng 202 và 210.
+
+## Carry 1.3.19–1.3.20 đã archive 2026-12-11
+
+Human đóng carry onsite này bằng cách archive. Sẽ có một thiết kế tổng quát kiểu Rank Math sau này. Đây là ghi chú, không mở milestone mới và không code.
+
+Đã đóng, không còn «chưa PASS»: geometry Category, geometry Woo Archive, sidebar DS/TD, S19/SR2, khung editor CP/EF, Responsive Spacer, Content Actions. Các plan `048`, `049`, `050`, `051`, `052`, `053`, `055`, `057`, `059`, `060`, `061` đã nằm trong `archived/` từ trước, không chuyển lại. `054` còn ở root thì chuyển vào `archived/plugin/sidebar/`, status `superseded` (header có thể vẫn ghi chưa build).
+
+## Ghi chú 1.4.4
+
+Hover animation của hover marker đang sai. Human 2026-12-11 chốt pass onsite cho nút primary, white, text, newsletter và CTA Step Slider. Sửa khi tới 1.4.4. Không sửa trong lượt này. Plan `084`, `089`, `090`, `092` đã nằm trong `archived/`, không chuyển lại.
+
+## Icon sidebar và 094 — human Pass 2026-12-11
+
+- `080`: hover và lúc sidebar đang mở, Pass. Source `wp-content/plugins/marine-blocks/src/design-sidebar/sidebar-icon.tsx`. Đích `archived/plugin/sidebar/`. Status `DONE`.
+- `094`: font heading và chữ hero slider, Pass. Đích `archived/theme/typography/`. Status `DONE`. Câu trước đó «094 chưa được gọi tên» hết hiệu lực.
+
+### Không phải test, vì chưa code
+
+`079` «chưa lệnh code giai đoạn 2». `081` «Chưa tự coi là lệnh code». `082` «Không code». `083` «PLANNING», SS-SET-07 «Chưa implement». `085` «PLANNING — chưa lệnh code».
+
+Lượt 2026-12-11 sau commit `565ef22`: liệt kê mọi markdown ở root `.context/planning/`. Đọc lại header `079`, `081`, `082`, `083`, `080`, `085`, `094`, `100`, `114`, `118`. Bảy file human gọi đã xong vẫn nằm ở root.
+
+## Human 2026-12-11: 7 file đã xong, phần root còn lại đối chiếu milestone
+
+Chờ chuyển. Chưa commit. Chưa `git mv`. Human chốt bảy file là đã xong. Status lúc chuyển: `DONE`.
+
+| File | Đích | Vì sao |
+|---|---|---|
+| `003_VERSION_1_1_0_LAYOUT_BLOCKS_PLANNING.md` | `.context/planning/archived/plugin/layout/` | Layout blocks. Human nói đã xong |
+| `014_VERSION_1_X_SKVN_ELEMENT_CPT_PLANNING.md` | `.context/planning/archived/plugin/element/` | Element CPT thuộc plugin. Human nói đã xong |
+| `018_VERSION_1_3_10_FULLSCREEN_STEP_SLIDER_PLANNING.md` | `.context/planning/archived/plugin/step-slider/` | Contract Step Slider. Human nói đã xong |
+| `071_VER_1_3_21_SLIDE_OVERLAY_COLOR_PLAN.md` | `.context/planning/archived/plugin/slider/` | Overlay slide. Human nói đã xong |
+| `073_VER_1_3_21_PARALLAX_TRANSLATE_EDGE_RESEARCH.md` | `.context/planning/archived/plugin/slider/` | Research parallax. Human nói đã xong |
+| `074_VER_1_3_21_SLIDER_TEXT_ANIMATION_RESEARCH.md` | `.context/planning/archived/plugin/slider/` | Research animation chữ. Human nói đã xong |
+| `026_VER_1_3_6_BLOCK_EDITOR_UX_AND_SLIDER_PARALLAX_PLANNING.md` | `.context/planning/archived/plugin/slider/` | Umbrella editor/parallax. Human nói đã xong |
+
+### Root còn lại — Nên chuyển
+
+Không có. Ngoài bảy file trên, không file nào ở root vừa đóng mốc vừa có source mà chỉ thiếu dấu PASS.
+
+### Root còn lại — Giữ
+
+Version phía trước hoặc chưa start: `005` (2.0), `009` (1.6.0), `010` (1.7.0), `012` (3.0), `013` (2.0–3.0), `022` (2.x), `027` (1.5.0), `037` (1.5.3), `054`, `056`, `058`, `064`, `065`, `066`, `078`, `080` («chưa start»), `085` («PLANNING — chưa lệnh code»), `087`, `091` settings, `093`, `097`, `100` («Chưa sửa»), `115` (1.4.1), `117` (1.4.5).
+
+Đang làm hoặc roadmap: `039`, `047`, `094` (IN PROGRESS), `112`, `114` («PLANNED — chờ agent implement»), `116`, `118` (source đã bắt đầu, chưa PASS). Mọi file `WAVETUNING-*`, `INDEX-MARINE-BLOCKS-WAVE-TUNING.md`, `ipsum-child-theme-prompt-wave-tuning.md`, `wave-tuning-migration-report.md`, và chính file plan này.
+
+`079`, `081`, `082`, `083` giữ vì header chưa khóa, dù 1.3.24 DONE. Human không đưa bốn file này vào danh sách đã xong.
+
+- `079`: «Chưa PASS runtime, chưa lệnh code giai đoạn 2.»
+- `081`: «Chưa tự coi là lệnh code.»
+- `082`: «Plan này chỉ mô tả khung soạn thảo. Không code.»
+- `083`: «Status: PLANNING» và «Chưa implement» cho SS-SET-07.

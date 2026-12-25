@@ -2,7 +2,7 @@
 
 > Đã loại bỏ 2026-12-03. Source plugin đã gỡ. Handoff dưới đây giữ nguyên để blame. Không làm tiếp từ file này.
 
-Ngày: 2026-12-03 · Milestone: V1 / 1.4.0 (trailing, sau P1 rename) · Plan: `.context/planning/111_VER_1_4_0_GROUP_CANVAS_COLOR_EXECUTION_PLAN.md`
+Ngày: 2026-12-03 · Milestone: V1 / 1.4.0 (trailing, sau P1 rename) · Plan: `.context/planning/archived/plugin/layout/111_VER_1_4_0_GROUP_CANVAS_COLOR_EXECUTION_PLAN.md`
 
 ## 1. Bối cảnh
 

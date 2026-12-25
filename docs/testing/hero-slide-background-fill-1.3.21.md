@@ -1,6 +1,6 @@
 # Hero Slide background fill — test plan 1.3.21
 
-Plan: `.context/planning/068_VER_1_3_21_HERO_SLIDE_BACKGROUND_FILL_AND_COPY_PLAN.md`
+Plan: `.context/planning/archived/plugin/slider/068_VER_1_3_21_HERO_SLIDE_BACKGROUND_FILL_AND_COPY_PLAN.md`
 
 Ngày: 2026-11-12. Status: **plan only** — chạy sau khi có source + human build.
 

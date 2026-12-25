@@ -2,7 +2,7 @@
 
 ## Description / Action extension — planned 2026-11-09
 
-Human approved the UX direction and requested detailed planning, not source implementation. [Plan061](../../.context/planning/061_VER_1_3_20_CATEGORY_GRID_DESCRIPTION_ACTION_CONTROLS_PLAN.md) and [extension runbook](category-grid-description-actions-1.3.20.md) cover Full plain text, independent description alignment, button width/alignment/corners/placement/spacing. All CGD-* remain not implemented/not run. Existing cases describing a24-word/3-line excerpt apply to **Excerpt mode**; Full requires the complete plain text without truncation. Preserve all original CG/DS/review-regression cases and pending evidence. Native raw description formatting/permissions/save behavior remain unchanged.
+Human approved the UX direction and requested detailed planning, not source implementation. [Plan061](../../.context/planning/archived/plugin/category/061_VER_1_3_20_CATEGORY_GRID_DESCRIPTION_ACTION_CONTROLS_PLAN.md) and [extension runbook](category-grid-description-actions-1.3.20.md) cover Full plain text, independent description alignment, button width/alignment/corners/placement/spacing. All CGD-* remain not implemented/not run. Existing cases describing a24-word/3-line excerpt apply to **Excerpt mode**; Full requires the complete plain text without truncation. Preserve all original CG/DS/review-regression cases and pending evidence. Native raw description formatting/permissions/save behavior remain unchanged.
 
 ## Layout number controls — 2026-11-05 follow-up
 
@@ -25,7 +25,7 @@ Status: source added, build and onsite verification pending. This change only up
 Bổ sung 2026-11-05: [review regression tests T00–T12](product-category-grid-1.3.20-review-regressions.md) cho findings source R01–R12: revisions/conflicts, page outcomes/notices, limits/races/preview và workload. Chưa chạy online; cần điền URLs/build/test environment trước thực hiện. Bộ này không thay acceptance nền dưới đây.
 
 Created 2026-11-04. **Chờ kiểm chứng**: source-only implementation, no runtime
-PASS yet. Plan: `.context/planning/049_VER_1_3_20_PRODUCT_CATEGORY_GRID_EXECUTION_PLAN.md`.
+PASS yet. Plan: `.context/planning/archived/plugin/category/049_VER_1_3_20_PRODUCT_CATEGORY_GRID_EXECUTION_PLAN.md`.
 Spec/acceptance: `docs/ideations/category-grid-spec.md` (CG-*).
 Implementation contract: `docs/artifacts/editor-ui/product-category-grid-1.3.20.md`.
 Baseline UI stays `docs/artifacts/editor-ui/category-grid-picker-prototype.md`.

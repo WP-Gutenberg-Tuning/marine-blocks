@@ -1,6 +1,6 @@
 # Runbook — WP6 Hover marker cascade (1.3.25)
 
-**Ngày tạo:** 2026-11-23 (plan [090](../../.context/planning/090_VER_1_3_25_WP6_HOVER_MARKER_CASCADE_EXECUTION_PLAN.md) §5.6, hướng A plan 089).
+**Ngày tạo:** 2026-11-23 (plan [090](../../.context/planning/archived/plugin/hover-marker/090_VER_1_3_25_WP6_HOVER_MARKER_CASCADE_EXECUTION_PLAN.md) §5.6, hướng A plan 089).
 **Status:** Chưa làm — chờ human build + chạy T0–T8. Không case nào PASS trước khi có evidence.
 **Scope:** HMGP-009 / 009-FE / 010 / 011 / STEP / REST + WP6-ACC-01. Không đụng WP1–WP5, không sửa file Step Slider.
 

@@ -8,7 +8,7 @@ Notes: implemented 2026-06-28, chờ Dev build + onsite test. MAPPING CHƯA ĐƯ
 ```
 Date:     2026-06-28
 Home:     Core Control feature (modules/core-control)
-Planning: .context/planning/archives/036_VER_1_3_14_POST_HEADING_NUMBERING_PLANNING.md
+Planning: .context/planning/archived/theme/typography/036_VER_1_3_14_POST_HEADING_NUMBERING_PLANNING.md
 ```
 
 ## Goal

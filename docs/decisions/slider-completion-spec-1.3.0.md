@@ -244,7 +244,7 @@ Slider regression QA remains scheduled under V1 / 1.3.9.
 Planning:
 
 ```text
-.context/planning/archives/020_VERSION_1_3_2_FEATURE_SHOWCASE_AUTOPLAY_AND_LINKS_PLANNING.md
+.context/planning/archived/plugin/feature-showcase/020_VERSION_1_3_2_FEATURE_SHOWCASE_AUTOPLAY_AND_LINKS_PLANNING.md
 ```
 
 Agents changing Slider in V1 / 1.3.0 must keep the following behavior
@@ -324,16 +324,16 @@ Archived files are historical evidence, not active instructions.
 | Three preset names, templates, and add-and-see insertion model | [`/archives/slider-presets-and-inserter-1.2.1.md`](archives/slider-presets-and-inserter-1.2.1.md) |
 | Static markup failure analysis and the first compatibility proposal | [`/archives/slider-static-markup-migration-1.2.1.md`](archives/slider-static-markup-migration-1.2.1.md) |
 | Later carousel grid, card management, links, marquee, and centered UX | [`/archives/slider-carousel-showcase-ux.md`](archives/slider-carousel-showcase-ux.md) |
-| Implemented stacked editor and portable motion boundary | [`/archives/011_VERSION_1_2_0_SLIDER_EDITOR_AND_MOTION_PLANNING.md`](../../.context/planning/archives/011_VERSION_1_2_0_SLIDER_EDITOR_AND_MOTION_PLANNING.md) |
-| Preset delivery planning | [`/archives/015_VERSION_1_2_1_SKVN_SLIDER_PRESETS_AND_INSERTER_PLANNING.md`](../../.context/planning/archives/015_VERSION_1_2_1_SKVN_SLIDER_PRESETS_AND_INSERTER_PLANNING.md) |
-| Dynamic PHP rendering rationale and migration questions | [`/archives/017_VERSION_1_3_0_SLIDER_DYNAMIC_RENDERING_ARCHITECTURE_PLANNING.md`](../../.context/planning/archives/017_VERSION_1_3_0_SLIDER_DYNAMIC_RENDERING_ARCHITECTURE_PLANNING.md) |
-| Expanded carousel/showcase delivery phases | [`/archives/019_FUTURE_CANDIDATE_SLIDER_CAROUSEL_SHOWCASE_UX_PLANNING.md`](../../.context/planning/archives/019_FUTURE_CANDIDATE_SLIDER_CAROUSEL_SHOWCASE_UX_PLANNING.md) |
+| Implemented stacked editor and portable motion boundary | [`/archived/plugin/slider/011_VERSION_1_2_0_SLIDER_EDITOR_AND_MOTION_PLANNING.md`](../../.context/planning/archived/plugin/slider/011_VERSION_1_2_0_SLIDER_EDITOR_AND_MOTION_PLANNING.md) |
+| Preset delivery planning | [`/archived/plugin/slider/015_VERSION_1_2_1_SKVN_SLIDER_PRESETS_AND_INSERTER_PLANNING.md`](../../.context/planning/archived/plugin/slider/015_VERSION_1_2_1_SKVN_SLIDER_PRESETS_AND_INSERTER_PLANNING.md) |
+| Dynamic PHP rendering rationale and migration questions | [`/archived/plugin/slider/017_VERSION_1_3_0_SLIDER_DYNAMIC_RENDERING_ARCHITECTURE_PLANNING.md`](../../.context/planning/archived/plugin/slider/017_VERSION_1_3_0_SLIDER_DYNAMIC_RENDERING_ARCHITECTURE_PLANNING.md) |
+| Expanded carousel/showcase delivery phases | [`/archived/plugin/slider/019_FUTURE_CANDIDATE_SLIDER_CAROUSEL_SHOWCASE_UX_PLANNING.md`](../../.context/planning/archived/plugin/slider/019_FUTURE_CANDIDATE_SLIDER_CAROUSEL_SHOWCASE_UX_PLANNING.md) |
 | Reproduced frontend media/content layering bug | [`/archives/slider-frontend-media-content-layer-bug-1.2.1.md`](../testing/archives/slider-frontend-media-content-layer-bug-1.2.1.md) |
 | Competitive editor/runtime research | [`/archives/slider-competitive-research-1.2.0.md`](../explain/archives/slider-competitive-research-1.2.0.md) |
 
 Active related documents:
 
 - `docs/testing/onsite-slider-motion-1.3.2.md`
-- `.context/planning/archives/020_VERSION_1_3_2_FEATURE_SHOWCASE_AUTOPLAY_AND_LINKS_PLANNING.md`
+- `.context/planning/archived/plugin/feature-showcase/020_VERSION_1_3_2_FEATURE_SHOWCASE_AUTOPLAY_AND_LINKS_PLANNING.md`
 - `docs/decisions/sliders/step-slider/fullscreen-step-slider-1.3.10.md`
 - `.context/planning/018_VERSION_1_5_0_FULLSCREEN_STEP_SLIDER_PLANNING.md`

@@ -22,8 +22,8 @@ Một decision bị chuyển vào `archives/` khi thỏa **một** trong ba đi�
 | `slider-static-markup-migration-1.2.1.md` | SUPERSEDED | Human từ chối hướng static saved markup trước khi implement | [`../slider-completion-spec-1.3.0.md`](../slider-completion-spec-1.3.0.md) |
 | `slider-presets-and-inserter-1.2.1.md` | IMPLEMENTED | Onsite QA carried sang V1 / 1.2.9 | Contract slider hiện hành ở root |
 | `slider-block.md` | ARCHIVED | Decision log gốc 0.3.0 + editor 1.2.0 | [`../slider-completion-spec-1.3.0.md`](../slider-completion-spec-1.3.0.md), [`../swiper-architecture.md`](../swiper-architecture.md) |
-| `slider-carousel-showcase-ux.md` | ARCHIVED | Direction approved nhưng implementation chưa bắt đầu; vẫn là nguồn cho `.context/planning/archives/019_FUTURE_CANDIDATE_SLIDER_CAROUSEL_SHOWCASE_UX_PLANNING.md` | Không implement nếu chưa có milestone mới |
-| `blog-sidebar-content-settings.md` | IMPLEMENTED | Code xong 3 phase, onsite test pending; bản tạm, milestone đúng sẽ refactor (1.4–1.6.x) | Không có decision thay thế; giữ module đến khi refactor |
+| `slider-carousel-showcase-ux.md` | ARCHIVED | Direction approved nhưng implementation chưa bắt đầu; vẫn là nguồn cho `.context/planning/archived/plugin/slider/019_FUTURE_CANDIDATE_SLIDER_CAROUSEL_SHOWCASE_UX_PLANNING.md` | Không implement nếu chưa có milestone mới |
+| `../../ideations/promoted/blog/blog-sidebar-content-settings.md` | IMPLEMENTED | Code xong 3 phase, onsite test pending; bản tạm, milestone đúng sẽ refactor (1.4–1.6.x) | Không có decision thay thế; giữ module đến khi refactor |
 | `loading-screen-settings-1.3.13.md` | IMPLEMENTED | Code xong 2 phase, onsite test pending; hậu tố version chưa được xác nhận | — |
 | `post-heading-numbering-1.3.14.md` | IMPLEMENTED | Onsite test pending; hậu tố version chưa được xác nhận | — |
 

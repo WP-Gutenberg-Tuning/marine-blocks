@@ -1,6 +1,6 @@
 # Editor preview frame contract
 
-Status: **Human approved direction — 2026-11-05**. Implementation theo từng block, không phải toàn plugin đã có source/PASS. Tracking: `.context/planning/053_EDITOR_PREVIEW_FRAMES_ROLLOUT.md`.
+Status: **Human approved direction — 2026-11-05**. Implementation theo từng block, không phải toàn plugin đã có source/PASS. Tracking: `.context/planning/archived/plugin/editor-frames/053_EDITOR_PREVIEW_FRAMES_ROLLOUT.md`.
 
 ## Mục đích và phạm vi
 

@@ -8,8 +8,8 @@ Notes: code xong 3 phase, chờ Dev onsite test. Hậu tố version đã bỏ (h
 ```
 Date:     2026-06-27
 Scope:    BẢN TẠM — milestone đúng (1.4–1.6.x) refactor thành block-config + drag-drop, bỏ module này
-Planning: .context/planning/archives/034_VER_1_3_12_BLOG_SIDEBAR_CONTENT_SETTINGS_PLANNING.md
-Ideation: docs/ideations/blog-sidebar-content-settings.md
+Planning: .context/planning/archived/theme/blog/034_VER_1_3_12_BLOG_SIDEBAR_CONTENT_SETTINGS_PLANNING.md
+Ideation: docs/ideations/promoted/blog/blog-sidebar-content-settings.md
 ```
 
 ## ⚠️ Known issues — defer milestone sau (ghi 2026-06-28, onsite toihoc.whyschools.org)

@@ -7,7 +7,7 @@ Phạm vi: chỉ chỉ ra vì sao overlay không xuất hiện trên bề mặt 
 
 Ba file brief yêu cầu đọc trước **không tồn tại ở bất cứ đâu trên máy**:
 
-- `098_FUTURE_CANDIDATE_STEP_SLIDE_OVERLAY_COLOR_STOPS_PLANNING.md`, `099_..._PHP_RENDER_PLANNING.md`, `100_..._WP_FSE_COLOR_PATTERN_AND_OVERLAY_REPAIR_PLANNING.md` — không có trong `.context/planning/` (chỉ tới 037), không có trong `archives/`, không có trong toàn bộ `~/workspace` (tìm theo tên file, 27/11).
+- `../../.context/planning/archived/plugin/step-slider/098_FUTURE_CANDIDATE_STEP_SLIDE_OVERLAY_COLOR_STOPS_PLANNING.md`, `099_..._PHP_RENDER_PLANNING.md`, `100_..._WP_FSE_COLOR_PATTERN_AND_OVERLAY_REPAIR_PLANNING.md` — không có trong `.context/planning/` (chỉ tới 037), không có trong `archives/`, không có trong toàn bộ `~/workspace` (tìm theo tên file, 27/11).
 - Vì vậy mục 6.5 của file 100 ("bundle local đã có control, công thức CSS không sửa, site live chưa chứng minh đã nhận bản này") **không kiểm chứng được, và chiều của nó ngược với bằng chứng**: site live đang chạy code overlay mới mà repo local hoàn toàn không có (xem §1).
 
 Bốn đường dẫn source trong brief cũng **không tồn tại trong repo local**:

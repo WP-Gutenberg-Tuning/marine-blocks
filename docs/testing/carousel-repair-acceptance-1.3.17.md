@@ -1,6 +1,6 @@
 # Carousel repair acceptance — V1 / 1.3.17 (gói A: Width)
 
-Ngày chuẩn bị: 2026-10-16. Plan: [043](../../../.context/planning/043_VER_1_3_17_CAROUSEL_ONSITE_REPAIR_PLAN.md) §4 + §8 (A-UI/A-UX). Spec: [042 §11](../../../.context/planning/042_VER_1_3_17_CAROUSEL_VISUAL_SPEC.md#11-human-lock-2026-10-16--attribute-summary-local-skeleton-alignment).
+Ngày chuẩn bị: 2026-10-16. Plan: [043](../../../.context/planning/archived/plugin/carousel/043_VER_1_3_17_CAROUSEL_ONSITE_REPAIR_PLAN.md) §4 + §8 (A-UI/A-UX). Spec: [042 §11](../../../.context/planning/archived/plugin/carousel/042_VER_1_3_17_CAROUSEL_VISUAL_SPEC.md#11-human-lock-2026-10-16--attribute-summary-local-skeleton-alignment).
 Status: **Đã có source gói A; build/lint PASS 2026-10-17; chờ human onsite Gate A. Không phải PASS.**
 
 Scope lượt này: `contentWidth` (Normal/Wide/Full, default Wide chỉ cho carousel mới chèn; legacy giữ layout cũ) xuyên schema → variation → editor control → PHP renderer cho Product/Post Carousel. Không query/engine/migration/bulk change. Gói B/C/D chưa làm.

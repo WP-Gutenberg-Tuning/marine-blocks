@@ -10,7 +10,7 @@ Anchora thiết kế để tránh drift khi sửa:
 |---|---|---|
 | Artifact HTML | visual anchor cho bố cục (viewport, overlay trái đen, tab strip dưới, mũi tên, progress) | `.local/test-artifacts/Full screen step slider/Tạo-fullscreen-step-slider.html` và `.local/test-artifacts/Full screen step slider/gemini-code-1780920011530.html` (hai bản của cùng một artifact; **không** coi bản nào là bản duyệt nếu human chưa chốt) |
 | Decision text animation | spec số preset slide / rise — **thắng** artifact khi xung đột | `docs/decisions/sliders/step-slider/step-slider-text-animation-1.3.24.md` (nguồn gốc file Downloads của human 2026-11-19) |
-| 081 / 083 | chrome/runtime (viewport, autoHeight false, content height) + settings parity (textPosition/textSurface…) | `.context/planning/081_VER_1_3_24_STEP_SLIDER_FRONTEND_VISUAL_PLAN.md`, `083_VER_1_3_24_STEP_SLIDER_SETTINGS_PARITY_PLAN.md`, `docs/testing/step-slider-frontend-visual-delta.md` |
+| 081 / 083 | chrome/runtime (viewport, autoHeight false, content height) + settings parity (textPosition/textSurface…) | `.context/planning/archived/plugin/step-slider/081_VER_1_3_24_STEP_SLIDER_FRONTEND_VISUAL_PLAN.md`, `../../.context/planning/archived/plugin/step-slider/083_VER_1_3_24_STEP_SLIDER_SETTINGS_PARITY_PLAN.md`, `docs/testing/step-slider-frontend-visual-delta.md` |
 
 WP đích đối chiếu API/runtime component: **WP 7.1** (local `D:\Github\minhhaifish`, path WSL `/mnt/d/Github/minhhaifish`; plugin copy local cũ — chưa deploy 085).
 

@@ -182,4 +182,4 @@ Pass criteria tóm tắt:
 | `reports/typography-and-gp-exit-report.md` | Palette + Settings API + GP exit — **không** duplicate scope rules |
 | `archives/skvn-1.3.x-architecture-and-decisions.md` §5 | Font preset flow diagram |
 | `brand-profile-theme-tokens.md` | Token naming `--skvn-font-*` |
-| `.context/planning/archives/029_VER_1_3_6_TYPOGRAPHY_SCOPE_ISOLATION_PLANNING.md` | Implementation checklist |
+| `.context/planning/archived/theme/typography/029_VER_1_3_6_TYPOGRAPHY_SCOPE_ISOLATION_PLANNING.md` | Implementation checklist |

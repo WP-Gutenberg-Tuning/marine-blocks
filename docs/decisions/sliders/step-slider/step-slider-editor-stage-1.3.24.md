@@ -19,7 +19,7 @@ Khi được lệnh làm editor Step Slider, canvas là chrome tĩnh. Không Swi
 
 Các bước khác vẫn là InnerBlocks. Dải step không thành một danh sách dữ liệu thứ hai.
 
-Plan thực hiện, từng bước cho agent: [.context/planning/086_VER_1_3_24_STEP_SLIDER_EDITOR_STAGE_EXECUTION_PLAN.md](../../../../.context/planning/086_VER_1_3_24_STEP_SLIDER_EDITOR_STAGE_EXECUTION_PLAN.md).
+Plan thực hiện, từng bước cho agent: [.context/planning/archived/plugin/step-slider/086_VER_1_3_24_STEP_SLIDER_EDITOR_STAGE_EXECUTION_PLAN.md](../../../../.context/planning/archived/plugin/step-slider/086_VER_1_3_24_STEP_SLIDER_EDITOR_STAGE_EXECUTION_PLAN.md).
 
 ## Artifact thử
 

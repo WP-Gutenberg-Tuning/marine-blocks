@@ -37,7 +37,7 @@
 - Tension index: `.context/TENSIONS_OPEN.md` (3 entries T-DEMO-*)
 - Milestone ledger: `.context/MILESTONES.md`
 - Parallax decision: `docs/decisions/slider-parallax-both-1.3.8.md`, `docs/decisions/swiper-architecture.md` (cần lên Rev 1.3 sau fix)
-- Step Slider planning: `.context/planning/018_VERSION_1_3_10_FULLSCREEN_STEP_SLIDER_PLANNING.md`
+- Step Slider planning: `.context/planning/archived/plugin/step-slider/018_VERSION_1_3_10_FULLSCREEN_STEP_SLIDER_PLANNING.md`
 - QA checklists sẵn có: `docs/testing/onsite-*.md`
 
 ## Vòng đời bộ docs này

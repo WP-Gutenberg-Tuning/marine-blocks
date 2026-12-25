@@ -1,7 +1,7 @@
 # Plugin Design Sidebar — 1.3.19 onsite runbook
 
 Started 2026-11-04 by human instruction. **Chờ kiểm chứng**; source/build is not runtime PASS.
-Plan: `.context/planning/048_VER_1_3_19_PLUGIN_DESIGN_SIDEBAR_EXECUTION_PLAN.md`.
+Plan: `.context/planning/archived/plugin/sidebar/048_VER_1_3_19_PLUGIN_DESIGN_SIDEBAR_EXECUTION_PLAN.md`.
 
 ## Environment and baseline
 

@@ -35,8 +35,8 @@ Repo D:\Github\skvn-marine. Review source V1/1.3.19 — Plugin Design Sidebar
 Foundation và repair S19-01–04 theo plan050, không triển khai thay đổi mới.
 
 Đọc AGENTS.md và startup context đúng protocol. Đọc:
-- .context/planning/048_VER_1_3_19_PLUGIN_DESIGN_SIDEBAR_EXECUTION_PLAN.md
-- .context/planning/050_VER_1_3_19_REVIEW_REPAIR_PLAN.md
+- .context/planning/archived/plugin/sidebar/048_VER_1_3_19_PLUGIN_DESIGN_SIDEBAR_EXECUTION_PLAN.md
+- .context/planning/archived/plugin/sidebar/050_VER_1_3_19_REVIEW_REPAIR_PLAN.md
 - docs/testing/plugin-design-sidebar-1.3.19.md
 - docs/testing/plugin-design-sidebar-1.3.19-inventory.md
 - docs/workflows/ideation-plugin-design-sidebar.md

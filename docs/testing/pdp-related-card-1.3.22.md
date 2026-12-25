@@ -1,6 +1,6 @@
 # PDP Related Card Profile — onsite runbook 1.3.22
 
-Plan: [076](../../.context/planning/076_VER_1_3_22_PDP_RELATED_CARD_PROFILE_PLAN.md). Decision: `docs/decisions/pdp-related-card-profile.md`. P0 map: [pdp-related-p0-preflight-1.3.22](pdp-related-p0-preflight-1.3.22.md).
+Plan: [076](../../.context/planning/archived/plugin/pdp/076_VER_1_3_22_PDP_RELATED_CARD_PROFILE_PLAN.md). Decision: `docs/decisions/pdp-related-card-profile.md`. P0 map: [pdp-related-p0-preflight-1.3.22](pdp-related-p0-preflight-1.3.22.md).
 
 **Status:** Chưa làm — source P1–P4 có; REL-* chờ evidence human. Không PASS từ mocked tests.
 

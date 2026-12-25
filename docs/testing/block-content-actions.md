@@ -100,7 +100,7 @@ Gợi ý thứ tự: T01 → T02 → T04 → T05 (history/Undo) → T03/T06 (rej
 
 ## 6. Evidence ledger
 
-Review `0a53a2d` ngày2026-11-05 tìm thấy bốn **FAIL source**, repair chưa làm: clipboard source binding bypass, descendant mode/controlled guard thiếu, Paste bypass limits, styled span bị reject trái spec. Chi tiết/regression R01–R06: [plan057 §19–24](../../.context/planning/057_FUTURE_CANDIDATE_BLOCK_CONTENT_COPY_PASTE.md#19-review-repair-plan--2026-11-05-baseline-0a53a2d). Phải chạy thêm matrix này cùng T01–T11 sau repair. Bảng source/16 tests và các mô tả behavior phía trên là checkpoint trước review; không phải evidence các guard đã đủ hoặc span rejection là policy được duyệt.
+Review `0a53a2d` ngày2026-11-05 tìm thấy bốn **FAIL source**, repair chưa làm: clipboard source binding bypass, descendant mode/controlled guard thiếu, Paste bypass limits, styled span bị reject trái spec. Chi tiết/regression R01–R06: [plan057 §19–24](../../.context/planning/archived/plugin/content-actions/057_FUTURE_CANDIDATE_BLOCK_CONTENT_COPY_PASTE.md#19-review-repair-plan--2026-11-05-baseline-0a53a2d). Phải chạy thêm matrix này cùng T01–T11 sau repair. Bảng source/16 tests và các mô tả behavior phía trên là checkpoint trước review; không phải evidence các guard đã đủ hoặc span rejection là policy được duyệt.
 
 | Repair | Hiện trạng | Evidence cần bổ sung |
 |---|---|---|

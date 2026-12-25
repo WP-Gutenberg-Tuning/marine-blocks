@@ -13,7 +13,7 @@ Source of truth, đọc trước khi sửa:
 docs/decisions/sliders/step-slider/step-slider-fill-preset-1.3.24.md
 
 Chỉ mục ngắn trong plan, không đọc lại cả plan để đổi scope:
-.context/planning/083_VER_1_3_24_STEP_SLIDER_SETTINGS_PARITY_PLAN.md — hàng SS-SET-07
+.context/planning/archived/plugin/step-slider/083_VER_1_3_24_STEP_SLIDER_SETTINGS_PARITY_PLAN.md — hàng SS-SET-07
 
 Đọc AGENTS.md trước; load GLOBAL → MILESTONES → toàn TENSIONS_OPEN → TENSIONS_ACTIVE. Convention: L0 + hàng “Thêm setting màu” (A5.4, A5.5, A6) + B1 (option) + C3 (ajax/capability/sanitize). Ghi khối "Đã đọc" khi giao code. Không đọc hết CONVENTION.md.
 

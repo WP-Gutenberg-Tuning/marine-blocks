@@ -2,6 +2,10 @@
 
 Ngày: **2026-11-05**. Status: **PLANNED — chưa triển khai**.
 
+### Cập nhật 2026-12-11 — grouping đã chốt ở plan 119
+
+Human chọn cách 1: ba category **Marine Slider**, **Marine Collection**, **Marine Layout**, thứ tự đó. Responsive Spacer giữ đủ tên. Feature Showcase nằm nhóm Slider. Card không hiện ở inserter gốc. Spec và acceptance LBL-04–07: plan [119](119_VER_1_4_0_INSERTER_BLOCK_TITLES_EXECUTION_PLAN.md) mục 7. File này giữ phần icon và màu. Human 2026-12-11: màu mè làm sau, khi rảnh. Chưa lệnh implement.
+
 ### Cập nhật bổ sung — 2026-11-26
 
 - Câu “Current giữ V1 / 1.3.19” ở §1 superseded. Current là **V1 / 1.3.25**. Inserter vẫn chưa start, không bump, SemVer vẫn TBD, không lấy số 1.4.4.

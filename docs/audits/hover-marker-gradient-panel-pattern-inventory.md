@@ -5,7 +5,7 @@
 **Related:** `.context/PITFALLS.md` DP-18 · `src/core-controls/button-hover/style.css` (editor DOM) · `modules/core-control/features/button-hover.php` (frontend DOM)
 **2026-11-23 audit session:** HMGP-001/002/003/004/005 verified FIXED; HMGP-006/007/008 re-confirmed N/A; new finding HMGP-009 OPEN (theme preset hover vs plugin marker hover tie).  
 **2026-11-23 pass 2:** 001–008 re-confirmed. HMGP-009 refined (editor tie stands; frontend PHP `(0,5,0)` beats non-`!important` theme `(0,4,0)`). New HMGP-010/011 OPEN; HMGP-012–017 N/A. No source edit.  
-**2026-11-23 plan:** sửa 009/010/011 theo [089](../../.context/planning/089_VER_1_3_25_HOVER_MARKER_PRESET_CASCADE_REPAIR_PLAN.md) hướng A, gán **1.3.25 WP6**. Chưa lệnh code. Status các hàng OPEN giữ đến khi source đổi.  
+**2026-11-23 plan:** sửa 009/010/011 theo [089](../../.context/planning/archived/plugin/hover-marker/089_VER_1_3_25_HOVER_MARKER_PRESET_CASCADE_REPAIR_PLAN.md) hướng A, gán **1.3.25 WP6**. Chưa lệnh code. Status các hàng OPEN giữ đến khi source đổi.  
 **2026-11-23 reaudit WP6 (prompt handoff):** 009/010/011 **còn đúng** với plan 089 hướng A — đếm lại trên source: editor hòa `(0,4,0)` (phụ thuộc thứ tự iframe), frontend `(0,5,0)` thắng specificity, `!important` theme 2361–2410 chưa phá; hàng FIXED/N/A giữ nguyên; chưa code, chưa runtime PASS.  
 **2026-11-23 reaudit WP6 (AP-16):** năm luật còn khớp source; luật 5 — câu sai vẫn trong contract Quy tắc 2 (bảng `0,2,1` + “không có theme rules trong iframe”) và comment `button-hover/style.css:10`; `add_editor_style` vô điều kiện tại `setup.php:29`; `.wp-block` trên wrapper có DOM evidence `docs/testing/step-slider-editor-lag-ledger.md:52`. Hướng B vẫn mở, không chọn thay A.  
 **2026-11-23 WP6 code:** human “tiến hành” → 009/010/011 **FIXED source** (commit `08085b2`, plan 090 hướng A), chưa build, chưa runtime PASS; T0–T8 chờ human — runbook `docs/testing/wp6-hover-marker-cascade-1.3.25.md`.
@@ -149,6 +149,6 @@ Quy tắc cột **Status:** `OPEN` (cần sửa) · `FIXED` (đã merge, ghi com
 
 - Prompt handoff (copy cho agent khác): `docs/workflows/prompts/agent-audit-hover-marker-gradient-panel.md`
 - Pitfall: `.context/PITFALLS.md` → DP-18, AP-16
-- Plan sửa 009/010/011 (chưa code): `.context/planning/089_VER_1_3_25_HOVER_MARKER_PRESET_CASCADE_REPAIR_PLAN.md`
-- Plan thực thi chi tiết WP6 (lưu 2026-11-23, chưa code): `.context/planning/090_VER_1_3_25_WP6_HOVER_MARKER_CASCADE_EXECUTION_PLAN.md`
+- Plan sửa 009/010/011 (chưa code): `.context/planning/archived/plugin/hover-marker/089_VER_1_3_25_HOVER_MARKER_PRESET_CASCADE_REPAIR_PLAN.md`
+- Plan thực thi chi tiết WP6 (lưu 2026-11-23, chưa code): `.context/planning/archived/plugin/hover-marker/090_VER_1_3_25_WP6_HOVER_MARKER_CASCADE_EXECUTION_PLAN.md`
 - Prompt rà lại WP6 (chưa code): `docs/workflows/prompts/agent-handoff-1.3.25-wp6-hover-marker-reaudit.md`

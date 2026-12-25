@@ -38,7 +38,7 @@ Chỉ một câu hỏi còn chặn, đưa đúng format này rồi dừng đến
 
 ## Sau khi dev chọn
 
-Viết `.context/planning/103_STEP_SLIDER_JSON_EXPORT_IMPLEMENTATION_PLANNING.md`.
+Viết `.context/planning/archived/plugin/step-slider/103_STEP_SLIDER_JSON_EXPORT_IMPLEMENTATION_PLANNING.md`.
 
 Plan code gồm: schema file (có hoặc không khóa preset, đúng lựa chọn), chỗ đặt panel, hàm export đọc attribute và `serialize` inner, hàm import `parse` rồi thay cây slider đang chọn, sanitize JSON, capability, file được sửa, file cấm, test máy và test editor. Không remap ảnh. Không resolve slug thành hex. Không tách `progressColor` trong file export. Hazard WordPress đích cũ hơn để trong mục giới hạn, không thành phạm vi code trừ khi dev vừa chọn thêm.
 ```

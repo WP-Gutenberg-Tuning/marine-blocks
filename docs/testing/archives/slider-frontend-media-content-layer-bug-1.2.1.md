@@ -157,7 +157,7 @@ static migration was superseded before implementation. The approved target is:
 
 ```text
 V1 / 1.3.0 — Slider Dynamic Rendering Architecture
-.context/planning/017_VERSION_1_3_0_SLIDER_DYNAMIC_RENDERING_ARCHITECTURE_PLANNING.md
+.context/planning/archived/plugin/slider/017_VERSION_1_3_0_SLIDER_DYNAMIC_RENDERING_ARCHITECTURE_PLANNING.md
 ```
 
 1. Define PHP render callbacks for the Slider shell and Slide

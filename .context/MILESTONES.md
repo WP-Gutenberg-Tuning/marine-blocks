@@ -26,13 +26,13 @@ Các đoạn HERO-*/HSB-*/HSF-*/SED-* dưới đây mô tả1.3.21 tại thời 
 
 **Hero Slider Contrast Repair** — PATCH sửa cascade mặc định của Slider hiện có, không thêm block/attribute/dependency. Theme `style.css:98-115` đặt `color` lên `.wp-block-heading` ở (0,2,1) và thắng mọi rule Hero; carrier `color` trên `.skvn-slide__content` + `color: inherit` ở (0,3,0) đã có source. CTA mặc định white-pill + navy `#073b5a`, hover/focus `#eaf7ff`, guard `:not(.has-background)` ở (0,4,0) để thắng GP inline `a.wp-block-button__link` (0,2,1) mà không đụng background/gradient chọn tay. **Human PASS2026-11-13** cho HERO-UI-01–03 và HERO-UX-01. **Human2026-11-13 (bổ sung): “đã hết chớp, các cái khác pass, đang sửa một số cái nhỏ”** — HERO-TECH-03 kết luận theo human: chớp **không còn tái hiện**; các mục còn lại human xác nhận pass ở mức UX. Đây là xác nhận nghiệm thu; human sau đó cùng ngày chốt “Đã xong toàn phần 1.3.21” và lệnh “Chuyển sang 1.3.22 ngay”. Current lúc đó vẫn1.3.21 cho tới lệnh transition này.
 
-**Hero Slide background fill + copy/apply** — **scope amendment2026-11-12** (human Q&A + “OK, ghi lại”): per-slide fill trên Hero (default / custom solid+gradient / transparent), lớp dưới ảnh; modal Apply tách Fill vs Background image; plan [068](planning/068_VER_1_3_21_HERO_SLIDE_BACKGROUND_FILL_AND_COPY_PLAN.md), runbook [hero-slide-background-fill-1.3.21](../docs/testing/hero-slide-background-fill-1.3.21.md), acceptance **HSB-***. Human đã test; source implement — runtime HSB-* Chờ kiểm chứng; tách acceptance khỏi HERO-* (044 cố ý không schema).
+**Hero Slide background fill + copy/apply** — **scope amendment2026-11-12** (human Q&A + “OK, ghi lại”): per-slide fill trên Hero (default / custom solid+gradient / transparent), lớp dưới ảnh; modal Apply tách Fill vs Background image; plan [068](planning/archived/plugin/slider/068_VER_1_3_21_HERO_SLIDE_BACKGROUND_FILL_AND_COPY_PLAN.md), runbook [hero-slide-background-fill-1.3.21](../docs/testing/hero-slide-background-fill-1.3.21.md), acceptance **HSB-***. Human đã test; source implement — runtime HSB-* Chờ kiểm chứng; tách acceptance khỏi HERO-* (044 cố ý không schema).
 
-**Hero Slide background image focal point** — **scope amendment2026-11-12** (sau test fill): per-slide focal (`FocalPointPicker`) cho mọi preset có slide background; Apply: Focal-only + focal kèm khi copy image; replace ảnh **giữ** focal; plan [069](planning/069_VER_1_3_21_HERO_SLIDE_BACKGROUND_IMAGE_FOCAL_POINT_PLAN.md), runbook [hero-slide-background-focal-1.3.21](../docs/testing/hero-slide-background-focal-1.3.21.md), acceptance **HSF-***. **Source2026-11-13** — chờ build + HSF onsite/runtime.
+**Hero Slide background image focal point** — **scope amendment2026-11-12** (sau test fill): per-slide focal (`FocalPointPicker`) cho mọi preset có slide background; Apply: Focal-only + focal kèm khi copy image; replace ảnh **giữ** focal; plan [069](planning/archived/plugin/slider/069_VER_1_3_21_HERO_SLIDE_BACKGROUND_IMAGE_FOCAL_POINT_PLAN.md), runbook [hero-slide-background-focal-1.3.21](../docs/testing/hero-slide-background-focal-1.3.21.md), acceptance **HSF-***. **Source2026-11-13** — chờ build + HSF onsite/runtime.
 
 **Slider Editor UI Redesign** — đổi editor presentation/tổ chức control của Slider/Slide, không đổi frontend render/schema/save/motion. Nối053 P3/EF-SLIDER và phần Slider của EF-06; **Step Slider vẫn1.3.24**, không gộp. Source Concept01: P1 UX flow human “Đã test, đúng UX” (2026-11-09); P2/P3 frame lavender, scroll rail, native stage, static Arrow–Add–Pagination footer và Inspector states có source;19 selection/Add mocked tests + syntax10files PASS, presentation suite human10/10 PASS (64.42s, SSR/WP mocks). Human PASS thêm U02/U03/U05 ngày2026-11-12; còn U01/U04/U06/U07/U08/U09. **Chưa PASS**: native N01–03, WP/Gutenberg/iframe/assets evidence, 3–10Slide/limits, paired artifact/actual fidelity, geometry/perf. P0 pin WP/Gutenberg runtime + tagged API vẫn là gate trước khi coi là final. Harness `skvn-slider-editor-proof=1` là QA gate P1 đã retire, không phải UX sản phẩm; không chạy Swiper/autoplay trong editor; một mounted InnerBlocks tree, context/active state chỉ ở UI.
 
-Contract bắt buộc: đọc [062](planning/062_VER_1_3_21_SLIDER_EDITOR_ARTIFACT_IMPLEMENTATION_CONTRACT.md) + canonical HTML/CSS/JS artifact, kiểm hash, map AF01–10→source và so ảnh artifact/actual cùng available width trước coding/review; mọi delta bố cục/khung/nền/labels phải có evidence để human quyết. [063](planning/063_VER_1_3_21_SLIDER_EDITOR_UI_EXECUTION_PLAN.md) chia P0–P5 và giữ ledger; runbook [slider-editor-ui-1.3.21](../docs/testing/slider-editor-ui-1.3.21.md) giữ exact cases.
+Contract bắt buộc: đọc [062](planning/archived/plugin/slider/062_VER_1_3_21_SLIDER_EDITOR_ARTIFACT_IMPLEMENTATION_CONTRACT.md) + canonical HTML/CSS/JS artifact, kiểm hash, map AF01–10→source và so ảnh artifact/actual cùng available width trước coding/review; mọi delta bố cục/khung/nền/labels phải có evidence để human quyết. [063](planning/archived/plugin/slider/063_VER_1_3_21_SLIDER_EDITOR_UI_EXECUTION_PLAN.md) chia P0–P5 và giữ ledger; runbook [slider-editor-ui-1.3.21](../docs/testing/slider-editor-ui-1.3.21.md) giữ exact cases.
 
 Checklist đầy đủ HERO-*/SED-* đã move sang MILESTONES_HISTORY §1.3.21; process waiver2026-11-12 chỉ còn giá trị lịch sử.
 
@@ -75,7 +75,7 @@ Các mục dưới đây là quy tắc thường trực, nhắc việc tương l
 
 ### UX hotfix bổ sung trong 1.3.18 — 2026-11-03
 
-Human xác nhận đưa initial loading logo và fade chuyển trang vào milestone hiện tại, commit nhãn UX hotfix. **Chỉ planning; chưa duyệt implementation plan, chưa code/commit.** Plan [046](planning/046_VER_1_3_18_SITE_LOADING_NAVIGATION_UX_HOTFIX_PLAN.md), acceptance UXHF-01–10 và runbook `docs/testing/site-loading-navigation-ux-hotfix-1.3.18.md`. Không đổi current/version hoặc scope các mốc 1.3.21–23; không sửa skeleton, không coi hiệu ứng chuyển trang là fix toàn bộ flash cũ. Giữ nguyên acceptance/debt 045; completion hotfix không tự đóng milestone.
+Human xác nhận đưa initial loading logo và fade chuyển trang vào milestone hiện tại, commit nhãn UX hotfix. **Chỉ planning; chưa duyệt implementation plan, chưa code/commit.** Plan [046](planning/archived/theme/loading/046_VER_1_3_18_SITE_LOADING_NAVIGATION_UX_HOTFIX_PLAN.md), acceptance UXHF-01–10 và runbook `docs/testing/site-loading-navigation-ux-hotfix-1.3.18.md`. Không đổi current/version hoặc scope các mốc 1.3.21–23; không sửa skeleton, không coi hiệu ứng chuyển trang là fix toàn bộ flash cũ. Giữ nguyên acceptance/debt 045; completion hotfix không tự đóng milestone.
 
 Cập nhật 2026-11-04: đoạn trên là checkpoint planning cũ; plan 046 đã ghi approval cũ và **đã có source trong b9332d3 — Hotfix Site loader**, chưa có evidence runtime PASS. Human yêu cầu điều tra commit và đề xuất cải thiện, không code/commit. **046 §11: homepage loader kéo rèm là proposal chưa implementation**; mapping UXHF→LDR-01–08 và runbook tương ứng giữ acceptance navigation/legacy, scope/frequency/settings còn cần chốt sau inventory. Không sửa skeleton, không chuyển current/bump version hoặc tự đánh dấu hoàn thành.
 
@@ -85,7 +85,7 @@ Execution update 2026-11-04 (UX hotfix 046): human đã yêu cầu bắt đầu,
 
 **Update mới hơn:** 057 đã được human duyệt coding+commit trong current1.3.19 không bump, xem scope addition ở đầu file và057§17. Các câu pending057 bên dưới là checkpoint trước approval;058 vẫn Deferred sau2.0, không thay trigger review/xếp lịch.
 
-Human tách Content actions thành hai plan: [057](planning/057_FUTURE_CANDIDATE_BLOCK_CONTENT_COPY_PASTE.md) dùng menu ⋮ sẵn có của từng block, ưu tiên trước (SemVer/start TBD); [058](planning/058_FUTURE_CANDIDATE_EDITOR_CONTEXT_MENU_AFTER_2_0.md) right-click **Deferred sau khi qua2.0**. Khi đạt trigger này, agent phải tổng hợp các tính năng đề xuất đang chờ rồi trình human chốt scope/SemVer/thứ tự thực hiện. Không coi vừa bắt đầu2.0 là đã qua2.0; không tự gán2.0.1/2.1.0 hoặc start. Giữ CCP-TECH03 ở058, không mất acceptance. Update2026-11-05: human yêu cầu và cho commit research/plan/handoff docs;057§10–16 có proposal P0–P5, API/version gate, acceptance và memo scope/start còn mở. Handoff `docs/workflows/prompts/block-content-actions-agent-handoff.md`; runbook `docs/testing/block-content-actions.md`. Không đổi current/bump hoặc thêm057 vào1.3.19 khi chưa được human duyệt riêng.
+Human tách Content actions thành hai plan: [057](planning/archived/plugin/content-actions/057_FUTURE_CANDIDATE_BLOCK_CONTENT_COPY_PASTE.md) dùng menu ⋮ sẵn có của từng block, ưu tiên trước (SemVer/start TBD); [058](planning/058_FUTURE_CANDIDATE_EDITOR_CONTEXT_MENU_AFTER_2_0.md) right-click **Deferred sau khi qua2.0**. Khi đạt trigger này, agent phải tổng hợp các tính năng đề xuất đang chờ rồi trình human chốt scope/SemVer/thứ tự thực hiện. Không coi vừa bắt đầu2.0 là đã qua2.0; không tự gán2.0.1/2.1.0 hoặc start. Giữ CCP-TECH03 ở058, không mất acceptance. Update2026-11-05: human yêu cầu và cho commit research/plan/handoff docs;057§10–16 có proposal P0–P5, API/version gate, acceptance và memo scope/start còn mở. Handoff `docs/workflows/prompts/block-content-actions-agent-handoff.md`; runbook `docs/testing/block-content-actions.md`. Không đổi current/bump hoặc thêm057 vào1.3.19 khi chưa được human duyệt riêng.
 
 ### Nhắc thảo luận khi bắt đầu tách GeneratePress — Header/Footer và Mega Menu (2026-11-09)
 
@@ -116,7 +116,7 @@ Human xác nhận **2026-11-04**: hoán đổi scope 1.3.21 và 1.3.19 — **1.3
 
 ### Milestone stack → SemVer — bắt buộc trước khi triển khai
 
-Future scopes: Product Category Grid + Category details giữ **1.3.20**, Post Category Grid riêng (SemVer TBD). Scope/states/acceptance ở `docs/ideations/category-grid-spec.md`. Human đổi thứ tự 2026-11-04: Sidebar **1.3.19** trước Category **1.3.20**, Hero contrast **1.3.21**. Không kích hoạt toàn bộ taxonomy collections/admin/filter deferred; cần lệnh start riêng.
+Future scopes: Product Category Grid + Category details giữ **1.3.20**. Post Category Grid là scope addition **1.4.1** (block mới; Product Category Grid không đổi): `docs/decisions/post-category-grid-any-cpt.md`. Chưa start; current giữ **1.4.0**. Scope/states/acceptance Product ở `docs/ideations/category-grid-spec.md`. Human đổi thứ tự 2026-11-04: Sidebar **1.3.19** trước Category **1.3.20**, Hero contrast **1.3.21**. Không kích hoạt toàn bộ taxonomy collections/admin/filter deferred; cần lệnh start riêng.
 
 Human decision (2026-10-13): roadmap 039 là **milestone stack**. Các nhãn M1–M6 chỉ định danh scope trong stack, không phải version và không thay current milestone.
 
@@ -287,7 +287,7 @@ Decision:
 
 Planning:
 
-- `.context/planning/archives/024_VERSION_1_3_3_DYNAMIC_COLLECTIONS_PLANNING.md`
+- `.context/planning/archived/plugin/collection/024_VERSION_1_3_3_DYNAMIC_COLLECTIONS_PLANNING.md`
 
 Testing:
 
@@ -388,7 +388,7 @@ Purpose:
 
 Planning:
 
-- `.context/planning/archives/025_VER_1_3_5_POST_PRODUCT_ARCHIVE_IMPROVEMENTS.md`
+- `.context/planning/archived/theme/post/025_VER_1_3_5_POST_PRODUCT_ARCHIVE_IMPROVEMENTS.md`
 
 Design artifacts:
 
@@ -494,7 +494,7 @@ Decision:
 
 Planning:
 
-- `.context/planning/archives/023_VERSION_1_3_4_CORE_CONTROL_PLANNING.md`
+- `.context/planning/archived/plugin/core-control/023_VERSION_1_3_4_CORE_CONTROL_PLANNING.md`
 
 Dependencies:
 
@@ -575,7 +575,7 @@ Purpose:
 
 Planning:
 
-- `.context/planning/018_VERSION_1_3_10_FULLSCREEN_STEP_SLIDER_PLANNING.md`
+- `.context/planning/archived/plugin/step-slider/018_VERSION_1_3_10_FULLSCREEN_STEP_SLIDER_PLANNING.md`
 
 Decision:
 
@@ -710,9 +710,9 @@ Purpose:
 
 Planning:
 
-- `.context/planning/028_VER_1_3_7_COLLECTION_UI_CARD_STYLES_PLANNING.md`
+- `.context/planning/archived/plugin/collection/028_VER_1_3_7_COLLECTION_UI_CARD_STYLES_PLANNING.md`
 - `.context/planning/026_VER_1_3_6_BLOCK_EDITOR_UX_AND_SLIDER_PARALLAX_PLANNING.md` (Trục A — carry-in)
-- `.context/planning/archives/031_VER_1_3_6_SLIDER_BOTTOM_CENTER_FLANK_CONTROLS_PLANNING.md` (Trục D — carry-in, source shipped)
+- `.context/planning/archived/plugin/slider/031_VER_1_3_6_SLIDER_BOTTOM_CENTER_FLANK_CONTROLS_PLANNING.md` (Trục D — carry-in, source shipped)
 
 Onsite QA: deferred to **1.3.11** (`onsite-button-hover-1.3.7.md`, `onsite-dynamic-collections-1.3.3.md`, `onsite-slider-flank-controls-1.3.6.md`).
 
@@ -797,25 +797,34 @@ Plan: `.context/planning/047_VER_1_4_0_MARINE_BLOCKS_MIGRATION_PLANNING.md` — 
 
 - Marine Blocks (`marine-blocks`, PHP `marine_blocks_`) thay identity GU Supercharger; theme SKVN Marine giữ nguyên.
 - Bộ block chuyên dụng và patterns để dựng/chỉnh sửa/bàn giao nhanh; không full-FSE supercharger. Plugin styling/runtime độc lập; WindPress enhance core/pattern website.
-- [ ] MB-01/09: Editor naming, saved content, workflow/i18n PASS.
-- [ ] MB-02/03/06: visual/query/runtime và independence PASS.
-- [ ] MB-04/05: settings, theme consumers, idempotent data migration PASS.
-- [ ] MB-07/08: packaging/activation và rollback rehearsal PASS.
+- [x] MB-01/09: Editor naming, saved content, workflow/i18n **PASS theo human 2026-12-22** ("Mb pass toàn bộ, tôi đã test").
+- [x] MB-02/03/06: visual/query/runtime và independence **PASS theo human 2026-12-22**.
+- [x] MB-04/05: settings, theme consumers, idempotent data migration **PASS theo human 2026-12-22**.
+- [x] MB-07/08: packaging/activation và rollback rehearsal **PASS theo human 2026-12-22**.
+- [ ] Follow-up dọn dẹp migration (không chặn PASS, chờ human): R4 CSS class + chạy rename tool trên site (evidence Execute + dry-run lần 2 = 0 chưa có) + xóa `compat/rename-blocks*` và file tạm sau khi site ổn — plan 112.
 - [ ] Start xác nhận trước implementation (SemVer 1.4.0 đã chốt); pilot onsite và human nghiệm thu trước completion.
 - PDP related Woo adapter còn nằm theme (`inc/pdp-related.php`); tension OPEN 2026-11-15 — lập plan chi tiết khi start (B/C), không làm trong 1.3.22. Ideation `docs/ideations/pdp-related-theme-plugin-independence.md`.
 - Menu top-level `SKVN Marine` → label source Marine Blocks khi 1.4.0; không option đổi tên trong plugin (ASE onsite). Related global admin là plan 077: câu “chưa start” superseded 2026-11-26 (source `2f11904`, human tạm PASS cùng 1.3.22). Rework adapter theme/plugin vẫn tension OPEN, không gộp vào migration cho đến khi chọn B hoặc C.
 
 Migration không đồng nghĩa public launch; gate sau 1.5.x giữ tới quyết định riêng, không tự reset version 0.0.1 hoặc hủy acceptance cũ.
 
-**Bổ sung 2026-12-01 — Core Group Canvas Color (trailing 1.4.0) — đã loại bỏ:** human giao làm trong **1.4.0 sau đổi tên** (sau P1 plan [047](planning/047_VER_1_4_0_MARINE_BLOCKS_MIGRATION_PLANNING.md)). Plan [111](planning/111_VER_1_4_0_GROUP_CANVAS_COLOR_EXECUTION_PLAN.md); spec `docs/ideations/skvn-canvas-color-spec.md`. Acceptance **GCC-01–11** trong plan 111; **không** thay **MB-01–MB-09**. Chưa start cho đến cổng P1 + lệnh implement. Đã loại bỏ 2026-12-03: source plugin đã gỡ. Thân đoạn này giữ để blame. DP-24.
+**Bổ sung 2026-12-01 — Core Group Canvas Color (trailing 1.4.0) — đã loại bỏ:** human giao làm trong **1.4.0 sau đổi tên** (sau P1 plan [047](planning/047_VER_1_4_0_MARINE_BLOCKS_MIGRATION_PLANNING.md)). Plan [111](planning/archived/plugin/layout/111_VER_1_4_0_GROUP_CANVAS_COLOR_EXECUTION_PLAN.md); spec `docs/ideations/skvn-canvas-color-spec.md`. Acceptance **GCC-01–11** trong plan 111; **không** thay **MB-01–MB-09**. Chưa start cho đến cổng P1 + lệnh implement. Đã loại bỏ 2026-12-03: source plugin đã gỡ. Thân đoạn này giữ để blame. DP-24.
 
 **Bổ sung 2026-12-04 — Responsive site dùng plugin (cỡ chữ điện thoại + preview editor):** human giao trong **1.4.0**, đánh dấu quan trọng. Plan [116](planning/116_VER_1_4_0_PLUGIN_RESPONSIVE_TYPE_AND_EDITOR_PREVIEW_PLANNING.md). Nghiên cứu: `docs/ideations/plugin-responsive-type-and-editor-preview.md` (local, gitignore). Acceptance **RTY-*** / **EDV-*** **Chưa làm**. Không thay **MB-01–MB-09**. Chưa start; công thức co chữ và kiểu preview chưa promote.
+
+**Bổ sung 2026-12-12 — Hộp chữ chung hero và step slider:** human giao làm trong **1.4.0**. Plan [120](planning/120_FUTURE_CANDIDATE_SHARED_TEXT_COLUMN_PLANNING.md). Source đã viết. Acceptance **TC-*** **Đã có source / Chờ kiểm chứng** (chưa PASS). Không thay **MB-01–MB-09**. Không bump version.
+
+**Bổ sung 2026-12-22 — PDP hook về plugin (Decision B) + Hero fill 3α+4D:** human chốt PDP chọn **B** (hook Woo + adapter vào plugin) và Hero chọn **3α + 4D** qua memo `docs/ideations/pdp-related-and-hero-fill-decision-memo-2026-12-22.md`. Plan [121](planning/121_VER_1_4_0_PDP_PLUGIN_HOOK_AND_HERO_FILL_3A_EXECUTION_PLAN.md). Hai tension tương ứng (2026-11-15, 2026-11-25) đã move `TENSIONS_ACTIVE.md` `RESOLVED_ACTIVE`. 4D đã thoả (không còn `@import` — grep 2026-12-22). 2B LCP để mục chờ. Breaking note: slide đã lưu `transparent` + có ảnh sẽ hiện gradient dưới ảnh sau deploy. Không thay **MB-01–MB-09**; acceptance WP-A/WP-B trong plan — **Đã có source / Chờ kiểm chứng** (mock tests 35 PASS; build/lint/onsite chưa).
+
+**Bổ sung 2026-12-11 — Inserter ba nhóm:** human sửa `build/*/block.json`, sau đó chốt cách 1. Plan [119](planning/119_VER_1_4_0_INSERTER_BLOCK_TITLES_EXECUTION_PLAN.md) mục 7. Ba category **Marine Slider**, **Marine Collection**, **Marine Layout**. Layout còn Card Grid, Accordion, Responsive Spacer. Icon và màu để plan [056](planning/056_FUTURE_CANDIDATE_BLOCK_INSERTER_ORGANIZATION.md), human làm khi rảnh. Source implement 2026-12-11, chờ human build và kiểm inserter. Acceptance **LBL-04–07** **Đã có source / Chờ kiểm chứng** (chưa PASS). LBL-01–03 là bản sáng, không còn là gate. Không thay **MB-01–MB-09**. Không bump version.
 
 **Không thuộc 1.4.0:** summary trang sản phẩm, gallery thumbnail, autoplay và Marine Block Enhancer. Human 2026-12-04 tách sang **1.4.5**. Plan [117](planning/117_VER_1_4_5_PDP_SUMMARY_AND_ENHANCER_PLANNING.md).
 
 ### 1.4.1 — SKVN Theme Init Setup UI
 
 Status: **PENDING**
+
+**Bổ sung 2026-12-11 — Post/CPT Category Grid (scope addition):** block mới cho `post` và mọi CPT public đã có một taxonomy hierarchical public. Không sửa Product Category Grid (source, attribute, resolver, REST, thumbnail, hide-empty); grid sản phẩm đã lưu vẫn hợp lệ. Decision: `docs/decisions/post-category-grid-any-cpt.md`. Giữ nguyên **SKVN Theme Init Setup UI**. Chưa start. Current vẫn **1.4.0**. Không bump metadata. Không phải lệnh start.
 
 Purpose:
 
@@ -1004,13 +1013,13 @@ Archived2026-11-07 → MILESTONES_HISTORY.md §1.3.19, **DEFERRED_WITH_CARRY_OVE
 
 Archive shared-card approval2026-11-07: human duyệt060 với ảnh **1:1**; ratio setting để scope kế tiếp chưa gánversion. Source shared presenter/assets/theme adapter đã thêm;060§11–12/runbook.7CSS cascade modelPASS; combined32PHP/hook-template10 chưa chạy; actual AC/AM1/AL/AR/CG/DS chưa PASS. Không chuyển current/bump metadata hoặc thêm ratio setting hiện tại.
 
-Archive card design proposal2026-11-07: human yêu cầu plan reuse Product Carousel card, **chưa duyệt/code delta**. Plan060 `planning/060_VER_1_3_20_ARCHIVE_PRODUCT_CARD_REUSE_PLAN.md`: shared presenter/assets + native archive adapter/fallback, grouped visible specs/tags và +N policy, AC-* acceptance. Chờ duyệt§10; không thay five-row baseline/AM1 hoặc16model evidence trước approval, không chuyển current/bump.
+Archive card design proposal2026-11-07: human yêu cầu plan reuse Product Carousel card, **chưa duyệt/code delta**. Plan060 `planning/archived/woocommerce/archive/060_VER_1_3_20_ARCHIVE_PRODUCT_CARD_REUSE_PLAN.md`: shared presenter/assets + native archive adapter/fallback, grouped visible specs/tags và +N policy, AC-* acceptance. Chờ duyệt§10; không thay five-row baseline/AM1 hoặc16model evidence trước approval, không chuyển current/bump.
 
 Archive M1 evidence2026-11-07: human `tools/tests/woo-archive-m1.test.php` **16/16 PASS (mocked model only)**. Scope guards/spec extraction/MOQ/category tree/escaping/native placeholder;059§10 + runbook lưu evidence. PHP/build versions và lint output chưa có; Woo/GP/runtime/AL/AM1/AR vẫn Chờ kiểm chứng. Không đổi CG/DS/current1.3.19 hoặc đánh milestone PASS.
 
 Scope addition / source start2026-11-06: human “Thực hiện” và chọn “chung với1.3.20” cho Woo Archive M1 theo059§9. Bổ sung Shop/product category/tag native archive visuals: desktop category sidebar trái, tablet navigation trên, card5specs và quote CTA. Cùng1.3.20 theo ngoại lệ numbering đã có; không đổi Category CG/DS scope, không tự chuyển current1.3.19/bump metadata hoặc suy nghiệm thu. Blog/M2 chưa start. Source thực hiện trong theme, execution059§10; AM1/AL/AR và runbook `docs/testing/archive-repair-1.3.x.md` Chờ kiểm chứng. Current1.3.19 và carry acceptance giữ nguyên như khi Category source được thêm ngoài current.
 
-Execution plan: `.context/planning/049_VER_1_3_20_PRODUCT_CATEGORY_GRID_EXECUTION_PLAN.md` (2026-11-04). Planning/data/render contract độc lập Carousel; Design integration phụ thuộc Sidebar1.3.19. C0–C6 giữ toàn bộ CG-* và DS áp Category. Human duyệt Q1=A eligibility/count gồm descendants theo catalog/stock policy; Q2=A card gọn, 3/2/1 cột theo container có controls, image/name bật và description/count/CTA tùy bật; Q3=B rich text native an toàn, excerpt riêng ở card. Chi tiết defaults/links tại049 §6. Category details Save category/Page Save khác Theme Design Save riêng. Checkpoint trước start; current1.3.20 đã được human bắt đầu2026-11-07.
+Execution plan: `.context/planning/archived/plugin/category/049_VER_1_3_20_PRODUCT_CATEGORY_GRID_EXECUTION_PLAN.md` (2026-11-04). Planning/data/render contract độc lập Carousel; Design integration phụ thuộc Sidebar1.3.19. C0–C6 giữ toàn bộ CG-* và DS áp Category. Human duyệt Q1=A eligibility/count gồm descendants theo catalog/stock policy; Q2=A card gọn, 3/2/1 cột theo container có controls, image/name bật và description/count/CTA tùy bật; Q3=B rich text native an toàn, excerpt riêng ở card. Chi tiết defaults/links tại049 §6. Category details Save category/Page Save khác Theme Design Save riêng. Checkpoint trước start; current1.3.20 đã được human bắt đầu2026-11-07.
 
 Carry-in từ đổi thứ tự 2026-11-04: tích hợp nền Sidebar 1.3.19 khi Category có source; kế thừa acceptance vị trí controls/Category details không lẫn Design, keyboard/sidebar hẹp, preview → save/reopen → frontend với inherited token/block override, nội dung dài/thiếu ảnh/responsive. Giữ DS-01–07 áp dụng cho consumer Category và toàn bộ CG-*; không yêu cầu tạo Category trước trong 1.3.19.
 
@@ -1032,7 +1041,7 @@ Implementation note **2026-11-04 (agent)** — additive, không đổi current 1
 
 Scope: chọn Product Category thủ công, grid responsive, archive/custom URL, hide-empty, Category details chỉnh thumbnail + description trực tiếp WooCommerce, thiếu thumbnail dùng Woo placeholder, Save category/Page Save và native notices. Spec/acceptance CG-* và các chi tiết còn mở: `docs/ideations/category-grid-spec.md`.
 
-Version rationale: feature thường tăng MINOR; **1.3.20 là ngoại lệ do human xác nhận**. Thứ tự mới 2026-11-04 là Sidebar 1.3.19 → Category 1.3.20 → Hero contrast 1.3.21. Post Category riêng, chưa gán số. Chưa start/current/bump metadata.
+Version rationale: feature thường tăng MINOR; **1.3.20 là ngoại lệ do human xác nhận**. Thứ tự mới 2026-11-04 là Sidebar 1.3.19 → Category 1.3.20 → Hero contrast 1.3.21. Post Category là scope addition **1.4.1** (`docs/decisions/post-category-grid-any-cpt.md`); không sửa Product Category Grid. Chưa start/current/bump metadata.
 
 ### 1.3.23 — Post Page Basic Design Controls
 
@@ -1040,7 +1049,7 @@ Status: **DEFERRED → 1.4.x stockpile (2026-11-16)** — không còn current; i
 Confirmed: **2026-11-03** — sau 1.3.22; mapping nghiệp vụ Product→Post giữ. **Human 2026-11-16:** không triển khai theo shortcut Theme Design (pattern 067) cho đến khi plan [078](planning/078_FUTURE_CANDIDATE_THEME_BLOCK_TEMPLATE_SURFACE_BOUNDARY_PLANNING.md) chốt boundary Theme vs Block. Transition bump-only **2026-11-16** (metadata `1.3.23` development build) vẫn audit được; archive snapshot MILESTONES_HISTORY §1.3.23.
 SemVer đích: **1.4.x TBD** (sau 078 SURFACE-04 + human chốt slot trong queue 1.4.0→…).
 
-Scope: Single Post presets, có/không sidebar, độ rộng nội dung, vị trí ảnh đại diện, bật/tắt metadata/related posts, typography và khoảng cách; default chung + override giới hạn từng bài, Use default/Reset. Dùng native WordPress content/Gutenberg, tái sử dụng nền controls của 1.3.19/1.3.22; theme vẫn render PHP/GeneratePress. Không gộp Post Category Grid (SemVer còn TBD), không tự xây TOC mới hoặc mở template builder đầy đủ.
+Scope: Single Post presets, có/không sidebar, độ rộng nội dung, vị trí ảnh đại diện, bật/tắt metadata/related posts, typography và khoảng cách; default chung + override giới hạn từng bài, Use default/Reset. Dùng native WordPress content/Gutenberg, tái sử dụng nền controls của 1.3.19/1.3.22; theme vẫn render PHP/GeneratePress. Không gộp Post Category Grid (scope addition **1.4.1**, `docs/decisions/post-category-grid-any-cpt.md`), không tự xây TOC mới hoặc mở template builder đầy đủ.
 
 Acceptance draft — tất cả **Chưa làm**, chưa có runtime evidence:
 - [ ] POST-UI-01 — Block UI: preset/style/visibility đúng với bài ngắn/dài, thiếu/có ảnh và metadata, nội dung Gutenberg đa dạng; desktop/mobile không tràn, typography dễ đọc, links/focus/contrast phù hợp; evidence ảnh/geometry.
@@ -1128,7 +1137,7 @@ Status: **PLANNED — discussion, chưa start**. Human2026-11-06 yêu cầu sử
 
 Update2026-11-06 (supersedes Woo scheduling above): human đã cho thực hiện Woo Archive M1 **chung1.3.20**. Woo M1 không còn đợi sau1.3.23; source start/acceptance theo entry1.3.20 và059§10. **Blog archive** vẫn PLANNED/SemVer TBD, chưa start; **Archive M2** chưa start. Không chuyển current1.3.19 hoặc coi source là PASS.
 
-Plan `planning/059_FUTURE_CANDIDATE_WOOCOMMERCE_BLOG_ARCHIVE_REPAIR.md`: inventory Shop/product taxonomy + posts index/category/tag; template/route/main-query map, design trước sửa, responsive/cards/sidebar/pagination/empty states. Theme owns visuals; WP/Woo native query/routing giữ owner; không thay bằng plugin Collection query hoặc mở archive builder/facets2.x. Giữ plan025/1.3.5 acceptance và1.3.22–23 regression. AR-* **Chưa làm**; URL/pain points/design/SemVer/start còn mở; không runtime code trong lượt planning.
+Plan `planning/archived/woocommerce/archive/059_FUTURE_CANDIDATE_WOOCOMMERCE_BLOG_ARCHIVE_REPAIR.md`: inventory Shop/product taxonomy + posts index/category/tag; template/route/main-query map, design trước sửa, responsive/cards/sidebar/pagination/empty states. Theme owns visuals; WP/Woo native query/routing giữ owner; không thay bằng plugin Collection query hoặc mở archive builder/facets2.x. Giữ plan025/1.3.5 acceptance và1.3.22–23 regression. AR-* **Chưa làm**; URL/pain points/design/SemVer/start còn mở; không runtime code trong lượt planning.
 
 ### 1.4.x — Template surfaces & Post Page (stockpile)
 
@@ -1156,6 +1165,14 @@ Human: plugin tự dev khó nhớ đường vào cài đặt (admin vs editor si
 | Liên kết 1.4.1 | Setup UI cards có thể chứa một phần hub; hoặc version riêng sau 1.4.1 — human chốt Q2 |
 
 Nguồn: [091](planning/091_FUTURE_CANDIDATE_1_4_X_MARINE_SETTINGS_UX_REORGANIZATION_PLANNING.md).
+
+### 1.4.x — Plugin option gating theo theme (FSE / Wave Tuning) (Future Candidate, SemVer TBD)
+
+Status: **STOCKPILE — ideation promoted 2026-12-22; chưa gán SemVer, chưa start.**
+
+Human yêu cầu doc lại nhóm option plugin vô dụng trên Wave Tuning để sau này làm "option tự bật/tắt" theo theme. Nhóm A (ẩn trên FSE): Header settings, Footer settings, Page display/canvas, Group Canvas Color, hover marker — dính GP hooks hoặc theme canvas SKVN. Nhóm B (giữ nguyên cả hai theme): PDP related, slider/step-slider, collections, category grid, preloader, SEO upload, core controls. Thiết kế: detect `wp_is_block_theme()` + toggle ghi đè, gate render, không xoá code/option schema.
+
+Nguồn: `docs/ideations/promoted/plugin-option-theme-gating-wave-tuning.md` (phân loại, scope đề xuất, acceptance draft, điểm mở). Có thể gộp với plan [091](planning/091_FUTURE_CANDIDATE_1_4_X_MARINE_SETTINGS_UX_REORGANIZATION_PLANNING.md) khi human xếp hàng — không tự gộp.
 
 ### 1.4.x — Slider start animation (Future Candidate, SemVer TBD)
 
@@ -1193,13 +1210,13 @@ File chính — source đã xong, runtime chưa PASS:
 - [x] `docs/decisions/core-control-core-button-hover.md`
 - [ ] Build + onsite: Animation None giữ fade; Rise dâng từ dưới; chỉ Text thì không có lớp tô
 
-Nguồn Rise: [096](planning/096_FUTURE_CANDIDATE_1_4_X_CORE_BUTTON_HOVER_FILL_PLANNING.md). Tension 2026-11-26 15:03 chuyển RESOLVED_ACTIVE.
+Nguồn Rise: [096](planning/archived/plugin/button-hover/096_FUTURE_CANDIDATE_1_4_X_CORE_BUTTON_HOVER_FILL_PLANNING.md). Tension 2026-11-26 15:03 chuyển RESOLVED_ACTIVE.
 
-Easing: [107](planning/107_FUTURE_CANDIDATE_1_4_X_CORE_BUTTON_HOVER_EASING_PLANNING.md). Source 2026-11-30. Panel Hover Colors thêm **Easing** khi Animation = Rise: Ease in and out (mặc định), Ease in, Ease out. Chưa build, chưa runtime PASS. Không bump.
+Easing: [107](planning/archived/plugin/button-hover/107_FUTURE_CANDIDATE_1_4_X_CORE_BUTTON_HOVER_EASING_PLANNING.md). Source 2026-11-30. Panel Hover Colors thêm **Easing** khi Animation = Rise: Ease in and out (mặc định), Ease in, Ease out. Chưa build, chưa runtime PASS. Không bump.
 
-Đề xuất, plan [109](planning/109_FUTURE_CANDIDATE_1_4_X_CORE_BUTTON_HOVER_FADE_POP_PLANNING.md): Fade và Pop đã có source 2026-11-30, chưa build, chưa runtime PASS. Mốc 20:50 cùng ngày, mục 10 của plan 109: **Slide**, **Wipe**, **Bounce** đã có source, chưa build, chưa runtime PASS. Bounce không dùng Easing.
+Đề xuất, plan [109](planning/archived/plugin/button-hover/109_FUTURE_CANDIDATE_1_4_X_CORE_BUTTON_HOVER_FADE_POP_PLANNING.md): Fade và Pop đã có source 2026-11-30, chưa build, chưa runtime PASS. Mốc 20:50 cùng ngày, mục 10 của plan 109: **Slide**, **Wipe**, **Bounce** đã có source, chưa build, chưa runtime PASS. Bounce không dùng Easing.
 
-Copy/Paste styles: [108](planning/108_FUTURE_CANDIDATE_1_4_X_CORE_BUTTON_HOVER_PASTE_STYLES_PLANNING.md). Source 2026-11-30. Hover đi theo object `style` (`style.skvnHover`) vì Paste styles không chép attribute hover. Chưa build, chưa runtime PASS.
+Copy/Paste styles: [108](planning/archived/plugin/button-hover/108_FUTURE_CANDIDATE_1_4_X_CORE_BUTTON_HOVER_PASTE_STYLES_PLANNING.md). Source 2026-11-30. Hover đi theo object `style` (`style.skvnHover`) vì Paste styles không chép attribute hover. Chưa build, chưa runtime PASS.
 
 ### Future Candidate — Image upload SEO (SemVer TBD)
 
@@ -1213,7 +1230,7 @@ Human: dời tự điền Alt từ theme sang plugin; trang SEO có bật/tắt 
 | Prefix | Một dấu cách do plugin chèn. Alt trống lấy title; Alt đã có trong file thì thêm prefix một lần |
 | Owner | Plugin `modules/seo-settings/seo-settings.php`, option `skvn_image_upload_seo`. Theme `inc/media.php` đã xóa. Chưa runtime PASS |
 
-Nguồn: [104](planning/104_FUTURE_CANDIDATE_IMAGE_UPLOAD_SEO_PLANNING.md).
+Nguồn: [104](planning/archived/plugin/seo/104_FUTURE_CANDIDATE_IMAGE_UPLOAD_SEO_PLANNING.md).
 
 ### 1.4.x — Block Inserter SVG & Organization (Future Candidate, SemVer TBD)
 
@@ -1250,7 +1267,7 @@ Human: giữ thiết kế cột Playback cạnh canvas, quay lại làm sau các
 
 Bố cục đã chốt trên artifact: hàng ngang, canvas `1fr` và cột `230px`, gap `18px`; dưới 860px cột xuống dưới. Thẻ trắng, viền `#d9dcef`, radius `14px`, padding `16px`. Tiêu đề `Playback`. Thứ tự Autoplay, Dwell 5/8/10 (mặc định 8), Loop, Pause on hover, Show play button. Badge và dòng trạng thái chỉ theo Autoplay, Dwell, Loop.
 
-Nguồn: plan [086](planning/086_VER_1_3_24_STEP_SLIDER_EDITOR_STAGE_EXECUTION_PLAN.md) mục 9, decision `docs/decisions/sliders/step-slider/step-slider-editor-stage-1.3.24.md`, artifact `docs/artifacts/editor-ui/step-slider-editor-stage-prototype.html`. Start cần lệnh human và SemVer riêng.
+Nguồn: plan [086](planning/archived/plugin/step-slider/086_VER_1_3_24_STEP_SLIDER_EDITOR_STAGE_EXECUTION_PLAN.md) mục 9, decision `docs/decisions/sliders/step-slider/step-slider-editor-stage-1.3.24.md`, artifact `docs/artifacts/editor-ui/step-slider-editor-stage-prototype.html`. Start cần lệnh human và SemVer riêng.
 
 ### 1.5.0 — Woo Catalog Plugin (`woo-catalog`)
 

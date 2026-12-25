@@ -67,7 +67,7 @@ Agent đã chạy build/lint trong lượt chuẩn bị 2026-10-15 (human cho ph
 
 Mỗi case: ngày/người kiểm, URL, fixtureIDs/settings, browser/viewport/OS motion setting, source/build version, expected/actual, PASS/FAIL và đường dẫn ảnh/video/log. Sau human gửi output, agent đối chiếu và sửa scoped regression; chưa đóng milestone.
 
-Full UI spec/G1–G4 và G-MEDIA còn pending xem [042](../../.context/planning/042_VER_1_3_17_CAROUSEL_VISUAL_SPEC.md). File này chưa là evidence PASS cho toàn bộ milestone.
+Full UI spec/G1–G4 và G-MEDIA còn pending xem [042](../../.context/planning/archived/plugin/carousel/042_VER_1_3_17_CAROUSEL_VISUAL_SPEC.md). File này chưa là evidence PASS cho toàn bộ milestone.
 
 ## Product Items to show tối đa 20 — 2026-10-16
 

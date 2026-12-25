@@ -11,10 +11,10 @@ Current: V1 / 1.3.25 — Plugin convention gap.
 Nhiệm vụ: CODE_NOW implement WP1, rồi WP2, rồi WP3, rồi WP4 theo plan 092. Không viết lại plan. Không hỏi lại “có implement không?”. Không làm WP5. Không đụng WP6. Không bump metadata. Không commit, không push, không zip/deploy. Không chạy npm run build / php -l. Không kết luận runtime PASS.
 
 Plan source of truth:
-.context/planning/092_VER_1_3_25_WP1_WP5_EXECUTION_PLAN.md
+.context/planning/archived/plugin/convention/092_VER_1_3_25_WP1_WP5_EXECUTION_PLAN.md
 
 Chỉ mục gap (không thay 092):
-.context/planning/084_VER_1_3_25_PLUGIN_CONVENTION_GAP_AUDIT.md
+.context/planning/archived/plugin/convention/084_VER_1_3_25_PLUGIN_CONVENTION_GAP_AUDIT.md
 
 Đọc trước khi sửa file đầu tiên:
 1. AGENTS.md — current, routing, command responsiveness. CODE_NOW vì human đã giao prompt này.

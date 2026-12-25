@@ -8,7 +8,7 @@ Notes: Human gán 1.3.24 ngày 2026-11-07. Pointer hiện tại là 1.3.24, PLAN
 
 ## Product contract update — 2026-11-09
 
-Human chốt O01–O13 trong [plan018, Contract hiện hành](../../../../.context/planning/018_VERSION_1_3_10_FULLSCREEN_STEP_SLIDER_PLANNING.md#contract-hiện-hành--human-chốt-2026-11-09). Phần kiến trúc bên dưới tiếp tục áp dụng khi không trái contract mới. Các khác biệt cần đặc biệt lưu ý:
+Human chốt O01–O13 trong [plan018, Contract hiện hành](../../../../.context/planning/archived/plugin/step-slider/018_VERSION_1_3_10_FULLSCREEN_STEP_SLIDER_PLANNING.md#contract-hiện-hành--human-chốt-2026-11-09). Phần kiến trúc bên dưới tiếp tục áp dụng khi không trái contract mới. Các khác biệt cần đặc biệt lưu ý:
 
 - Không swipe/drag. Tab và mũi tên vẫn có.
 - Fullscreen là chiều cao tối thiểu và có thể nở theo nội dung; không dùng vùng cuộn nội dung riêng như technical report §5.6/§9 đề xuất. Artifact `min-height`/`autoHeight` là mẫu, chưa có runtime acceptance cho nội dung dài.

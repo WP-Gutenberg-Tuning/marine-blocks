@@ -9,8 +9,8 @@ Nhiệm vụ: Step Slider trên trang chính là full hàng. Thẻ editor giữ 
 
 Đọc trước khi sửa:
 .context/PITFALLS.md — DP-17
-.context/planning/088_VER_1_3_24_STEP_SLIDER_ALIGN_DEFAULT_REPAIR_PLAN.md
-.context/planning/086_VER_1_3_24_STEP_SLIDER_EDITOR_STAGE_EXECUTION_PLAN.md — mục Chiều ngang
+.context/planning/archived/plugin/step-slider/088_VER_1_3_24_STEP_SLIDER_ALIGN_DEFAULT_REPAIR_PLAN.md
+.context/planning/archived/plugin/step-slider/086_VER_1_3_24_STEP_SLIDER_EDITOR_STAGE_EXECUTION_PLAN.md — mục Chiều ngang
 docs/decisions/canvas-alignment-and-generatepress-exit.md — ba chủ width
 
 Đọc AGENTS.md trước; load GLOBAL → MILESTONES → toàn TENSIONS_OPEN → TENSIONS_ACTIVE. Convention: L0 + hàng “Sửa block đã phát hành” (A5.2, A5.10) + A5.12. Ghi khối "Đã đọc" khi giao code. Không đọc hết CONVENTION.md.

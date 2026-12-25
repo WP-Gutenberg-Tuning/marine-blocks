@@ -19,7 +19,7 @@ The approved architectural direction is now:
 
 ```text
 V1 / 1.3.0 — Slider Dynamic Rendering Architecture
-.context/planning/017_VERSION_1_3_0_SLIDER_DYNAMIC_RENDERING_ARCHITECTURE_PLANNING.md
+.context/planning/archived/plugin/slider/017_VERSION_1_3_0_SLIDER_DYNAMIC_RENDERING_ARCHITECTURE_PLANNING.md
 ```
 
 No source implementation from the static migration plan below was performed.

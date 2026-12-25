@@ -68,6 +68,7 @@ docs/decisions/.assets/  hình minh hoạ
 | [`product-data-model.md`](product-data-model.md) | none | WooCommerce native products/attributes |
 | [`product-card-grid-layout-contract.md`](product-card-grid-layout-contract.md) | none | CSS contract cho product card grid |
 | [`pdp-related-card-profile.md`](pdp-related-card-profile.md) | V1 / 1.3.22 | PDP Related: profile `related`, Woo query, chip rules v1 — ACTIVE, scope addition 1.3.22 |
+| [`post-category-grid-any-cpt.md`](post-category-grid-any-cpt.md) | V1 / 1.4.1 | Block mới cho `post` / CPT. Scope addition 1.4.1, chưa start. Không sửa Product Category Grid |
 | [`woo-catalog-css-migration-1.5.0.md`](woo-catalog-css-migration-1.5.0.md) | V1 / 1.5.0 | Pending — CSS chuyển sang plugin woo-catalog |
 
 ### Editor controls & animation

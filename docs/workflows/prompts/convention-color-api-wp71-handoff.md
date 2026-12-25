@@ -28,7 +28,7 @@ Sửa `.context/CONVENTION.md` ở những câu nêu tên component màu không 
 1. `.context/planning/100_FUTURE_CANDIDATE_WP_FSE_COLOR_PATTERN_AND_OVERLAY_REPAIR_PLANNING.md` mục 6. Đây là nghiên cứu đã chốt. Không nghiên cứu lại từ đầu. Không bịa API ngoài mục 6.
 2. `.context/CONVENTION.md` các chỗ grep ra `ColorGradientSettingsDropdown` và `getColorObjectByColorSlug`: A5.5, A6.2, A6.5, mẫu JSX trong A6.2, và ví dụ Phần D trỏ A6.2.
 3. `.context/PITFALLS.md` chỉ để không đụng: DP-06 và dòng `__experimentalPanelColorGradientSettings` vẫn là function. Không sửa file đó.
-4. `.context/planning/084_VER_1_3_25_PLUGIN_CONVENTION_GAP_AUDIT.md` PCA-20: màu hover lưu hex là ngoại lệ đã ghi, không mở lại trong lượt này.
+4. `.context/planning/archived/plugin/convention/084_VER_1_3_25_PLUGIN_CONVENTION_GAP_AUDIT.md` PCA-20: màu hover lưu hex là ngoại lệ đã ghi, không mở lại trong lượt này.
 5. `wp-content/plugins/skvn-marine-blocks/src/shared/panel-color-gradient-settings.tsx` — lớp bọc đang sống: `__experimentalPanelColorGradientSettings` trước, `PanelColorGradientSettings` sau.
 6. Runtime đã đo, chỉ đọc nếu mục 6 và file bọc không đủ: `D:\Github\minhhaifish\wp-includes\version.php` (`7.1.4`) và export trong `D:\Github\minhhaifish\wp-includes\js\dist\block-editor.js`.
 

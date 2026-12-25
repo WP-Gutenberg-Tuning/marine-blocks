@@ -23,8 +23,8 @@ Mỗi nghĩa một kết luận riêng, hoặc ghi "chưa đo được" nếu th
 
 ## Đọc trước
 
-1. `.context/planning/098_FUTURE_CANDIDATE_STEP_SLIDE_OVERLAY_COLOR_STOPS_PLANNING.md` — ba biến và công thức dải.
-2. `.context/planning/099_FUTURE_CANDIDATE_STEP_SLIDE_OVERLAY_PHP_RENDER_PLANNING.md` — PHP phải in span, không dùng HTML của save().
+1. `.context/planning/archived/plugin/step-slider/098_FUTURE_CANDIDATE_STEP_SLIDE_OVERLAY_COLOR_STOPS_PLANNING.md` — ba biến và công thức dải.
+2. `.context/planning/archived/plugin/step-slider/099_FUTURE_CANDIDATE_STEP_SLIDE_OVERLAY_PHP_RENDER_PLANNING.md` — PHP phải in span, không dùng HTML của save().
 3. `.context/planning/100_FUTURE_CANDIDATE_WP_FSE_COLOR_PATTERN_AND_OVERLAY_REPAIR_PLANNING.md` mục 6.5 — lần trước kết luận bundle local đã có control, công thức CSS không sửa, site live chưa chứng minh đã nhận bản này. Kết luận đó chưa đóng được câu "vẫn không có".
 4. Source hiện tại, chỉ các điểm này:
    - `wp-content/plugins/skvn-marine-blocks/src/step-slider/style.css` rule `.skvn-step-slide__overlay` và rule `[style*="--skvn-step-overlay-color"]`

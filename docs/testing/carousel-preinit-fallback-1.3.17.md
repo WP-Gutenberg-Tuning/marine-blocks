@@ -1,6 +1,6 @@
 # Carousel pre-init & fallback — V1 / 1.3.17 (gói C)
 
-Ngày chuẩn bị: 2026-10-19. Plan: [043](../../../.context/planning/043_VER_1_3_17_CAROUSEL_ONSITE_REPAIR_PLAN.md) §6 + §8 (C-UI/C-TECH). Quyết định: human chọn làm C ngay, **chồng lên B chưa kiểm chứng** (rủi ro đã được human chấp nhận).
+Ngày chuẩn bị: 2026-10-19. Plan: [043](../../../.context/planning/archived/plugin/carousel/043_VER_1_3_17_CAROUSEL_ONSITE_REPAIR_PLAN.md) §6 + §8 (C-UI/C-TECH). Quyết định: human chọn làm C ngay, **chồng lên B chưa kiểm chứng** (rủi ro đã được human chấp nhận).
 Status: **Đã có source; chưa build/lint, chưa onsite. Không phải PASS.**
 
 Phạm vi: `product-collection` + `post-collection` carousel. Không đổi loop policy, autoplay coordinator, reduced-motion. Không phải skeleton (đó là gói D).

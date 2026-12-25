@@ -1,7 +1,7 @@
 # Typography Scope Isolation — Test Plan
 
 **Target milestone:** V1 / 1.3.6  
-**Planning:** `.context/planning/archives/029_VER_1_3_6_TYPOGRAPHY_SCOPE_ISOLATION_PLANNING.md`  
+**Planning:** `.context/planning/archived/theme/typography/029_VER_1_3_6_TYPOGRAPHY_SCOPE_ISOLATION_PLANNING.md`  
 **Decision:** `docs/decisions/typography-scope-and-font-loading.md`  
 **Status:** READY — implement 029 done; chờ human verify onsite/local
 
@@ -97,7 +97,7 @@
 
 ## Test HS — Heading font scope (Customizer / Theme Design)
 
-**Planning:** `.context/planning/091_HEADING_FONT_SCOPE_H1_H3_REPAIR_PLAN.md` (theme), [094](.context/planning/094_HEADING_FONT_SCOPE_SLIDER_INHERIT_COMPREHENSIVE_REPAIR_PLAN.md) (slider + E2E)  
+**Planning:** `.context/planning/archived/theme/typography/091_HEADING_FONT_SCOPE_H1_H3_REPAIR_PLAN.md` (theme), [094](.context/planning/094_HEADING_FONT_SCOPE_SLIDER_INHERIT_COMPREHENSIVE_REPAIR_PLAN.md) (slider + E2E)  
 **Default under test:** `skvn_font_heading_scope` = `h1-h3`, preset **Instrument Serif**
 
 ### HS-01 — H4 uses body font when scope is H1–H3

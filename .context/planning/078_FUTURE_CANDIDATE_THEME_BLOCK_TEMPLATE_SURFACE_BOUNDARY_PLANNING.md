@@ -3,7 +3,7 @@
 Created: **2026-11-16**. Status: **OPEN — planning; chưa start implementation**.  
 Human **2026-11-16**: không triển khai **1.3.23 — Post Page Basic Design Controls** theo shortcut Theme Design (pattern plan067) cho đến khi plan này được chốt. Scope **1.3.23** chuyển **stockpile 1.4.x** (SemVer cụ thể TBD sau planning + đối chiếu roadmap 039 / 047).
 
-Đọc trước: [`theme-template-editor-fse-transition-research-2026-11-03.md`](../../docs/research/theme-template-editor-fse-transition-research-2026-11-03.md), decision [`template-surface-theme-block-boundary.md`](../../docs/decisions/template-surface-theme-block-boundary.md), plan [077](077_VER_1_3_22_PDP_RELATED_GLOBAL_PROMOTE_AND_ADMIN_PLAN.md) (related global → admin, không dual Theme Design).
+Đọc trước: [`theme-template-editor-fse-transition-research-2026-11-03.md`](../../docs/research/theme-template-editor-fse-transition-research-2026-11-03.md), decision [`template-surface-theme-block-boundary.md`](../../docs/decisions/template-surface-theme-block-boundary.md), plan [077](archived/plugin/pdp/077_VER_1_3_22_PDP_RELATED_GLOBAL_PROMOTE_AND_ADMIN_PLAN.md) (related global → admin, không dual Theme Design).
 
 Không bump metadata, không chuyển current, không code trong lượt mở plan này trừ khi human lệnh riêng.
 
@@ -112,7 +112,7 @@ Lệnh “implement” riêng cho từng slot sau gate.
 
 ## 8. Tài liệu tham chiếu
 
-- Plan [067](067_VER_1_3_22_PRODUCT_PAGE_DESIGN_CONTROLS_EXECUTION_PLAN.md) — P3/P4 technical contract; UI global P3 là điểm tension.
+- Plan [067](archived/theme/product/067_VER_1_3_22_PRODUCT_PAGE_DESIGN_CONTROLS_EXECUTION_PLAN.md) — P3/P4 technical contract; UI global P3 là điểm tension.
 - Ideation sidebar §4.1 — Theme Design = typography/fonts/brand.
 - [`docs/workflows/ideation-plugin-design-sidebar.md`](../../docs/workflows/ideation-plugin-design-sidebar.md)
 - Roadmap [039](039_ROADMAP_C_B2B_TOOLKIT_CAROUSEL_FIRST_PLANNING.md) — cập nhật mapping 1.3.23 → stockpile khi human duyệt commit docs.

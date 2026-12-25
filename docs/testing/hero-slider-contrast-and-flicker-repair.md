@@ -6,7 +6,7 @@
 
 Ngày: 2026-10-19 (cập nhật sau audit source). Status: **Chưa chạy — test plan**, implementation/version TBD; không phải PASS hoặc test đã được human defer.
 
-Plan: `.context/planning/044_HERO_SLIDER_CONTRAST_AND_FLICKER_REPAIR_PLAN.md` (đã sửa 2026-10-19 sau audit: specificity thật của rule theme, cơ chế `!important` của WP preset, và hướng sửa mới "carrier + inherit" thay cho "gán trắng trực tiếp").
+Plan: `.context/planning/archived/plugin/slider/044_HERO_SLIDER_CONTRAST_AND_FLICKER_REPAIR_PLAN.md` (đã sửa 2026-10-19 sau audit: specificity thật của rule theme, cơ chế `!important` của WP preset, và hướng sửa mới "carrier + inherit" thay cho "gán trắng trực tiếp").
 
 ## Target và preconditions
 
@@ -32,7 +32,7 @@ Không cần nhân mọi tổ hợp. F1/F5 kiểm full states; F2/F3/F4/F6 kiể
 
 ## Các bước và pass/fail
 
-Nguồn thiết kế và đối chiếu source: `.context/planning/044_HERO_SLIDER_CONTRAST_AND_FLICKER_REPAIR_PLAN.md` §4.2–§4.3. Cơ chế được kỳ vọng sau patch:
+Nguồn thiết kế và đối chiếu source: `.context/planning/archived/plugin/slider/044_HERO_SLIDER_CONTRAST_AND_FLICKER_REPAIR_PLAN.md` §4.2–§4.3. Cơ chế được kỳ vọng sau patch:
 
 - Hero đặt `color: #fff` trên `.skvn-slide__content` (carrier).
 - Heading/paragraph/link trong Hero được đặt `color: inherit` ở specificity cao hơn rule theme, nên chúng **kế thừa** thay vì bị gán thẳng.
@@ -86,7 +86,7 @@ Tất cả Chưa làm/not run. Human gửi URL/build/browser/width/role và expe
 
 ## Artifact fidelity gate — Concept01 (2026-11-09)
 
-Required reference: [contract062](../../.context/planning/062_VER_1_3_21_SLIDER_EDITOR_ARTIFACT_IMPLEMENTATION_CONTRACT.md), [canonical HTML](../artifacts/editor-ui/slider-editor-redesign-prototype.html) and [notes](../artifacts/editor-ui/slider-editor-redesign-prototype.md). Human accepted the layout as implementation reference; this is not Gutenberg runtime PASS. Match source hash before comparison; do not modify the artifact to hide implementation drift.
+Required reference: [contract062](../../.context/planning/archived/plugin/slider/062_VER_1_3_21_SLIDER_EDITOR_ARTIFACT_IMPLEMENTATION_CONTRACT.md), [canonical HTML](../artifacts/editor-ui/slider-editor-redesign-prototype.html) and [notes](../artifacts/editor-ui/slider-editor-redesign-prototype.md). Human accepted the layout as implementation reference; this is not Gutenberg runtime PASS. Match source hash before comparison; do not modify the artifact to hide implementation drift.
 
 For AF01–10, record actual source file:symbol, status, screenshot/DOM evidence and deviations. Open reference and real Gutenberg editor with matched content/available canvas width/font and selected slide. Capture wide, narrow (including Sidebar open/nested parent),10-slide list where allowed, Hero limit5, selected/unselected and long-content/missing/empty states. Side-by-side screenshots must identify which is reference vs actual, build/URL/browser/viewport/root width and hash. Use root/rail/stage/footer rectangles, list scrollTop/active row bounds and loaded stylesheet URLs to explain differences; raw viewport alone is insufficient.
 

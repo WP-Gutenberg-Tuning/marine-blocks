@@ -7,7 +7,7 @@ Bạn làm việc trong D:\Github\skvn-marine.
 
 Human đã lệnh làm. Lần này code hết lần sơn Step Slider theo đúng một spec:
 
-.context/planning/081_VER_1_3_24_STEP_SLIDER_FRONTEND_VISUAL_PLAN.md
+.context/planning/archived/plugin/step-slider/081_VER_1_3_24_STEP_SLIDER_FRONTEND_VISUAL_PLAN.md
 
 Đọc hết file đó, mục Cấm trước, rồi mục Việc, rồi danh sách file. Làm đủ mười việc trong mục Việc. Dừng đúng mục Cấm. Không chọn lại màu, chiều cao, focus, hay mặt vẽ.
 
@@ -18,7 +18,7 @@ Nếu plan 079, bản cũ của 081, hoặc artifact HTML nói khác 081: 081 th
 Đọc:
 
 - 081, hết.
-- .context/planning/018_VERSION_1_3_10_FULLSCREEN_STEP_SLIDER_PLANNING.md hàng O02-C, O02-H, O03, O09, O10.
+- .context/planning/archived/plugin/step-slider/018_VERSION_1_3_10_FULLSCREEN_STEP_SLIDER_PLANNING.md hàng O02-C, O02-H, O03, O09, O10.
 - src/slide/focal.ts
 - src/slide/fill.ts
 - src/slide/edit.tsx phần Fill và FocalPointPicker

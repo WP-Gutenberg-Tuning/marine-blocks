@@ -1,6 +1,6 @@
 # Translate only — không zoom lúc chuyển slide (1.3.21)
 
-Plan: `.context/planning/072_VER_1_3_21_PARALLAX_TRANSLATE_ONLY_PLAN.md`
+Plan: `.context/planning/archived/plugin/slider/072_VER_1_3_21_PARALLAX_TRANSLATE_ONLY_PLAN.md`
 
 ## Target
 

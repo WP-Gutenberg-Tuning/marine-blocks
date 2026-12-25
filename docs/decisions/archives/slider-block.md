@@ -324,7 +324,7 @@ Slider/Slide currently uses static Gutenberg `save()` output; it does not use a
 PHP `render_callback`. The proposed static markup migration was superseded
 before implementation. The approved target is V1 / 1.3.0 dynamic rendering,
 documented in
-`.context/planning/017_VERSION_1_3_0_SLIDER_DYNAMIC_RENDERING_ARCHITECTURE_PLANNING.md`.
+`.context/planning/archived/plugin/slider/017_VERSION_1_3_0_SLIDER_DYNAMIC_RENDERING_ARCHITECTURE_PLANNING.md`.
 Compatibility with existing static content remains a release requirement.
 
 The editor stacked preview and frontend render may use different implementation

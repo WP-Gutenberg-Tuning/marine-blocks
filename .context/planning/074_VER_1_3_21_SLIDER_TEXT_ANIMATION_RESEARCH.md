@@ -2,7 +2,7 @@
 
 2026-11-13. Human hỏi các cách animate text trong slider hiện có. **Chỉ research. Chưa sửa runtime, chưa gán version cho feature mới.**
 
-Hướng B (heading → paragraph → buttons) có plan thực hiện: [075](075_VER_1_3_21_SLIDER_TEXT_STAGGER_PLAN.md). Status plan: PLANNING, chưa code.
+Hướng B (heading → paragraph → buttons) có plan thực hiện: [075](archived/plugin/slider/075_VER_1_3_21_SLIDER_TEXT_STAGGER_PLAN.md). Status plan: PLANNING, chưa code.
 
 Slider ở đây là `skvn-marine/slider` + child `skvn-marine/slide`. Step Slider (`1.3.24`) là block khác; text cascade của nó đang Deferred theo plan 018 O11.
 
@@ -65,7 +65,7 @@ Motion này bám **progress của lần chuyển slide**, cùng nhịp với ả
 | **B — Preset CSS theo slide active** | Slider-level: Off / Fade up / Stagger (heading → paragraph → buttons). Class trên root, CSS giống wipe nhưng không gắn với wipe. Duration dùng `--skvn-slider-transition-duration`. | Muốn chữ vào sau khi nền đã (hoặc đang) đổi, kể cả Fade và Slide. | Một attribute governed. Selector đang là con trực tiếp: `core/group` bọc heading sẽ không stagger từng dòng. Editor vẫn hiện chữ tĩnh. |
 | **C — Parallax depth trên `.skvn-slide__content`** | Nền giữ attr hiện tại. Content nhận translate nhỏ hơn (plan 026: nền `-30%`, chữ `-10%`) và/hoặc opacity 0 ở mép. Chỉ khi parallax ảnh đang bật. | Chữ trôi chậm hơn ảnh trong lúc kéo slide. Không phải entrance sau khi đứng yên. | Đụng quyết định “parallax chỉ trên bg”. Phải sửa decision trong cùng đợt nếu làm. Không scale chữ. Tắt theo reduced-motion và `slidesPerView > 1` như ảnh. |
 | **D — Attribute từng slide / từng block** | Mỗi heading tự chọn hướng, delay, khoảng cách. | Biên tập từng câu. | Trái governed presets (plan 026). Dễ lệch giữa các slide. Ngoài scope research này. |
-| **E — Tách từng chữ / từng từ** | JS split text node của heading. | Hiệu ứng ticker. | Không cắt `core/heading`. Khi cần: block heading chữ thuần riêng. Ghi ở plan [075](075_VER_1_3_21_SLIDER_TEXT_STAGGER_PLAN.md) §8. Chưa code. |
+| **E — Tách từng chữ / từng từ** | JS split text node của heading. | Hiệu ứng ticker. | Không cắt `core/heading`. Khi cần: block heading chữ thuần riêng. Ghi ở plan [075](archived/plugin/slider/075_VER_1_3_21_SLIDER_TEXT_STAGGER_PLAN.md) §8. Chưa code. |
 | **F — Thư viện motion mới** | GSAP hoặc tương đương. | Timeline phức tạp. | Thêm dependency. Shared runtime theme không replay theo slide. Không khuyến nghị. |
 | **G — Step Slider cascade** | Block `step-slider`, plan 018 O11. | Kể chuyện từng bước. | Deferred `1.3.24`. Không nhét vào slider hero. |
 

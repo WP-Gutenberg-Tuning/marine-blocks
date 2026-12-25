@@ -1,7 +1,7 @@
 # Category Grid description / action controls — 1.3.20 onsite runbook
 
 Date: 2026-11-09. **Planned tests; feature delta not implemented or executed.**
-Spec: [plan061](../../.context/planning/061_VER_1_3_20_CATEGORY_GRID_DESCRIPTION_ACTION_CONTROLS_PLAN.md).
+Spec: [plan061](../../.context/planning/archived/plugin/category/061_VER_1_3_20_CATEGORY_GRID_DESCRIPTION_ACTION_CONTROLS_PLAN.md).
 Baseline: [Category Grid](product-category-grid-1.3.20.md), including its linked review regressions.
 
 ## 1. Target and setup

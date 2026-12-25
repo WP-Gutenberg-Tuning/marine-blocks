@@ -6,9 +6,9 @@ Owner: Human (product direction)
 Related:
 
 - **Decisions đã chốt (hero + mobile surfaces):** `docs/decisions/single-post-layout-and-mobile-surfaces.md`
-- Bug/fix tức thời: `.context/planning/archives/030_VER_1_3_7_SINGLE-POST-HERO-LAYOUT.md`
+- Bug/fix tức thời: `.context/planning/archived/theme/post/030_VER_1_3_7_SINGLE-POST-HERO-LAYOUT.md`
 - UI debug evidence: `docs/testing/single-post-hero-layout-review-1.3.6.md`
-- Editor governance: `.context/planning/archives/004_VERSION_0_8_0_EDITOR_CONTROLS_PLANNING.md`
+- Editor governance: `.context/planning/archived/plugin/editor-controls/004_VERSION_0_8_0_EDITOR_CONTROLS_PLANNING.md`
 - Surface presets: `.context/planning/009_VERSION_1_6_0_SKVN_SURFACE_PRESETS_PLANNING.md`
 - Inspiration workflow mẫu: `docs/workflows/ideation-chom-revslider-theme-tra-phi-to-gutenberg.md`
 
@@ -46,7 +46,7 @@ Content owns:   copy, media, links, selected preset values
 Content KHÔNG:  raw class, raw hex, arbitrary spacing, inline style/script
 ```
 
-Tham chiếu: `AGENTS.md` SKVN Editor Controls, `004_VERSION_0_8_0_EDITOR_CONTROLS_PLANNING.md`.
+Tham chiếu: `AGENTS.md` SKVN Editor Controls, `../../.context/planning/archived/plugin/editor-controls/004_VERSION_0_8_0_EDITOR_CONTROLS_PLANNING.md`.
 
 ---
 

@@ -5,7 +5,7 @@
 
 **Case study gốc:** Core Button Hover Colors — 2 agent mắc lỗi, feature không hoạt động
 mà không có error. Document này rút ra từ retrospective
-`.context/planning/archives/033_VER_1_3_8_CORE_BUTTON_HOVER_FIX_PLAN.md`.
+`.context/planning/archived/plugin/button-hover/033_VER_1_3_8_CORE_BUTTON_HOVER_FIX_PLAN.md`.
 
 **Case study thứ hai (2026-11-23):** WP6 — preset theme thắng Hover Colors trong editor
 (hòa specificity) và bằng `!important` trên frontend; câu sai của Quy tắc 2 về iframe.

@@ -1,11 +1,11 @@
 # V1 / 1.4.0 — Đổi tên Marine Blocks — Plan thực thi
 
 Created: **2026-12-01**.
-Status: **R1–R3 source đã commit trên `feature/1.4.0-marine-blocks-migration`.** R4 chưa mở. Chưa chạy công cụ nội dung trên site.
+Status: **MB-01–MB-09 PASS theo human 2026-12-22 ("Mb pass toàn bộ, tôi đã test").** R1–R3 source đã commit trên `feature/1.4.0-marine-blocks-migration`. R4 chưa mở. Chưa chạy công cụ nội dung trên site. Follow-up còn treo (không là carry mới, ghi lại để dọn): chạy R4 + rename tool trên site, xóa `compat/rename-blocks*` và file tạm sau khi site đã ổn.
 Current: **V1 / 1.4.0 — Marine Blocks Identity & Compatibility Migration** (IN PROGRESS; metadata 1.4.0; source vẫn `skvn-*`).
 Nhánh làm việc đã có: `feature/1.4.0-marine-blocks-migration`. Mọi commit đổi tên nằm trên nhánh này. Không đổi tên trên `main`.
 
-Authority: plan [047](047_VER_1_4_0_MARINE_BLOCKS_MIGRATION_PLANNING.md) là quyết định tên và luật replace. File này chỉ xếp thứ tự. Acceptance vẫn **MB-01–MB-09**. Plan [111](111_VER_1_4_0_GROUP_CANVAS_COLOR_EXECUTION_PLAN.md) chỉ được code sau khi **R1** của file này đã nằm trên nhánh. Đã loại bỏ 2026-12-03: không code Canvas Color.
+Authority: plan [047](047_VER_1_4_0_MARINE_BLOCKS_MIGRATION_PLANNING.md) là quyết định tên và luật replace. File này chỉ xếp thứ tự. Acceptance vẫn **MB-01–MB-09**. Plan [111](archived/plugin/layout/111_VER_1_4_0_GROUP_CANVAS_COLOR_EXECUTION_PLAN.md) chỉ được code sau khi **R1** của file này đã nằm trên nhánh. Đã loại bỏ 2026-12-03: không code Canvas Color.
 
 Human 2026-12-01: lập plan đổi tên. Cách đã chốt từ 2026-11-04: replace theo nhóm inventory, không find-replace chữ `skvn` trên cả repo hoặc database. Theme giữ `skvn-marine`.
 
@@ -190,6 +190,7 @@ Ledger phiên làm việc migration; tra lại tại đây trước khi hỏi l�
   - R3: tool có (CLI + admin), **chưa chạy trên site nào**; dry-run đầu tiên pending; evidence về sau.
   - R4 (CSS class): chưa mở, chờ bảng owner.
   - **2026-12-03 — Bugbot CSS/pattern/rename:** ledger `docs/testing/marine-blocks-migration-css-namespace-audit-2026-12-03.md` (BB-01–BB-05). Mẫu selector đôi: `assets/css/responsive-spacer.css`. Pattern slug trust-strip: theme slug vẫn `skvn-marine/trust-strip`, không `marine-blocks/trust-strip`. Human chọn BB-05B → implement plan [114](114_VER_1_4_0_MARINE_BLOCKS_BUGBOT_REMEDIATION_EXECUTION_PLAN.md), handoff `docs/workflows/prompts/agent-handoff-1.4.0-marine-blocks-bugbot-remediation.md`.
-  - MB-01–MB-09: chưa mục nào PASS.
+  - MB-01–MB-09: chưa mục nào PASS. **Cập nhật 2026-12-22 — human xác nhận "Mb pass toàn bộ, tôi đã test" → MB-01–MB-09 PASS theo human.** R4 và rename tool trên site chưa chạy/không có evidence số; các mục này không mở lại trạng thái PASS, còn treo là follow-up dọn dẹp (R4 + tool trên site + xóa `compat/`) khi human yêu cầu.
 - **Quy trình đã giao human (onsite):** backup DB → Dry run (ghi số) → Execute → Dry run lần 2 phải = 0 → gửi kết quả để ghi evidence.
 - **Evidence Dry run onsite lần 1 (2026-12-02, admin tool):** còn **3 bài / 19 block** `skvn-marine/*` — post ID 221 (10 block), 567 (4), 877 (5); skipped 0. Con số này vừa là inventory cho chính sách dựng tay, vừa là baseline trước Execute. Execute + dry-run lần 2 (=0) chưa chạy.
+- **2026-12-11 — nhãn inserter:** human sửa tay `build/*/block.json`, chiều cùng ngày chốt ba category Marine Slider / Marine Collection / Marine Layout. Spec ở plan [119](119_VER_1_4_0_INSERTER_BLOCK_TITLES_EXECUTION_PLAN.md) mục 7. Không gộp vào R1–R4.

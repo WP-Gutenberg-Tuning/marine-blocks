@@ -2,7 +2,7 @@
 
 **Status:** Source đã viết. Chưa build. Chưa runtime PASS. Không gán SemVer. Không thuộc acceptance 1.3.25.
 
-Runbook cho plan `.context/planning/103_STEP_SLIDER_JSON_EXPORT_IMPLEMENTATION_PLANNING.md` mục 11. Chạy sau khi human build plugin. Agent không chạy build trong lượt code.
+Runbook cho plan `.context/planning/archived/plugin/step-slider/103_STEP_SLIDER_JSON_EXPORT_IMPLEMENTATION_PLANNING.md` mục 11. Chạy sau khi human build plugin. Agent không chạy build trong lượt code.
 
 ## Target
 

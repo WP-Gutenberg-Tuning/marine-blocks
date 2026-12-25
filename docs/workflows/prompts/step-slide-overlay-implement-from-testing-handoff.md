@@ -20,7 +20,7 @@ Từ báo cáo testing, lập plan implement để lớp overlay Step Slide vẽ
    - `src/step-slider/editor.css` rule overlay editor
    - `modules/step-slider-render/step-slider-render.php` chỗ in ba biến
    - `src/step-slide/overlay-preset.ts` khi nào không có span
-3. Plan đã có, chỉ để không viết lại từ đầu: `.context/planning/098_FUTURE_CANDIDATE_STEP_SLIDE_OVERLAY_COLOR_STOPS_PLANNING.md`, `099_FUTURE_CANDIDATE_STEP_SLIDE_OVERLAY_PHP_RENDER_PLANNING.md`. Plan mới nói cách làm cho dải hiện trên trang, không mở lại ba control.
+3. Plan đã có, chỉ để không viết lại từ đầu: `.context/planning/archived/plugin/step-slider/098_FUTURE_CANDIDATE_STEP_SLIDE_OVERLAY_COLOR_STOPS_PLANNING.md`, `../../../.context/planning/archived/plugin/step-slider/099_FUTURE_CANDIDATE_STEP_SLIDE_OVERLAY_PHP_RENDER_PLANNING.md`. Plan mới nói cách làm cho dải hiện trên trang, không mở lại ba control.
 
 ## Phải tham khảo bên ngoài
 
@@ -34,7 +34,7 @@ Nếu không lấy được CSS live của minhhaifishery.com, plan ghi bước 
 
 ## Plan ghi vào
 
-`.context/planning/102_STEP_SLIDE_OVERLAY_VISIBLE_IMPLEMENTATION_PLANNING.md`
+`.context/planning/archived/plugin/step-slider/102_STEP_SLIDE_OVERLAY_VISIBLE_IMPLEMENTATION_PLANNING.md`
 
 Plan để code sau, chưa code trong lượt này. Gồm: khâu gãy có bằng chứng, phương án sửa nhỏ nhất, file được sửa, file cấm, cách test trên `https://minhhaifishery.com/process/` và trong editor. Không đổi Text Column, focal, fill preset. Không đặt lại SemVer.
 ```

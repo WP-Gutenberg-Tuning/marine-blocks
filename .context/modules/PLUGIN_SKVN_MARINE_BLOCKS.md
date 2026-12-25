@@ -44,7 +44,7 @@ Content Actions repair2026-11-05: human start057§19–24; R1–R4 có source re
 
 Content Actions2026-11-05: human duyệt plan057§11–14 và start coding+commit `feature patch:` trong current1.3.19 như scope addition, không bump/chuyển milestone. Product/Post Collections + Slider/Slide; menu ⋮ từng block, native projection clipboard/allowlist, exact type/shape, giữ style đích, query là content, empty ghi đè, atomic Undo/revalidation. API/version preflight và source/runtime acceptance chưa làm. Handoff `docs/workflows/prompts/block-content-actions-agent-handoff.md`; approval057§17 ưu tiên hơn các dòng pending lịch sử. Right-click058 Deferred sau2.0, không mở namespace migration hoặc query ownership.
 
-Responsive Spacer2026-11-05: human cho plan055 implementation+commit trong current1.3.19. Static `skvn-marine/responsive-spacer`, native Inspector, optional responsive overrides/reset, frontend CSS-only tại `assets/css/responsive-spacer.css`; editor mint frame và padding cap200 chỉ minh họa. Source `src/responsive-spacer/`, PHP/JS registration; không require/include hoặc storage mới. 13 Node tests PASS phạm vi5 Spacer +8 frame mô phỏng, build/lint/onsite chưa chạy. Spec `planning/055_VER_1_3_19_RESPONSIVE_SPACER_PLAN.md`, runbook `docs/testing/responsive-spacer-1.3.19.md`. Px inputs là ngoại lệ hẹp cho utility đã human duyệt, không đổi preset spacing của các block khác.
+Responsive Spacer2026-11-05: human cho plan055 implementation+commit trong current1.3.19. Static `skvn-marine/responsive-spacer`, native Inspector, optional responsive overrides/reset, frontend CSS-only tại `assets/css/responsive-spacer.css`; editor mint frame và padding cap200 chỉ minh họa. Source `src/responsive-spacer/`, PHP/JS registration; không require/include hoặc storage mới. 13 Node tests PASS phạm vi5 Spacer +8 frame mô phỏng, build/lint/onsite chưa chạy. Spec `planning/archived/plugin/spacer/055_VER_1_3_19_RESPONSIVE_SPACER_PLAN.md`, runbook `docs/testing/responsive-spacer-1.3.19.md`. Px inputs là ngoại lệ hẹp cho utility đã human duyệt, không đổi preset spacing của các block khác.
 
 Architecture: **Block-centric feature modules with minimal shared services**.
 
@@ -167,7 +167,7 @@ Editor preview direction 2026-11-05: plan052 Product Carousel có source card tr
 
 Execution 2026-11-04: current **V1 / 1.3.19 — Plugin Design Sidebar Foundation**, human giao Sol coding plan048. Source shell tại `src/design-sidebar/`, local style controls dùng attrs/Undo/Page Save; Theme Design authenticated adapter trong module typography hiện có, Q1=A/Q2=A, option/theme_mod owners giữ riêng. Contract theme tại `inc/customizer.php`, active child + caps server-gated. Native preview limitations phải hiển thị; không query endpoint mới. Legacy missing mediaLayout không migrate. Runbook/inventory `docs/testing/plugin-design-sidebar-1.3.19*.md`; DS/TD và Carousel carry register chưa runtime PASS. 1.3.18 checkpoint deferred/history; loading046 vẫn scope riêng. Đoạn current cũ bên dưới là baseline lịch sử.
 
-Current collection follow-up: **V1 / 1.3.17 — Product/Post Carousel Block UI & Visual QA**; **1.3.18 Editor UX & Technical PLANNED, chưa start** (human split 2026-10-14, stack M1). 040 §11 owns version mapping; full UX/TECH Deferred to 1.3.18, current only visual plus minimum UI regression. Settings are inventory only; detailed UX/architecture later. Load `.context/planning/040_VER_1_3_17_CAROUSEL_UI_UX_TECHNICAL_PLANNING.md` for Block UI / Editor UX / Technical baseline, full QA mapping and human decisions/rationale (§10, 2026-10-14). Apply `docs/standards/block-ui-editor-ux-technical-review-contract.md`. Product square/contain/full title/mobile arrows are design decisions, not proof of source or onsite PASS; legacy ratio mechanism and Post visual remain separate. No new advanced settings architecture is approved by this plan.
+Current collection follow-up: **V1 / 1.3.17 — Product/Post Carousel Block UI & Visual QA**; **1.3.18 Editor UX & Technical PLANNED, chưa start** (human split 2026-10-14, stack M1). 040 §11 owns version mapping; full UX/TECH Deferred to 1.3.18, current only visual plus minimum UI regression. Settings are inventory only; detailed UX/architecture later. Load `.context/planning/archived/plugin/carousel/040_VER_1_3_17_CAROUSEL_UI_UX_TECHNICAL_PLANNING.md` for Block UI / Editor UX / Technical baseline, full QA mapping and human decisions/rationale (§10, 2026-10-14). Apply `docs/standards/block-ui-editor-ux-technical-review-contract.md`. Product square/contain/full title/mobile arrows are design decisions, not proof of source or onsite PASS; legacy ratio mechanism and Post visual remain separate. No new advanced settings architecture is approved by this plan.
 
 Earlier V1 product surfaces used WooCommerce native blocks/patterns first. That
 0.4.0 deferral is superseded for the human-approved future milestone
@@ -176,7 +176,7 @@ V1 / 1.3.3.
 V1 / 1.3.3 planned direction:
 
 - Decision: `docs/decisions/skvn-dynamic-collections-1.3.3.md`.
-- Planning: `.context/planning/archives/024_VERSION_1_3_3_DYNAMIC_COLLECTIONS_PLANNING.md`.
+- Planning: `.context/planning/archived/plugin/collection/024_VERSION_1_3_3_DYNAMIC_COLLECTIONS_PLANNING.md`.
 - Testing: `docs/testing/onsite-dynamic-collections-1.3.3.md`.
 - Build two custom dynamic SKVN blocks:
   `skvn-marine/product-collection` and `skvn-marine/post-collection`.
@@ -280,7 +280,7 @@ Content Actions menu repair2026-11-06: human start057§29, execution§30. Source
 - This is a decided future direction only. Do not implement until human assigns
   it to a milestone.
 - Planning:
-  `.context/planning/archives/023_VERSION_1_3_4_CORE_CONTROL_PLANNING.md`.
+  `.context/planning/archived/plugin/core-control/023_VERSION_1_3_4_CORE_CONTROL_PLANNING.md`.
 
 ## [manual] Portable Plugin Animation Boundary
 
@@ -534,7 +534,7 @@ Implemented V1 / 1.2.1:
 
 Implemented V1 / 1.2.3 Feature Showcase:
 
-- Planning file: `.context/planning/archives/016_VERSION_1_2_3_FEATURE_SHOWCASE_PLANNING.md`.
+- Planning file: `.context/planning/archived/plugin/feature-showcase/016_VERSION_1_2_3_FEATURE_SHOWCASE_PLANNING.md`.
 - Decision doc: `docs/decisions/feature-showcase-1.2.3.md`.
 - Human-approved name: `SKVN Feature Showcase`.
 - Block slug: `skvn-marine/feature-showcase`.
@@ -558,7 +558,7 @@ Implemented V1 / 1.2.3 Feature Showcase:
 Completed V1 / 1.3.2 Feature Showcase autoplay and panel links:
 
 - Planning file:
-  `.context/planning/archives/020_VERSION_1_3_2_FEATURE_SHOWCASE_AUTOPLAY_AND_LINKS_PLANNING.md`.
+  `.context/planning/archived/plugin/feature-showcase/020_VERSION_1_3_2_FEATURE_SHOWCASE_AUTOPLAY_AND_LINKS_PLANNING.md`.
 - Implemented after V1 / 1.3.0 dynamic rendering and the human-approved
   V1 / 1.3.1 Slider controls milestone. Human approved transition on
   2026-06-13; any newly discovered defects are follow-up fixes.

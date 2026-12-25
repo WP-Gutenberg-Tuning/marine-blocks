@@ -2,7 +2,7 @@
 
 2026-11-03, cập nhật 2026-11-04. **Baseline cũ đã có source tại b9332d3 — Hotfix Site loader; runtime chưa kiểm chứng. Homepage curtain repair là proposal, chưa code/build.** Sequence cũ bên dưới giữ để kiểm baseline/navigation/legacy. Với homepage repair sau khi được duyệt, dùng phần LDR cuối file thay expectations threshold/fade/3500ms cũ, theo mapping plan 046 §11. Không coi approval cũ là approval implementation proposal mới.
 
-Plan và IDs: [046](../../.context/planning/046_VER_1_3_18_SITE_LOADING_NAVIGATION_UX_HOTFIX_PLAN.md).
+Plan và IDs: [046](../../.context/planning/archived/theme/loading/046_VER_1_3_18_SITE_LOADING_NAVIGATION_UX_HOTFIX_PLAN.md).
 
 ## Preconditions và target
 

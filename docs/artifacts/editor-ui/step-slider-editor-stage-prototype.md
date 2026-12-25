@@ -6,7 +6,7 @@ Mở [interactive prototype](step-slider-editor-stage-prototype.html). CSS nằm
 
 Decision: [step-slider-editor-stage-1.3.24.md](../../decisions/sliders/step-slider/step-slider-editor-stage-1.3.24.md).
 
-Plan thực hiện: [086](../../../.context/planning/086_VER_1_3_24_STEP_SLIDER_EDITOR_STAGE_EXECUTION_PLAN.md).
+Plan thực hiện: [086](../../../.context/planning/archived/plugin/step-slider/086_VER_1_3_24_STEP_SLIDER_EDITOR_STAGE_EXECUTION_PLAN.md).
 
 ## Xem gì
 

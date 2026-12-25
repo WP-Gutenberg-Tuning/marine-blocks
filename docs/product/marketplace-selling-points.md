@@ -20,7 +20,7 @@ Gate launch hiện hành vẫn theo [quyết định public launch](../decisions
 |---|---|---|---|---|
 | SP-01 | Content Actions — Copy content / Paste content only | Tái sử dụng nội dung giữa các block cùng loại/cùng cấu trúc, giữ thiết kế block đích, giảm nhập lại khi dựng lại section | Source `0a53a2d`, repair `8ee4a3f`;18/18 model tests human báo2026-11-06;11/11 controller tests với WP APIs mock. Build/lint/onsite chưa nghiệm thu | Đã xác nhận là sale point; lưu brief, chưa viết listing/demo bán hàng |
 | SP-02 | Organized Editor UI — khung làm việc có thứ tự | Phân biệt rõ các block và nhóm công việc, giúp người biên tập định hướng và hạn chế nhầm lẫn | Human chọn2026-11-06; evidence UI cần chụp sau deploy, acceptance của từng surface vẫn riêng | Tổng hợp nội bộ; agent nhắc chụp ảnh lúc deploy, trình bày khi chuẩn bị marketplace |
-| SP-03 | Core Group Canvas Color — đã loại bỏ | Tách màu nền section full-bleed khỏi độ rộng nội dung Group (Wide/Content) | Spec ideation + plan [111](../../.context/planning/111_VER_1_4_0_GROUP_CANVAS_COLOR_EXECUTION_PLAN.md); chưa source, chưa runtime | Tổng hợp intro nội bộ2026-12-01; chưa chọn là sale point marketplace, chưa public claim |
+| SP-03 | Core Group Canvas Color — đã loại bỏ | Tách màu nền section full-bleed khỏi độ rộng nội dung Group (Wide/Content) | Spec ideation + plan [111](../../.context/planning/archived/plugin/layout/111_VER_1_4_0_GROUP_CANVAS_COLOR_EXECUTION_PLAN.md); chưa source, chưa runtime | Tổng hợp intro nội bộ2026-12-01; chưa chọn là sale point marketplace, chưa public claim |
 | SP-04 | Quote commerce — B2B sẵn, một công tắc | Agent dựng site B2B không ghép thêm quote plugin và catalog mode. Mặc định xin báo giá. Bật tắt là xong | Human chọn sale point 2026-12-08. Nghiên cứu `docs/ideations/b2b-quote-commerce-mode.md`. Chưa source, chưa runtime. Thảo luận và plan chi tiết ở 1.4.4 | Đã xác nhận là sale point. Pitch tiếng Anh trong §8. Chưa public claim |
 
 ## 3. SP-01 — Content Actions
@@ -79,7 +79,7 @@ Demo cần chuẩn bị **khi tới giai đoạn trình bày**: hai block cùng 
 
 SP-02 brief tại§5; SP-03 tại§7; SP-04 tại§8. **Khung giới thiệu plugin / Core Control** tại§6 — dùng khi viết landing, marketplace hoặc mô tả vì sao cần Marine Blocks. Các tính năng human chọn tiếp theo dùng SP-05… Không tái dùng ID đã có.
 
-- Product/technical policies, thảo luận và quyết định tiếp tục ở [plan057](../../.context/planning/057_FUTURE_CANDIDATE_BLOCK_CONTENT_COPY_PASTE.md), không tạo spec song song tại đây.
+- Product/technical policies, thảo luận và quyết định tiếp tục ở [plan057](../../.context/planning/archived/plugin/content-actions/057_FUTURE_CANDIDATE_BLOCK_CONTENT_COPY_PASTE.md), không tạo spec song song tại đây.
 - Acceptance/evidence: [runbook Content Actions](../testing/block-content-actions.md); giữ CCP-* và R01–R06.
 - Right-click riêng: [plan058](../../.context/planning/058_FUTURE_CANDIDATE_EDITOR_CONTEXT_MENU_AFTER_2_0.md).
 - Brief này phải cập nhật khi scope hoặc evidence đổi; các sale points mới được human chỉ định tiếp tục thêm ID mới vào cùng register.
@@ -139,7 +139,7 @@ Marine Blocks lets an AI agent stand up a B2B catalog without assembling a quote
 
 > Đã loại bỏ 2026-12-03. Đoạn dưới giữ nguyên để blame. Không dùng làm public claim.
 
-**Recorded2026-12-01:** Ghi intro để tổng hợp trước marketplace; **chưa** xác nhận là sale point đã duyệt như SP-01. Technical: plan [111](../../.context/planning/111_VER_1_4_0_GROUP_CANVAS_COLOR_EXECUTION_PLAN.md), spec `docs/ideations/skvn-canvas-color-spec.md`.
+**Recorded2026-12-01:** Ghi intro để tổng hợp trước marketplace; **chưa** xác nhận là sale point đã duyệt như SP-01. Technical: plan [111](../../.context/planning/archived/plugin/layout/111_VER_1_4_0_GROUP_CANVAS_COLOR_EXECUTION_PLAN.md), spec `docs/ideations/skvn-canvas-color-spec.md`.
 
 ### Stuck point (English — dùng đầu section giới thiệu)
 

@@ -1,6 +1,6 @@
 # Slider text stagger (1.3.21)
 
-Plan: `.context/planning/075_VER_1_3_21_SLIDER_TEXT_STAGGER_PLAN.md`
+Plan: `.context/planning/archived/plugin/slider/075_VER_1_3_21_SLIDER_TEXT_STAGGER_PLAN.md`
 
 ## Target
 

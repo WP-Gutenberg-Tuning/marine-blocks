@@ -58,20 +58,6 @@ Status:     OPEN
 Resolved:
 Decision:   OPEN
 
-## [2026-11-15 15:34] | theme, woocommerce
-Tension:    PDP related: panel/option/presenter thuộc plugin, nhưng swap Woo related loop (`wc_get_template_part` + adapter template) thuộc theme — cập nhật plugin không hiện SKVN card; conflict identity Marine Blocks (plugin độc lập theme).
-Context:    Human onsite related không đổi sau khi bật Override + Use SKVN related cards. Human chốt pitfall = không cập nhật theme. Yêu cầu lưu phân tích và tension; làm chi tiết sau đổi tên 1.4.0. Không implement lúc ghi.
-Proposal:   1.3.22 giữ theme adapter. Khi start 1.4.0: đọc ideation rồi lập execution plan chuyển hook Woo + adapter vào plugin (B) hoặc hybrid plugin-default + theme override (C). Inventory archive card 060 cùng pattern; không tự gộp nếu human chưa chọn.
-Constraint: Plan 047: "Plugin có styling/runtime riêng, không phụ thuộc WindPress/theme SKVN". MB-06: plugin độc lập theme. A2: Visual/layout → theme. Logic/data → plugin. Plan076 P4 đặt swap trong theme.
-Severity:   low
-Tags:       theme, woocommerce, blocks, planning
-Milestone:  V1 / 1.4.0
-Evidence:   Theme `functions.php` require `inc/pdp-related.php`; `add_filter('wc_get_template_part', 'skvn_marine_related_template_part')` chỉ theme. Plugin `pdp-related-settings.php` + `cards.php` không hook Woo related. Human 2026-11-15: không cập nhật theme. Ideation `docs/ideations/pdp-related-theme-plugin-independence.md`. DP-11 / Pitfall 12.
-Default:    Conservative 1.3.22: không chuyển hook; deploy theme+plugin cùng gói. 1.4.0 start: lập plan chi tiết trước code; chưa chọn B vs C thì DỪNG.
-Status:     OPEN
-Resolved:
-Decision:   OPEN
-
 ## [2026-11-15] | woocommerce, planning
 Tension:    Plan076 §7 đặt template-swap related vào `woocommerce_before_related_products` / `woocommerce_after_related_products`, nhưng Woo 10.7.0 installed không đăng ký hai hook đó.
 Context:    P4 related loop adapter; P0 GATE A đã map `woocommerce_output_related_products_args`, `single-product/related.php` @10.3.0, `wc_get_template_part`, và `wc_set_loop_prop( 'name', 'related' )`.
@@ -148,22 +134,8 @@ Constraint: AGENTS: không edit GeneratePress parent. GLOBAL A9 / MB-06: plugin 
 Severity:   low
 Tags:       theme, editor-governance, planning, blocks
 Milestone:  V1 / 1.4.0
-Evidence:   Human 2026-11-25: content lệch trái; đổi Content Container thì vào giữa. Screenshot: Page Preset SKVN Landing Canvas, Hide page title ON, Full width canvas ON, GP Content Container Full Width. Ideation gốc `docs/ideations/page-content-container-centering.md` (promoted).
+Evidence:   Human 2026-11-25: content lệch trái; đổi Content Container thì vào giữa. Screenshot: Page Preset SKVN Landing Canvas, Hide page title ON, Full width canvas ON, GP Content Container Full Width. Ideation gốc `docs/ideations/promoted/layout/page-content-container-centering.md` (promoted).
 Default:    Giữ workaround GP cho site GP-backed V1. Không code trong 1.3.25 WP1–WP4. Khi lên kế hoạch GP-exit / Marine Blocks độc lập: mở execution plan page canvas trước implement.
-Status:     OPEN
-Resolved:
-Decision:   OPEN
-
-## [2026-11-25 09:48] | slider, blocks, planning
-Tension:    Hero slide `backgroundFillMode: transparent` **kể cả khi có ảnh nền** → class `skvn-slide--fill-transparent` đè gradient hero → first paint chỉ còn nền trang (trắng) + text; ảnh decode sau. Step Slide đã đúng (transparent chỉ khi không ảnh); classic Slider hero lệch → footgun UX + không khớp contract đa slider. Human chọn **interim loading**, **defer product fix 1.4.x** — không sửa 1.3.25.
-Context:    Điều tra vipafood `/home/` (H1 CONFIRMED 2026-11-25). Human: loading che trước; sau làm trong 1.4.x; ưu tiên **3α + 4D**, không 3β làm platform.
-Proposal:   **V1 tạm:** cấu hình loading/preloader scope đúng URL (lưu ý `/home/` onsite không có `skvn-preloader` trong HTML điều tra). **1.4.x:** (1) **3α** — helper chung TS/PHP: `fill-transparent` chỉ khi `!has_image`; align hero với step-slide; editor preview khớp. (2) **4D** — bỏ `@import` Inter đầu `src/slider/style.css`, enqueue/convention bundle. (3) Tuỳ chọn **2B** LCP `fetchpriority` sau 3α. **Rejected platform:** 3β `:has([complete])`; chỉ overlay (1B/C). Chi tiết: `docs/ideations/hero-slider-transparent-fill-1.4.x.md`. Khi planning 1.4.x: đọc tension + ideation + `docs/testing/hero-slider-white-background-investigation.md` trước execution plan.
-Constraint: Current 1.3.25 scope WP1–WP4 không nhận fix H1. AGENTS §Slider: shared fill attributes; product English UI. Loading không thay root cause — nếu `skvn:slider-ready` trước ảnh decode vẫn có thể flash sau khi tắt loading (debt interim). Inter 1.3.1 tension OPEN (slider-only vs 1.6.0 typography) — 4D phải đối chiếu khi implement.
-Severity:   low
-Tags:       slider, blocks, planning, milestone
-Milestone:  V1 / 1.4.x
-Evidence:   `docs/testing/hero-slider-white-background-investigation.md` (H1 CONFIRMED). Live HTML: `skvn-slide--fill-transparent` + `skvn-slide--has-background` + overlay `opacity:0.00`. Repo: hero PHP gắn transparent không kiểm `has_image` (`modules/slider-render/slider-render.php`); step PHP `elseif` chỉ transparent khi không ảnh (`modules/step-slider-render/step-slider-render.php`); rule CSS `src/slider/style.css` hero vs fill-transparent. Human 2026-11-25: defer 1.4.x, interim loading.
-Default:    Không code hero fill trong 1.3.25. Interim: human bật loading + verify scope. 1.4.x planning start: lập plan từ ideation; chưa chốt 3α breaking (transparent+ảnh có gradient dưới ảnh) vs 3γ thì conservative = 3α + 4D.
 Status:     OPEN
 Resolved:
 Decision:   OPEN

@@ -1,7 +1,7 @@
 # Onsite bổ sung — Carousel engine behavior, 1.3.17
 
 Ngày: 2026-10-14. Status: **PREPARED / NOT RUN**. Target milestone: **V1 / 1.3.17**.
-Nguồn: [review](../ideations/skvn-slider-engine-strategy-review.md), [planning 040](../../.context/planning/040_VER_1_3_17_CAROUSEL_UI_UX_TECHNICAL_PLANNING.md), TECH-02/04/05/06/09.
+Nguồn: [review](../ideations/skvn-slider-engine-strategy-review.md), [planning 040](../../.context/planning/archived/plugin/carousel/040_VER_1_3_17_CAROUSEL_UI_UX_TECHNICAL_PLANNING.md), TECH-02/04/05/06/09.
 
 ## Target/setup
 

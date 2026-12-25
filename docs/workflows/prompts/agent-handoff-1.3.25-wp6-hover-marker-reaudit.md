@@ -20,8 +20,8 @@ Rà lại các lỗi đã bàn cho WP6, đối chiếu source hiện tại với
 
 Đọc trước, theo thứ tự:
 
-1. .context/planning/089_VER_1_3_25_HOVER_MARKER_PRESET_CASCADE_REPAIR_PLAN.md — hướng A, memo, file được phép
-2. .context/planning/084_VER_1_3_25_PLUGIN_CONVENTION_GAP_AUDIT.md — chỉ mục WP6
+1. .context/planning/archived/plugin/hover-marker/089_VER_1_3_25_HOVER_MARKER_PRESET_CASCADE_REPAIR_PLAN.md — hướng A, memo, file được phép
+2. .context/planning/archived/plugin/convention/084_VER_1_3_25_PLUGIN_CONVENTION_GAP_AUDIT.md — chỉ mục WP6
 3. docs/audits/hover-marker-gradient-panel-pattern-inventory.md — Pattern A + B và bảng HMGP
 4. .context/PITFALLS.md — DP-18 và AP-16 (năm luật, phần quan sát / suy luận)
 5. docs/standards/gutenberg-block-extension-css-contract.md — Quy tắc 1 và 2 (ghi nhận câu sai còn trong source: iframe / (0,2,1), tránh !important)

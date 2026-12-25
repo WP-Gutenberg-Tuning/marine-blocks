@@ -16,7 +16,7 @@ Read in mandatory order:
 4. `.context/TENSIONS_OPEN.md`
 5. `.context/TENSIONS_ACTIVE.md`
 6. `.context/modules/PLUGIN_SKVN_MARINE_BLOCKS.md`
-7. `.context/planning/015_VERSION_1_2_1_SKVN_SLIDER_PRESETS_AND_INSERTER_PLANNING.md`
+7. `.context/planning/archived/plugin/slider/015_VERSION_1_2_1_SKVN_SLIDER_PRESETS_AND_INSERTER_PLANNING.md`
 8. `docs/decisions/archives/slider-presets-and-inserter-1.2.1.md`
 9. `docs/decisions/archives/slider-block.md`
 10. `docs/explain/slider-competitive-research-1.2.0.md`

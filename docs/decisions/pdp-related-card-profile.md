@@ -3,7 +3,7 @@
 Status: ACTIVE — human tạm PASS 2026-11-16 cùng 1.3.22 (DONE_WITH_CARRY_OVER); rework PDP Related theme-plugin independence (B/C) sang 1.4.x — tension OPEN 2026-11-15. Khi 1.4.x start: review/supersede các chốt storage/admin theo hướng B hoặc C.
 Milestone: V1 / 1.3.22 (scope addition 2026-11-14)
 Lifecycle: active
-Notes: Human chốt 2026-11-14 sau phản biện kiến trúc; gộp **1.3.22** qua Q&A 9 điểm. **2026-11-14 (amend):** owner `useCustomRelatedCard` (default off) — inactive = Woo native kể cả option đã save; active khi bool true sau resolve. Args: `posts_per_page = relatedCount`, `columns = clamp(relatedCount, 1, 4)`. Còn lại: site default Theme Design `related`; per-product panel + classic meta; grouped specs gate 060; chip hai lớp + `displayTagLimit`; copy một lần (first block only notice). Defer: upsells, intersection, token typography. Planning: `.context/planning/076_VER_1_3_22_PDP_RELATED_CARD_PROFILE_PLAN.md`. **2026-11-16 (amend, chưa implement):** D6 — Promote copy từ 1 PDP sang option; global editor đích admin `SKVN Marine`. Plan [077](../../.context/planning/077_VER_1_3_22_PDP_RELATED_GLOBAL_PROMOTE_AND_ADMIN_PLAN.md). Theme Design group `related` vẫn là UI đang chạy cho đến lệnh start 077.
+Notes: Human chốt 2026-11-14 sau phản biện kiến trúc; gộp **1.3.22** qua Q&A 9 điểm. **2026-11-14 (amend):** owner `useCustomRelatedCard` (default off) — inactive = Woo native kể cả option đã save; active khi bool true sau resolve. Args: `posts_per_page = relatedCount`, `columns = clamp(relatedCount, 1, 4)`. Còn lại: site default Theme Design `related`; per-product panel + classic meta; grouped specs gate 060; chip hai lớp + `displayTagLimit`; copy một lần (first block only notice). Defer: upsells, intersection, token typography. Planning: `.context/planning/archived/plugin/pdp/076_VER_1_3_22_PDP_RELATED_CARD_PROFILE_PLAN.md`. **2026-11-16 (amend, chưa implement):** D6 — Promote copy từ 1 PDP sang option; global editor đích admin `SKVN Marine`. Plan [077](../../.context/planning/archived/plugin/pdp/077_VER_1_3_22_PDP_RELATED_GLOBAL_PROMOTE_AND_ADMIN_PLAN.md). Theme Design group `related` vẫn là UI đang chạy cho đến lệnh start 077.
 
 ## Problem
 
@@ -70,14 +70,14 @@ Human: chỉnh related trên **panel sản phẩm**; Update 1 PDP chỉ đổi P
 
 ## Implementation pointers
 
-- Plan schema/loop: `.context/planning/076_VER_1_3_22_PDP_RELATED_CARD_PROFILE_PLAN.md` (P0 gate specs + Woo hooks trước P4).
-- Plan Promote/admin: `.context/planning/077_VER_1_3_22_PDP_RELATED_GLOBAL_PROMOTE_AND_ADMIN_PLAN.md` — PLANNED, chưa start.
+- Plan schema/loop: `.context/planning/archived/plugin/pdp/076_VER_1_3_22_PDP_RELATED_CARD_PROFILE_PLAN.md` (P0 gate specs + Woo hooks trước P4).
+- Plan Promote/admin: `.context/planning/archived/plugin/pdp/077_VER_1_3_22_PDP_RELATED_GLOBAL_PROMOTE_AND_ADMIN_PLAN.md` — PLANNED, chưa start.
 - Plugin: `modules/pdp-related-settings/`, presenter `related` in `cards.php`, Theme Design group (đến khi 077 start).
 - Theme: `inc/pdp-related.php`, related template-part; hooks gated by `is_active`.
 
 ## Related
 
-- `.context/planning/060_VER_1_3_20_ARCHIVE_PRODUCT_CARD_REUSE_PLAN.md`
-- `.context/planning/077_VER_1_3_22_PDP_RELATED_GLOBAL_PROMOTE_AND_ADMIN_PLAN.md`
+- `.context/planning/archived/woocommerce/archive/060_VER_1_3_20_ARCHIVE_PRODUCT_CARD_REUSE_PLAN.md`
+- `.context/planning/archived/plugin/pdp/077_VER_1_3_22_PDP_RELATED_GLOBAL_PROMOTE_AND_ADMIN_PLAN.md`
 - `docs/decisions/skvn-dynamic-collections-1.3.3.md`
-- `.context/planning/067_VER_1_3_22_PRODUCT_PAGE_DESIGN_CONTROLS_EXECUTION_PLAN.md`
+- `.context/planning/archived/theme/product/067_VER_1_3_22_PRODUCT_PAGE_DESIGN_CONTROLS_EXECUTION_PLAN.md`

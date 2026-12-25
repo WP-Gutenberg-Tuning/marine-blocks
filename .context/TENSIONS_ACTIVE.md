@@ -1,5 +1,33 @@
 # Tensions — Active
 
+## [2026-11-15 15:34] | theme, woocommerce
+Tension:    PDP related: panel/option/presenter thuộc plugin, nhưng swap Woo related loop (`wc_get_template_part` + adapter template) thuộc theme — cập nhật plugin không hiện SKVN card; conflict identity Marine Blocks (plugin độc lập theme).
+Context:    Human onsite related không đổi sau khi bật Override + Use SKVN related cards. Human chốt pitfall = không cập nhật theme. Yêu cầu lưu phân tích và tension; làm chi tiết sau đổi tên 1.4.0.
+Proposal:   1.3.22 giữ theme adapter. Khi start 1.4.0: đọc ideation rồi lập execution plan chuyển hook Woo + adapter vào plugin (B) hoặc hybrid plugin-default + theme override (C). Inventory archive card 060 cùng pattern.
+Constraint: Plan 047: "Plugin có styling/runtime riêng, không phụ thuộc WindPress/theme SKVN". MB-06: plugin độc lập theme. A2: Visual/layout → theme. Logic/data → plugin. Plan076 P4 đặt swap trong theme.
+Severity:   low
+Tags:       theme, woocommerce, blocks, planning
+Milestone:  V1 / 1.4.0
+Evidence:   Theme `functions.php` require `inc/pdp-related.php`; `add_filter('wc_get_template_part', 'skvn_marine_related_template_part')` chỉ theme. Plugin `pdp-related-settings.php` + `cards.php` không hook Woo related. DP-11 / Pitfall 12.
+Default:    Không chuyển hook ngoài plan.
+Status:     RESOLVED_ACTIVE
+Resolved:   2026-12-22
+Decision:   Human 2026-12-22 chốt **B** — hook Woo + adapter template chuyển vào plugin, qua memo `docs/ideations/pdp-related-and-hero-fill-decision-memo-2026-12-22.md` (so sánh A/B/C; A bị loại vì nguyên nhân sự cố là quên deploy theme; C bỏ vì không có consumer override). Execution plan [121](planning/121_VER_1_4_0_PDP_PLUGIN_HOOK_AND_HERO_FILL_3A_EXECUTION_PLAN.md). Archive card 060 inventory ghi trong plan, chưa gộp.
+
+## [2026-11-25 09:48] | slider, blocks, planning
+Tension:    Hero slide `backgroundFillMode: transparent` kể cả khi có ảnh nền → class `skvn-slide--fill-transparent` đè gradient hero → first paint trắng + text trước khi ảnh decode. Step Slide đã đúng; classic Slider hero lệch contract đa slider.
+Context:    Điều tra vipafood `/home/` (H1 CONFIRMED). Interim loading; defer product fix 1.4.x; ưu tiên 3α + 4D, không 3β làm platform.
+Proposal:   3α — helper chung TS/PHP: `fill-transparent` chỉ khi không có ảnh nền; align hero với step-slide; editor preview khớp. 4D — bỏ `@import` Inter khỏi bundle slider. Optional 2B LCP `fetchpriority` sau 3α. Rejected: 3β `:has([complete])` làm platform; overlay-only.
+Constraint: AGENTS §Slider shared fill attributes; editor không giấu nội dung; Inter 1.3.1 tension đối chiếu khi implement.
+Severity:   low
+Tags:       slider, blocks, planning, milestone
+Milestone:  V1 / 1.4.x
+Evidence:   `docs/testing/hero-slider-white-background-investigation.md` (H1 CONFIRMED); hero PHP gắn transparent không kiểm `has_image`; step PHP đúng; rule CSS `src/slider/style.css`.
+Default:    Giữ interim loading khi chưa deploy fix.
+Status:     RESOLVED_ACTIVE
+Resolved:   2026-12-22
+Decision:   Human 2026-12-22 chốt **3α + 4D**. 4D về bản chất đã thoả: grep toàn plugin (`src/`, `build/`, `assets/css/`) 2026-12-22 không còn `@import` nào — chỉ ghi evidence. 2B chưa chốt, để mục chờ trong plan [121](planning/121_VER_1_4_0_PDP_PLUGIN_HOOK_AND_HERO_FILL_3A_EXECUTION_PLAN.md). Breaking note: slide đã lưu `transparent` + có ảnh sẽ hiện gradient dưới ảnh sau deploy — QA hero pages (vipafood `/home/`).
+
 ## [2026-11-26 15:03] | blocks, planning
 Tension:    Hover Colors của `core/button` đang đổ nền hover lên cả link (fade 0,15s, `background !important`). Human muốn nền dâng từ dưới lên. Hai cách không cùng sở hữu `:hover` background.
 Context:    2026-11-26. Human chốt hình theo template Slider Revolution From Soil to Harvest (shape clip `orig: b`, 0% → 100%, 600ms, power3.inOut) và lệnh gắn milestone 1.4.x; `x` chốt khi sang 1.4.
@@ -8,7 +36,7 @@ Constraint: Một owner hover (DP-18 / AP-16). Cascade marker 089/090 phải th�
 Severity:   low
 Tags:       blocks, planning, milestone
 Milestone:  V1 / 1.4.x
-Evidence:   `button-hover.php` rule `background: var(--skvn-btn-hover-bg) !important` và `transition` 0,15s. Template: layer `SR7_2196_1-7433-17`, scene_1 clip `c: 100%` / 600ms / power3.inOut. Plan [096](.context/planning/096_FUTURE_CANDIDATE_1_4_X_CORE_BUTTON_HOVER_FILL_PLANNING.md). Kho MILESTONES §1.4.x Core Button hover fill.
+Evidence:   `button-hover.php` rule `background: var(--skvn-btn-hover-bg) !important` và `transition` 0,15s. Template: layer `SR7_2196_1-7433-17`, scene_1 clip `c: 100%` / 600ms / power3.inOut. Plan [096](.context/planning/archived/plugin/button-hover/096_FUTURE_CANDIDATE_1_4_X_CORE_BUTTON_HOVER_FILL_PLANNING.md). Kho MILESTONES §1.4.x Core Button hover fill.
 Default:    Không code. Giữ fade nền hiện tại. Không gán 1.4.4. Start chỉ sau khi human chốt `x` và ra lệnh.
 Status:     RESOLVED_ACTIVE
 Resolved:   2026-11-30

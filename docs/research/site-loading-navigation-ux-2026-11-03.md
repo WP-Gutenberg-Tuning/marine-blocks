@@ -1,6 +1,6 @@
 # Site loading and navigation UX
 
-Date: 2026-11-03. Status: research/ideation; cập nhật human đã đặt scope vào current 1.3.18 dưới nhãn UX hotfix. [Plan 046](../../.context/planning/046_VER_1_3_18_SITE_LOADING_NAVIGATION_UX_HOTFIX_PLAN.md) đang chờ duyệt; chưa implementation/commit. Các đề xuất ban đầu bên dưới được làm rõ trong plan, chưa tự thành runtime acceptance PASS.
+Date: 2026-11-03. Status: research/ideation; cập nhật human đã đặt scope vào current 1.3.18 dưới nhãn UX hotfix. [Plan 046](../../.context/planning/archived/theme/loading/046_VER_1_3_18_SITE_LOADING_NAVIGATION_UX_HOTFIX_PLAN.md) đang chờ duyệt; chưa implementation/commit. Các đề xuất ban đầu bên dưới được làm rõ trong plan, chưa tự thành runtime acceptance PASS.
 
 ## User request and decision boundary
 

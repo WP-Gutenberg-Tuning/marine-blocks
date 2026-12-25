@@ -1,6 +1,6 @@
 # Parallax rest crop — 1.3.21
 
-Plan: `.context/planning/070_VER_1_3_21_PARALLAX_REST_CROP_PLAN.md`. Pitfall: DP-08.
+Plan: `.context/planning/archived/plugin/slider/070_VER_1_3_21_PARALLAX_REST_CROP_PLAN.md`. Pitfall: DP-08.
 
 Chưa xác nhận onsite. Source 2026-11-13 đã bỏ inset âm. Chạy sau khi build plugin.
 

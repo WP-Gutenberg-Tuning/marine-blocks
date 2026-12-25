@@ -1,6 +1,6 @@
 # Carousel grouped attributes — V1 / 1.3.17 (gói B)
 
-Ngày chuẩn bị: 2026-10-16. Plan: [043](../../../.context/planning/043_VER_1_3_17_CAROUSEL_ONSITE_REPAIR_PLAN.md) §5 + §8 (B-UI/B-UX/B-TECH). Spec: [042 §11.1](../../../.context/planning/042_VER_1_3_17_CAROUSEL_VISUAL_SPEC.md#111-product-tóm-tắt-giá-trị-theo-từng-thuộc-tính).
+Ngày chuẩn bị: 2026-10-16. Plan: [043](../../../.context/planning/archived/plugin/carousel/043_VER_1_3_17_CAROUSEL_ONSITE_REPAIR_PLAN.md) §5 + §8 (B-UI/B-UX/B-TECH). Spec: [042 §11.1](../../../.context/planning/archived/plugin/carousel/042_VER_1_3_17_CAROUSEL_VISUAL_SPEC.md#111-product-tóm-tắt-giá-trị-theo-từng-thuộc-tính).
 Status: **Đã có source; chưa build/lint, chưa onsite. Không phải PASS.**
 
 Phạm vi: **Product Carousel** của `product-collection`. Product Grid giữ flat chips cũ; Post Carousel không đổi. Query / Items to Show / alignment / quote URL / engine không đổi.

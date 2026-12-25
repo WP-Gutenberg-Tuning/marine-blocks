@@ -68,4 +68,4 @@ Transition Rule hiện có vẫn hiệu lực: acceptance DONE để chuyển m�
 
 Khi human yêu cầu lưu planning/giải thích, lưu cả rationale và các phân biệt cần để hiểu decision, không chỉ bullet cuối. Ghi ngày, phạm vi human đã chốt, proposal còn mở và proposal bị superseded. Ví dụ media frame khác ảnh nguồn; “contain” khác “cover”; design approval khác evidence thực thi.
 
-Không đưa lịch sử chat không liên quan vào protocol. Với quyết định thay đổi, cập nhật premise trong cùng đợt và giữ trace tới decision mới. Tham chiếu mẫu áp dụng: [planning carousel 040](../../.context/planning/040_VER_1_3_17_CAROUSEL_UI_UX_TECHNICAL_PLANNING.md).
+Không đưa lịch sử chat không liên quan vào protocol. Với quyết định thay đổi, cập nhật premise trong cùng đợt và giữ trace tới decision mới. Tham chiếu mẫu áp dụng: [planning carousel 040](../../.context/planning/archived/plugin/carousel/040_VER_1_3_17_CAROUSEL_UI_UX_TECHNICAL_PLANNING.md).

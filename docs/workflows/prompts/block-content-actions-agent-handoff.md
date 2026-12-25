@@ -6,7 +6,7 @@ Copy phần dưới sang agent coding. **Human đã duyệt scope/start/current1
 
 ```text
 Bạn làm việc trong D:\Github\skvn-marine. Research/plan source of truth:
-.context/planning/057_FUTURE_CANDIDATE_BLOCK_CONTENT_COPY_PASTE.md, đặc biệt §10–16.
+.context/planning/archived/plugin/content-actions/057_FUTURE_CANDIDATE_BLOCK_CONTENT_COPY_PASTE.md, đặc biệt §10–16.
 
 Đọc AGENTS.md trước; load GLOBAL → MILESTONES → toàn TENSIONS_OPEN → relevant ACTIVE → PLUGIN_SKVN_MARINE_BLOCKS module và review contract theo protocol. Đọc plan058 chỉ để giữ right-click Deferred sau2.0, không triển khai nó.
 

@@ -8,7 +8,7 @@
 
 Current 1.3.25 và chỗ trong kho 1.4.x vẫn đúng. Hai việc slider khác cũng đang treo sang 1.4.x. Chúng không thuộc acceptance SSA-01–05.
 
-- **Hero fill trắng:** tension OPEN 2026-11-25. `backgroundFillMode: transparent` vẫn gắn khi slide có ảnh, nên lớp gradient hero bị đè trước khi ảnh decode. Hướng đã ghi: 3α (transparent chỉ khi không có ảnh) và 4D (bỏ `@import` Inter trong `src/slider/style.css`). Ideation `docs/ideations/hero-slider-transparent-fill-1.4.x.md`. Interim là loading, không phải animation lúc bắt đầu. Không dùng fade của plan này để che flash đó.
+- **Hero fill trắng:** tension OPEN 2026-11-25. `backgroundFillMode: transparent` vẫn gắn khi slide có ảnh, nên lớp gradient hero bị đè trước khi ảnh decode. Hướng đã ghi: 3α (transparent chỉ khi không có ảnh) và 4D (bỏ `@import` Inter trong `src/slider/style.css`). Ideation `docs/ideations/promoted/slider/hero-slider-transparent-fill-1.4.x.md`. Interim là loading, không phải animation lúc bắt đầu. Không dùng fade của plan này để che flash đó.
 - **4D / Inter** còn chạm tension OPEN 2026-06-12 (Inter chỉ trong Slider, typography site thuộc 1.6.0) và plan 094 (font heading Hero). Gỡ `@import` phải đối chiếu hai chỗ đó. Không gộp vào entrance.
 - Chưa có file plan riêng cho hero fill. Không lấy số 1.4.4. Không chen hàng 1.4.0 → 1.4.3 → Inserter.
 
@@ -25,7 +25,7 @@ Human muốn phát triển animation cho thời điểm bắt đầu đó. Chưa
 | Việc | Ở đâu | Giới hạn |
 |---|---|---|
 | Chuyển slide (Slide, Fade, Directional wipe, Zoom out) | `skvn-marine/slider`, Swiper | Swiper sở hữu nhịp đổi slide |
-| Text motion Off / Stagger / Fade | Plan [075](075_VER_1_3_21_SLIDER_TEXT_STAGGER_PLAN.md), research [074](074_VER_1_3_21_SLIDER_TEXT_ANIMATION_RESEARCH.md) | “Slide đang xem lúc tải hiện sẵn, không entrance.” |
+| Text motion Off / Stagger / Fade | Plan [075](archived/plugin/slider/075_VER_1_3_21_SLIDER_TEXT_STAGGER_PLAN.md), research [074](074_VER_1_3_21_SLIDER_TEXT_ANIMATION_RESEARCH.md) | “Slide đang xem lúc tải hiện sẵn, không entrance.” |
 | Parallax nền | Decision `docs/decisions/slider-parallax-both-1.3.8.md` | Chỉ nền, không chữ |
 | Step Slider text | `docs/decisions/sliders/step-slider/step-slider-text-animation-1.3.24.md` | Block khác. Không gộp vào plan này |
 | Phác first-slide fade | `docs/decisions/block-animation-strategy.md` mục Slider Entrance Animation | **Chưa có trong source.** `skvn-slide--entered` không có trong `src/slider/` |

@@ -3,7 +3,7 @@
 > Đã loại bỏ 2026-12-03. Source plugin đã gỡ. Thân quyết định dưới đây giữ nguyên để blame. Không implement lại từ file này.
 
 **Status:** ACTIVE · **Milestone:** V1 / 1.4.0 (trailing sau rename P1) · **Date:** 2026-12-02
-**Plan:** `.context/planning/111_VER_1_4_0_GROUP_CANVAS_COLOR_EXECUTION_PLAN.md`
+**Plan:** `.context/planning/archived/plugin/layout/111_VER_1_4_0_GROUP_CANVAS_COLOR_EXECUTION_PLAN.md`
 **Spec:** `docs/ideations/skvn-canvas-color-spec.md` (gitignored; naming đích theo mục 4 plan 111)
 
 ## 1. Vấn đề

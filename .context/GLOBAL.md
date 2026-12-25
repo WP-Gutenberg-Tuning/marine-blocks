@@ -215,7 +215,7 @@ Technical reports (không phải decision scope):
 - `docs/workflows/context-map-workflow.md`
 - `docs/workflows/ideation-chom-revslider-theme-tra-phi-to-gutenberg.md`
 - `docs/workflows/ideation-plugin-design-sidebar.md` — human 2026-11-04 hoán đổi: **1.3.19 Plugin Design Sidebar Foundation → 1.3.20 Category Grid → 1.3.21 Hero contrast**. Sidebar nhận acceptance Carousel còn thiếu từ 1.3.18; register tại MILESTONES.md. Carousel tích hợp trước, Category tích hợp trong 1.3.20. Giữ Selected block / Plugin, Theme Design; nền cho consumers sau. Sidebar 1.3.19 IN PROGRESS theo execution override; chưa runtime/release approval.
-- `docs/ideations/category-grid-spec.md` — Product Category Grid + Category details giữ 1.3.20, sau Sidebar 1.3.19 theo human 2026-11-04; Hero contrast dời 1.3.21. Post Category riêng, version TBD. Thumbnail/description native Woo, placeholder, manual selection/archive/custom URL/hide-empty/native notices; acceptance CG-* giữ nguyên, chưa start.
+- `docs/ideations/category-grid-spec.md` — Product Category Grid + Category details giữ 1.3.20, sau Sidebar 1.3.19 theo human 2026-11-04; Hero contrast dời 1.3.21. Post Category Grid là scope addition 1.4.1, block mới, không sửa Product Category Grid: `docs/decisions/post-category-grid-any-cpt.md`. Thumbnail/description native Woo, placeholder, manual selection/archive/custom URL/hide-empty/native notices; acceptance CG-* giữ nguyên, chưa start.
 - `docs/workflows/deploy-artifact-workflow.md`
 - `docs/workflows/layout-translator-workflow.md`
 - `docs/workflows/onsite-qa-checklist.md`

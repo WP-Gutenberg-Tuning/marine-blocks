@@ -1,6 +1,6 @@
 # Carousel local skeleton — V1 / 1.3.17 (gói D)
 
-Ngày chuẩn bị: 2026-10-19. Plan: [043](../../../.context/planning/043_VER_1_3_17_CAROUSEL_ONSITE_REPAIR_PLAN.md) §7 + §8 (D-UI/D-TECH); spec [042 §11.2](../../../.context/planning/042_VER_1_3_17_CAROUSEL_VISUAL_SPEC.md#112-skeleton-riêng-vùng-carousel).
+Ngày chuẩn bị: 2026-10-19. Plan: [043](../../../.context/planning/archived/plugin/carousel/043_VER_1_3_17_CAROUSEL_ONSITE_REPAIR_PLAN.md) §7 + §8 (D-UI/D-TECH); spec [042 §11.2](../../../.context/planning/archived/plugin/carousel/042_VER_1_3_17_CAROUSEL_VISUAL_SPEC.md#112-skeleton-riêng-vùng-carousel).
 Status: **Đã có source; chưa build/lint, chưa onsite. Không phải PASS.**
 
 Phạm vi: carousel của `product-collection` + `post-collection` (cùng renderer). Không đụng width Normal/Wide/Full, `+N`, query, preset. Grid không có carousel wrapper nên không có skeleton.

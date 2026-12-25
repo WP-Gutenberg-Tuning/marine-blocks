@@ -7,7 +7,7 @@ Bạn làm việc trong D:\Github\skvn-marine.
 
 Nhiệm vụ: code giai đoạn 1 của Fullscreen Step Slider. Làm đúng thứ tự §9 trong plan. Không làm giai đoạn 2. Không chạy build, lint, deploy. Không commit. Không kết luận runtime PASS.
 
-Plan duy nhất: `.context/planning/079_VER_1_3_24_FULLSCREEN_STEP_SLIDER_EXECUTION_PLAN.md`
+Plan duy nhất: `.context/planning/archived/plugin/step-slider/079_VER_1_3_24_FULLSCREEN_STEP_SLIDER_EXECUTION_PLAN.md`
 
 Đọc theo thứ tự, rồi code:
 

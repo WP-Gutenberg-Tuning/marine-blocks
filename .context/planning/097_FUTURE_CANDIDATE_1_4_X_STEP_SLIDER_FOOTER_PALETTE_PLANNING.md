@@ -3,7 +3,7 @@
 **Status:** `FUTURE_CANDIDATE` — ý tưởng + phản biện. Không implementation, không gán SemVer, không bump metadata, không xếp slot trong hàng 1.4.0 → 1.4.3.  
 **Recorded:** 2026-11-26. Human: lưu ý tưởng, vẽ bằng chữ, sang 1.4.x mới xem có nên làm không.  
 **Current giữ:** V1 / 1.3.25. Không thuộc acceptance 1.3.25 hay plan 095.  
-**Liên quan:** plan [095](095_FUTURE_CANDIDATE_STEP_SLIDER_TEXT_COLUMN_LAYOUT_PLANNING.md) đã dời dòng trạng thái lên dưới hàng tiêu đề, nên footer editor còn trống bên trái **Add step**.
+**Liên quan:** plan [095](archived/plugin/step-slider/095_FUTURE_CANDIDATE_STEP_SLIDER_TEXT_COLUMN_LAYOUT_PLANNING.md) đã dời dòng trạng thái lên dưới hàng tiêu đề, nên footer editor còn trống bên trái **Add step**.
 
 ## 1. Ý human nêu
 
