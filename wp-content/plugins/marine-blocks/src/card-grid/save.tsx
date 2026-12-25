@@ -1,5 +1,8 @@
 import { InnerBlocks, useBlockProps } from '@wordpress/block-editor';
 
+type CardGridSurfacePreset = '' | 'light' | 'dark';
+type CardGridHoverPreset = 'none' | 'lift-border';
+
 type CardGridAttributes = {
 	columns: number;
 	mobileColumns: number;
@@ -8,11 +11,25 @@ type CardGridAttributes = {
 	inset: string;
 	contentAlign: string;
 	equalHeights: boolean;
+	surfacePreset?: CardGridSurfacePreset;
+	hoverPreset?: CardGridHoverPreset;
 };
 
 type CardGridSaveProps = {
 	attributes: CardGridAttributes;
 };
+
+function normalizeSurfacePreset(
+	value: CardGridAttributes['surfacePreset']
+): CardGridSurfacePreset | undefined {
+	return value === 'light' || value === 'dark' ? value : undefined;
+}
+
+function normalizeHoverPreset(
+	value: CardGridAttributes['hoverPreset']
+): CardGridHoverPreset {
+	return value === 'lift-border' ? 'lift-border' : 'none';
+}
 
 function getCardGridClassName({
 	columns,
@@ -22,7 +39,12 @@ function getCardGridClassName({
 	inset,
 	contentAlign,
 	equalHeights,
+	surfacePreset,
+	hoverPreset,
 }: CardGridAttributes) {
+	const surface = normalizeSurfacePreset(surfacePreset);
+	const hover = normalizeHoverPreset(hoverPreset);
+
 	return [
 		'skvn-card-grid',
 		`skvn-card-grid--${columns || 3}`,
@@ -32,6 +54,8 @@ function getCardGridClassName({
 		inset ? `skvn-card-grid--inset-${inset}` : '',
 		contentAlign ? `skvn-card-grid--content-${contentAlign}` : '',
 		equalHeights ? 'skvn-card-grid--equal-heights' : '',
+		surface ? `skvn-card-grid--surface-${surface}` : '',
+		hover === 'lift-border' ? 'skvn-card-grid--hover-lift-border' : '',
 	]
 		.filter(Boolean)
 		.join(' ');

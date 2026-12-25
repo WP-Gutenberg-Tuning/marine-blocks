@@ -1,7 +1,18 @@
 import { InnerBlocks, InspectorControls, useBlockProps } from '@wordpress/block-editor';
-import { PanelBody, RangeControl, SelectControl, ToggleControl } from '@wordpress/components';
+import {
+	BaseControl,
+	Button,
+	ButtonGroup,
+	PanelBody,
+	RangeControl,
+	SelectControl,
+	ToggleControl,
+} from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 import { selectControlValue } from '../shared/select-value';
+
+type CardGridSurfacePreset = '' | 'light' | 'dark';
+type CardGridHoverPreset = 'none' | 'lift-border';
 
 type CardGridAttributes = {
 	columns: number;
@@ -11,6 +22,8 @@ type CardGridAttributes = {
 	inset: string;
 	contentAlign: string;
 	equalHeights: boolean;
+	surfacePreset?: CardGridSurfacePreset;
+	hoverPreset?: CardGridHoverPreset;
 };
 
 type CardGridEditProps = {
@@ -51,6 +64,29 @@ const ALIGN_OPTIONS = [
 	{ label: __('Justify copy', 'marine-blocks'), value: 'justify' },
 ];
 
+const SURFACE_PRESET_OPTIONS = [
+	{ label: __('Default', 'marine-blocks'), value: '' },
+	{ label: __('Light', 'marine-blocks'), value: 'light' },
+	{ label: __('Dark', 'marine-blocks'), value: 'dark' },
+];
+
+const HOVER_PRESET_OPTIONS = [
+	{ label: __('None', 'marine-blocks'), value: 'none' },
+	{ label: __('Lift + border', 'marine-blocks'), value: 'lift-border' },
+];
+
+function normalizeSurfacePreset(
+	value: CardGridAttributes['surfacePreset']
+): CardGridSurfacePreset | undefined {
+	return value === 'light' || value === 'dark' ? value : undefined;
+}
+
+function normalizeHoverPreset(
+	value: CardGridAttributes['hoverPreset']
+): CardGridHoverPreset {
+	return value === 'lift-border' ? 'lift-border' : 'none';
+}
+
 function getCardGridClassName({
 	columns,
 	mobileColumns,
@@ -59,7 +95,12 @@ function getCardGridClassName({
 	inset,
 	contentAlign,
 	equalHeights,
+	surfacePreset,
+	hoverPreset,
 }: CardGridAttributes) {
+	const surface = normalizeSurfacePreset(surfacePreset);
+	const hover = normalizeHoverPreset(hoverPreset);
+
 	return [
 		'skvn-card-grid',
 		`skvn-card-grid--${columns || 3}`,
@@ -69,6 +110,8 @@ function getCardGridClassName({
 		inset ? `skvn-card-grid--inset-${inset}` : '',
 		contentAlign ? `skvn-card-grid--content-${contentAlign}` : '',
 		equalHeights ? 'skvn-card-grid--equal-heights' : '',
+		surface ? `skvn-card-grid--surface-${surface}` : '',
+		hover === 'lift-border' ? 'skvn-card-grid--hover-lift-border' : '',
 	]
 		.filter(Boolean)
 		.join(' ');
@@ -115,6 +158,8 @@ export function Edit({ attributes, setAttributes }: CardGridEditProps) {
 						onChange={(equalHeights) => setAttributes({ equalHeights })}
 					/>
 				</PanelBody>
+			</InspectorControls>
+			<InspectorControls group="styles">
 				<PanelBody title={__('Style', 'marine-blocks')}>
 					<SelectControl
 						label={__('Card style', 'marine-blocks')}
@@ -128,6 +173,66 @@ export function Edit({ attributes, setAttributes }: CardGridEditProps) {
 						options={ALIGN_OPTIONS}
 						value={selectControlValue(attributes.contentAlign, ALIGN_OPTIONS, 'left')}
 					/>
+					<BaseControl
+						help={__(
+							'Surface preset only applies when selected. Light is for light sections; Dark is for dark sections.',
+							'marine-blocks'
+						)}
+						label={__('Surface', 'marine-blocks')}
+					>
+						<ButtonGroup>
+							{SURFACE_PRESET_OPTIONS.map((option) => {
+								const isSelected =
+									option.value === ''
+										? attributes.surfacePreset === '' || attributes.surfacePreset === undefined
+										: normalizeSurfacePreset(attributes.surfacePreset) === option.value;
+
+								return (
+									<Button
+										key={option.value || 'default'}
+										isPressed={isSelected}
+										onClick={() =>
+											setAttributes({
+												surfacePreset:
+													option.value === ''
+														? undefined
+														: (option.value as CardGridAttributes['surfacePreset']),
+											})
+										}
+										variant="secondary"
+									>
+										{option.label}
+									</Button>
+								);
+							})}
+						</ButtonGroup>
+					</BaseControl>
+					<BaseControl
+						help={__(
+							'Lift + border uses pointer hover only and respects reduced motion.',
+							'marine-blocks'
+						)}
+						label={__('Hover', 'marine-blocks')}
+					>
+						<ButtonGroup>
+							{HOVER_PRESET_OPTIONS.map((option) => (
+								<Button
+									key={option.value}
+									isPressed={
+										normalizeHoverPreset(attributes.hoverPreset) === option.value
+									}
+									onClick={() =>
+										setAttributes({
+											hoverPreset: option.value as CardGridAttributes['hoverPreset'],
+										})
+									}
+									variant="secondary"
+								>
+									{option.label}
+								</Button>
+							))}
+						</ButtonGroup>
+					</BaseControl>
 				</PanelBody>
 			</InspectorControls>
 			<InnerBlocks allowedBlocks={['marine-blocks/card', 'core/group']} template={TEMPLATE} />

@@ -218,3 +218,106 @@
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
+
+/* Card Grid surface presets — opt-in only. Absent preset keeps legacy card output. */
+.skvn-card-grid--surface-light {
+	--skvn-card-bg: linear-gradient(
+		180deg,
+		var(--skvn-color-white, #ffffff) 0%,
+		var(--skvn-color-sky-50, #f0f9ff) 100%
+	);
+	--skvn-card-border: var(--skvn-color-sky-50, #f0f9ff);
+	--skvn-card-border-hover: var(--skvn-color-blue-700, #0369a1);
+	--skvn-card-index: var(--skvn-color-gold-300, #e9c766);
+	--skvn-card-eyebrow: var(--skvn-color-blue-700, #0369a1);
+	--skvn-card-heading: var(--skvn-color-blue-950, #082f49);
+	--skvn-card-body: var(--skvn-color-slate-700, #334155);
+	--skvn-card-shadow: var(--skvn-shadow-card, 0 10px 30px rgba(8, 47, 73, 0.1));
+	--skvn-card-shadow-hover: 0 18px 34px rgb(8 126 164 / 0.18);
+}
+
+.skvn-card-grid--surface-dark {
+	--skvn-card-bg: linear-gradient(
+		180deg,
+		var(--skvn-color-blue-900, #0c4a6e) 0%,
+		var(--skvn-color-blue-950, #082f49) 100%
+	);
+	--skvn-card-border: var(--skvn-color-blue-900, #0c4a6e);
+	--skvn-card-border-hover: var(--skvn-color-gold-300, #e9c766);
+	--skvn-card-index: var(--skvn-color-gold-300, #e9c766);
+	--skvn-card-eyebrow: var(--skvn-color-sky-50, #f0f9ff);
+	--skvn-card-heading: var(--skvn-color-white, #ffffff);
+	--skvn-card-body: var(--skvn-color-fresh-sky, #eaf7ff);
+	--skvn-card-shadow: 0 1px 2px rgb(0 0 0 / 0.18);
+	--skvn-card-shadow-hover: 0 18px 34px rgb(11 46 61 / 0.35);
+}
+
+:where(.skvn-card-grid--surface-light) .skvn-card,
+:where(.skvn-card-grid--surface-dark) .skvn-card {
+	background: var(--skvn-card-bg);
+	border: 1px solid var(--skvn-card-border);
+	border-radius: 16px;
+	box-shadow: var(--skvn-card-shadow);
+	padding: 24px;
+}
+
+:where(.skvn-card-grid--hover-lift-border) .skvn-card {
+	transition:
+		border-color 220ms ease,
+		box-shadow 220ms ease,
+		transform 220ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	:where(.skvn-card-grid--hover-lift-border) .skvn-card:hover {
+		border-color: var(--skvn-card-border-hover, var(--skvn-color-blue-700, #0369a1));
+		box-shadow: var(
+			--skvn-card-shadow-hover,
+			var(--skvn-shadow-card-hover, 0 10px 30px rgba(8, 47, 73, 0.1))
+		);
+	}
+
+	/* Grid transform only for cards that do not own legacy hover transform. */
+	:where(.skvn-card-grid--hover-lift-border)
+		:where(.skvn-card:not([data-skvn-motion="hover-lift"])):hover {
+		transform: translateY(-6px);
+	}
+}
+
+:where(.skvn-card-grid--hover-lift-border) .skvn-card:focus-within {
+	border-color: var(--skvn-card-border-hover, var(--skvn-color-blue-700, #0369a1));
+	box-shadow: var(
+		--skvn-card-shadow-hover,
+		var(--skvn-shadow-card-hover, 0 10px 30px rgba(8, 47, 73, 0.1))
+	);
+}
+
+:where(.skvn-card-grid--hover-lift-border)
+	:where(.skvn-card:not([data-skvn-motion="hover-lift"])):focus-within {
+	transform: translateY(-6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:where(.skvn-card-grid--hover-lift-border) .skvn-card {
+		transition: none;
+	}
+
+	:where(.skvn-card-grid--hover-lift-border) .skvn-card:hover,
+	:where(.skvn-card-grid--hover-lift-border) .skvn-card:focus-within {
+		transform: none;
+	}
+}
+
+@media (max-width: 1024px) {
+	:where(.skvn-card-grid--surface-light) .skvn-card,
+	:where(.skvn-card-grid--surface-dark) .skvn-card {
+		padding: 20px;
+	}
+}
+
+@media (max-width: 640px) {
+	:where(.skvn-card-grid--surface-light) .skvn-card,
+	:where(.skvn-card-grid--surface-dark) .skvn-card {
+		padding: 18px;
+	}
+}

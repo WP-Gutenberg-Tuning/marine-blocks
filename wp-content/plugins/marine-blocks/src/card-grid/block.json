@@ -3,10 +3,10 @@
   "apiVersion": 3,
   "name": "marine-blocks/card-grid",
   "version": "1.4.0",
-  "title": "SKVN Card Grid",
-  "category": "skvn-marine",
+  "title": "Card Grid",
+  "category": "marine-layout",
   "icon": "grid-view",
-  "description": "Governed responsive card grid for repeated SKVN layout sections.",
+  "description": "Governed responsive card grid for repeated Marine Blocks layout sections.",
   "textdomain": "marine-blocks",
   "attributes": {
     "columns": {
@@ -36,6 +36,23 @@
     "equalHeights": {
       "type": "boolean",
       "default": false
+    },
+    "surfacePreset": {
+      "type": "string",
+      "enum": [
+        "",
+        "light",
+        "dark"
+      ],
+      "default": ""
+    },
+    "hoverPreset": {
+      "type": "string",
+      "enum": [
+        "none",
+        "lift-border"
+      ],
+      "default": "none"
     }
   },
   "allowedBlocks": [
