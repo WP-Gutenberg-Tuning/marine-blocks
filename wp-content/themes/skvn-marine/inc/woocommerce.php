@@ -132,14 +132,14 @@ function skvn_marine_woocommerce_single_quote_cta() {
 			<?php $quote_url = esc_url( skvn_marine_get_product_quote_url( $product ) ); ?>
 		<a class="<?php echo esc_attr( implode( ' ', $primary_classes ) ); ?>" href="<?php echo $quote_url; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- already escaped above ?>">
 			<svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-			<?php esc_html_e( 'Yêu cầu báo giá sản phẩm này', 'skvn-marine' ); ?>
+			<?php esc_html_e( 'Request a quote for this product', 'skvn-marine' ); ?>
 		</a>
-		<p class="skvn-product-cta-note"><?php esc_html_e( 'Phản hồi báo giá trong vòng 24h làm việc', 'skvn-marine' ); ?></p>
+		<p class="skvn-product-cta-note"><?php esc_html_e( 'Quote response within 24 business hours', 'skvn-marine' ); ?></p>
 		<?php endif; ?>
 		<?php if ( ! empty( $design['showContact'] ) ) : ?>
 		<a class="skvn-product-cta-secondary" href="<?php echo $contact_url; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- already escaped above ?>">
 			<svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-			<?php esc_html_e( 'Liên hệ tư vấn trực tiếp', 'skvn-marine' ); ?>
+			<?php esc_html_e( 'Contact our team directly', 'skvn-marine' ); ?>
 		</a>
 		<?php endif; ?>
 		<?php if ( ! empty( $design['showTrust'] ) ) : ?>
@@ -149,9 +149,9 @@ function skvn_marine_woocommerce_single_quote_cta() {
 				$badges = $summary['badges'];
 			} else {
 				$badges = array(
-					array( 'icon' => '🏅', 'text' => __( 'VSATTP Bộ Y Tế', 'skvn-marine' ) ),
+					array( 'icon' => '🏅', 'text' => __( 'Ministry of Health VSATTP certified', 'skvn-marine' ) ),
 					array( 'icon' => '❄️', 'text' => __( 'Cold Chain Certified', 'skvn-marine' ) ),
-					array( 'icon' => '✅', 'text' => __( 'Bảo hành 24 tháng', 'skvn-marine' ) ),
+					array( 'icon' => '✅', 'text' => __( '24-month warranty', 'skvn-marine' ) ),
 				);
 			}
 
@@ -521,7 +521,7 @@ function skvn_marine_woocommerce_placeholder( string $html, $size, $classes ): s
 	if ( skvn_marine_is_native_product_archive() ) {
 		return $html;
 	}
-	return '<div class="skvn-product-placeholder" aria-label="' . esc_attr__( 'Hình sắp cập nhật', 'skvn-marine' ) . '"><span>' . esc_html__( 'Hình sắp cập nhật', 'skvn-marine' ) . '</span></div>';
+	return '<div class="skvn-product-placeholder" aria-label="' . esc_attr__( 'Image coming soon', 'skvn-marine' ) . '"><span>' . esc_html__( 'Image coming soon', 'skvn-marine' ) . '</span></div>';
 }
 
 /** Native archives only; embedded product shortcodes retain their own layout. */

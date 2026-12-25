@@ -789,6 +789,32 @@ body.skvn-has-footer-page .site {
 	gap: 1rem;
 }
 
+.skvn-footer-brand .wp-block-columns {
+	margin-bottom: 0;
+}
+
+.skvn-footer-brand figure.wp-block-image {
+	margin: 0;
+}
+
+.skvn-footer-brand figure.wp-block-image img {
+	display: block;
+}
+
+/* Lockup row: logo column fixed to image size, name column takes the rest */
+.skvn-footer-brand .wp-block-columns {
+	align-items: center;
+}
+
+.skvn-footer-brand .wp-block-columns > .wp-block-column:first-child {
+	flex: 0 0 110px;
+}
+
+.skvn-footer-brand .wp-block-columns > .wp-block-column:last-child {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
 .skvn-footer-brand__identity {
 	align-items: center;
 	display: flex;
@@ -953,6 +979,116 @@ body.skvn-has-footer-page .site {
 
 .skvn-hide-title .entry-title {
 	display: none;
+}
+
+/* Featured image display modes — page display panel */
+
+.skvn-hide-featured-image .featured-image,
+.skvn-hide-featured-image .post-image {
+	display: none;
+}
+
+.skvn-page-hero {
+	--skvn-page-hero-height: clamp(380px, 56vh, 620px);
+	position: relative;
+	margin: 0;
+	overflow: hidden;
+	min-height: var(--skvn-page-hero-height);
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+}
+
+.skvn-page-hero--h-small {
+	--skvn-page-hero-height: clamp(300px, 42vh, 460px);
+}
+
+.skvn-page-hero--h-large {
+	--skvn-page-hero-height: clamp(460px, 72vh, 760px);
+}
+
+.skvn-page-hero__media {
+	position: absolute;
+	inset: 0;
+}
+
+.skvn-page-hero__image {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.skvn-page-hero--focal-left .skvn-page-hero__image {
+	object-position: left center;
+}
+
+.skvn-page-hero--focal-right .skvn-page-hero__image {
+	object-position: right center;
+}
+
+.skvn-page-hero--overlay-dark .skvn-page-hero__overlay {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background: linear-gradient(
+		to bottom,
+		rgba(6, 16, 28, 0.55),
+		rgba(6, 16, 28, 0) 55%,
+		rgba(6, 16, 28, 0.45)
+	);
+}
+
+.skvn-page-hero__inner {
+	position: relative;
+	width: 100%;
+	max-width: var(--skvn-wide-width);
+	margin-inline: auto;
+	padding-inline: 1rem;
+	padding-block: clamp(2rem, 5vh, 4rem);
+}
+
+.skvn-page-hero__title {
+	color: #fff;
+	margin: 0;
+	font-size: clamp(1.75rem, 1.2rem + 2.4vw, 3rem);
+	line-height: 1.15;
+}
+
+/* Under transparent header — header overlays the hero */
+
+body.skvn-hero-under-transparent-header .site-header {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	background: transparent;
+	z-index: 1000;
+}
+
+body.admin-bar.skvn-hero-under-transparent-header .site-header {
+	top: 32px;
+}
+
+body.skvn-hero-under-transparent-header .site-header .main-title a,
+body.skvn-hero-under-transparent-header .site-header .main-navigation .main-nav ul li a,
+body.skvn-hero-under-transparent-header .site-header .menu-toggle,
+body.skvn-hero-under-transparent-header .site-header .site-logo .site-logo-image ~ .site-title a {
+	color: #fff;
+}
+
+body.skvn-hero-under-transparent-header .site-header .main-navigation .main-nav ul li a:hover,
+body.skvn-hero-under-transparent-header .site-header .main-navigation .main-nav ul li a:focus {
+	color: #fff;
+	opacity: 0.85;
+}
+
+body.skvn-hero-under-transparent-header .site-header .main-navigation ul ul {
+	background: rgba(6, 16, 28, 0.95);
+}
+
+body.skvn-hero-under-transparent-header .site-header .main-navigation ul ul li a {
+	color: #fff;
 }
 
 .skvn-full-width-canvas .site.grid-container,

@@ -204,16 +204,26 @@ function skvn_marine_get_pdp_related( $product_id ) {
 }
 
 /**
- * Related loop integration (plan076 P4). Woo 10.7 has no
- * woocommerce_before_related_products / woocommerce_after_related_products;
- * scope the template swap with wc_get_loop_prop( 'name' ) === 'related'
- * plus a flag around single-product/related.php. Upsells stay native.
+ * Related loop integration — FALLBACK ONLY (plan 121, Decision B).
+ *
+ * The Woo related-loop hooks moved to the plugin
+ * (`marine-blocks/modules/pdp-related-settings/pdp-related-hook.php`).
+ * These functions register only when the plugin deploy predates
+ * `marine_blocks_pdp_related_register_hooks()`. Remove this fallback
+ * together with `compat/` after the Marine Blocks migration passes.
+ *
+ * Woo 10.7 has no woocommerce_before_related_products /
+ * woocommerce_after_related_products; scope the template swap with
+ * wc_get_loop_prop( 'name' ) === 'related' plus a flag around
+ * single-product/related.php. Upsells stay native.
  */
-add_action( 'wp_enqueue_scripts', 'skvn_marine_related_enqueue_card_assets', 40 );
-add_action( 'woocommerce_before_template_part', 'skvn_marine_related_mark_loop', 10, 1 );
-add_action( 'woocommerce_after_template_part', 'skvn_marine_related_unmark_loop', 10, 1 );
-add_filter( 'woocommerce_output_related_products_args', 'skvn_marine_related_products_args' );
-add_filter( 'wc_get_template_part', 'skvn_marine_related_template_part', 50, 3 );
+if ( ! function_exists( 'marine_blocks_pdp_related_register_hooks' ) ) {
+	add_action( 'wp_enqueue_scripts', 'skvn_marine_related_enqueue_card_assets', 40 );
+	add_action( 'woocommerce_before_template_part', 'skvn_marine_related_mark_loop', 10, 1 );
+	add_action( 'woocommerce_after_template_part', 'skvn_marine_related_unmark_loop', 10, 1 );
+	add_filter( 'woocommerce_output_related_products_args', 'skvn_marine_related_products_args' );
+	add_filter( 'wc_get_template_part', 'skvn_marine_related_template_part', 50, 3 );
+}
 
 /**
  * Product ID for the related profile (main query, not the related item).

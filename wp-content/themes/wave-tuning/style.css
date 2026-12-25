@@ -9,3 +9,11 @@ Requires at least: 7.2
 Requires PHP: 7.4
 Update URI: false
 */
+
+/*
+ * Inset for a contained Marine Blocks text column. Matches the header row
+ * padding. The plugin falls back to 1rem / 1.5rem when this token is absent.
+ */
+body {
+	--skvn-text-column-inset: var(--wp--preset--spacing--40);
+}
