@@ -13,6 +13,7 @@ type CardGridAttributes = {
 	equalHeights: boolean;
 	surfacePreset?: CardGridSurfacePreset;
 	hoverPreset?: CardGridHoverPreset;
+	align?: 'wide' | 'full';
 };
 
 type CardGridSaveProps = {

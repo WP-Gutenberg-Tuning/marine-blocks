@@ -567,10 +567,13 @@ function marine_blocks_register_blocks() {
 
 	$card_chrome_style = __DIR__ . '/assets/css/card-chrome.css';
 	if ( file_exists( $card_chrome_style ) ) {
+		// Depend on the SKVN theme stylesheet so plugin card chrome loads after it
+		// and wins equal-specificity ties (theme still ships duplicate card rules).
+		// When the theme is inactive the missing dep is skipped and the style still loads.
 		wp_register_style(
 			'skvn-marine-card-chrome',
 			plugins_url( 'assets/css/card-chrome.css', __FILE__ ),
-			array(),
+			array( 'skvn-marine-style' ),
 			filemtime( $card_chrome_style )
 		);
 	}

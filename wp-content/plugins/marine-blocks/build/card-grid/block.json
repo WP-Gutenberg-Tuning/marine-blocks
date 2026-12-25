@@ -40,9 +40,11 @@
     "surfacePreset": {
       "type": "string",
       "enum": [
+        "",
         "light",
         "dark"
-      ]
+      ],
+      "default": ""
     },
     "hoverPreset": {
       "type": "string",
@@ -58,6 +60,24 @@
     "core/group"
   ],
   "supports": {
-    "html": false
-  }
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ]
+  },
+  "variations": [
+    {
+      "name": "wide",
+      "title": "Card Grid",
+      "isDefault": true,
+      "attributes": {
+        "align": "wide"
+      }
+    },
+    {
+      "name": "narrow",
+      "title": "Card Grid (Narrow)"
+    }
+  ]
 }

@@ -19,8 +19,33 @@
 	align-items: stretch;
 	display: grid !important;
 	gap: 1.5rem;
+	width: 100%;
+}
+
+/* Legacy / Normal: centered and capped at wide width, preserving pre-align output.
+ * Core/constrained parent may cap lower (e.g. contentSize). */
+.skvn-card-grid:not(.alignwide):not(.alignfull) {
 	margin-inline: auto;
 	max-width: var(--skvn-wide-width, 1200px);
+}
+
+/* Wide: opt-in section width. Prefer core wide-size token (block themes + SKVN
+ * theme.json), fall back to the legacy wide token for classic contexts. */
+.skvn-card-grid.alignwide {
+	margin-inline: auto;
+	max-width: var(--wp--style--global--wide-size, var(--skvn-wide-width, 1200px));
+}
+
+/* Full: neutralize GeneratePress descendant alignfull bleed for classic contexts.
+ * GP inline rule is body:not(.no-sidebar) .entry-content .alignfull (0,3,1) —
+ * match/beat it so the plugin zip stays theme-independent (DP-12 / A13).
+ * Block themes keep core's own breakout; this selector only targets the
+ * GeneratePress .entry-content context. */
+body:not(.no-sidebar) .entry-content .skvn-card-grid.alignfull {
+	box-sizing: border-box;
+	margin-left: 0;
+	margin-right: 0;
+	max-width: none;
 	width: 100%;
 }
 

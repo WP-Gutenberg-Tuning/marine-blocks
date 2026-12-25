@@ -1,4 +1,4 @@
-import { InnerBlocks, InspectorControls, useBlockProps } from '@wordpress/block-editor';
+import { InspectorControls, useBlockProps, useInnerBlocksProps } from '@wordpress/block-editor';
 import {
 	BaseControl,
 	Button,
@@ -24,6 +24,7 @@ type CardGridAttributes = {
 	equalHeights: boolean;
 	surfacePreset?: CardGridSurfacePreset;
 	hoverPreset?: CardGridHoverPreset;
+	align?: 'wide' | 'full';
 };
 
 type CardGridEditProps = {
@@ -121,11 +122,35 @@ export function Edit({ attributes, setAttributes }: CardGridEditProps) {
 	const blockProps = useBlockProps({
 		className: getCardGridClassName(attributes),
 	});
+	const innerBlocksProps = useInnerBlocksProps(blockProps, {
+		allowedBlocks: ['marine-blocks/card', 'core/group'],
+		template: TEMPLATE,
+	});
+
+	const widthLabel =
+		attributes.align === 'wide'
+			? __('Wide', 'marine-blocks')
+			: attributes.align === 'full'
+			? __('Full', 'marine-blocks')
+			: __('Normal', 'marine-blocks');
 
 	return (
-		<div {...blockProps}>
+		<>
 			<InspectorControls>
 				<PanelBody title={__('Layout', 'marine-blocks')}>
+					<BaseControl
+						help={__(
+							'Width is set in the block toolbar (Normal / Wide / Full). Columns below set how many cards appear per row.',
+							'marine-blocks'
+						)}
+						label={__('Summary', 'marine-blocks')}
+					>
+						<p>
+							{widthLabel} · {__('Desktop', 'marine-blocks')}{' '}
+							{attributes.columns || 3} · {__('Mobile', 'marine-blocks')}{' '}
+							{attributes.mobileColumns || 1}
+						</p>
+					</BaseControl>
 					<RangeControl
 						label={__('Desktop columns', 'marine-blocks')}
 						max={5}
@@ -235,7 +260,7 @@ export function Edit({ attributes, setAttributes }: CardGridEditProps) {
 					</BaseControl>
 				</PanelBody>
 			</InspectorControls>
-			<InnerBlocks allowedBlocks={['marine-blocks/card', 'core/group']} template={TEMPLATE} />
-		</div>
+			<div {...innerBlocksProps} />
+		</>
 	);
 }
