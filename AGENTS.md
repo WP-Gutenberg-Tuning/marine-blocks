@@ -7,7 +7,11 @@
 
 ## 0. Milestone hiện tại
 
-Current milestone: **V1 / 1.4.0 — Marine Blocks Identity & Compatibility Migration** (IN PROGRESS — development build; naming source `skvn-*` giữ đến MB PASS)
+Current milestone: **V1 / 1.4.1 — SKVN Theme Init Setup UI + Post/CPT Category Grid + Card Grid Stage 2** (PENDING — chưa start coding; mỗi scope cần lệnh human riêng)
+
+Human transition **2026-12-25:** 1.4.0 → **DONE_WITH_CARRY_OVER** (lệnh "tiến hành đưa milestone lên 1.4.1"); archive `MILESTONES_HISTORY` §1.4.0. **MB-01–MB-09 PASS theo human 2026-12-22**; carry register (Stage 1 S1-*, align AC-*, E1/E5 FX-*, RTY/EDV plan116, TC-* plan120, LBL-04–07 plan119, R4/compat plan112) chuyển vào carry register `MILESTONES` §1.4.1 — không xóa acceptance. Metadata bump 1.4.1 theo lệnh chuyển mốc. Tension PDP 2026-11-15 (1.4.0) → `TENSIONS_HISTORY` `Status: ARCHIVED`.
+
+(lịch sử, superseded bởi transition 2026-12-25) Current milestone trước đó: **V1 / 1.4.0 — Marine Blocks Identity & Compatibility Migration** (IN PROGRESS — development build; naming source `skvn-*` giữ đến MB PASS)
 
 Human transition **2026-12-01:** 1.3.25 → **DONE_WITH_CARRY_OVER** (archive `MILESTONES_HISTORY` §1.3.25); current **1.4.0** — plan [047](.context/planning/047_VER_1_4_0_MARINE_BLOCKS_MIGRATION_PLANNING.md). Metadata bump 1.4.0 theo lệnh chuyển mốc; không coi MB-* PASS chỉ vì transition.
 

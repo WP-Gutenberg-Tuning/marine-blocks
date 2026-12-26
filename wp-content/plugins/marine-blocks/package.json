@@ -1,6 +1,6 @@
 {
   "name": "marine-blocks",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "private": true,
   "description": "Custom Gutenberg blocks for Marine Blocks.",
   "scripts": {

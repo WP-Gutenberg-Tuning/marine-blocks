@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Marine Blocks
  * Description: Custom Gutenberg blocks for Marine Blocks.
- * Version: 1.4.0
+ * Version: 1.4.1
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Text Domain: marine-blocks

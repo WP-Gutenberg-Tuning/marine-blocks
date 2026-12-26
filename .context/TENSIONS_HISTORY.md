@@ -169,3 +169,21 @@ Resolved:   2026-11-26
 Decision:   Human authorized plan 099 and the PHP span now matches `resolveStepSlideOverlay()`.
 
 Archive note 2026-12-01: milestone transition 1.3.25 → 1.4.0.
+
+---
+
+## [2026-11-15 15:34] | theme, woocommerce
+Tension:    PDP related: panel/option/presenter thuộc plugin, nhưng swap Woo related loop (`wc_get_template_part` + adapter template) thuộc theme — cập nhật plugin không hiện SKVN card; conflict identity Marine Blocks (plugin độc lập theme).
+Context:    Human onsite related không đổi sau khi bật Override + Use SKVN related cards. Human chốt pitfall = không cập nhật theme. Yêu cầu lưu phân tích và tension; làm chi tiết sau đổi tên 1.4.0.
+Proposal:   1.3.22 giữ theme adapter. Khi start 1.4.0: đọc ideation rồi lập execution plan chuyển hook Woo + adapter vào plugin (B) hoặc hybrid plugin-default + theme override (C). Inventory archive card 060 cùng pattern.
+Constraint: Plan 047: "Plugin có styling/runtime riêng, không phụ thuộc WindPress/theme SKVN". MB-06: plugin độc lập theme. A2: Visual/layout → theme. Logic/data → plugin. Plan076 P4 đặt swap trong theme.
+Severity:   low
+Tags:       theme, woocommerce, blocks, planning
+Milestone:  V1 / 1.4.0
+Evidence:   Theme `functions.php` require `inc/pdp-related.php`; `add_filter('wc_get_template_part', 'skvn_marine_related_template_part')` chỉ theme. Plugin `pdp-related-settings.php` + `cards.php` không hook Woo related. DP-11 / Pitfall 12.
+Default:    Không chuyển hook ngoài plan.
+Status:     ARCHIVED
+Resolved:   2026-12-22
+Decision:   Human 2026-12-22 chốt **B** — hook Woo + adapter template chuyển vào plugin, qua memo `docs/ideations/pdp-related-and-hero-fill-decision-memo-2026-12-22.md` (so sánh A/B/C; A bị loại vì nguyên nhân sự cố là quên deploy theme; C bỏ vì không có consumer override). Execution plan [121](planning/121_VER_1_4_0_PDP_PLUGIN_HOOK_AND_HERO_FILL_3A_EXECUTION_PLAN.md). Archive card 060 inventory ghi trong plan, chưa gộp.
+
+Archive note 2026-12-25: milestone transition 1.4.0 → 1.4.1.

@@ -8,9 +8,12 @@
 
 ## Current Milestone
 
-Current: **V1 / 1.4.0 — Marine Blocks Identity & Compatibility Migration**
-Status: **IN PROGRESS — milestone development build; source naming vẫn `skvn-marine-blocks` cho đến khi migration PASS**
-Human transition **2026-12-01:** 1.3.25 → **DONE_WITH_CARRY_OVER** (source đã merge `main`; PCA/WP6 runtime evidence và stockpile chưa đóng đầy đủ — carry giữ nguyên checklist, không xóa acceptance); current chuyển **V1 / 1.4.0**. Snapshot đầy đủ: `MILESTONES_HISTORY.md` §1.3.25. Plan: [047](planning/047_VER_1_4_0_MARINE_BLOCKS_MIGRATION_PLANNING.md); acceptance **MB-01–MB-09** tại §1.4.0 bên dưới.
+Current: **V1 / 1.4.1 — SKVN Theme Init Setup UI + Post/CPT Category Grid + Card Grid Stage 2**
+Status: **PENDING — current từ 2026-12-25; chưa start; mỗi scope cần lệnh human riêng; metadata bump 1.4.1 (development build, không phải release approval)**
+
+Human transition **2026-12-25:** 1.4.0 → **DONE_WITH_CARRY_OVER** (lệnh "tiến hành đưa milestone lên 1.4.1"). **MB-01–MB-09 PASS theo human 2026-12-22.** Carry register 1.4.0 nằm ở §1.4.1 bên dưới — không xóa acceptance, không tự PASS các mục Chưa làm/Chờ kiểm chứng. Snapshot đầy đủ: `MILESTONES_HISTORY.md` §1.4.0.
+
+Human transition **2026-12-01:** 1.3.25 → **DONE_WITH_CARRY_OVER** (source đã merge `main`; PCA/WP6 runtime evidence và stockpile chưa đóng đầy đủ — carry giữ nguyên checklist, không xóa acceptance); current chuyển **V1 / 1.4.0**. Snapshot đầy đủ: `MILESTONES_HISTORY.md` §1.3.25. Plan: [047](planning/047_VER_1_4_0_MARINE_BLOCKS_MIGRATION_PLANNING.md); acceptance **MB-01–MB-09** tại §1.4.0 (đã archive).
 Human transition **2026-11-23:** 1.3.24 → **DONE** (human UI test pass 2026-11-23); current chuyển **V1 / 1.3.25 — Plugin convention gap** (PLANNED, SemVer đề xuất 2026-11-19; chưa bump metadata, chưa start).
 Human transition **2026-11-16 (sáng):** 1.3.22 → DONE_WITH_CARRY_OVER; mở **1.3.23** (metadata bump-only `1.3.23`, implementation Chưa làm).
 Human transition **2026-11-16 (boundary):** defer **1.3.23 — Post Page Basic Design Controls** → **stockpile 1.4.x**; lý do: chưa chốt tách Theme/template surfaces vs Block (plan [078](planning/078_FUTURE_CANDIDATE_THEME_BLOCK_TEMPLATE_SURFACE_BOUNDARY_PLANNING.md), decision `docs/decisions/template-surface-theme-block-boundary.md`). **Không auto-start 1.3.24**; coding cần lệnh human. Working metadata có thể vẫn `1.3.23` cho đến bump lần tới — không bắt buộc rollback bump.
@@ -787,48 +790,31 @@ Acceptance draft:
 
 ### 1.4.0 — Marine Blocks Identity & Compatibility Migration
 
-Status: **IN PROGRESS — current từ 2026-12-01; milestone development build (metadata bump 1.4.0); migration source naming chưa rename**
-
-Human decision **2026-11-04**: chốt **1.4.0** cho migration; Setup UI cũ 1.4.0 → **1.4.1**, Layout/Quote Validation cũ 1.4.1 → **1.4.2**, cả hai PENDING và giữ nguyên acceptance. MINOR 1.4.0 dành cho scope chuyển identity/compatibility sản phẩm; không chỉ sửa nhãn PATCH. Migration phải bảo vệ dữ liệu/consumer cũ theo plan 047.
-
-**Bổ sung 2026-12-01:** human “đẩy milestone lên 1.4.0” sau khi merge nhánh convention gap / step slider / editor hardening vào `main`. **1.3.25** archive §HISTORY; không tự coi MB-* PASS chỉ vì chuyển mốc. Chi tiết plan 047.
-
-Plan: `.context/planning/047_VER_1_4_0_MARINE_BLOCKS_MIGRATION_PLANNING.md` — mapping, evidence baseline, P0–P4, MB-01–MB-09. Thực thi đổi tên: [112](planning/112_VER_1_4_0_MARINE_BLOCKS_RENAME_EXECUTION_PLAN.md) (R1–R3 source đã commit trên `feature/1.4.0-marine-blocks-migration`; R4 chưa mở; MB-* chưa PASS).
-
-- Marine Blocks (`marine-blocks`, PHP `marine_blocks_`) thay identity GU Supercharger; theme SKVN Marine giữ nguyên.
-- Bộ block chuyên dụng và patterns để dựng/chỉnh sửa/bàn giao nhanh; không full-FSE supercharger. Plugin styling/runtime độc lập; WindPress enhance core/pattern website.
-- [x] MB-01/09: Editor naming, saved content, workflow/i18n **PASS theo human 2026-12-22** ("Mb pass toàn bộ, tôi đã test").
-- [x] MB-02/03/06: visual/query/runtime và independence **PASS theo human 2026-12-22**.
-- [x] MB-04/05: settings, theme consumers, idempotent data migration **PASS theo human 2026-12-22**.
-- [x] MB-07/08: packaging/activation và rollback rehearsal **PASS theo human 2026-12-22**.
-- [ ] Follow-up dọn dẹp migration (không chặn PASS, chờ human): R4 CSS class + chạy rename tool trên site (evidence Execute + dry-run lần 2 = 0 chưa có) + xóa `compat/rename-blocks*` và file tạm sau khi site ổn — plan 112. Human 2026-12-25 chốt `compat/` giữ đến 1.5.0 rồi xóa; PASS theo human là acceptance evidence.
-- [ ] Start xác nhận trước implementation (SemVer 1.4.0 đã chốt); pilot onsite và human nghiệm thu trước completion.
-- PDP related Woo adapter còn nằm theme (`inc/pdp-related.php`); tension OPEN 2026-11-15 — lập plan chi tiết khi start (B/C), không làm trong 1.3.22. Ideation `docs/ideations/pdp-related-theme-plugin-independence.md`.
-- Menu top-level `SKVN Marine` → label source Marine Blocks khi 1.4.0; không option đổi tên trong plugin (ASE onsite). Related global admin là plan 077: câu “chưa start” superseded 2026-11-26 (source `2f11904`, human tạm PASS cùng 1.3.22). Rework adapter theme/plugin vẫn tension OPEN, không gộp vào migration cho đến khi chọn B hoặc C.
-
-Migration không đồng nghĩa public launch; gate sau 1.5.x giữ tới quyết định riêng, không tự reset version 0.0.1 hoặc hủy acceptance cũ.
-
-**Bổ sung 2026-12-01 — Core Group Canvas Color (trailing 1.4.0) — đã loại bỏ:** human giao làm trong **1.4.0 sau đổi tên** (sau P1 plan [047](planning/047_VER_1_4_0_MARINE_BLOCKS_MIGRATION_PLANNING.md)). Plan [111](planning/archived/plugin/layout/111_VER_1_4_0_GROUP_CANVAS_COLOR_EXECUTION_PLAN.md); spec `docs/ideations/skvn-canvas-color-spec.md`. Acceptance **GCC-01–11** trong plan 111; **không** thay **MB-01–MB-09**. Chưa start cho đến cổng P1 + lệnh implement. Đã loại bỏ 2026-12-03: source plugin đã gỡ. Thân đoạn này giữ để blame. DP-24.
-
-**Bổ sung 2026-12-04 — Responsive site dùng plugin (cỡ chữ điện thoại + preview editor):** human giao trong **1.4.0**, đánh dấu quan trọng. Plan [116](planning/116_VER_1_4_0_PLUGIN_RESPONSIVE_TYPE_AND_EDITOR_PREVIEW_PLANNING.md). Nghiên cứu: `docs/ideations/plugin-responsive-type-and-editor-preview.md` (local, gitignore). Acceptance **RTY-*** / **EDV-*** **Chưa làm**. Không thay **MB-01–MB-09**. Chưa start; công thức co chữ và kiểu preview chưa promote.
-
-**Bổ sung 2026-12-12 — Hộp chữ chung hero và step slider:** human giao làm trong **1.4.0**. Plan [120](planning/120_FUTURE_CANDIDATE_SHARED_TEXT_COLUMN_PLANNING.md). Source đã viết. Acceptance **TC-*** **Đã có source / Chờ kiểm chứng** (chưa PASS). Không thay **MB-01–MB-09**. Không bump version.
-
-**Bổ sung 2026-12-22 — PDP hook về plugin (Decision B) + Hero fill 3α+4D:** human chốt PDP chọn **B** (hook Woo + adapter vào plugin) và Hero chọn **3α + 4D** qua memo `docs/ideations/pdp-related-and-hero-fill-decision-memo-2026-12-22.md`. Plan [121](planning/121_VER_1_4_0_PDP_PLUGIN_HOOK_AND_HERO_FILL_3A_EXECUTION_PLAN.md). Hai tension tương ứng (2026-11-15, 2026-11-25) đã move `TENSIONS_ACTIVE.md` `RESOLVED_ACTIVE`. 4D đã thoả (không còn `@import` — grep 2026-12-22). 2B LCP để mục chờ. **PASS theo human 2026-12-25:** PDP hook xong, không lỗi; Hero fill chưa thấy lỗi onsite. Không đòi thêm evidence tool. Breaking note: slide đã lưu `transparent` + có ảnh sẽ hiện gradient dưới ảnh sau deploy. Không thay **MB-01–MB-09**.
-
-**Bổ sung 2026-12-11 — Inserter ba nhóm:** human sửa `build/*/block.json`, sau đó chốt cách 1. Plan [119](planning/119_VER_1_4_0_INSERTER_BLOCK_TITLES_EXECUTION_PLAN.md) mục 7. Ba category **Marine Slider**, **Marine Collection**, **Marine Layout**. Layout còn Card Grid, Accordion, Responsive Spacer. Icon và màu để plan [056](planning/056_FUTURE_CANDIDATE_BLOCK_INSERTER_ORGANIZATION.md), human làm khi rảnh. Source implement 2026-12-11, chờ human build và kiểm inserter. Acceptance **LBL-04–07** **Đã có source / Chờ kiểm chứng** (chưa PASS). LBL-01–03 là bản sáng, không còn là gate. Không thay **MB-01–MB-09**. Không bump version.
-
-**Bổ sung 2026-12-25 — Card Grid Stage 1 Surface + Hover (scope addition):** human giao Stage 1 trong **1.4.0**. Plan [122](planning/122_VER_1_4_0_CARD_GRID_STAGE_1_PLAN.md), runbook `docs/testing/card-grid-stage-1.md`. Source đã commit `a742f51`; chưa build/onsite PASS. Acceptance **S1-UI/UX/TECH** **Chưa làm** cho tới runbook evidence. Không thay **MB-01–MB-09**. Không bump version.
-
-**Không thuộc 1.4.0:** summary trang sản phẩm, gallery thumbnail, autoplay và Marine Block Enhancer. Human 2026-12-04 tách sang **1.4.5**. Plan [117](planning/117_VER_1_4_5_PDP_SUMMARY_AND_ENHANCER_PLANNING.md).
+**Archived 2026-12-25 → `MILESTONES_HISTORY.md` §1.4.0** — **DONE_WITH_CARRY_OVER** theo human "tiến hành đưa milestone lên 1.4.1". **MB-01–MB-09 PASS theo human 2026-12-22.** Carry register (trailing scope additions chưa nghiệm thu) nằm ở §1.4.1 bên dưới; không xóa acceptance, không tự PASS.
 
 ### 1.4.1 — SKVN Theme Init Setup UI
 
-Status: **PENDING**
+Status: **PENDING — current từ 2026-12-25; chưa start; mỗi scope cần lệnh human riêng. Metadata bump 1.4.1 theo lệnh chuyển mốc (development build, không phải release approval).**
 
-**Bổ sung 2026-12-11 — Post/CPT Category Grid (scope addition):** block mới cho `post` và mọi CPT public đã có một taxonomy hierarchical public. Không sửa Product Category Grid (source, attribute, resolver, REST, thumbnail, hide-empty); grid sản phẩm đã lưu vẫn hợp lệ. Decision: `docs/decisions/post-category-grid-any-cpt.md`. Giữ nguyên **SKVN Theme Init Setup UI**. Chưa start. Current vẫn **1.4.0**. Không bump metadata. Không phải lệnh start.
+Human transition **2026-12-25:** 1.4.0 → DONE_WITH_CARRY_OVER; carry register bên dưới là đích theo dõi phần chưa nghiệm thu của 1.4.0. Không xóa acceptance, không tự PASS; snapshot đầy đủ tại `MILESTONES_HISTORY.md` §1.4.0.
 
-**Bổ sung 2026-12-25 — Card Grid Stage 2 Editorial + Proof Strip (scope addition):** human gán Stage 2 sang **1.4.1**. Plan [123](planning/123_VER_1_4_1_CARD_GRID_STAGE_2_PLAN.md). Editorial variant, eyebrow plain-text, auto-index CSS counters, `tabletColumns`, Proof Strip variation, equal heights + CTA pin đáy. Chưa start. Current vẫn **1.4.0**. Không bump metadata. Không phải lệnh start.
+### Carry register từ 1.4.0 → 1.4.1 — không mất acceptance
+
+| Nhóm carry | IDs / nguồn gốc | Trạng thái giữ / bước tiếp |
+|---|---|---|
+| Migration cleanup | Plan112; R4 CSS class + rename tool trên site (evidence Execute + dry-run lần 2 = 0) + xóa `compat/rename-blocks*` và file tạm | Human 2026-12-25 chốt `compat/` giữ đến **1.5.0** rồi xóa (nhắc ở §1.5.0). Chưa mở R4. |
+| Card Grid Stage 1 Surface + Hover | Plan122; S1-UI-01–06, S1-UX-01/02, S1-TECH-01–04 | Source có (commit `a742f51` + align/fix đã commit); acceptance **Chưa làm** — cần build + onsite theo runbook `docs/testing/card-grid-stage-1.md`. Nền cho Stage 2 (plan 123). |
+| Card Grid Align Contract | Plan124; AC-UI-01–04, AC-UX-01–03, AC-TECH-01–06 | Source có; acceptance **Chưa làm** — cần build + onsite theo runbook `docs/testing/card-grid-align-contract-1.4.0.md`. |
+| Card Grid Editor UI E1 + E5 fix | Plan126; FX-E1-01–03, FX-E5-01–04, FX-REG-01 | Source có; acceptance **Chưa làm** — cần build + deploy + onsite theo runbook `docs/testing/card-grid-editor-ui-fix-1.4.0.md`. |
+| Responsive type + editor preview | Plan116; RTY-* / EDV-* | **Chưa làm**; công thức co chữ và kiểu preview chưa promote. Human chưa chốt đích: giữ 1.4.1 hoặc defer 1.4.x. |
+| Shared text column hero/step slider | Plan120; TC-* | **Đã có source / Chờ kiểm chứng** (chưa PASS). |
+| Inserter labels + categories | Plan119; LBL-04–07 | **Đã có source / Chờ kiểm chứng** — chờ human build + kiểm inserter. Icon/màu plan056 vẫn để sau. |
+
+**Scope additions đã gán 1.4.1:** Post/CPT Category Grid (decision `docs/decisions/post-category-grid-any-cpt.md`, bổ sung 2026-12-11) và Card Grid Stage 2 Editorial + Proof Strip (plan [123](planning/123_VER_1_4_1_CARD_GRID_STAGE_2_PLAN.md), bổ sung 2026-12-25). Cả hai chưa start.
+
+**Bổ sung 2026-12-11 — Post/CPT Category Grid (scope addition):** block mới cho `post` và mọi CPT public đã có một taxonomy hierarchical public. Không sửa Product Category Grid (source, attribute, resolver, REST, thumbnail, hide-empty); grid sản phẩm đã lưu vẫn hợp lệ. Decision: `docs/decisions/post-category-grid-any-cpt.md`. Giữ nguyên **SKVN Theme Init Setup UI**. Chưa start. Không bump metadata. Không phải lệnh start.
+
+**Bổ sung 2026-12-25 — Card Grid Stage 2 Editorial + Proof Strip (scope addition):** human gán Stage 2 sang **1.4.1**. Plan [123](planning/123_VER_1_4_1_CARD_GRID_STAGE_2_PLAN.md). Editorial variant, eyebrow plain-text, auto-index CSS counters, `tabletColumns`, Proof Strip variation, equal heights + CTA pin đáy. Chưa start. Không phải lệnh start.
 
 Purpose:
 
