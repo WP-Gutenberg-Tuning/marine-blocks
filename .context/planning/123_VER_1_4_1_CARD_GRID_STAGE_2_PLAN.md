@@ -242,3 +242,26 @@ Rules:
 - Editor click chọn Card không navigate.
 
 Acceptance bổ sung: LINK-01 đến LINK-09 trong `marine-blocks-whole-card-link-rebuttal-2026-12-25.md`.
+
+## Addendum 2026-12-30 — Tách A/B + implementation log (Nhóm A source)
+
+Human quyết định 2026-12-30:
+- Gate Stage 1/Align/E1/E5: **đã qua** (human xác nhận build+onsite verify ổn).
+- Stage 2 tách 2 nhóm: **A** (editorial hoàn chỉnh, làm trước) / **B** (Proof Strip variation + whole-card link D8, làm sau khi A PASS onsite).
+- Code Nhóm A trước; không code Nhóm B trong cùng đợt.
+
+Nhóm A — source implemented (chưa build/onsite, acceptance vẫn Chưa làm):
+- `src/card-grid/block.json`: +`tabletColumns` (number, default 2), +`autoIndex` (boolean, default false).
+- `src/card-grid/edit.tsx` + `save.tsx`: normalize tablet (clamp 1..4, default 2); class `skvn-card-grid--tablet-N` + `skvn-card-grid--auto-index`; Inspector thêm Tablet columns + Auto index toggle (Layout panel). `getCardGridClassName` giữ đồng bộ edit/save.
+- `src/card/block.json`: +`eyebrow` (string, default ""), +`showIndex` (boolean, no default, absent-safe per D2), +`indexLabel` (string, default ""). `variant` giữ string tự do (không ép enum) để không invalidate legacy giá trị ngoài danh sách.
+- `src/card/edit.tsx`: Editorial option trong Variant; Inspector `Editorial` panel (Eyebrow plain text, Show index, Index label manual); render marker + eyebrow trong canvas trước `<InnerBlocks>`.
+- `src/card/save.tsx`: render editorial marker (`aria-hidden`, class hidden khi `showIndex===false`) + eyebrow `<p>`; không inline style; motion logic giữ nguyên.
+- `assets/css/card-chrome.css`: `.skvn-card__index` + `--hidden`; editorial eyebrow/heading/body dùng surface tokens (selector hẹp `.skvn-card--editorial`); auto-index CSS counter trên direct `.skvn-card.skvn-card--editorial` children (manual label suppress counter via `:not(:empty)::after`); tablet `--tablet-1..4` đặt sau fallback 1024px; CTA pin `.wp-block-buttons:last-child { margin-top:auto }` cho editorial equal-heights (frontend + editor inner-blocks path).
+
+Nhóm B — chưa code: `src/card-grid/variations.ts` (Proof Strip), wire `src/index.ts`, whole-card link attrs + stretched link + CSS.
+
+Runbook: `docs/testing/card-grid-stage-2.md` (Nhóm A section). Build/lint/onsite chưa chạy.
+
+### Scope flip 2026-12-30 — `indexStyle` vào Stage 2
+
+§3 gốc loại `indexStyle` khỏi Stage 2. Human duyệt CSS preset nhỏ (3 preset, không picker): `above` (default) / `watermark` / `inline` — plan + implementation log tại `129_VER_1_4_1_CARD_INDEX_STYLE_PRESETS_PLAN.md`. Review fix R1–R4-B, R6 (file 127) cũng đã code trong cùng đợt.
