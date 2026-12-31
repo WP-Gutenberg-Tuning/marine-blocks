@@ -265,3 +265,7 @@ Runbook: `docs/testing/card-grid-stage-2.md` (Nhóm A section). Build/lint/onsit
 ### Scope flip 2026-12-30 — `indexStyle` vào Stage 2
 
 §3 gốc loại `indexStyle` khỏi Stage 2. Human duyệt CSS preset nhỏ (3 preset, không picker): `above` (default) / `watermark` / `inline` — plan + implementation log tại `129_VER_1_4_1_CARD_INDEX_STYLE_PRESETS_PLAN.md`. Review fix R1–R4-B, R6 (file 127) cũng đã code trong cùng đợt.
+
+### Auto-index contract 2026-12-31
+
+§5 auto-index được làm rõ thành contract chính thức: `docs/marine-blocks-card-grid-auto-index-contract-2026-12-31.md` — **editorial-only, direct-child-only**; non-editorial card và card trong `core/group` không được đếm và không chiếm số; giữ behavior, KHÔNG mở rộng counter sang descendant, KHÔNG gỡ `core/group` khỏi allowedBlocks trong 1.4.1; thêm Inspector warning (generic + precise grouped-editorial) — đã code trong `src/card-grid/edit.tsx`, runbook section A2b, usage guide §1.3.

@@ -109,3 +109,7 @@ Runbook `docs/testing/card-grid-editor-ui-fix-1.4.0.md` ghi exact steps + eviden
 - `marine-blocks.php`: `skvn-marine-card-chrome` đăng ký với dependency `skvn-marine-style` để load sau theme, thắng tie specificity. Không đổi `card-chrome.css` (giữ `:where()`), không đụng theme `style.css`.
 - Runbook: `docs/testing/card-grid-editor-ui-fix-1.4.0.md`.
 - Chưa chạy `npm run build` / `php -l`; human chạy lệnh build theo workflow. Acceptance FX-* vẫn Chưa làm cho tới khi onsite evidence thu thập.
+
+## Correction 2026-12-31 — dependency claim sai cho WP ≥6.9.1
+
+Bản fix E5 ghi "Khi theme không active, dependency thiếu sẽ bị bỏ qua, plugin vẫn load bình thường (standalone an toàn)" — **đúng cho WP < 6.9.1, sai cho WP ≥ 6.9.1**: `WP_Dependencies::all_deps()` (current core 7.2) đặt `$keep_going = false` khi thiếu dependency → asset bị **drop** kèm `_doing_it_wrong` (warning được thêm từ 6.9.1). Dependency vô điều kiện cũng drop card chrome trong **editor** (editor không đăng ký `skvn-marine-style`). Audit: `docs/testing/marine-blocks-card-grid-1-4-1-theme-dependency-audit-2026-12-31.md`. Fix: dependency điều kiện — đăng ký rỗng ở `init`, gắn `skvn-marine-style` tại `wp_enqueue_scripts` priority 20 (`marine_blocks_card_chrome_theme_dependency()`), chỉ khi theme đã đăng ký handle.

@@ -40,7 +40,8 @@ Breakpoints CSS: tablet ≤1024px, mobile ≤640px. Grid cũ (không có `--tabl
 
 - Bật → **chỉ Card editorial** trong grid hiển thị số 01, 02, 03 (CSS counter, `decimal-leading-zero`).
 - Số là **derived data**: không lưu vào attribute, tự cập nhật khi reorder/duplicate/remove.
-- Chỉ đếm direct `.skvn-card--editorial` children; card bọc trong `core/group` giữa grid và card không bị đếm (documented behavior).
+- **Contract (editorial-only, direct-child-only)** — `docs/marine-blocks-card-grid-auto-index-contract-2026-12-31.md`: chỉ direct editorial card children được đếm. Card non-editorial **không chiếm số**; editorial card bọc trong `core/group` không được đánh số và không chiếm số. Trộn grid → [thường, editorial, editorial] = editorial cards nhận 01, 02 (sequence của editorial, không phải vị trí grid).
+- **Inspector warning** hiện khi auto-index bật và grid có direct non-editorial card hoặc `core/group` (copy chính xác theo contract, 2 mức: generic và grouped-editorial).
 - Manual label trên card (xem 2.3) không làm lệch số card sau; hidden marker vẫn chiếm sequence.
 
 ### 1.4 Align + variations
@@ -80,6 +81,10 @@ Breakpoints CSS: tablet ≤1024px, mobile ≤640px. Grid cũ (không có `--tabl
 
 Màu index luôn theo token `--skvn-card-index` (không có picker — preset chỉ đổi vị trí/hình thức). Marker luôn `aria-hidden="true"`; `Show index = off` thắng mọi preset.
 
+**Heading scale (plugin-owned scoped exception)** — `docs/ideations/marine-blocks-card-grid-token-map-heading-scale-handoff-2026-12-31.md`: heading trong editorial card có size/line-height plugin-owned (`--skvn-card-heading-size` 1.125rem/1.25; mobile 1.0625rem/1.3); global H3 vẫn theme-owned; user typography trên heading block thắng (no `!important`).
+
+**Token map chưa duyệt:** các fallback hex của surface Light/Dark là giá trị tạm — Light/Dark chưa phải brand contract cho đến khi review trên trang thật (desktop/tablet/mobile, rest/hover/focus/reduced-motion, contrast index/eyebrow/heading/body). Chưa mở picker/preset mới dựa trên palette chưa duyệt.
+
 ### 2.4 Editorial — template + equal heights
 
 - Template editorial mới chèn: Heading H3 + Paragraph (không image, không buttons placeholder — plan 123 §4; vẫn add thủ công được).
@@ -101,7 +106,7 @@ Màu index luôn theo token `--skvn-card-index` (không có picker — preset ch
 ## 3. Editor behavior
 
 - Grid dùng `useInnerBlocksProps` → card là direct child của grid trong canvas (fix E1) — layout canvas khớp frontend.
-- `card-chrome.css` load cả editor + frontend (dependency `skvn-marine-style` để thắng tie với theme — fix E5). Editor preview hover/surface/index preset khớp frontend.
+- `card-chrome.css` load cả editor + frontend. Dependency `skvn-marine-style` **điều kiện** (chỉ frontend khi SKVN theme active — gắn tại `wp_enqueue_scripts` priority 20 sau khi theme đăng ký) để thắng tie với theme; editor và theme-inactive load standalone (WordPress ≥6.9.1 drop asset khi dependency chưa registered — audit 2026-12-31). Editor preview hover/surface/index preset khớp frontend.
 - Toolbar width (Normal/Wide/Full) cập nhật canvas ngay; Inspector Summary tách width khỏi cards-per-row.
 
 ## 4. Trạng thái nghiệm thu
@@ -117,6 +122,7 @@ Màu index luôn theo token `--skvn-card-index` (không có picker — preset ch
 ## 5. Ràng buộc đã chốt (tóm tắt)
 
 - Màu surface/index/eyebrow/heading/body theo token; token map chưa duyệt → không mở picker.
+- Editorial body color áp cho mọi `<p>` trong card **trừ** eyebrow (exempt qua specificity) — core paragraph frontend không mang class block, nên không narrow được theo `.wp-block-paragraph` (contract đã khai báo, audit 2026-12-31 mục E).
 - Không reindex số khi reorder (derived data); không `indexStyle` picker (chỉ 3 preset).
 - Whole-card link: Grid policy + Card destination, mặc định tắt, stretched-link một anchor thật (Nhóm B).
 - Legacy absent-safe: attribute mặc định không tự thêm class/markup mới khi re-save.

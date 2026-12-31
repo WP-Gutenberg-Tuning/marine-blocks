@@ -1,8 +1,10 @@
 import { InspectorControls, useBlockProps, useInnerBlocksProps } from '@wordpress/block-editor';
+import { useSelect } from '@wordpress/data';
 import {
 	BaseControl,
 	Button,
 	ButtonGroup,
+	Notice,
 	PanelBody,
 	RangeControl,
 	SelectControl,
@@ -32,6 +34,7 @@ type CardGridAttributes = {
 type CardGridEditProps = {
 	attributes: CardGridAttributes;
 	setAttributes: (attributes: Partial<CardGridAttributes>) => void;
+	clientId: string;
 };
 
 const TEMPLATE = [
@@ -135,7 +138,7 @@ function getCardGridClassName({
 		.join(' ');
 }
 
-export function Edit({ attributes, setAttributes }: CardGridEditProps) {
+export function Edit({ attributes, setAttributes, clientId }: CardGridEditProps) {
 	const blockProps = useBlockProps({
 		className: getCardGridClassName(attributes),
 	});
@@ -143,6 +146,47 @@ export function Edit({ attributes, setAttributes }: CardGridEditProps) {
 		allowedBlocks: ['marine-blocks/card', 'core/group'],
 		template: TEMPLATE,
 	});
+
+	// Auto-index contract (docs/marine-blocks-card-grid-auto-index-contract-2026-12-31.md):
+	// editorial-only and direct-child-only. Warn when saved content will be silently
+	// skipped: non-editorial direct Cards, or Editorial Cards inside a core/group.
+	const autoIndexWarning = useSelect(
+		(select) => {
+			if (!attributes.autoIndex) {
+				return '';
+			}
+			const grid = select('core/block-editor').getBlock(clientId);
+			const inner = grid?.innerBlocks ?? [];
+			const hasDirectNonEditorial = inner.some(
+				(child) =>
+					child.name === 'core/group' ||
+					(child.name === 'marine-blocks/card' &&
+						(child.attributes as { variant?: string }).variant !== 'editorial')
+			);
+			if (!hasDirectNonEditorial) {
+				return '';
+			}
+			const hasGroupedEditorial = inner.some(
+				(child) =>
+					child.name === 'core/group' &&
+					(child.innerBlocks ?? []).some(
+						(grouped) =>
+							grouped.name === 'marine-blocks/card' &&
+							(grouped.attributes as { variant?: string }).variant === 'editorial'
+					)
+			);
+			return hasGroupedEditorial
+				? __(
+						'Some Editorial cards are inside a Group and will not be numbered. Move them directly into the Card Grid to include them in auto index.',
+						'marine-blocks'
+				  )
+				: __(
+						'Auto index numbers Editorial cards that are direct children of this grid. Non-editorial cards and cards inside a Group are skipped.',
+						'marine-blocks'
+				  );
+		},
+		[clientId, attributes.autoIndex]
+	);
 
 	const widthLabel =
 		attributes.align === 'wide'
@@ -217,6 +261,11 @@ export function Edit({ attributes, setAttributes }: CardGridEditProps) {
 						label={__('Auto index (editorial cards)', 'marine-blocks')}
 						onChange={(autoIndex) => setAttributes({ autoIndex })}
 					/>
+					{autoIndexWarning && (
+						<Notice isDismissible={false} status="warning">
+							{autoIndexWarning}
+						</Notice>
+					)}
 				</PanelBody>
 			</InspectorControls>
 			<InspectorControls group="styles">

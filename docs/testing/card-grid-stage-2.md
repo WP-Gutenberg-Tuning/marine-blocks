@@ -122,7 +122,36 @@ Steps:
 8. Card non-editorial + card legacy không đổi output; re-save card cũ không phát class mới (IDX-08).
 9. Editor canvas ≡ frontend cho cả 3 preset (IDX-09).
 
-Ghi chú đã biết (chấp nhận): preset `inline` với marker rỗng (không auto-index, không label, không hidden) để một khoảng 8px trước eyebrow — design trade-off của inline, không phải bug.
+Ghi chú đã sửa (audit 2026-12-31 mục A): marker rỗng trong preset `inline` (không auto-index, không label, không hidden) giờ bị **ẩn** — không còn khe 8px trước eyebrow; marker chỉ hiện khi có manual label hoặc grid bật auto-index. Kiểm thêm: inline + auto-index bật → số 01/02/03 hiện inline; inline + không index → eyebrow không bị đẩy.
+
+### A2b. Inspector warning (auto-index contract 2026-12-31)
+
+Contract: `docs/marine-blocks-card-grid-auto-index-contract-2026-12-31.md` — editorial-only, direct-child-only; **không** mở rộng counter sang descendant; **không** gỡ `core/group` khỏi allowedBlocks trong 1.4.1.
+
+Steps:
+1. Grid bật auto-index, 4 direct editorial cards → `01 02 03 04`, **không** warning.
+2. Grid trộn [thường, editorial, editorial] → editorial nhận `01 02`; Inspector hiện warning generic: "Auto index numbers Editorial cards that are direct children of this grid. Non-editorial cards and cards inside a Group are skipped."
+3. Editorial card bọc trong `core/group` → không số, sequence tiếp tục không đếm card đó; warning precise: "Some Editorial cards are inside a Group and will not be numbered. Move them directly into the Card Grid to include them in auto index."
+4. Tắt auto-index → warning biến mất.
+5. Reorder/duplicate/remove direct editorial cards → số cập nhật, không có attr số nào lưu.
+
+### A8. Heading scale (handoff 2026-12-31)
+
+Heading editorial card dùng plugin-owned scoped scale: desktop/tablet 1.125rem/1.25, mobile ≤640px 1.0625rem/1.3.
+
+1. Heading editorial card hiển thị đúng scale cả editor lẫn frontend.
+2. Heading H3 **ngoài** Card Grid (trang thường) không đổi.
+3. User set font-size trên heading block (core typography support) → thắng plugin default.
+4. Heading dài trong grid 4 cột desktop không wrap mid-word với copy Proof Strip chuẩn; mobile không overflow.
+
+### A7. Theme dependency (audit 2026-12-31 mục 1) — bổ sung
+
+Dependency `skvn-marine-card-chrome` → `skvn-marine-style` giờ là **điều kiện**: chỉ gắn trên frontend khi SKVN theme đã đăng ký handle (`wp_enqueue_scripts` priority 20). Kiểm:
+
+1. Frontend + SKVN theme active: card chrome load **sau** theme style.css (win tie) — network/DevTools.
+2. Frontend + theme khác (hoặc theme inactive): card chrome vẫn load, không bị drop (WP ≥6.9.1 drop asset thiếu dep).
+3. Editor: card chrome load standalone, không đòi dependency (editor không đăng ký theme style).
+4. Console không có warning "enqueued with dependencies that are not registered".
 
 ## 3. Nhóm B (chưa thực hiện)
 
@@ -147,6 +176,8 @@ Ghi chú đã biết (chấp nhận): preset `inline` với marker rỗng (khôn
 | EDI-TECH-05 | Chưa làm |  |
 | EDI-TRACE-01 | Chưa làm |  |
 | IDX-01..09 (A6 index presets) | Chưa làm |  |
+| A2b Inspector warning | Chưa làm |  |
+| A8 Heading scale | Chưa làm |  |
 | LINK-01..09 | Chưa làm (Nhóm B) |  |
 
 Ghi chú: human PASS/fail là bằng chứng hợp lệ (đã chốt quy ước 1.4.0).

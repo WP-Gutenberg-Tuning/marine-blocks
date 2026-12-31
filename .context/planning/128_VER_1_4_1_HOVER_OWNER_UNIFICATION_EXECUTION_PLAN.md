@@ -199,3 +199,20 @@ const blockProps = useBlockProps({
 - Runbook: `docs/testing/card-grid-hover-owner-1.4.1.md` (HOV-01–10).
 - Chưa chạy build/lint; human chạy theo workflow. Acceptance HOV-* Chưa làm cho tới khi onsite evidence.
 - Phát hiện trong quá trình code: grid transition rule (0,2,0) ban đầu đè `.skvn-motion-ready` entrance transition (0,2,0, motion.css load trước) — đã fix bằng `:not(.skvn-motion-ready)`, ghi lại để review.
+
+## Audit response 2026-12-31
+
+Nguồn: `docs/testing/marine-blocks-card-grid-1-4-1-theme-dependency-audit-2026-12-31.md`.
+
+Đã sửa cùng ngày:
+- **Mục 1 (critical, dependency):** verify claim bằng core 7.2 `WP_Dependencies::all_deps()` — đúng, missing dep → drop (warning từ 6.9.1; WP cũ hơn bỏ qua lặng lẽ). Card-chrome giờ đăng ký rỗng ở `init` + dependency gắn điều kiện tại `wp_enqueue_scripts` p20 (`marine_blocks_card_chrome_theme_dependency`) — chấm dứt drop ở editor/theme-inactive, giữ E5 khi theme active. Correction tại plan 126.
+- **Mục A (inline empty gap):** marker inline rỗng bị ẩn trừ khi manual label hoặc grid auto-index — cùng pattern 'above'.
+- **Mục F (watermark overflow):** `overflow: hidden` trên card watermark (pattern process-step), harden không đụng layout.
+- **Mục E:** KHÔNG narrow theo `.wp-block-paragraph` — core paragraph frontend không mang class block, narrow sẽ mất màu body; giữ contract declare (comment R6) + ghi usage guide.
+
+Điểm còn mở — chờ human quyết:
+- **Mục 2 (one-owner theme duplicate):** gỡ duplicate card rules khỏi theme `style.css` có rủi ro testimonial/pricing `.skvn-card` ngoài block (plan 126 đã né); cần quyết "theme required" hay tách file chrome riêng cho theme-side usages. Chưa làm.
+- **Mục B (breakpoint 1024px):** hover device MQ từ `shared/motion.ts` (JS entrance contract) vs grid tablet MQ ≤1024 — lệch đúng 1px ở 1024. Đổi bên nào đều đụng saved content hoặc hai hệ phải đổi cùng nhau. Decision cần.
+- **Mục C (group/mixed auto-index):** editorial-only counting là thiết kế (plan 123 §5); group wrapper + mixed grid cần fixture/runbook rõ và có thể thêm Inspector warning — decision.
+- **Mục 6 (token map + heading scale):** đang treo từ Stage 1.
+- **Mục G (HOV runtime evidence):** chưa chạy — runbook HOV-01–10 đợi build+onsite.

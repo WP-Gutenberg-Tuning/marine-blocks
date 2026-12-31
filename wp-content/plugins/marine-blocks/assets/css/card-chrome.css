@@ -274,6 +274,18 @@ body:not(.no-sidebar) .entry-content .skvn-card-grid.alignfull {
 
 .skvn-card.skvn-card--editorial .wp-block-heading {
 	color: var(--skvn-card-heading, inherit);
+	/* Plugin-owned scoped exception (handoff 2026-12-31): heading scale inside
+	 * editorial cards only; global H3 stays theme-owned. User block typography
+	 * (inline styles) overrides these defaults — no !important. */
+	font-size: var(--skvn-card-heading-size, 1.125rem);
+	line-height: var(--skvn-card-heading-line-height, 1.25);
+}
+
+@media (max-width: 640px) {
+	.skvn-card.skvn-card--editorial .wp-block-heading {
+		font-size: var(--skvn-card-heading-size-mobile, 1.0625rem);
+		line-height: var(--skvn-card-heading-line-height-mobile, 1.3);
+	}
 }
 
 /* Body color for editorial copy. The eyebrow <p> is exempt via the higher
@@ -301,6 +313,7 @@ body:not(.no-sidebar) .entry-content .skvn-card-grid.alignfull {
 
 /* Watermark corner (IDX-P2): large faded number behind content. */
 .skvn-card.skvn-card--editorial.skvn-card--index-watermark {
+	overflow: hidden;
 	position: relative;
 }
 
@@ -322,10 +335,28 @@ body:not(.no-sidebar) .entry-content .skvn-card-grid.alignfull {
 	z-index: 1;
 }
 
-/* Inline with eyebrow (IDX-P3): small number sharing the eyebrow line. */
+/* Inline with eyebrow (IDX-P3): small number sharing the eyebrow line.
+ * Empty marker (no manual label, no grid auto-index) is hidden so it does not
+ * leave an 8px gap before the eyebrow. */
 .skvn-card.skvn-card--editorial.skvn-card--index-inline
 	.skvn-card__index:not(.skvn-card__index--hidden) {
+	display: none;
+}
+
+.skvn-card.skvn-card--editorial.skvn-card--index-inline
+	.skvn-card__index.skvn-card__index--manual:not(.skvn-card__index--hidden) {
 	display: inline-block;
+}
+
+.skvn-card-grid--auto-index
+	.skvn-card.skvn-card--editorial.skvn-card--index-inline
+	.skvn-card__index:not(.skvn-card__index--manual):not(.skvn-card__index--hidden) {
+	display: inline-block;
+}
+
+/* Style props are harmless on hidden markers; visibility is decided by the rules above. */
+.skvn-card.skvn-card--editorial.skvn-card--index-inline
+	.skvn-card__index:not(.skvn-card__index--hidden) {
 	font-size: 0.8125rem;
 	margin: 0 0.5rem 0 0;
 	vertical-align: baseline;
