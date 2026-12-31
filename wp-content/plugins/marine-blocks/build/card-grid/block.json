@@ -53,6 +53,14 @@
         "lift-border"
       ],
       "default": "none"
+    },
+    "tabletColumns": {
+      "type": "number",
+      "default": 2
+    },
+    "autoIndex": {
+      "type": "boolean",
+      "default": false
     }
   },
   "allowedBlocks": [
