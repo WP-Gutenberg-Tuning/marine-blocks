@@ -171,6 +171,7 @@ Current active docs:
 
 - `docs/ideations/svg-maps/README.md` — V1 / 1.4.3 Interactive Illustrated Map, human chốt 2026-11-04; PLANNED chưa start, sau 1.4.2 trước 1.5.0. Không có file plan đánh số trong `.context/planning/`. Hai bảng, nội dung trong điểm; sidebar plugin, Apply changes/Save map, lưu nguyên khối. Acceptance MAP-* ở MILESTONES.md. Câu “current 1.3.18” cũ superseded: current là 1.3.25.
 - `docs/standards/block-ui-editor-ux-technical-review-contract.md` — protocol ba nhóm + Content & States / Acceptance & Evidence, áp dụng theo AGENTS cho block/UI review/planning/implementation.
+- `docs/standards/wordpress-frontend-fatal-diagnostic-method.md` — method chẩn đoán HTTP 500 / critical error WordPress (case minhhaifishery 2026-12-31, fatal `WP_Styles::get()`): endpoint matrix trước khi đọc code, chỉ Fatal/Parse/Uncaught là nguyên nhân trực tiếp, đối chiếu source với bản deploy, tra API gốc. Bắt buộc đọc khi triệu chứng là WP fatal — cổng tại AGENTS.md "WordPress fatal diagnostic".
 
 - `docs/decisions/project-goals-and-roadmap-reset.md` — bản ghi planning tiếp tục: mục tiêu toolkit B2B, ưu tiên Product/Post Carousel, hướng settings cơ bản trong Block và nâng cao ở sidebar riêng. Cập nhật cùng file khi human yêu cầu; M1 → 1.3.17 đã được human kích hoạt 2026-10-13; carousel stability hiện là ưu tiên, 1.3.10 deferred.
 

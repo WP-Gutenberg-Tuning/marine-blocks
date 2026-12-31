@@ -352,6 +352,14 @@ Human nói rõ "phân tích với dữ liệu hiện có" thì được tiếp, 
 
 Đủ intake rồi mới đọc theme đã chọn. Không áp prefix, canvas, hay quy tắc CSS của theme kia. Skill `ui-debug` chỉ chạy sau cổng này.
 
+### WordPress fatal diagnostic — Bắt buộc đọc method doc
+
+Khi triệu chứng là HTTP 500 / critical error / fatal WordPress (frontend, login, editor trắng, cả site chết) — không phải lỗi CSS/layout thông thường — agent PHẢI đọc và làm theo:
+
+`docs/standards/wordpress-frontend-fatal-diagnostic-method.md`
+
+Method này bắt buộc: endpoint matrix (frontend/login/REST/feed/cron/static) trước khi đọc code; chỉ `Fatal`/`Parse`/`Uncaught` trong log là nguyên nhân trực tiếp, `Deprecated`/`Warning` không phải; đối chiếu dòng fatal với source **và bản deploy** (git source không tự bằng production — trace build artifact/zip/hash); tra API gốc trước khi đoán method. Pitfall liên quan: `.context/PITFALLS.md` DP-28, AP-19.
+
 ### Agent response routing — Bắt buộc
 
 Sau khi load context, agent **không** mặc định viết plan dài rồi chờ approve. Chọn

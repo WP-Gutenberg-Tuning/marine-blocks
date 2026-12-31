@@ -324,7 +324,7 @@ function marine_blocks_card_chrome_theme_dependency() {
 		return;
 	}
 
-	$card_chrome = wp_styles()->get( 'skvn-marine-card-chrome' );
+	$card_chrome = wp_styles()->query( 'skvn-marine-card-chrome' );
 
 	if ( $card_chrome && ! in_array( 'skvn-marine-style', $card_chrome->deps, true ) ) {
 		$card_chrome->deps[] = 'skvn-marine-style';
