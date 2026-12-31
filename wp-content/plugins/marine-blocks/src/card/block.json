@@ -43,6 +43,21 @@
         "tablet": true,
         "mobile": false
       }
+    },
+    "eyebrow": {
+      "type": "string",
+      "default": ""
+    },
+    "showIndex": {
+      "type": "boolean"
+    },
+    "indexLabel": {
+      "type": "string",
+      "default": ""
+    },
+    "indexStyle": {
+      "type": "string",
+      "default": ""
     }
   },
   "supports": {

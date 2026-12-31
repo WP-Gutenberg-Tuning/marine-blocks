@@ -12,22 +12,34 @@ type CardAttributes = {
 		tablet: boolean;
 		mobile: boolean;
 	};
+	eyebrow: string;
+	showIndex?: boolean;
+	indexLabel: string;
+	indexStyle: string;
 };
 
 type CardSaveProps = {
 	attributes: CardAttributes;
 };
 
+function normalizeIndexStyle( value: string ): string {
+	return value === 'watermark' || value === 'inline' ? value : '';
+}
+
 function getCardClassName( {
 	variant,
 	featured,
 	imageTreatment,
+	indexStyle,
 }: CardAttributes ) {
+	const indexModifier = normalizeIndexStyle( indexStyle );
 	return [
 		'skvn-card',
 		variant && variant !== 'default' ? `skvn-card--${ variant }` : '',
 		featured && variant !== 'featured' ? 'skvn-card--featured' : '',
 		imageTreatment ? `skvn-card--image-${ imageTreatment }` : '',
+		// Modifier only when the index style is not the default: keeps legacy markup unchanged.
+		indexModifier ? `skvn-card--index-${ indexModifier }` : '',
 	]
 		.filter( Boolean )
 		.join( ' ' );
@@ -62,6 +74,21 @@ export function save( { attributes }: CardSaveProps ) {
 						{ attributes.stepNumber }
 					</span>
 				) }
+			{ attributes.variant === 'editorial' && (
+				<span
+					aria-hidden="true"
+					className={ `skvn-card__index${
+						attributes.showIndex === false ? ' skvn-card__index--hidden' : ''
+					}${
+						attributes.indexLabel ? ' skvn-card__index--manual' : ''
+					}` }
+				>
+					{ attributes.indexLabel || '' }
+				</span>
+			) }
+			{ attributes.variant === 'editorial' && attributes.eyebrow && (
+				<p className="skvn-card__eyebrow">{ attributes.eyebrow }</p>
+			) }
 			<InnerBlocks.Content />
 		</div>
 	);

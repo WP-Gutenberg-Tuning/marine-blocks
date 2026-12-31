@@ -154,6 +154,19 @@ body:not(.no-sidebar) .entry-content .skvn-card-grid.alignfull {
 	flex-direction: column;
 }
 
+/* Editorial: pin last buttons to bottom when equal-heights is on (D7). */
+.skvn-card-grid--equal-heights .skvn-card.skvn-card--editorial > .wp-block-buttons:last-child {
+	margin-top: auto;
+}
+
+.skvn-card-grid--equal-heights
+	.skvn-card.skvn-card--editorial
+	> .block-editor-inner-blocks
+	> .block-editor-block-list__layout
+	> .wp-block-buttons:last-child {
+	margin-top: auto;
+}
+
 .skvn-card-grid--card-style-elevated .skvn-card {
 	box-shadow: var(--skvn-shadow-card-hover, 0 10px 30px rgba(8, 47, 73, 0.1));
 }
@@ -222,11 +235,138 @@ body:not(.no-sidebar) .entry-content .skvn-card-grid.alignfull {
 	width: 100%;
 }
 
+/* Editorial variant (Stage 2, Group A). */
+.skvn-card__index {
+	color: var(--skvn-card-index, var(--skvn-color-gold-300, #e9c766));
+	display: block;
+	font-size: 2.25rem;
+	font-weight: 900;
+	line-height: 1;
+	margin-block: 0 0.75rem;
+}
+
+/* Empty marker takes no space in the default 'above' preset only.
+ * Watermark is absolute (no flow space) and inline is zero-width when empty.
+ * Class-gated (not :empty) so React empty text nodes cannot break matching. */
+.skvn-card.skvn-card--editorial:not(.skvn-card--index-inline):not(.skvn-card--index-watermark)
+	.skvn-card__index:not(.skvn-card__index--manual):not(.skvn-card__index--hidden) {
+	display: none;
+}
+
+.skvn-card-grid--auto-index
+	> .skvn-card.skvn-card--editorial:not(.skvn-card--index-inline):not(.skvn-card--index-watermark)
+	.skvn-card__index:not(.skvn-card__index--manual):not(.skvn-card__index--hidden) {
+	display: block;
+}
+
+.skvn-card__index--hidden {
+	display: none;
+}
+
+.skvn-card.skvn-card--editorial .skvn-card__eyebrow {
+	color: var(--skvn-card-eyebrow, var(--skvn-color-blue-700, #0369a1));
+	font-size: 0.8125rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	margin-block: 0 0.5rem;
+	text-transform: uppercase;
+}
+
+.skvn-card.skvn-card--editorial .wp-block-heading {
+	color: var(--skvn-card-heading, inherit);
+}
+
+/* Body color for editorial copy. The eyebrow <p> is exempt via the higher
+ * specificity of its dedicated class rule above. */
+.skvn-card.skvn-card--editorial p {
+	color: var(--skvn-card-body, inherit);
+}
+
+/* Auto-index counter. Direct .skvn-card children only (not core/group fallback). */
+.skvn-card-grid--auto-index {
+	counter-reset: skvn-card-index;
+}
+
+.skvn-card-grid--auto-index > .skvn-card.skvn-card--editorial {
+	counter-increment: skvn-card-index;
+}
+
+.skvn-card-grid--auto-index
+	> .skvn-card.skvn-card--editorial
+	.skvn-card__index:not(.skvn-card__index--hidden):not(.skvn-card__index--manual)::after {
+	content: counter(skvn-card-index, decimal-leading-zero);
+}
+
+/* Index style presets — position/shape only; colors stay token-driven. */
+
+/* Watermark corner (IDX-P2): large faded number behind content. */
+.skvn-card.skvn-card--editorial.skvn-card--index-watermark {
+	position: relative;
+}
+
+.skvn-card.skvn-card--editorial.skvn-card--index-watermark
+	.skvn-card__index:not(.skvn-card__index--hidden) {
+	inset-block-start: 0.15rem;
+	inset-inline-end: 1rem;
+	font-size: 4.5rem;
+	margin: 0;
+	opacity: 0.12;
+	pointer-events: none;
+	position: absolute;
+	z-index: 0;
+}
+
+.skvn-card.skvn-card--editorial.skvn-card--index-watermark
+	> *:not(.skvn-card__index) {
+	position: relative;
+	z-index: 1;
+}
+
+/* Inline with eyebrow (IDX-P3): small number sharing the eyebrow line. */
+.skvn-card.skvn-card--editorial.skvn-card--index-inline
+	.skvn-card__index:not(.skvn-card__index--hidden) {
+	display: inline-block;
+	font-size: 0.8125rem;
+	margin: 0 0.5rem 0 0;
+	vertical-align: baseline;
+}
+
+.skvn-card.skvn-card--editorial.skvn-card--index-inline .skvn-card__eyebrow {
+	display: inline-block;
+	margin-block: 0;
+	vertical-align: baseline;
+}
+
+@media (max-width: 640px) {
+	.skvn-card.skvn-card--editorial.skvn-card--index-watermark
+		.skvn-card__index:not(.skvn-card__index--hidden) {
+		font-size: 3.25rem;
+	}
+}
+
 @media (max-width: 1024px) {
+	/* Legacy fallback: grids without --tablet-* class keep historical 2-col tablet. */
 	.skvn-card-grid.skvn-card-grid--3,
 	.skvn-card-grid.skvn-card-grid--4,
 	.skvn-card-grid.skvn-card-grid--5 {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	/* Explicit tablet columns (Stage 2). Placed after fallback so class wins on tie. */
+	.skvn-card-grid.skvn-card-grid--tablet-1 {
+		grid-template-columns: repeat(1, minmax(0, 1fr));
+	}
+
+	.skvn-card-grid.skvn-card-grid--tablet-2 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.skvn-card-grid.skvn-card-grid--tablet-3 {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.skvn-card-grid.skvn-card-grid--tablet-4 {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
 	}
 }
 
@@ -286,7 +426,47 @@ body:not(.no-sidebar) .entry-content .skvn-card-grid.alignfull {
 	padding: 24px;
 }
 
-:where(.skvn-card-grid--hover-lift-border) .skvn-card {
+/* Card hover lift — attribute-driven pure CSS (no view script needed).
+ * Fallback owner: applies outside grids and inside grids without a hover preset.
+ * Placed BEFORE the grid owner rules so the grid wins equal-specificity ties. */
+.skvn-card[data-skvn-motion="hover-lift"] {
+	transition: box-shadow 200ms ease-out, transform 200ms ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+	.skvn-card[data-skvn-motion="hover-lift"]:where([data-skvn-motion-devices~="desktop"]):hover {
+		transform: translateY(-0.35rem);
+	}
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) and (max-width: 1023px) {
+	.skvn-card[data-skvn-motion="hover-lift"]:where([data-skvn-motion-devices~="tablet"]):hover {
+		transform: translateY(-0.35rem);
+	}
+}
+
+@media (hover: hover) and (pointer: fine) and (max-width: 767px) {
+	.skvn-card[data-skvn-motion="hover-lift"]:where([data-skvn-motion-devices~="mobile"]):hover {
+		transform: translateY(-0.35rem);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.skvn-card[data-skvn-motion="hover-lift"] {
+		transition: none;
+	}
+
+	.skvn-card[data-skvn-motion="hover-lift"]:hover {
+		transform: none;
+	}
+}
+
+/* Grid hover owner — Grid policy wins inside lift-border grids (single hover owner).
+ * Same specificity tier as the card fallback above; later in file wins the tie.
+ * The :not([data-skvn-motion]) gate is retired: ownership is by specificity, not exclusion.
+ * :not(.skvn-motion-ready) keeps entrance cards on their own 450ms ready transition
+ * (motion.css loads before this file; the tie would otherwise clobber entrance timing). */
+.skvn-card-grid--hover-lift-border .skvn-card:not(.skvn-motion-ready) {
 	transition:
 		border-color 220ms ease,
 		box-shadow 220ms ease,
@@ -294,41 +474,32 @@ body:not(.no-sidebar) .entry-content .skvn-card-grid.alignfull {
 }
 
 @media (hover: hover) and (pointer: fine) {
-	:where(.skvn-card-grid--hover-lift-border) .skvn-card:hover {
+	.skvn-card-grid--hover-lift-border .skvn-card:hover {
 		border-color: var(--skvn-card-border-hover, var(--skvn-color-blue-700, #0369a1));
 		box-shadow: var(
 			--skvn-card-shadow-hover,
 			var(--skvn-shadow-card-hover, 0 10px 30px rgba(8, 47, 73, 0.1))
 		);
-	}
-
-	/* Grid transform only for cards that do not own legacy hover transform. */
-	:where(.skvn-card-grid--hover-lift-border)
-		:where(.skvn-card:not([data-skvn-motion="hover-lift"])):hover {
 		transform: translateY(-6px);
 	}
 }
 
-:where(.skvn-card-grid--hover-lift-border) .skvn-card:focus-within {
+.skvn-card-grid--hover-lift-border .skvn-card:focus-within {
 	border-color: var(--skvn-card-border-hover, var(--skvn-color-blue-700, #0369a1));
 	box-shadow: var(
 		--skvn-card-shadow-hover,
 		var(--skvn-shadow-card-hover, 0 10px 30px rgba(8, 47, 73, 0.1))
 	);
-}
-
-:where(.skvn-card-grid--hover-lift-border)
-	:where(.skvn-card:not([data-skvn-motion="hover-lift"])):focus-within {
 	transform: translateY(-6px);
 }
 
 @media (prefers-reduced-motion: reduce) {
-	:where(.skvn-card-grid--hover-lift-border) .skvn-card {
+	.skvn-card-grid--hover-lift-border .skvn-card {
 		transition: none;
 	}
 
-	:where(.skvn-card-grid--hover-lift-border) .skvn-card:hover,
-	:where(.skvn-card-grid--hover-lift-border) .skvn-card:focus-within {
+	.skvn-card-grid--hover-lift-border .skvn-card:hover,
+	.skvn-card-grid--hover-lift-border .skvn-card:focus-within {
 		transform: none;
 	}
 }

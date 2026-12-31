@@ -25,6 +25,8 @@ type CardGridAttributes = {
 	surfacePreset?: CardGridSurfacePreset;
 	hoverPreset?: CardGridHoverPreset;
 	align?: 'wide' | 'full';
+	tabletColumns: number;
+	autoIndex: boolean;
 };
 
 type CardGridEditProps = {
@@ -88,6 +90,15 @@ function normalizeHoverPreset(
 	return value === 'lift-border' ? 'lift-border' : 'none';
 }
 
+function normalizeTabletColumns( value: number ) {
+	const n = Number( value );
+	if ( ! Number.isFinite( n ) ) {
+		return 2;
+	}
+	const clamped = Math.min( 4, Math.max( 1, Math.round( n ) ) );
+	return clamped;
+}
+
 function getCardGridClassName({
 	columns,
 	mobileColumns,
@@ -98,13 +109,18 @@ function getCardGridClassName({
 	equalHeights,
 	surfacePreset,
 	hoverPreset,
+	tabletColumns,
+	autoIndex,
 }: CardGridAttributes) {
 	const surface = normalizeSurfacePreset(surfacePreset);
 	const hover = normalizeHoverPreset(hoverPreset);
+	const tablet = normalizeTabletColumns(tabletColumns);
 
 	return [
 		'skvn-card-grid',
 		`skvn-card-grid--${columns || 3}`,
+		// Tablet 2 is the historical default: suppress class to keep legacy markup unchanged.
+		tablet && tablet !== 2 ? `skvn-card-grid--tablet-${tablet}` : '',
 		`skvn-card-grid--mobile-${mobileColumns || 1}`,
 		gap && gap !== 'md' ? `skvn-card-grid--gap-${gap}` : '',
 		cardStyle && cardStyle !== 'default' ? `skvn-card-grid--card-style-${cardStyle}` : '',
@@ -113,6 +129,7 @@ function getCardGridClassName({
 		equalHeights ? 'skvn-card-grid--equal-heights' : '',
 		surface ? `skvn-card-grid--surface-${surface}` : '',
 		hover === 'lift-border' ? 'skvn-card-grid--hover-lift-border' : '',
+		autoIndex ? 'skvn-card-grid--auto-index' : '',
 	]
 		.filter(Boolean)
 		.join(' ');
@@ -159,6 +176,15 @@ export function Edit({ attributes, setAttributes }: CardGridEditProps) {
 						value={attributes.columns}
 					/>
 					<RangeControl
+						label={__('Tablet columns', 'marine-blocks')}
+						max={4}
+						min={1}
+						onChange={(tabletColumns) =>
+							setAttributes({ tabletColumns: normalizeTabletColumns(tabletColumns ?? 2) })
+						}
+						value={normalizeTabletColumns(attributes.tabletColumns)}
+					/>
+					<RangeControl
 						label={__('Mobile columns', 'marine-blocks')}
 						max={2}
 						min={1}
@@ -181,6 +207,15 @@ export function Edit({ attributes, setAttributes }: CardGridEditProps) {
 						checked={attributes.equalHeights}
 						label={__('Equal height cards', 'marine-blocks')}
 						onChange={(equalHeights) => setAttributes({ equalHeights })}
+					/>
+					<ToggleControl
+						checked={Boolean(attributes.autoIndex)}
+						help={__(
+							'Shows CSS-counter indexes on Editorial cards only. Derived from DOM position (no stored numbers).',
+							'marine-blocks'
+						)}
+						label={__('Auto index (editorial cards)', 'marine-blocks')}
+						onChange={(autoIndex) => setAttributes({ autoIndex })}
 					/>
 				</PanelBody>
 			</InspectorControls>

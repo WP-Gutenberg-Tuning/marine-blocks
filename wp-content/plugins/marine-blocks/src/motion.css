@@ -79,18 +79,7 @@
 	animation: skvn-motion-fade-in 450ms ease-out both;
 }
 
-@media (hover: hover) and (pointer: fine) {
-
-	[data-skvn-motion="hover-lift"][data-skvn-motion-trigger="on-hover"].skvn-motion-active {
-		transition:
-			box-shadow 200ms ease-out,
-			transform 200ms ease-out;
-	}
-
-	[data-skvn-motion="hover-lift"][data-skvn-motion-trigger="on-hover"].skvn-motion-active:hover {
-		transform: translateY(-0.35rem);
-	}
-}
+/* Hover lift moved to card-chrome.css as attribute-driven pure CSS (editor preview parity). */
 
 @keyframes skvn-motion-fade-up {
 
