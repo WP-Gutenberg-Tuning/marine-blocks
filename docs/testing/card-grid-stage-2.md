@@ -168,14 +168,9 @@ Steps (map DENSITY-01..10):
 11. Card có image full-bleed + density → negative margin theo padding token (16/24/32), không hở viền.
 12. Eyebrow p (frontend) không nhận body line-height của density — giữ rhythm riêng.
 
-### A7. Theme dependency (audit 2026-12-31 mục 1) — bổ sung
+### A7. Theme dependency (audit 2026-12-31 mục 1) — superseded bởi one-owner dedup
 
-Dependency `skvn-marine-card-chrome` → `skvn-marine-style` giờ là **điều kiện**: chỉ gắn trên frontend khi SKVN theme đã đăng ký handle (`wp_enqueue_scripts` priority 20). Kiểm:
-
-1. Frontend + SKVN theme active: card chrome load **sau** theme style.css (win tie) — network/DevTools.
-2. Frontend + theme khác (hoặc theme inactive): card chrome vẫn load, không bị drop (WP ≥6.9.1 drop asset thiếu dep).
-3. Editor: card chrome load standalone, không đòi dependency (editor không đăng ký theme style).
-4. Console không có warning "enqueued with dependencies that are not registered".
+Dependency vào `skvn-marine-style` **đã được xóa hẳn** cùng với rule duplicate ở theme (plan 131, runbook `docs/testing/card-grid-theme-dedup-1.4.1.md` DEDUP-08/09). Kiểm theo DEDUP-08 (không còn dependency) và DEDUP-09 (plugin-only/theme-inactive) thay cho 4 bước cũ của mục này.
 
 ## 3. Nhóm B (chưa thực hiện)
 

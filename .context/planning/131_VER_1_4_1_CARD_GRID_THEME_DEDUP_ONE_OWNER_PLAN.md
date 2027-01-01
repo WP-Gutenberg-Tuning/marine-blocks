@@ -99,6 +99,8 @@ Tách selector card khỏi 2 group MQ; giữ nguyên cấu trúc còn lại (min
 
 ### 4.3 Pricing parity — contract đầy đủ (rev 3)
 
+> **Đính chính 2027-01-01 (khi code):** premise "block pricing card đang ăn padding 2rem của theme" **sai** — plugin `.skvn-card` (0,1,0) load sau theme nên padding frontend đang là của plugin (1.25rem/surface/density). Snippet dưới đây được **thay thế** bởi parity thực tế trong Implementation log §9; 4 rule pricing theme-side được thu hẹp bằng `:not(.skvn-card-grid .skvn-card--pricing)` thay vì giữ nguyên selector.
+
 Block card `"parent": ["marine-blocks/card-grid"]` → block pricing card luôn nằm trong grid; scope `.skvn-card-grid` phủ 100% block case, 0% theme markup.
 
 ```css
@@ -205,3 +207,19 @@ Computed-style diff trên fixture matrix cố định (bỏ "byte-identical"); c
 - Xóa `.is-style-skvn-card` block style registration.
 - R4 CSS class rename (`skvn-` → khác) — chốt 1.5.0.
 - Pipeline fix kiến trúc (clean-tree check `build-deploy-artifact.mjs`, BUILD-INFO) — đề xuất riêng trong investigation report §8, chờ human duyệt; plan tuân thủ bằng quy trình (mục 6).
+
+
+## 9. Implementation log — 2027-01-01
+
+**Đã làm (source, chưa kiểm chứng runtime; runbook `docs/testing/card-grid-theme-dedup-1.4.1.md`):**
+
+- Theme `style.css`: xóa `.skvn-card` base + block card/grid rules (54 selector, ~180 dòng) theo selector; `__mark` giữ; tách card selector khỏi 2 group MQ (`why-grid`/`trust-strip` giữ nguyên 16/16 rule); thu hẹp 4 rule pricing bằng `:not(.skvn-card-grid .skvn-card--pricing)`.
+- Plugin `card-chrome.css`: header comment; thêm block "Card pricing variant (block)" trước grid hover owner: `:where(.skvn-card-grid) .skvn-card--pricing { display:flex; flex-direction:column; height:100%; position:relative }`, transition + hover shadow trong `prefers-reduced-motion: no-preference`, `.wp-block-buttons { margin-top:auto !important }`.
+- Plugin `marine-blocks.php`: xóa hook `wp_enqueue_scripts` p20 + hàm `marine_blocks_card_chrome_theme_dependency()`; registration `array()` không đổi. `grep card_chrome_theme_dependency wp-content/` rỗng.
+- Docs: usage guide §3, runbook stage-2 A7 (superseded), runbook dedup mới.
+
+**Delta so với plan (3 điểm — xem runbook §0):** (1) không port padding 2rem — status quo thật là padding của plugin; (2) theme pricing rules thu hẹp thay vì giữ nguyên selector, để độc lập thứ tự load sau khi bỏ dependency; (3) parity dùng `:where()` giữ tier cũ và đặt trước grid owner để grid `lift-border` vẫn thắng hover như trước.
+
+**Verification DEDUP-11 (script parse CSS, HEAD vs working tree):** theme rules chứa `skvn-card` 79 → 24; selector grid/`.skvn-card`/step-number còn lại: 0; rule không phải card thay đổi: 0; 17 rule giữ identical; 4 rule pricing declaration identical (chỉ đổi selector).
+
+**Chưa làm:** build/lint (human), fixture baseline + DEDUP-01..10, DEDUP-12 smoke, deploy (chặn bởi điều kiện mục 0: push + production identity).

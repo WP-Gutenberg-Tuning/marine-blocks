@@ -1,8 +1,9 @@
 /**
- * Card + Card Grid block chrome — plugin-only fallback.
- * Source: wp-content/themes/skvn-marine/style.css (2026-11-24):
- *   .skvn-card 227–234; grid/card modifiers 1772–1948; card-grid MQ 2612–2631.
- * Theme rules remain for SKVN sites; this file ships in the plugin zip.
+ * Card + Card Grid block chrome — sole style owner of block card markup.
+ * The theme no longer ships duplicate block-card rules (plan 131, one-owner
+ * dedup); theme-side pricing markup keeps its own rules and excludes grids.
+ * This file ships in the plugin zip and must render correctly without the
+ * SKVN theme (DP-12 / A13).
  */
 
 .skvn-card {
@@ -490,6 +491,34 @@ body:not(.no-sidebar) .entry-content .skvn-card-grid.alignfull {
 	.skvn-card[data-skvn-motion="hover-lift"]:hover {
 		transform: none;
 	}
+}
+
+/* Card pricing variant (block) — port of the properties the theme-side
+ * pricing rules used to supply to block cards: flex column, positioning,
+ * hover shadow and the pinned buttons. Padding/background/border stay with
+ * the base/surface/density rules above (that is the pre-dedup frontend
+ * result: plugin chrome won the equal-specificity ties against the theme).
+ * :where() keeps the specificity tier identical to the former theme rules
+ * so this block placed BEFORE the grid hover owner lets the grid win ties. */
+:where(.skvn-card-grid) .skvn-card--pricing {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	position: relative;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	:where(.skvn-card-grid) .skvn-card--pricing:not(.skvn-card--pricing-featured) {
+		transition: box-shadow 200ms ease;
+	}
+
+	:where(.skvn-card-grid) .skvn-card--pricing:not(.skvn-card--pricing-featured):hover {
+		box-shadow: var(--skvn-shadow-card-hover, 0 10px 30px rgba(8, 47, 73, 0.1));
+	}
+}
+
+:where(.skvn-card-grid) .skvn-card--pricing .wp-block-buttons {
+	margin-top: auto !important;
 }
 
 /* Grid hover owner — Grid policy wins inside lift-border grids (single hover owner).

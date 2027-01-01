@@ -137,8 +137,6 @@ require_once __DIR__ . '/modules/preloader-settings/preloader-settings.php';
 
 add_action( 'init', 'marine_blocks_register_blocks' );
 add_action( 'enqueue_block_editor_assets', 'marine_blocks_enqueue_editor_script', 1 );
-// Priority 20: runs after the SKVN theme enqueues skvn-marine-style (priority 10).
-add_action( 'wp_enqueue_scripts', 'marine_blocks_card_chrome_theme_dependency', 20 );
 add_filter( 'block_categories_all', 'marine_blocks_register_category' );
 
 /**
@@ -301,34 +299,6 @@ function marine_blocks_register_legacy_block( $slug ) {
 	}
 
 	register_block_type( $legacy_name, $args );
-}
-
-/**
- * Attach the SKVN theme stylesheet dependency to the card chrome handle, but
- * only when that handle is actually registered (SKVN theme active, frontend).
- *
- * WordPress 6.9.1+ drops assets whose dependency is not registered, so the
- * dependency must stay conditional: theme inactive or block editor context
- * (which never registers skvn-marine-style) must load card chrome standalone.
- * The dependency is what makes plugin chrome load after the theme stylesheet
- * and win equal-specificity ties (theme still ships duplicate card rules).
- *
- * @return void
- */
-function marine_blocks_card_chrome_theme_dependency() {
-	if ( ! wp_style_is( 'skvn-marine-card-chrome', 'registered' ) ) {
-		return;
-	}
-
-	if ( ! wp_style_is( 'skvn-marine-style', 'registered' ) ) {
-		return;
-	}
-
-	$card_chrome = wp_styles()->query( 'skvn-marine-card-chrome' );
-
-	if ( $card_chrome && ! in_array( 'skvn-marine-style', $card_chrome->deps, true ) ) {
-		$card_chrome->deps[] = 'skvn-marine-style';
-	}
 }
 
 /**
@@ -597,13 +567,8 @@ function marine_blocks_register_blocks() {
 
 	$card_chrome_style = __DIR__ . '/assets/css/card-chrome.css';
 	if ( file_exists( $card_chrome_style ) ) {
-		// Registered WITHOUT the theme dependency here (init runs before the theme
-		// enqueues skvn-marine-style on wp_enqueue_scripts). The dependency is attached
-		// later by marine_blocks_card_chrome_theme_dependency() so plugin card chrome
-		// loads after the theme stylesheet and wins equal-specificity ties (theme still
-		// ships duplicate card rules). WordPress 6.9.1+ DROPS assets whose dependency is
-		// not registered, so an unconditional dep would unload card chrome whenever the
-		// SKVN theme is inactive (and in the editor, which never registers it).
+		// No theme dependency: card chrome is the sole owner of block card styles
+		// and must load standalone (theme inactive, editor, plugin-only zip).
 		wp_register_style(
 			'skvn-marine-card-chrome',
 			plugins_url( 'assets/css/card-chrome.css', __FILE__ ),

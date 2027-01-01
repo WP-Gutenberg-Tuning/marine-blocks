@@ -109,7 +109,7 @@ Màu index luôn theo token `--skvn-card-index` (không có picker — preset ch
 ## 3. Editor behavior
 
 - Grid dùng `useInnerBlocksProps` → card là direct child của grid trong canvas (fix E1) — layout canvas khớp frontend.
-- `card-chrome.css` load cả editor + frontend. Dependency `skvn-marine-style` **điều kiện** (chỉ frontend khi SKVN theme active — gắn tại `wp_enqueue_scripts` priority 20 sau khi theme đăng ký) để thắng tie với theme; editor và theme-inactive load standalone (WordPress ≥6.9.1 drop asset khi dependency chưa registered — audit 2026-12-31). Editor preview hover/surface/index preset khớp frontend.
+- `card-chrome.css` load cả editor + frontend và là **nguồn style duy nhất** của card/card-grid block (one-owner dedup, plan 131): theme không còn rule duplicate, handle **không có dependency** vào theme stylesheet — plugin-only/theme-inactive/editor đều load standalone. Editor preview hover/surface/index preset khớp frontend.
 - Toolbar width (Normal/Wide/Full) cập nhật canvas ngay; Inspector Summary tách width khỏi cards-per-row.
 
 ## 4. Trạng thái nghiệm thu
