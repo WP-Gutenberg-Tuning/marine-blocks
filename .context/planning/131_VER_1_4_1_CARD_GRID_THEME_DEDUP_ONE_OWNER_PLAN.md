@@ -103,6 +103,8 @@ Tách selector card khỏi 2 group MQ; giữ nguyên cấu trúc còn lại (min
 
 Block card `"parent": ["marine-blocks/card-grid"]` → block pricing card luôn nằm trong grid; scope `.skvn-card-grid` phủ 100% block case, 0% theme markup.
 
+
+> **SUPERSEDED 2027-01-01:** snippet CSS và interplay matrix bên dưới **không phải code đã ship** (premise padding 2rem sai — xem đính chính ở đầu mục và §9). Code thực tế: block "Card pricing variant (block)" trong `assets/css/card-chrome.css` — không khai báo padding/background/border; 4 rule pricing theme-side đã thu hẹp bằng `:not(.skvn-card-grid .skvn-card--pricing)`. Đừng port từ snippet này.
 ```css
 /* Card pricing variant (block) — parity with former theme-side rules.
  * Padding reads the density token when some rule sets it; 2rem fallback
@@ -223,3 +225,8 @@ Computed-style diff trên fixture matrix cố định (bỏ "byte-identical"); c
 **Verification DEDUP-11 (script parse CSS, HEAD vs working tree):** theme rules chứa `skvn-card` 79 → 24; selector grid/`.skvn-card`/step-number còn lại: 0; rule không phải card thay đổi: 0; 17 rule giữ identical; 4 rule pricing declaration identical (chỉ đổi selector).
 
 **Chưa làm:** build/lint (human), fixture baseline + DEDUP-01..10, DEDUP-12 smoke, deploy (chặn bởi điều kiện mục 0: push + production identity).
+
+### 9.1 Review 5 commit 2027-01-01 — sửa 6 finding (`docs/testing/marine-blocks-card-grid-5-commit-review-2027-01-01.md`)
+
+- F1 Density không gỡ được → thêm option `Default (legacy spacing)` (`edit.tsx`). · F2 full-bleed mobile lệch token → MQ ≤640 dùng `--skvn-card-padding-mobile`. · F3 inline marker trong group → display rule đổi sang direct child. · F4 pricing transition đè entrance → thêm rule `.skvn-card--pricing.skvn-motion-ready` compose 3 transition (regression của dedup: rule chuyển từ theme — load trước motion.css — sang card-chrome — load sau). · F5 → ràng buộc ghi ở runbook dedup §2 (markup theme-side pricing không được đặt trong `.skvn-card-grid`; kiểm onsite inventory). · F6 → usage guide (Inset/Density) + SUPERSEDED tại snippet §4.3.
+- Pitfall: DP-29 (`.context/PITFALLS.md`).

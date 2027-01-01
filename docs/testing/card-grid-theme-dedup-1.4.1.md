@@ -50,6 +50,7 @@ Giữ ở theme: `.is-style-skvn-card`, `.skvn-card__mark` (2 rule), `--testimon
 1. Inventory trang/pattern onsite dùng card/card-grid (kể cả testimonial + pricing theme-side): URL → runbook mục 6.
 2. Mỗi trang: markup card nằm trong block comment `wp:marine-blocks/card*` / `wp:skvn-marine/card*`? Markup tay mượn block classes ngoài block → **dừng**, báo lại.
 3. Scope: chỉ bảo đảm cho minhhaifishery (local + onsite); site khác phải pre-check riêng.
+4. **Ràng buộc (review F5):** markup pricing theme-side (`skvn-pricing__*`, `.skvn-card--pricing-featured`) **không được đặt trong container có class `.skvn-card-grid`** — 4 rule pricing theme-side đã loại block card trong grid; nếu markup theme-side nằm trong grid sẽ mất base/hover/buttons theme. Onsite inventory ghi rõ có/không trường hợp này.
 
 ## 3. Build + lint (human chạy)
 

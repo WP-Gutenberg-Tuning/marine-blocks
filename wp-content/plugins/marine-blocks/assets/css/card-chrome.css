@@ -350,7 +350,7 @@ body:not(.no-sidebar) .entry-content .skvn-card-grid.alignfull {
 }
 
 .skvn-card-grid--auto-index
-	.skvn-card.skvn-card--editorial.skvn-card--index-inline
+	> .skvn-card.skvn-card--editorial.skvn-card--index-inline
 	.skvn-card__index:not(.skvn-card__index--manual):not(.skvn-card__index--hidden) {
 	display: inline-block;
 }
@@ -510,6 +510,15 @@ body:not(.no-sidebar) .entry-content .skvn-card-grid.alignfull {
 @media (prefers-reduced-motion: no-preference) {
 	:where(.skvn-card-grid) .skvn-card--pricing:not(.skvn-card--pricing-featured) {
 		transition: box-shadow 200ms ease;
+	}
+
+	/* Same tier as the entrance rule in motion.css ([data-skvn-motion].skvn-motion-ready);
+	 * this file loads later, so compose the entrance transitions instead of clobbering them. */
+	:where(.skvn-card-grid) .skvn-card--pricing.skvn-motion-ready {
+		transition:
+			opacity 450ms ease-out,
+			transform 450ms ease-out,
+			box-shadow 200ms ease;
 	}
 
 	:where(.skvn-card-grid) .skvn-card--pricing:not(.skvn-card--pricing-featured):hover {
@@ -721,6 +730,16 @@ body:not(.no-sidebar) .entry-content .skvn-card-grid.alignfull {
 	margin-block-end: var(--skvn-card-rhythm-md);
 	margin-block-start: calc(var(--skvn-card-padding) * -1);
 	margin-inline: calc(var(--skvn-card-padding) * -1);
+}
+
+/* Mobile card padding switches to the mobile token; the bleed must follow it. */
+@media (max-width: 640px) {
+	.skvn-card-grid--density-compact .skvn-card.skvn-card--image-full-bleed > .wp-block-image:first-child,
+	.skvn-card-grid--density-comfortable .skvn-card.skvn-card--image-full-bleed > .wp-block-image:first-child,
+	.skvn-card-grid--density-spacious .skvn-card.skvn-card--image-full-bleed > .wp-block-image:first-child {
+		margin-block-start: calc(var(--skvn-card-padding-mobile) * -1);
+		margin-inline: calc(var(--skvn-card-padding-mobile) * -1);
+	}
 }
 
 .skvn-card-grid--density-compact

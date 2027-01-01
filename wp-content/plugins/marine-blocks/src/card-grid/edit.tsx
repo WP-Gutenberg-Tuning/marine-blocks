@@ -101,6 +101,7 @@ function normalizeDensity(value: string): string {
 }
 
 const DENSITY_OPTIONS = [
+	{ label: __('Default (legacy spacing)', 'marine-blocks'), value: '' },
 	{ label: __('Compact', 'marine-blocks'), value: 'compact' },
 	{ label: __('Comfortable', 'marine-blocks'), value: 'comfortable' },
 	{ label: __('Spacious', 'marine-blocks'), value: 'spacious' },

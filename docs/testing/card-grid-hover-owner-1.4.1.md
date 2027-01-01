@@ -84,6 +84,10 @@ Editor: chọn Card trong grid lift-border → Motion panel:
 
 Lưu ý: card đã có `hover-lift` từ trước, sau đó grid bật lift-border → attribute giữ nguyên, chỉ bị ignore ở frontend (tắt grid preset khôi phục). Không tự xóa attr.
 
+### HOV-11 — Entrance + pricing transition (review F4 2027-01-01)
+
+Frontend, grid không bật hover, giảm motion **tắt**: card **pricing** có entrance `fade-up` → khi cuộn tới, card fade + trượt lên trong ~450ms (computed `transition` gồm `opacity 450ms ease-out, transform 450ms ease-out, box-shadow 200ms ease`); hover → shadow đổi trong 200ms. Trước fix, rule pricing transition (0,2,0) trong card-chrome (load sau motion.css) đè transition entrance cùng tier → card hiện tức thì. Giảm motion **bật**: `transition` rỗng.
+
 ## 3. Fixtures cần lưu markup
 
 Ghi serialized markup của F1–F4 trước/sau để làm evidence HOV-07.
@@ -102,5 +106,6 @@ Ghi serialized markup của F1–F4 trước/sau để làm evidence HOV-07.
 | HOV-08 | Chưa làm |  |
 | HOV-09 | Chưa làm |  |
 | HOV-10 | Chưa làm |  |
+| HOV-11 | Chưa làm |  |
 
 Human PASS/fail + ghi chú là bằng chứng hợp lệ (quy ước đã chốt 1.4.0).

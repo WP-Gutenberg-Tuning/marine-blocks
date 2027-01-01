@@ -121,6 +121,7 @@ Steps:
 7. Nhập giá trị lạ vào `indexStyle` qua code editor (ví dụ `"huge"`) → normalize về `Above heading`, không class lạ (IDX-07).
 8. Card non-editorial + card legacy không đổi output; re-save card cũ không phát class mới (IDX-08).
 9. Editor canvas ≡ frontend cho cả 3 preset (IDX-09).
+10. Editorial card preset `inline` **bọc trong Group** + grid bật auto-index → marker rỗng **không hiện** (không khe trước eyebrow), đúng contract direct-child-only (IDX-10, review F3 2027-01-01).
 
 Ghi chú đã sửa (audit 2026-12-31 mục A): marker rỗng trong preset `inline` (không auto-index, không label, không hidden) giờ bị **ẩn** — không còn khe 8px trước eyebrow; marker chỉ hiện khi có manual label hoặc grid bật auto-index. Kiểm thêm: inline + auto-index bật → số 01/02/03 hiện inline; inline + không index → eyebrow không bị đẩy.
 
@@ -167,6 +168,8 @@ Steps (map DENSITY-01..10):
 10. Theme inactive → density CSS vẫn load (10).
 11. Card có image full-bleed + density → negative margin theo padding token (16/24/32), không hở viền.
 12. Eyebrow p (frontend) không nhận body line-height của density — giữ rhythm riêng.
+13. Grid đã set density → Inspector Density có option **Default (legacy spacing)**; chọn → class density biến mất, Inset enabled lại, padding về 1.25rem; grid legacy mở Inspector không bị ép chọn (11, review F1).
+14. Card image full-bleed + density ở viewport ≤640px → negative margin theo `--skvn-card-padding-mobile` (14/18/20), ảnh không tràn mép card (15, review F2).
 
 ### A7. Theme dependency (audit 2026-12-31 mục 1) — superseded bởi one-owner dedup
 

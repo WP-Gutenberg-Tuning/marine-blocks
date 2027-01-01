@@ -17,9 +17,9 @@ Liên quan: plan 122 (Stage 1 surface/hover), 123 (Stage 2 editorial, addendum A
 | Tablet columns | 1–4 | 2 | class `--tablet-N` **chỉ khi ≠ 2** (2 = behavior legacy, không churn markup) |
 | Mobile columns | 1–2 | 1 | `--mobile-N` |
 | Width (toolbar) | Normal / Wide / Full | Wide khi chèn mới (variation) | Card cũ không có align = Normal |
-| Density | Compact / Comfortable / Spacious | Comfortable khi chèn mới; absent = legacy | owns card padding + internal rhythm (index/eyebrow/heading/body/CTA gaps, body line-height); `gap` riêng; Inset disabled khi Density set |
+| Density | Default (legacy) / Compact / Comfortable / Spacious | Comfortable khi chèn mới; absent = legacy | owns card padding + internal rhythm (index/eyebrow/heading/body/CTA gaps, body line-height); `gap` riêng; chọn Default để quay lại spacing cũ |
 | Gap | sm / md / lg | md | 1rem / 1.5rem / 2rem |
-| Inset | none / sm / md / lg | md | padding-inline của grid — legacy: Density set thì override |
+| Inset | none / sm / md / lg | md | padding-inline của grid. Density không override Inset về CSS; Inspector chỉ disable Inset khi Density set (tránh chỉnh 2 nguồn padding cùng lúc). Chọn Density = Default để dùng lại Inset |
 | Equal height cards | on/off | off | flex-column + CTA pin đáy cho editorial |
 
 Breakpoints CSS: tablet ≤1024px, mobile ≤640px. Grid cũ (không có `--tablet-*`) giữ fallback 2 cột tablet.
