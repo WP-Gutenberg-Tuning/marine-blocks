@@ -61,6 +61,10 @@
     "autoIndex": {
       "type": "boolean",
       "default": false
+    },
+    "density": {
+      "type": "string",
+      "default": ""
     }
   },
   "allowedBlocks": [
@@ -80,12 +84,16 @@
       "title": "Card Grid",
       "isDefault": true,
       "attributes": {
-        "align": "wide"
+        "align": "wide",
+        "density": "comfortable"
       }
     },
     {
       "name": "narrow",
-      "title": "Card Grid (Narrow)"
+      "title": "Card Grid (Narrow)",
+      "attributes": {
+        "density": "comfortable"
+      }
     }
   ]
 }

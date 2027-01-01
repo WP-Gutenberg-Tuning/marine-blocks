@@ -548,3 +548,160 @@ body:not(.no-sidebar) .entry-content .skvn-card-grid.alignfull {
 		padding: 18px;
 	}
 }
+
+/* Density (Stage 2): Grid-level card padding + internal rhythm tokens.
+ * Tokens live on the grid; card chrome consumes them. Placed after the
+ * surface token blocks so Density overrides surface padding when both set.
+ * Absent density keeps legacy padding/rhythm unchanged. */
+.skvn-card-grid--density-compact {
+	--skvn-card-padding: 16px;
+	--skvn-card-padding-mobile: 14px;
+	--skvn-card-rhythm-sm: 6px;
+	--skvn-card-rhythm-md: 12px;
+	--skvn-card-body-line-height: 1.45;
+}
+
+.skvn-card-grid--density-comfortable {
+	--skvn-card-padding: 24px;
+	--skvn-card-padding-mobile: 18px;
+	--skvn-card-rhythm-sm: 8px;
+	--skvn-card-rhythm-md: 16px;
+	--skvn-card-body-line-height: 1.55;
+}
+
+.skvn-card-grid--density-spacious {
+	--skvn-card-padding: 32px;
+	--skvn-card-padding-mobile: 20px;
+	--skvn-card-rhythm-sm: 12px;
+	--skvn-card-rhythm-md: 20px;
+	--skvn-card-body-line-height: 1.65;
+}
+
+.skvn-card-grid--density-compact .skvn-card,
+.skvn-card-grid--density-comfortable .skvn-card,
+.skvn-card-grid--density-spacious .skvn-card {
+	padding: var(--skvn-card-padding);
+}
+
+@media (max-width: 640px) {
+	.skvn-card-grid--density-compact .skvn-card,
+	.skvn-card-grid--density-comfortable .skvn-card,
+	.skvn-card-grid--density-spacious .skvn-card {
+		padding: var(--skvn-card-padding-mobile);
+	}
+}
+
+/* Internal rhythm — scoped to card direct inner blocks (and the editor
+ * inner-blocks path); user block spacing (inline styles) wins over these. */
+.skvn-card-grid--density-compact .skvn-card > .wp-block-heading,
+.skvn-card-grid--density-comfortable .skvn-card > .wp-block-heading,
+.skvn-card-grid--density-spacious .skvn-card > .wp-block-heading,
+.skvn-card-grid--density-compact
+	.skvn-card
+	> .block-editor-inner-blocks
+	> .block-editor-block-list__layout
+	> .wp-block-heading,
+.skvn-card-grid--density-comfortable
+	.skvn-card
+	> .block-editor-inner-blocks
+	> .block-editor-block-list__layout
+	> .wp-block-heading,
+.skvn-card-grid--density-spacious
+	.skvn-card
+	> .block-editor-inner-blocks
+	> .block-editor-block-list__layout
+	> .wp-block-heading {
+	margin-block: 0 var(--skvn-card-rhythm-sm);
+}
+
+/* :not(.skvn-card__eyebrow) — the eyebrow is a direct-child <p> on the
+ * frontend; it keeps its own rhythm rule and must not take body line-height. */
+.skvn-card-grid--density-compact .skvn-card > p:not(.skvn-card__eyebrow),
+.skvn-card-grid--density-comfortable .skvn-card > p:not(.skvn-card__eyebrow),
+.skvn-card-grid--density-spacious .skvn-card > p:not(.skvn-card__eyebrow),
+.skvn-card-grid--density-compact
+	.skvn-card
+	> .block-editor-inner-blocks
+	> .block-editor-block-list__layout
+	> p,
+.skvn-card-grid--density-comfortable
+	.skvn-card
+	> .block-editor-inner-blocks
+	> .block-editor-block-list__layout
+	> p,
+.skvn-card-grid--density-spacious
+	.skvn-card
+	> .block-editor-inner-blocks
+	> .block-editor-block-list__layout
+	> p {
+	line-height: var(--skvn-card-body-line-height);
+	margin-block: 0;
+}
+
+.skvn-card-grid--density-compact .skvn-card > .wp-block-buttons,
+.skvn-card-grid--density-comfortable .skvn-card > .wp-block-buttons,
+.skvn-card-grid--density-spacious .skvn-card > .wp-block-buttons,
+.skvn-card-grid--density-compact
+	.skvn-card
+	> .block-editor-inner-blocks
+	> .block-editor-block-list__layout
+	> .wp-block-buttons,
+.skvn-card-grid--density-comfortable
+	.skvn-card
+	> .block-editor-inner-blocks
+	> .block-editor-block-list__layout
+	> .wp-block-buttons,
+.skvn-card-grid--density-spacious
+	.skvn-card
+	> .block-editor-inner-blocks
+	> .block-editor-block-list__layout
+	> .wp-block-buttons {
+	margin-block-start: var(--skvn-card-rhythm-md);
+}
+
+.skvn-card-grid--density-compact .skvn-card--editorial .skvn-card__eyebrow,
+.skvn-card-grid--density-comfortable .skvn-card--editorial .skvn-card__eyebrow,
+.skvn-card-grid--density-spacious .skvn-card--editorial .skvn-card__eyebrow {
+	margin-block: 0 var(--skvn-card-rhythm-sm);
+}
+
+/* Index keeps its position contract in watermark/inline presets. */
+.skvn-card-grid--density-compact
+	.skvn-card--editorial:not(.skvn-card--index-inline):not(.skvn-card--index-watermark)
+	.skvn-card__index,
+.skvn-card-grid--density-comfortable
+	.skvn-card--editorial:not(.skvn-card--index-inline):not(.skvn-card--index-watermark)
+	.skvn-card__index,
+.skvn-card-grid--density-spacious
+	.skvn-card--editorial:not(.skvn-card--index-inline):not(.skvn-card--index-watermark)
+	.skvn-card__index {
+	margin-block: 0 var(--skvn-card-rhythm-sm);
+}
+
+/* Image gap follows the density padding (full-bleed negative margin must
+ * match the card padding token, not the legacy 1.25rem hard-code). */
+.skvn-card-grid--density-compact
+	.skvn-card.skvn-card--image-full-bleed
+	> .wp-block-image:first-child,
+.skvn-card-grid--density-comfortable
+	.skvn-card.skvn-card--image-full-bleed
+	> .wp-block-image:first-child,
+.skvn-card-grid--density-spacious
+	.skvn-card.skvn-card--image-full-bleed
+	> .wp-block-image:first-child {
+	margin-block-end: var(--skvn-card-rhythm-md);
+	margin-block-start: calc(var(--skvn-card-padding) * -1);
+	margin-inline: calc(var(--skvn-card-padding) * -1);
+}
+
+.skvn-card-grid--density-compact
+	.skvn-card.skvn-card--image-inset
+	> .wp-block-image:first-child,
+.skvn-card-grid--density-comfortable
+	.skvn-card.skvn-card--image-inset
+	> .wp-block-image:first-child,
+.skvn-card-grid--density-spacious
+	.skvn-card.skvn-card--image-inset
+	> .wp-block-image:first-child {
+	margin-block: 0 var(--skvn-card-rhythm-md);
+}

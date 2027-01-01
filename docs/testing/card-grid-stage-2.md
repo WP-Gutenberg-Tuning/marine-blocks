@@ -144,6 +144,30 @@ Heading editorial card dùng plugin-owned scoped scale: desktop/tablet 1.125rem/
 3. User set font-size trên heading block (core typography support) → thắng plugin default.
 4. Heading dài trong grid 4 cột desktop không wrap mid-word với copy Proof Strip chuẩn; mobile không overflow.
 
+### A9. Density (spec 2026-12-31)
+
+Spec: `docs/testing/marine-blocks-card-grid-density-spec-2026-12-31.md`. Grid-level: `density: compact | comfortable | spacious` — owns card padding + internal rhythm; `gap` riêng; không margin picker.
+
+| Density | Padding desktop/mobile | Rhythm sm/md | Body line-height |
+|---|---|---|---|
+| Compact | 16px / 14px | 6 / 12 | 1.45 |
+| Comfortable | 24px / 18px | 8 / 16 | 1.55 |
+| Spacious | 32px / 20px | 12 / 20 | 1.65 |
+
+Steps (map DENSITY-01..10):
+1. Grid cũ không density → open/save không đổi spacing (01).
+2. Grid mới chèn = Comfortable (variation default): padding 24/18, rhythm 8/16, line-height 1.55 (02).
+3. Đổi 3 preset → canvas ngay + frontend khớp (03).
+4. Đổi theme blockGap → margins trong card không đổi (04).
+5. User set spacing trên heading/paragraph block → thắng density (05).
+6. Density + inset cùng set → density padding thắng, không double padding; Inset disabled trong Inspector (06).
+7. Equal heights + CTA pin → buttons đáy ở mọi density (07).
+8. Empty index/eyebrow → không gap mọi density, kể cả inline preset (08).
+9. Mobile → padding 14/18/20, không tràn, CTA touch ≥44px (09).
+10. Theme inactive → density CSS vẫn load (10).
+11. Card có image full-bleed + density → negative margin theo padding token (16/24/32), không hở viền.
+12. Eyebrow p (frontend) không nhận body line-height của density — giữ rhythm riêng.
+
 ### A7. Theme dependency (audit 2026-12-31 mục 1) — bổ sung
 
 Dependency `skvn-marine-card-chrome` → `skvn-marine-style` giờ là **điều kiện**: chỉ gắn trên frontend khi SKVN theme đã đăng ký handle (`wp_enqueue_scripts` priority 20). Kiểm:
@@ -178,6 +202,7 @@ Dependency `skvn-marine-card-chrome` → `skvn-marine-style` giờ là **điều
 | IDX-01..09 (A6 index presets) | Chưa làm |  |
 | A2b Inspector warning | Chưa làm |  |
 | A8 Heading scale | Chưa làm |  |
+| DENSITY-01..10 (A9 density) | Chưa làm |  |
 | LINK-01..09 | Chưa làm (Nhóm B) |  |
 
 Ghi chú: human PASS/fail là bằng chứng hợp lệ (đã chốt quy ước 1.4.0).

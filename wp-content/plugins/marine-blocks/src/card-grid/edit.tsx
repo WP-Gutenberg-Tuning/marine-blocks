@@ -29,6 +29,7 @@ type CardGridAttributes = {
 	align?: 'wide' | 'full';
 	tabletColumns: number;
 	autoIndex: boolean;
+	density: string;
 };
 
 type CardGridEditProps = {
@@ -93,6 +94,18 @@ function normalizeHoverPreset(
 	return value === 'lift-border' ? 'lift-border' : 'none';
 }
 
+function normalizeDensity(value: string): string {
+	return value === 'compact' || value === 'comfortable' || value === 'spacious'
+		? value
+		: '';
+}
+
+const DENSITY_OPTIONS = [
+	{ label: __('Compact', 'marine-blocks'), value: 'compact' },
+	{ label: __('Comfortable', 'marine-blocks'), value: 'comfortable' },
+	{ label: __('Spacious', 'marine-blocks'), value: 'spacious' },
+];
+
 function normalizeTabletColumns( value: number ) {
 	const n = Number( value );
 	if ( ! Number.isFinite( n ) ) {
@@ -114,10 +127,12 @@ function getCardGridClassName({
 	hoverPreset,
 	tabletColumns,
 	autoIndex,
+	density,
 }: CardGridAttributes) {
 	const surface = normalizeSurfacePreset(surfacePreset);
 	const hover = normalizeHoverPreset(hoverPreset);
 	const tablet = normalizeTabletColumns(tabletColumns);
+	const normalizedDensity = normalizeDensity(density);
 
 	return [
 		'skvn-card-grid',
@@ -133,6 +148,8 @@ function getCardGridClassName({
 		surface ? `skvn-card-grid--surface-${surface}` : '',
 		hover === 'lift-border' ? 'skvn-card-grid--hover-lift-border' : '',
 		autoIndex ? 'skvn-card-grid--auto-index' : '',
+		// Class only when set: legacy grids without density keep current spacing.
+		normalizedDensity ? `skvn-card-grid--density-${normalizedDensity}` : '',
 	]
 		.filter(Boolean)
 		.join(' ');
@@ -194,6 +211,11 @@ export function Edit({ attributes, setAttributes, clientId }: CardGridEditProps)
 			: attributes.align === 'full'
 			? __('Full', 'marine-blocks')
 			: __('Normal', 'marine-blocks');
+	const normalizedDensity = normalizeDensity(attributes.density);
+	const normalizedDensityLabel = normalizedDensity
+		? DENSITY_OPTIONS.find((option) => option.value === normalizedDensity)
+				?.label ?? ''
+		: '';
 
 	return (
 		<>
@@ -210,8 +232,23 @@ export function Edit({ attributes, setAttributes, clientId }: CardGridEditProps)
 							{widthLabel} · {__('Desktop', 'marine-blocks')}{' '}
 							{attributes.columns || 3} · {__('Mobile', 'marine-blocks')}{' '}
 							{attributes.mobileColumns || 1}
+							{normalizedDensityLabel
+								? ` · ${normalizedDensityLabel}`
+								: ''}
 						</p>
 					</BaseControl>
+					<SelectControl
+						help={__(
+							'Card padding and internal rhythm. Grid gap stays separate.',
+							'marine-blocks'
+						)}
+						label={__('Density', 'marine-blocks')}
+						onChange={(density) =>
+							setAttributes({ density: normalizeDensity(density) })
+						}
+						options={DENSITY_OPTIONS}
+						value={normalizeDensity(attributes.density)}
+					/>
 					<RangeControl
 						label={__('Desktop columns', 'marine-blocks')}
 						max={5}
@@ -242,6 +279,15 @@ export function Edit({ attributes, setAttributes, clientId }: CardGridEditProps)
 						value={selectControlValue(attributes.gap, GAP_OPTIONS, 'md')}
 					/>
 					<SelectControl
+						disabled={Boolean(normalizedDensity)}
+						help={
+							normalizedDensity
+								? __(
+										'Density overrides padding. Remove Density to use Inset.',
+										'marine-blocks'
+								  )
+								: undefined
+						}
 						label={__('Inset', 'marine-blocks')}
 						onChange={(inset) => setAttributes({ inset })}
 						options={INSET_OPTIONS}

@@ -16,6 +16,7 @@ type CardGridAttributes = {
 	align?: 'wide' | 'full';
 	tabletColumns: number;
 	autoIndex: boolean;
+	density: string;
 };
 
 type CardGridSaveProps = {
@@ -32,6 +33,12 @@ function normalizeHoverPreset(
 	value: CardGridAttributes['hoverPreset']
 ): CardGridHoverPreset {
 	return value === 'lift-border' ? 'lift-border' : 'none';
+}
+
+function normalizeDensity(value: string): string {
+	return value === 'compact' || value === 'comfortable' || value === 'spacious'
+		? value
+		: '';
 }
 
 function normalizeTabletColumns( value: number ) {
@@ -55,10 +62,12 @@ function getCardGridClassName({
 	hoverPreset,
 	tabletColumns,
 	autoIndex,
+	density,
 }: CardGridAttributes) {
 	const surface = normalizeSurfacePreset(surfacePreset);
 	const hover = normalizeHoverPreset(hoverPreset);
 	const tablet = normalizeTabletColumns(tabletColumns);
+	const normalizedDensity = normalizeDensity(density);
 
 	return [
 		'skvn-card-grid',
@@ -74,6 +83,8 @@ function getCardGridClassName({
 		surface ? `skvn-card-grid--surface-${surface}` : '',
 		hover === 'lift-border' ? 'skvn-card-grid--hover-lift-border' : '',
 		autoIndex ? 'skvn-card-grid--auto-index' : '',
+		// Class only when set: legacy grids without density keep current spacing.
+		normalizedDensity ? `skvn-card-grid--density-${normalizedDensity}` : '',
 	]
 		.filter(Boolean)
 		.join(' ');

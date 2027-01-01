@@ -17,11 +17,14 @@ Liên quan: plan 122 (Stage 1 surface/hover), 123 (Stage 2 editorial, addendum A
 | Tablet columns | 1–4 | 2 | class `--tablet-N` **chỉ khi ≠ 2** (2 = behavior legacy, không churn markup) |
 | Mobile columns | 1–2 | 1 | `--mobile-N` |
 | Width (toolbar) | Normal / Wide / Full | Wide khi chèn mới (variation) | Card cũ không có align = Normal |
+| Density | Compact / Comfortable / Spacious | Comfortable khi chèn mới; absent = legacy | owns card padding + internal rhythm (index/eyebrow/heading/body/CTA gaps, body line-height); `gap` riêng; Inset disabled khi Density set |
 | Gap | sm / md / lg | md | 1rem / 1.5rem / 2rem |
-| Inset | none / sm / md / lg | md | padding-inline của grid |
+| Inset | none / sm / md / lg | md | padding-inline của grid — legacy: Density set thì override |
 | Equal height cards | on/off | off | flex-column + CTA pin đáy cho editorial |
 
 Breakpoints CSS: tablet ≤1024px, mobile ≤640px. Grid cũ (không có `--tablet-*`) giữ fallback 2 cột tablet.
+
+Density token table (spec `docs/testing/marine-blocks-card-grid-density-spec-2026-12-31.md`): Compact 16/14px, rhythm 6/12, line-height 1.45 · Comfortable 24/18px, 8/16, 1.55 · Spacious 32/20px, 12/20, 1.65. User spacing trên inner block thắng density default; legacy grid không density giữ spacing hiện tại; CTA pin đáy giữ nguyên ở mọi density.
 
 ### 1.2 Style
 
