@@ -5,7 +5,7 @@ Status: **SOURCE DONE 2026-11-23 (commit `08085b2`, hướng A) — chưa build,
 Current: **V1 / 1.3.25 — Plugin convention gap**. Không bump metadata trong lượt gán scope.  
 Human **2026-11-23:** gộp plan này vào **1.3.25**, cùng convention gap (DP-12 / A9 / A5.11). Gồm hai việc: sửa cascade HMGP-009/010/011 theo hướng A, và đưa năm luật AP-16 vào contract CSS extension khi code. Không phải acceptance Step Slider.
 
-Nguồn: audit Pattern A pass 2 cùng ngày, inventory `docs/audits/hover-marker-gradient-panel-pattern-inventory.md`. Pitfall DP-18, AP-16. Contract CSS: `docs/standards/gutenberg-block-extension-css-contract.md` Quy tắc 1–2.
+Nguồn: audit Pattern A pass 2 cùng ngày, inventory `docs/testing/archives/audits/hover-marker-gradient-panel-pattern-inventory.md`. Pitfall DP-18, AP-16. Contract CSS: `docs/standards/gutenberg-block-extension-css-contract.md` Quy tắc 1–2.
 
 Human 2026-11-23: lập plan, lưu plan, rồi gán vào 1.3.25. Hướng A vẫn là khuyến nghị. Hướng B còn mở cho đến lệnh code.
 
@@ -113,7 +113,7 @@ Chưa có test assert chuỗi CSS hover. Không thêm harness mới trong lượ
 - `wp-content/plugins/skvn-marine-blocks/modules/core-control/features/button-hover.php`
 - `docs/standards/gutenberg-block-extension-css-contract.md`
 - `.context/PITFALLS.md` (chỉ bullet DP-18)
-- `docs/audits/hover-marker-gradient-panel-pattern-inventory.md` (status 009–011)
+- `docs/testing/archives/audits/hover-marker-gradient-panel-pattern-inventory.md` (status 009–011)
 
 Năm file. Không file thứ sáu.
 

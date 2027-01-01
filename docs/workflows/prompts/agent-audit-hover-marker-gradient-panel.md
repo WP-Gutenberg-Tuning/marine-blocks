@@ -13,14 +13,14 @@ Rà toàn bộ codebase (ưu tiên wp-content/plugins/skvn-marine-blocks/, sau �
 
 **Bắt buộc cập nhật register:** mọi finding (kể cả “đã OK” / false positive có lý do) phải ghi vào:
 
-  docs/audits/hover-marker-gradient-panel-pattern-inventory.md
+  docs/testing/archives/audits/hover-marker-gradient-panel-pattern-inventory.md
 
 - Thêm row mới ID HMGP-00N hoặc cập nhật Status/notes row có sẵn.
 - Không tạo file audit song song khác cho cùng chủ đề.
 
 Đọc trước (ngắn):
 
-1. docs/audits/hover-marker-gradient-panel-pattern-inventory.md — Pattern A + B + bảng inventory
+1. docs/testing/archives/audits/hover-marker-gradient-panel-pattern-inventory.md — Pattern A + B + bảng inventory
 2. .context/PITFALLS.md — DP-18 (case đã fix), AP-16 (quy trình agent)
 3. src/core-controls/button-hover/style.css — comment DOM editor (marker trên ancestor)
 4. modules/core-control/features/button-hover.php — marker trên .wp-block-button frontend
@@ -72,4 +72,4 @@ Việc cần làm:
 
 ## Human one-liner
 
-> Audit Pattern A+B theo `docs/workflows/prompts/agent-audit-hover-marker-gradient-panel.md`; cập nhật `docs/audits/hover-marker-gradient-panel-pattern-inventory.md`.
+> Audit Pattern A+B theo `docs/workflows/prompts/agent-audit-hover-marker-gradient-panel.md`; cập nhật `docs/testing/archives/audits/hover-marker-gradient-panel-pattern-inventory.md`.

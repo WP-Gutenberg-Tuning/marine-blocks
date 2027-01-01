@@ -22,7 +22,7 @@ Rà lại các lỗi đã bàn cho WP6, đối chiếu source hiện tại với
 
 1. .context/planning/archived/plugin/hover-marker/089_VER_1_3_25_HOVER_MARKER_PRESET_CASCADE_REPAIR_PLAN.md — hướng A, memo, file được phép
 2. .context/planning/archived/plugin/convention/084_VER_1_3_25_PLUGIN_CONVENTION_GAP_AUDIT.md — chỉ mục WP6
-3. docs/audits/hover-marker-gradient-panel-pattern-inventory.md — Pattern A + B và bảng HMGP
+3. docs/testing/archives/audits/hover-marker-gradient-panel-pattern-inventory.md — Pattern A + B và bảng HMGP
 4. .context/PITFALLS.md — DP-18 và AP-16 (năm luật, phần quan sát / suy luận)
 5. docs/standards/gutenberg-block-extension-css-contract.md — Quy tắc 1 và 2 (ghi nhận câu sai còn trong source: iframe / (0,2,1), tránh !important)
 6. wp-content/plugins/skvn-marine-blocks/src/core-controls/button-hover/style.css — comment đầu file + rule marker
@@ -73,7 +73,7 @@ Hướng B (gỡ !important theme) vẫn mở. Rà không được chọn B thay
 
 ## Ghi inventory
 
-File duy nhất: docs/audits/hover-marker-gradient-panel-pattern-inventory.md
+File duy nhất: docs/testing/archives/audits/hover-marker-gradient-panel-pattern-inventory.md
 
 - Cập nhật notes hàng đã rà. Thêm hàng HMGP-00N chỉ khi có finding mới cùng Pattern A hoặc B.
 - Dòng đầu file: một câu ngày rà và kết quả 009/010/011 (còn đúng / lệch / đã hết).

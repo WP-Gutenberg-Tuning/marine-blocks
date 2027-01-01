@@ -52,7 +52,7 @@ Hai hình không được «sửa lại» cho giống nhau. Planning là owner r
 | Thư mục | Vì sao không đụng |
 |---|---|
 | `docs/decisions/` | Decision đang hiệu lực và decision đã đóng. Trên đĩa là `docs/decisions/archives/`; đích khi thực thi là `archived/`. Plan layout này không sửa decision trong lượt viết |
-| `docs/standards/`, `docs/workflows/`, `docs/testing/`, `docs/debug-casebook/`, `docs/audits/`, `docs/curriculum/`, `docs/product/`, `docs/examples/` | Protocol, hợp đồng, runbook, casebook |
+| `docs/standards/`, `docs/workflows/`, `docs/testing/`, `docs/debug-casebook/`, `docs/testing/archives/audits/`, `docs/curriculum/`, `docs/product/`, `docs/examples/` | Protocol, hợp đồng, runbook, casebook |
 | `docs/artifacts/` | Mockup. Không phải plan |
 | `.context/GLOBAL.md`, `MILESTONES.md`, `MILESTONES_HISTORY.md`, `TENSIONS_*.md`, `CONVENTION.md`, `modules/` | Protocol đang load |
 | `docs/explain/` | Không phải kho plan. Trên đĩa là `explain/archives/` (1 bài research); đích tên là `archived/` |

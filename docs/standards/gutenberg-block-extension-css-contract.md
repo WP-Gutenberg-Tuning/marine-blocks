@@ -10,7 +10,7 @@ mà không có error. Document này rút ra từ retrospective
 **Case study thứ hai (2026-11-23):** WP6 — preset theme thắng Hover Colors trong editor
 (hòa specificity) và bằng `!important` trên frontend; câu sai của Quy tắc 2 về iframe.
 Xem `.context/PITFALLS.md` DP-18/AP-16, plan 089/090 và inventory
-`docs/audits/hover-marker-gradient-panel-pattern-inventory.md`.
+`docs/testing/archives/audits/hover-marker-gradient-panel-pattern-inventory.md`.
 
 ---
 

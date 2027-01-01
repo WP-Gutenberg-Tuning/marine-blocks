@@ -5,7 +5,7 @@ Status: **SOURCE DONE 2026-11-23 (feature commit `08085b2`) — chưa build, ch�
 Current: **V1 / 1.3.25 — Plugin convention gap** (PLANNED, chưa bump metadata).
 
 Human **2026-11-23:** “Lập plan implement chi tiết theo contract, lưu lại trước khi làm” → file này.
-Plan cha: [089](089_VER_1_3_25_HOVER_MARKER_PRESET_CASCADE_REPAIR_PLAN.md) (Decision Memo, hướng A, khóa 5 file sửa). Audit: [084](084_VER_1_3_25_PLUGIN_CONVENTION_GAP_AUDIT.md) WP6. Inventory: `docs/audits/hover-marker-gradient-panel-pattern-inventory.md`.
+Plan cha: [089](089_VER_1_3_25_HOVER_MARKER_PRESET_CASCADE_REPAIR_PLAN.md) (Decision Memo, hướng A, khóa 5 file sửa). Audit: [084](084_VER_1_3_25_PLUGIN_CONVENTION_GAP_AUDIT.md) WP6. Inventory: `docs/testing/archives/audits/hover-marker-gradient-panel-pattern-inventory.md`.
 
 Reaudit **2026-11-23** (prompt `docs/workflows/prompts/agent-handoff-1.3.25-wp6-hover-marker-reaudit.md`): HMGP-009/010/011 **còn đúng** với premise 089; đếm lại specificity trên source, không chép số cũ. Hướng A là default theo memo 089 §7; hướng B vẫn mở, không làm song song. File này không xin lại approval đã có và không tự là lệnh start code.
 
@@ -47,7 +47,7 @@ Gate đã chạy: Phụ lục 1 — Giao diện (self-check); build/lint human c
 | 2 | `wp-content/plugins/skvn-marine-blocks/modules/core-control/features/button-hover.php` | Comment + chuỗi `$css` hover; giữ transition/reduced-motion; **không** đổi render filter/sanitize/enqueue |
 | 3 | `docs/standards/gutenberg-block-extension-css-contract.md` | Sửa Quy tắc 1–2, thêm Quy tắc 7 (năm luật AP-16), checklist |
 | 4 | `.context/PITFALLS.md` | **Chỉ** thêm 1 bullet DP-18; không xóa/sửa entry cũ |
-| 5 | `docs/audits/hover-marker-gradient-panel-pattern-inventory.md` | 009/010/011 → FIXED source + session line; không xóa hàng |
+| 5 | `docs/testing/archives/audits/hover-marker-gradient-panel-pattern-inventory.md` | 009/010/011 → FIXED source + session line; không xóa hàng |
 
 **Thêm theo AGENTS onsite-first + review contract §4.6 (commit docs riêng, xem §11):** `docs/testing/wp6-hover-marker-cascade-1.3.25.md` (runbook, nội dung §5.6).
 
@@ -173,7 +173,7 @@ Thay khối comment `// Gated rules: …` và chuỗi `$css = '…';` bằng:
 **Case study thứ hai (2026-11-23):** WP6 — preset theme thắng Hover Colors trong editor
 (hòa specificity) và bằng `!important` trên frontend; câu sai của Quy tắc 2 về iframe.
 Xem `.context/PITFALLS.md` DP-18/AP-16, plan 089/090 và inventory
-`docs/audits/hover-marker-gradient-panel-pattern-inventory.md`.
+`docs/testing/archives/audits/hover-marker-gradient-panel-pattern-inventory.md`.
 ```
 
 **(b) Quy tắc 1** — thay khối ví dụ (dòng 21–25):
